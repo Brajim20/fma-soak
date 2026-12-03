@@ -337,22 +337,31 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Start the PR checks if they're due
-        # GitHub creates few of fma-prcheck.yml's cron runs on this repo (3 of ~16 on 2026-12-01..03, 1.5-21 h late),
-        # so every soak pass also starts it when its last run is 4 h old. The cron stays as a backup.
+      - name: Start the PR checks and L1 if they're due
+        # GitHub creates few cron runs on this repo (fma-prcheck.yml: 3 of ~16 on 2026-12-01..03; l1-pipeline.yml: 2 of 3,
+        # up to 21 h late), so every soak pass also starts each one when its last run is old enough. The crons stay as a
+        # backup. L1's 20 h keeps it about nightly without drifting a pass later each day.
         continue-on-error: true   # never keep the next soak run from starting
         run: |
-          last=$(gh run list -R ${{ github.repository }} --workflow fma-prcheck.yml --limit 1 --json createdAt,status \
-                 --jq '.[0] // {} | "\(.createdAt // "") \(.status // "")"')
-          read -r created status <<< "$last"
-          if [[ -n "$status" && "$status" != "completed" ]]; then
-            echo "PR checks: run from $created is still $status"
-          elif [[ -z "$created" ]] || (( $(date +%s) - $(date -d "$created" +%s) >= 4 * 3600 )); then
-            gh workflow run fma-prcheck.yml -R ${{ github.repository }} --ref main
-            echo "PR checks requested (last run: ${created:-none})"
-          else
-            echo "PR checks: last run $created, less than 4 h ago"
-          fi
+          due() {  # workflow file, label, minimum hours between runs
+            local last created status
+            last=$(gh run list -R ${{ github.repository }} --workflow "$1" --limit 1 --json createdAt,status \
+                   --jq '.[0] // {} | "\(.createdAt // "") \(.status // "")"') \
+              || { echo "$2: couldn't list its runs, not starting it"; return 1; }
+            read -r created status <<< "$last"
+            if [[ -n "$status" && "$status" != "completed" ]]; then
+              echo "$2: run from $created is still $status"
+            elif [[ -z "$created" ]] || (( $(date +%s) - $(date -d "$created" +%s) >= $3 * 3600 )); then
+              gh workflow run "$1" -R ${{ github.repository }} --ref main
+              echo "$2 requested (last run: ${created:-none})"
+            else
+              echo "$2: last run $created, less than $3 h ago"
+            fi
+          }
+          rc=0
+          due fma-prcheck.yml "PR checks" 4 || rc=1
+          due l1-pipeline.yml "L1" 20 || rc=1
+          exit $rc
       - name: Start the next soak run
         run: |
           started=$(gh run view ${{ github.run_id }} -R ${{ github.repository }} --json createdAt --jq .createdAt)
