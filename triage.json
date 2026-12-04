@@ -4892,6 +4892,46 @@
       "shape": "frozen_input",
       "verdict": "filed #60849: stuck at 15.2.1 (Jan build); Homebrew's 20260917083054 build is Cisco Jabber 15.3.1. CiscoJabberVersionTransformer hardcodes 15.2.1 and the input is frozen since #50939, so unfreezing alone would mislabel it",
       "added": "2026-12-04"
+    },
+    {
+      "app": "keeper-password-manager/darwin",
+      "verdict": "filed #60933: catalog lists 18.7.0 (#60564 bumped it 12-02) but the rolling no_check KeeperSetup.dmg still installs 18.6.6, so the patched query fails right after install (hosts 2019, 860, 865)",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "vagrant/windows",
+      "verdict": "already filed #57552 (uninstall killed at fleetd's 5-min host-script limit; exit -1 'script execution error: exit status 1'); the next install's MSI 1618 is the orphaned-installer follow-on (#57148 shape). 859 twice on 2026-12-04 (20:24, 20:42Z), 862 on 4.95 RC. Windows evidence added to #57552 as a comment draft",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "qgis/windows",
+      "shape": "S1",
+      "verdict": "needs a check (not settled): inventory never reported 4.2.3 after a clean install while the uninstall script found the same registry entry; needs a live programs query right after a fresh install. Its uninstall timeout + 1618 is #57552 (862: uninstall exec e0885dce and b2d0ab86, both exit -1 at 300 s)",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "openvpn-connect/windows",
+      "shape": "leftover",
+      "verdict": "not a bug: ovpn-dco and tap_ovpnconnect are STOPPED, start DISABLED, DeleteFlag=1 on 859 (live 2026-12-04 ~23:45Z, no reboot since): removed at reboot, same as tailscale/cloudflare-warp/3dxware-10",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "amazon-dcv-server/windows",
+      "shape": "leftover",
+      "verdict": "not a bug: AWSVirtualCamera is STOPPED, DISABLED, DeleteFlag=1 on 859 and 862 and already gone on 861 (live 2026-12-04 ~23:45Z): removed at reboot",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "comet/windows",
+      "shape": "leftover",
+      "verdict": "not a bug: no Comet services or scheduled tasks left on 862 (live 2026-12-04 ~23:45Z); the Chromium-style updater self-cleaned after the recheck, same as prisma-browser and brave-browser@859",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "dell-display-and-peripheral-manager/windows",
+      "shape": "leftover",
+      "verdict": "not filed (same call as dell-command-update, Brayan 2026-12-04): leftover key {7AF25A53} is 'Dell Core Services' 1.14.151.0 (Dell, Inc., installed 2026-12-04 by the DDPM run at 17:30Z on 859), a separate Dell product the installer chains; DellClientManagementService and DellTechHub belong to it and are running",
+      "added": "2026-12-04"
     }
   ]
 }
