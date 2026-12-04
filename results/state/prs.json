@@ -139,7 +139,7 @@
  "59487": {
   "head": "3a9b2bdf01ea60a7807799501ca8fc4f2a43e04e",
   "verdict": "fail",
-  "checked": "2026-12-03T21:57:10",
+  "checked": "2026-12-03T23:19:27",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -160,7 +160,7 @@
    "handbrake/windows": "pass",
    "keepassxc/windows": "pass",
    "lapce/windows": "pass",
-   "libreoffice/windows": "pass",
+   "libreoffice/windows": "fail",
    "microsoft-odbc-driver-17/windows": "pass",
    "microsoft-odbc-driver-18/windows": "pass",
    "microsoft-ole-db-driver-18/windows": "pass",
@@ -742,8 +742,8 @@
       },
       {
        "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (358.9 MB)"
+       "ok": false,
+       "detail": "download failed: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
       },
       {
        "check": "host cycle",
@@ -751,7 +751,7 @@
        "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/libreoffice/windows.json",
      "host_pending": true
     },
@@ -1376,8 +1376,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-03T23:12:45"
+  }
  },
  "59457": {
   "head": "4cd3ea2da2618863f2a8aaf90dc9903c8d0b144c",
@@ -1621,13 +1620,13 @@
  "56851": {
   "head": "3aec176d95eca6cf7196c1de88db178252e60f06",
   "verdict": "fail",
-  "checked": "2026-12-03T21:59:08",
+  "checked": "2026-12-03T23:21:19",
   "title": "Support both x64 and ARM64 Windows FMA builds in one fleet",
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
    "7-zip-arm64/windows": "pass",
-   "blender-arm64/windows": "pass",
+   "blender-arm64/windows": "fail",
    "claude-arm64/windows": "pass",
    "cursor-arm64/windows": "pass",
    "docker-arm64/windows": "pass",
@@ -1714,8 +1713,8 @@
       },
       {
        "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (226.6 MB)"
+       "ok": false,
+       "detail": "download failed: HTTP 403"
       },
       {
        "check": "host cycle",
@@ -1723,7 +1722,7 @@
        "detail": "not run: installer is 226 MB; qa.fleetdm.com takes uploads up to ~95 MB (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/blender-arm64/windows.json",
      "host_pending": false
     },
@@ -2411,8 +2410,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-03T23:12:45"
+  }
  },
  "42733": {
   "head": "66980a8bb78722374043bc4f89526c88ca57f417",
