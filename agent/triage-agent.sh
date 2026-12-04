@@ -41,7 +41,9 @@ trap 'git -C $REPO worktree remove --force $W; rmdir $LOCK' EXIT
 cp $REPO/config.local.json $W/
 python3 $W/soak/triage_queue.py --out $OUT --state $OUTROOT/state.json --max ${1:-10}
 if [[ $(jq length $OUT/queue.json) == 0 && $(jq length $OUT/rules.json) == 0 ]]; then
-  echo "nothing to triage"; rm -r -- "$OUT"; exit 0
+  echo "nothing to triage"; rm -r -- "$OUT"
+  python3 $W/soak/triage_queue.py --inbox $OUTROOT   # a new audit can still add frozen inputs
+  exit 0
 fi
 git -C $CATALOG fetch -q origin main
 

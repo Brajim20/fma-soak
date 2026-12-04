@@ -169,6 +169,34 @@ def hosts_of(d):
     return [h] if isinstance(h, (str, int)) else h
 
 
+AUDIT_DIR = os.path.join(D.WS, "results")
+
+
+def frozen_alerts():
+    """Frozen catalog inputs (audit check 1.3) frozen at least triage.frozen_alert_days (7): the nightly ingest skips
+    them without an error, so the app stays on its old version. Claude for Windows was frozen 2026-10-30 and listed in
+    every daily audit for a month before a customer reported it stuck (#60163). A triage.json entry for the app with
+    shape "frozen_input", added on or after the freeze, takes it off (a freeze lifted and set again comes back)."""
+    files = sorted(glob.glob(os.path.join(AUDIT_DIR, "audit-*.json")))
+    if not files:
+        return []
+    a = json.load(open(files[-1]))
+    need = R_CFG.get("triage", {}).get("frozen_alert_days", 7)
+    acked = {}
+    for e in D.TRIAGE:
+        if e.get("shape") == "frozen_input":
+            acked[e["app"]] = max(acked.get(e["app"], ""), str(e.get("added", ""))[:10])
+    out = []
+    for f in (a.get("checks") or {}).get("frozen_inputs") or []:
+        days = f.get("days_frozen") if f.get("days_frozen") is not None else f.get("days_frozen_min")
+        if days is None or days < need:
+            continue
+        if f["slug"] in acked and acked[f["slug"]] >= (f.get("frozen_since") or ""):
+            continue
+        out.append(dict(f, days=days, audit=os.path.basename(files[-1])))
+    return sorted(out, key=lambda f: (-f["days"], f["slug"]))
+
+
 def inbox(root):
     """<root>/INBOX.md: every bug draft and needs-you item from all runs that triage.json doesn't cover yet (filing or
     rejecting one adds its entry, which takes it off). Newest decision per app wins. Only an entry added on or after
@@ -193,10 +221,12 @@ def inbox(root):
             bugs.append((run, d))
         elif d.get("decision") == "needs-you":
             needs.append((run, d))
+    frozen = frozen_alerts()
     L = ["# FMA triage inbox", "",
          f"Updated {datetime.datetime.now():%Y-%m-%d %H:%M}. {len(bugs)} draft{'s' if len(bugs) != 1 else ''} to review, "
-         f"{len(needs)} need{'s' if len(needs) == 1 else ''} a check. An item leaves this list once triage.json has an "
-         "entry for the app (filed, or rejected with a reason).", ""]
+         f"{len(needs)} need{'s' if len(needs) == 1 else ''} a check"
+         + (f", {len(frozen)} frozen input{'s' if len(frozen) != 1 else ''} to look at" if frozen else "")
+         + ". An item leaves this list once triage.json has an entry for the app (filed, or rejected with a reason).", ""]
     if bugs:
         L += ["## Bug drafts", ""]
         for run, d in bugs:
@@ -211,6 +241,16 @@ def inbox(root):
         L += ["## Needs a check", ""]
         for run, d in needs:
             L.append(f"- **{d['slug']}**: {d.get('summary', '')} ([details]({os.path.basename(run)}/DECISIONS.md))")
+        L.append("")
+    if frozen:
+        L += ["## Frozen inputs", "",
+              "The nightly ingest skips these, so the app stays on the version it was frozen at (#60163, #55546). "
+              "Check whether the freeze's reason still holds, then add a triage.json entry with shape `frozen_input` "
+              f"(from {frozen[0]['audit']}).", "", "| App | Frozen | Commit |", "|---|---|---|"]
+        for f in frozen:
+            when = (f"since {f['frozen_since']} ({f['days']} d)" if f.get("frozen_since")
+                    else f"before {f.get('frozen_before') or '?'} (≥ {f['days']} d)")
+            L.append(f"| {f['slug']} | {when} | {(f.get('commit') or '—').replace('|', '/')} |")
         L.append("")
     open(os.path.join(root, "INBOX.md"), "w").write("\n".join(L))
     print(f"inbox: {len(bugs)} drafts, {len(needs)} need a check -> {os.path.join(root, 'INBOX.md')}")

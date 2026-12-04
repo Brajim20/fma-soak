@@ -225,19 +225,37 @@ def check_windows_scope(inputs):
 def check_frozen(ref, inputs):
     """1.3: inputs marked `frozen` are skipped by the nightly ingest without an error. #55546 was a freeze
     that outlived its reason. List each one with when (and in which commit) it was frozen."""
-    out, today = [], datetime.date.today()
+    out, today, edge = [], datetime.date.today(), shallow_edge()
     for slug, i in sorted(inputs.items()):
         if not i.get("frozen"):
             continue
         base, plat = slug.split("/")
         src = "homebrew" if plat == "darwin" else "winget"
-        log = git("log", "--format=%h %cs %s", "-S", '"frozen"', ref, "--", f"{IN_DIR}/{src}/{base}.json").strip().splitlines()
-        first = log[-1].split(" ", 2) if log else None  # oldest commit that touched the flag
+        log = git("log", "--format=%H %cs %s", "-S", '"frozen"', ref, "--", f"{IN_DIR}/{src}/{base}.json").strip().splitlines()
+        # the newest commit that changed the flag set the current freeze: an app is often unfrozen and frozen again
+        # (Adobe Acrobat Pro 6 times since 2025-12; the oldest commit dated its 2026-12-01 freeze to 2025-12-02)
+        first = log[0].split(" ", 2) if log else None
+        if first and first[0] in edge:
+            # CI's clone is shallow (--shallow-since 10 days), so a freeze older than the clone shows up in the
+            # boundary commit: 44 apps were dated to #59701 (2026-11-24), unrelated. Only a lower bound is known.
+            out.append({"slug": slug, "kind": "frozen_input", "frozen_since": None, "frozen_before": first[1],
+                        "days_frozen": None, "days_frozen_min": (today - datetime.date.fromisoformat(first[1])).days,
+                        "commit": None})
+            continue
         out.append({"slug": slug, "kind": "frozen_input",
                     "frozen_since": first[1] if first else None,
                     "days_frozen": (today - datetime.date.fromisoformat(first[1])).days if first else None,
-                    "commit": f"{first[0]} {first[2][:70]}" if first else None})
+                    "commit": f"{first[0][:8]} {first[2][:70]}" if first else None})
     return out
+
+
+def shallow_edge():
+    """Full hashes of a shallow clone's boundary commits (their parents weren't fetched); empty for a full clone."""
+    try:
+        p = git("rev-parse", "--git-path", "shallow").strip()
+        return set(open(p if os.path.isabs(p) else os.path.join(REPO, p)).read().split())
+    except (OSError, subprocess.CalledProcessError):
+        return set()
 
 
 def hashless(manifests):
