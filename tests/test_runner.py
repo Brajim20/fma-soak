@@ -30,6 +30,47 @@ class Vcmp(unittest.TestCase):
         self.assertEqual(runner.vcmp("1.0 (build 5)", "1.0 (build 5)"), 0)
 
 
+class InventoryFindings(unittest.TestCase):
+    """runner.inventory_findings: the FMA path flags what inventory gets wrong; prhost's custom package only flags a
+    version below the manifest's (Fleet links custom packages by exact name and versions them from the file)."""
+    def run_(self, inv, pkg_ver="3.13.15", patched=True, custom=False):
+        found, rec = [], {}
+        runner.inventory_findings(inv, pkg_ver, patched, custom, rec, lambda shape, msg: found.append((shape, msg)))
+        return found, rec
+
+    def test_fma_never_reported(self):
+        found, _ = self.run_([])
+        self.assertEqual(found, [("S1", "inventory never reported the app after install + refetch")])
+
+    def test_fma_display_lag(self):
+        found, _ = self.run_(["3.13.14"])
+        self.assertIn("only the version Fleet displays is behind", found[0][1])
+
+    def test_fma_patch_policy_shape(self):
+        found, _ = self.run_(["3.13.14"], patched=False)
+        self.assertIn("#51377 shape", found[0][1])
+
+    def test_fma_current_is_clean(self):
+        self.assertEqual(self.run_(["3.13.15"])[0], [])
+
+    def test_custom_unlinked_is_recorded_not_flagged(self):  # phpstorm-arm64 on 629, 2026-12-03
+        found, rec = self.run_([], custom=True)
+        self.assertEqual(found, [])
+        self.assertTrue(rec["inventory_check"].startswith("skipped"))
+
+    def test_custom_blank_version_is_not_flagged(self):  # python-3.13-arm64 retry on 629, 2026-12-03
+        found, rec = self.run_([""], custom=True)
+        self.assertEqual(found, [])
+        self.assertIn("inventory_check", rec)
+
+    def test_custom_matching_manifest_is_clean(self):  # python-3.13-arm64: inventory 3.13.15, file version 3.13.15150.0
+        self.assertEqual(self.run_(["3.13.15"], custom=True)[0], [])
+
+    def test_custom_below_manifest_still_flagged(self):
+        found, _ = self.run_(["3.13.14"], custom=True)
+        self.assertEqual(len(found), 1)
+
+
 class SameVersion(unittest.TestCase):
     def test_trailing_build_number_is_the_pinned_version(self):
         self.assertTrue(runner.same_version("8.37.2.1", "8.37.2"))

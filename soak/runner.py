@@ -469,6 +469,28 @@ def variant_sibling(slug):
 TITLE_OVERRIDE = {}
 
 
+def inventory_findings(inv, pkg_ver, patched_passes, custom, rec, find):
+    """What inventory says after the first install, against the version just installed.
+    custom (prhost's custom package): Fleet links a custom package to inventory by exact name, without the FMA's
+    unique_identifier / fuzzy name match, so 'never reported' and blank versions say nothing about the FMA
+    (phpstorm-arm64: programs lists "PhpStorm 2026.2.3"; the real phpstorm FMA reports inventory fine). Recorded,
+    not flagged; a version below the manifest's still is."""
+    if custom:
+        inv = [x for x in inv or [] if x]
+        if not inv:
+            rec["inventory_check"] = "skipped: a custom package isn't linked to inventory the way the FMA is"
+            return
+    if not inv:
+        find("S1", "inventory never reported the app after install + refetch")
+    elif pkg_ver and all(vcmp(x, pkg_ver) < 0 for x in inv):
+        if patched_passes is True:
+            # the patch query reads another field (e.g. bundle_version) and is fine; only what Fleet shows differs
+            find("S1", f"inventory shows {inv} after installing {pkg_ver}; the patch query passes, so only the "
+                       f"version Fleet displays is behind")
+        else:
+            find("S1", f"inventory {inv} is lower than the installed package {pkg_ver} (#51377 shape: the patch policy can't pass)")
+
+
 def ensure_title(slug, state, host):
     if slug in TITLE_OVERRIDE:
         return TITLE_OVERRIDE[slug], False
@@ -972,6 +994,12 @@ def cycle(slug, host):
             rec["inventory_versions"] = inv
             pkg_ver = ((host_sw(host, tid) or {}).get("software_package") or {}).get("version")
             rec["package_version"] = pkg_ver
+            custom = slug in TITLE_OVERRIDE
+            if custom:
+                # prhost's custom package: Fleet versions it from the file (python-3.13-arm64: 3.13.15150.0 for the
+                # manifest's 3.13.15), so compare with the manifest's version, the one the FMA would have
+                rec["custom_package"] = True
+                pkg_ver = v["version"]
             rec["context_after_install"] = context(host, exists_q)
             context_findings(rec["context_after_install"], find, "first install", slug)
             if plat == "darwin":
@@ -988,15 +1016,7 @@ def cycle(slug, host):
                 if rec["patched_query_passes"] is False:
                     find("S1", f"patched query fails right after installing {pkg_ver}: the patch policy would flag an up-to-date host"
                                + (" (an older per-user copy is also on the host, #48248 shape)" if per_user_q else ""))
-            if not inv:
-                find("S1", "inventory never reported the app after install + refetch")
-            elif pkg_ver and all(vcmp(x, pkg_ver) < 0 for x in inv):
-                if rec.get("patched_query_passes") is True:
-                    # the patch query reads another field (e.g. bundle_version) and is fine; only what Fleet shows differs
-                    find("S1", f"inventory shows {inv} after installing {pkg_ver}; the patch query passes, so only the "
-                               f"version Fleet displays is behind")
-                else:
-                    find("S1", f"inventory {inv} is lower than the installed package {pkg_ver} (#51377 shape: the patch policy can't pass)")
+            inventory_findings(inv, pkg_ver, rec.get("patched_query_passes"), custom, rec, find)
         import running  # S6: install again while the app is open
         if rnd == "second" and status == "installed" and p and running.in_cycle(slug):
             running.reinstall_open(host, tid, rec, find, slug.split("/")[1],
