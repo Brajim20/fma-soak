@@ -139,7 +139,7 @@
  "59487": {
   "head": "3a9b2bdf01ea60a7807799501ca8fc4f2a43e04e",
   "verdict": "fail",
-  "checked": "2026-12-04T03:25:35",
+  "checked": "2026-12-04T07:52:38",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1369,8 +1369,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-04T06:22:58"
+  }
  },
  "59457": {
   "head": "4cd3ea2da2618863f2a8aaf90dc9903c8d0b144c",
@@ -2557,26 +2556,72 @@
    ]
   }
  },
- "60798": {
-  "head": "b4bc737c32d9615eccadd362ff0c27ce0b53cbc6",
+ "60804": {
+  "head": "bf048687165f165d353444d4408f07a792e7f066",
   "verdict": "pass",
-  "checked": "2026-12-04T03:22:40",
+  "checked": "2026-12-04T07:49:23",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
+   "calibre/windows": "pass",
    "fellow/darwin": "pass",
    "github-copilot-app/darwin": "pass",
-   "github-copilot-app/windows": "pass"
+   "github-copilot-app/windows": "pass",
+   "ollama/windows": "pass",
+   "openaudible/darwin": "pass",
+   "postman/windows": "pass",
+   "secretive/darwin": "pass",
+   "viscosity/darwin": "pass",
+   "viscosity/windows": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 60798,
-    "head": "b4bc737c32d9615eccadd362ff0c27ce0b53cbc6",
+    "number": 60804,
+    "head": "bf048687165f165d353444d4408f07a792e7f066",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "calibre/windows",
+     "changes": [
+      "version 9.19.0 \u2192 9.20.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "9.19.0 \u2192 9.20.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (283.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/calibre/windows.json",
+     "host_pending": false
+    },
     {
      "slug": "fellow/darwin",
      "changes": [
@@ -2692,6 +2737,240 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/github-copilot-app/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "ollama/windows",
+     "changes": [
+      "version 0.40.20 \u2192 0.40.21",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "0.40.20 \u2192 0.40.21"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (1933.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/ollama/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "openaudible/darwin",
+     "changes": [
+      "version 5.3 \u2192 5.4",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "5.3 \u2192 5.4"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (121.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/openaudible/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "postman/windows",
+     "changes": [
+      "version 12.39.5 \u2192 12.39.6",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "12.39.5 \u2192 12.39.6"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (210.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/postman/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "secretive/darwin",
+     "changes": [
+      "version 4.0.0 \u2192 4.0.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "4.0.0 \u2192 4.0.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (22.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/secretive/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "viscosity/darwin",
+     "changes": [
+      "version 1.13.2 \u2192 1.13.3",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.13.2 \u2192 1.13.3"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (30.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/viscosity/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "viscosity/windows",
+     "changes": [
+      "version 1.13.2.1888 \u2192 1.13.3.1894",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.13.2.1888 \u2192 1.13.3.1894"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (16.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/viscosity/windows.json",
      "host_pending": false
     }
    ]
