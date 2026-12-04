@@ -1376,7 +1376,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-03T23:12:45"
  },
  "59457": {
   "head": "4cd3ea2da2618863f2a8aaf90dc9903c8d0b144c",
@@ -1619,7 +1620,7 @@
  },
  "56851": {
   "head": "3aec176d95eca6cf7196c1de88db178252e60f06",
-  "verdict": "warn",
+  "verdict": "fail",
   "checked": "2026-12-03T21:59:08",
   "title": "Support both x64 and ARM64 Windows FMA builds in one fleet",
   "author": "allenhouchins",
@@ -1639,11 +1640,11 @@
    "microsoft-teams-arm64/windows": "pass",
    "notepad++-arm64/windows": "pass",
    "notepad++/windows": "pass",
-   "phpstorm-arm64/windows": "pass",
+   "phpstorm-arm64/windows": "fail",
    "powershell-arm64/windows": "pass",
    "powertoys-arm64/windows": "pass",
    "putty-arm64/windows": "pass",
-   "python-3.13-arm64/windows": "pass",
+   "python-3.13-arm64/windows": "fail",
    "slack-arm64/windows": "pass",
    "tortoisegit-arm64/windows": "pass",
    "visual-studio-code-arm64/windows": "pass",
@@ -1652,12 +1653,6 @@
   },
   "host_pending": [
    "notepad++/windows",
-   "phpstorm-arm64/windows",
-   "powershell-arm64/windows",
-   "powertoys-arm64/windows",
-   "putty-arm64/windows",
-   "python-3.13-arm64/windows",
-   "slack-arm64/windows",
    "tortoisegit-arm64/windows",
    "visual-studio-code-arm64/windows",
    "vlc-arm64/windows",
@@ -2128,13 +2123,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S1] inventory never reported the app after install + refetch (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/phpstorm-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "powershell-arm64/windows",
@@ -2159,13 +2154,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/powershell-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "powertoys-arm64/windows",
@@ -2190,13 +2185,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/powertoys-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "putty-arm64/windows",
@@ -2221,13 +2216,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/putty-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "python-3.13-arm64/windows",
@@ -2252,13 +2247,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (different on retry): [S1] inventory shows [''] after installing 3.13.15150.0; the patch query passes, so only the version Fleet displays is behind (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/python-3.13-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "slack-arm64/windows",
@@ -2284,12 +2279,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/slack-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "tortoisegit-arm64/windows",
@@ -2416,7 +2411,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-03T23:12:45"
  },
  "42733": {
   "head": "66980a8bb78722374043bc4f89526c88ca57f417",
