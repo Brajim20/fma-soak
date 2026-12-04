@@ -238,22 +238,46 @@ def check_frozen(ref, inputs):
         if first and first[0] in edge:
             # CI's clone is shallow (--shallow-since 10 days), so a freeze older than the clone shows up in the
             # boundary commit: 44 apps were dated to #59701 (2026-11-24), unrelated. Only a lower bound is known.
-            out.append({"slug": slug, "kind": "frozen_input", "frozen_since": None, "frozen_before": first[1],
-                        "days_frozen": None, "days_frozen_min": (today - datetime.date.fromisoformat(first[1])).days,
-                        "commit": None})
-            continue
-        out.append({"slug": slug, "kind": "frozen_input",
-                    "frozen_since": first[1] if first else None,
-                    "days_frozen": (today - datetime.date.fromisoformat(first[1])).days if first else None,
-                    "commit": f"{first[0][:8]} {first[2][:70]}" if first else None})
+            f = {"slug": slug, "kind": "frozen_input", "frozen_since": None, "frozen_before": first[1],
+                 "days_frozen": None, "days_frozen_min": (today - datetime.date.fromisoformat(first[1])).days,
+                 "commit": None}
+        else:
+            f = {"slug": slug, "kind": "frozen_input",
+                 "frozen_since": first[1] if first else None,
+                 "days_frozen": (today - datetime.date.fromisoformat(first[1])).days if first else None,
+                 "commit": f"{first[0][:8]} {first[2][:70]}" if first else None}
+        f.update(version_moved(ref, f"{OUT_DIR}/{base}/{plat}.json", edge, today))
+        out.append(f)
     return out
+
+
+def version_moved(ref, path, edge, today):
+    """When the output's version last changed. A frozen input can still be looked after by hand: Evernote's
+    (frozen since 2026-02 because Homebrew's cask stopped at 10.105.4) is bumped from the vendor's release notes
+    every week or so, while Claude for Windows sat on 4.4212.0 for a month (#60163). Same shallow-clone caveat as
+    the freeze date: a change in the boundary commit (or none in the clone) is only a lower bound."""
+    try:
+        cur = json.loads(git("show", f"{ref}:{path}"))["versions"][0]["version"]
+    except (subprocess.CalledProcessError, ValueError, KeyError, IndexError):
+        return {"version": None, "version_since": None, "days_version_unchanged": None}
+    log = git("log", "--format=%H %cs", "-G", r'^ *"version": *"', ref, "--", path).strip().splitlines()
+    last = log[0].split(" ") if log else None
+    if not last or last[0] in edge:
+        # creating the file adds the version line, so only a shallow clone ends without a dated change
+        oldest = last[1] if last else min(git("log", "--format=%cs", ref, "--", path).split() or [today.isoformat()])
+        return {"version": cur, "version_since": None, "version_before": oldest,
+                "days_version_unchanged": None,
+                "days_version_unchanged_min": (today - datetime.date.fromisoformat(oldest)).days}
+    return {"version": cur, "version_since": last[1],
+            "days_version_unchanged": (today - datetime.date.fromisoformat(last[1])).days}
 
 
 def shallow_edge():
     """Full hashes of a shallow clone's boundary commits (their parents weren't fetched); empty for a full clone."""
     try:
         p = git("rev-parse", "--git-path", "shallow").strip()
-        return set(open(p if os.path.isabs(p) else os.path.join(REPO, p)).read().split())
+        with open(p if os.path.isabs(p) else os.path.join(REPO, p)) as fh:
+            return set(fh.read().split())
     except (OSError, subprocess.CalledProcessError):
         return set()
 

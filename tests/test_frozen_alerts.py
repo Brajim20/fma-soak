@@ -62,6 +62,26 @@ class FrozenAlerts(unittest.TestCase):
         D.TRIAGE[:] = [{"app": "claude/windows", "shape": "install", "verdict": "x", "added": "2026-12-04"}]
         self.assertEqual(self.slugs(), ["claude/windows"])
 
+    def test_version_bumped_by_hand_is_not_an_alert(self):
+        # Evernote: frozen since 2026-02, version bumped from the vendor's release notes on 12-01
+        audit(self.dir, [dict(F("evernote/darwin", "2026-02-01", 306), version="11.45.7", version_since="2026-12-01",
+                              days_version_unchanged=3),
+                         dict(F("claude/windows", "2026-10-30", 31), version="4.4212.0", version_since="2026-10-30",
+                              days_version_unchanged=31)])
+        self.assertEqual(self.slugs(), ["claude/windows"])
+
+    def test_version_unchanged_lower_bound_counts(self):
+        audit(self.dir, [dict(F("x/darwin", before="2026-11-24", mn=10), version="1.0", version_before="2026-11-24",
+                              days_version_unchanged_min=10)])
+        self.assertEqual(self.slugs(), ["x/darwin"])  # no change in the whole 10-day clone counts, though 10 < 14
+
+    def test_version_column(self):
+        audit(self.dir, [dict(F("claude/windows", "2026-10-30", 35), version="4.4212.0", version_since="2026-10-30",
+                              days_version_unchanged=35)])
+        T.inbox(self.root)
+        self.assertIn("| claude/windows | since 2026-10-30 (35 d) | 4.4212.0, since 2026-10-30 | abc12345 Freeze it (#1) |",
+                      open(os.path.join(self.root, "INBOX.md")).read())
+
     def test_no_audit_no_alerts(self):
         self.assertEqual(T.frozen_alerts(), [])
 
@@ -71,8 +91,8 @@ class FrozenAlerts(unittest.TestCase):
         text = open(os.path.join(self.root, "INBOX.md")).read()
         line3 = text.splitlines()[2]
         self.assertIn("2 frozen inputs to look at", line3.split(".")[1])  # what watch.sh / notify-slack.sh show
-        self.assertIn("| claude/windows | since 2026-10-30 (35 d) | abc12345 Freeze it (#1) |", text)
-        self.assertIn("| evernote/darwin | before 2026-11-24 (≥ 10 d) | — |", text)
+        self.assertIn("| claude/windows | since 2026-10-30 (35 d) | — | abc12345 Freeze it (#1) |", text)
+        self.assertIn("| evernote/darwin | before 2026-11-24 (≥ 10 d) | — | — |", text)
 
     def test_inbox_without_frozen_inputs_is_unchanged(self):
         self.assertEqual(T.inbox(self.root), (0, 0))
@@ -86,7 +106,12 @@ class ShallowFreezeDate(unittest.TestCase):
         return subprocess.run(["git", "-C", self.repo, *a], capture_output=True, text=True, check=True,
                               env={**os.environ, **(env or {})}).stdout
 
-    def commit(self, slug, body, msg, date):
+    def commit(self, slug, body, msg, date, out=None):
+        if out is not None:
+            o = os.path.join(self.src, "ee/maintained-apps/outputs", slug, "darwin.json")
+            os.makedirs(os.path.dirname(o), exist_ok=True)
+            with open(o, "w") as fh:
+                json.dump({"versions": [{"version": out, "install_script_ref": "x"}]}, fh, indent=2)
         p = os.path.join(self.src, "ee/maintained-apps/inputs/homebrew", f"{slug}.json")
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w") as fh:
@@ -99,7 +124,7 @@ class ShallowFreezeDate(unittest.TestCase):
     def setUp(self):
         self.src = tempfile.mkdtemp()
         subprocess.run(["git", "init", "-q", "-b", "main", self.src], check=True)
-        self.commit("old", {"frozen": True}, "freeze old", "2026-02-01T00:00:00Z")
+        self.commit("old", {"frozen": True}, "freeze old", "2026-02-01T00:00:00Z", out="1.0")
         self.commit("other", {}, "unrelated", "2026-11-24T00:00:00Z")
         self.commit("new", {"frozen": True}, "freeze new", "2026-11-30T00:00:00Z")
         self.repo = os.path.join(tempfile.mkdtemp(), "c")
@@ -124,6 +149,18 @@ class ShallowFreezeDate(unittest.TestCase):
             out = self.A.check_frozen("HEAD", {"old/darwin": {"frozen": True}})
         self.assertEqual(out[0]["frozen_since"], "2026-12-02")
         self.assertTrue(out[0]["commit"].endswith("freeze old again"))
+
+    def test_version_moved_by_hand_after_the_freeze(self):
+        self.commit("old", {"frozen": True, "note": 1}, "input-only change", "2026-12-01T00:00:00Z", out="1.0")
+        self.commit("old", {"frozen": True}, "bump old to 2.0 by hand", "2026-12-02T00:00:00Z", out="2.0")
+        with mock.patch.object(self.A, "REPO", self.src), mock.patch.object(self.A.datetime, "date", wraps=datetime.date) as d:
+            d.today.return_value = datetime.date(2026, 12, 4)
+            out = self.A.check_frozen("HEAD", {"old/darwin": {"frozen": True}})
+        self.assertEqual((out[0]["version"], out[0]["version_since"], out[0]["days_version_unchanged"]), ("2.0", "2026-12-02", 2))
+
+    def test_version_unchanged_in_a_shallow_clone_is_a_lower_bound(self):
+        out = self.A.check_frozen("HEAD", {"old/darwin": {"frozen": True}})
+        self.assertEqual((out[0]["version"], out[0]["version_since"], out[0]["version_before"]), ("1.0", None, "2026-11-24"))
 
     def test_full_clone_dates_it_exactly(self):
         with mock.patch.object(self.A, "REPO", self.src):

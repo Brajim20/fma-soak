@@ -176,12 +176,16 @@ def frozen_alerts():
     """Frozen catalog inputs (audit check 1.3) frozen at least triage.frozen_alert_days (7): the nightly ingest skips
     them without an error, so the app stays on its old version. Claude for Windows was frozen 2026-10-30 and listed in
     every daily audit for a month before a customer reported it stuck (#60163). A triage.json entry for the app with
-    shape "frozen_input", added on or after the freeze, takes it off (a freeze lifted and set again comes back)."""
+    shape "frozen_input", added on or after the freeze, takes it off (a freeze lifted and set again comes back).
+    Only while the version is also stuck, triage.frozen_version_days (14) without a change: a freeze someone keeps
+    bumping by hand (Evernote, weekly from the vendor's release notes) isn't one that's been forgotten. No change in
+    the whole (shallow) clone, or an audit from before the version fields existed, counts as stuck."""
     files = sorted(glob.glob(os.path.join(AUDIT_DIR, "audit-*.json")))
     if not files:
         return []
     a = json.load(open(files[-1]))
     need = R_CFG.get("triage", {}).get("frozen_alert_days", 7)
+    stuck = R_CFG.get("triage", {}).get("frozen_version_days", 14)
     acked = {}
     for e in D.TRIAGE:
         if e.get("shape") == "frozen_input":
@@ -191,9 +195,15 @@ def frozen_alerts():
         days = f.get("days_frozen") if f.get("days_frozen") is not None else f.get("days_frozen_min")
         if days is None or days < need:
             continue
+        # a lower bound (days_version_unchanged_min) means no change anywhere in CI's 10-day clone: that's stuck as
+        # far as the audit can see, even though 10 < 14
+        vdays = f.get("days_version_unchanged")
+        if vdays is not None and vdays < stuck:
+            continue
+        vdays = vdays if vdays is not None else f.get("days_version_unchanged_min")
         if f["slug"] in acked and acked[f["slug"]] >= (f.get("frozen_since") or ""):
             continue
-        out.append(dict(f, days=days, audit=os.path.basename(files[-1])))
+        out.append(dict(f, days=days, vdays=vdays, audit=os.path.basename(files[-1])))
     return sorted(out, key=lambda f: (-f["days"], f["slug"]))
 
 
@@ -244,13 +254,16 @@ def inbox(root):
         L.append("")
     if frozen:
         L += ["## Frozen inputs", "",
-              "The nightly ingest skips these, so the app stays on the version it was frozen at (#60163, #55546). "
-              "Check whether the freeze's reason still holds, then add a triage.json entry with shape `frozen_input` "
-              f"(from {frozen[0]['audit']}).", "", "| App | Frozen | Commit |", "|---|---|---|"]
+              "The nightly ingest skips these and nobody has bumped their version by hand either, so the app stays "
+              "where it is (#60163, #55546). Check whether the freeze's reason still holds, then add a triage.json "
+              f"entry with shape `frozen_input` (from {frozen[0]['audit']}).", "",
+              "| App | Frozen | Version | Commit |", "|---|---|---|---|"]
         for f in frozen:
             when = (f"since {f['frozen_since']} ({f['days']} d)" if f.get("frozen_since")
                     else f"before {f.get('frozen_before') or '?'} (≥ {f['days']} d)")
-            L.append(f"| {f['slug']} | {when} | {(f.get('commit') or '—').replace('|', '/')} |")
+            ver = ("—" if not f.get("version") else f"{f['version']}, since {f['version_since']}" if f.get("version_since")
+                   else f"{f['version']}, since before {f.get('version_before') or '?'}")
+            L.append(f"| {f['slug']} | {when} | {ver} | {(f.get('commit') or '—').replace('|', '/')} |")
         L.append("")
     open(os.path.join(root, "INBOX.md"), "w").write("\n".join(L))
     print(f"inbox: {len(bugs)} drafts, {len(needs)} need a check -> {os.path.join(root, 'INBOX.md')}")
