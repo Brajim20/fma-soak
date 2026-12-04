@@ -5,7 +5,12 @@
  "started": "2026-12-04T12:35:16",
  "catalog_version": "26.0.25174.0",
  "catalog_id": "3859ed290211",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 96 min later: service:AWSVirtualCamera"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-04T16:35:16Z",
@@ -28,7 +33,15 @@
     "service:AWSVirtualCamera"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 13:13 before reporting"
+  "recheck": {
+   "at": "2026-12-04T14:19:23",
+   "minutes": 96,
+   "result": "still there: 1",
+   "still": [
+    "service:AWSVirtualCamera"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -89,7 +102,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-04T12:43:13",
  "host_at_end": {
   "status": "online",
