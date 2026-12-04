@@ -5,7 +5,12 @@
  "started": "2026-12-04T14:09:17",
  "catalog_version": "3.65.1.672",
  "catalog_id": "79e86816887a",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 6 items the install created, still there 134 min later: dir:C:\\Program Files (x86)\\Formlabs, dir:C:\\Program Files\\Formlabs, service:formlabs and 3 more"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-04T18:09:16Z",
@@ -36,7 +41,20 @@
     "task:\\FormlabsUpdateTaskMachineUA{65DCA485-D225-4F5B-A0C9-A2B0692A5C20}"
    ]
   },
-  "recheck": "6 finding-kind item(s) left; rechecked from 15:05 before reporting"
+  "recheck": {
+   "at": "2026-12-04T16:49:28",
+   "minutes": 134,
+   "result": "still there: 6",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Formlabs",
+    "dir:C:\\Program Files\\Formlabs",
+    "service:formlabs",
+    "service:formlabsm",
+    "task:\\FormlabsUpdateTaskMachineCore{56788BFC-4CE0-4E59-BE71-242D76C0A7D7}",
+    "task:\\FormlabsUpdateTaskMachineUA{65DCA485-D225-4F5B-A0C9-A2B0692A5C20}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -104,7 +122,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-04T14:35:34",
  "host_at_end": {
   "status": "online",
