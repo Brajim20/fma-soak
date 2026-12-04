@@ -4819,6 +4819,44 @@
       "msg_contains": "only the version Fleet displays is behind",
       "verdict": "not a bug: prhost custom-package artifact (PR #56851 check, run 47246795409). 3.13.15150.0 is the version Fleet read from the .exe; the manifest (what the FMA gets) says 3.13.15, which is what inventory showed. The retry's blank version is custom name-linking too. The FMA's own inventory gap is #50077 (python-3.13-arm64/windows entry). runner now compares custom packages against the manifest version",
       "added": "2026-12-04"
+    },
+    {
+      "app": "brave-browser/windows@859",
+      "shape": "leftover",
+      "verdict": "not a bug: BraveSoftwareUpdateTaskUser*Core/UA (Brave's Omaha updater) self-cleaned, just slower than the 30-min recheck; live scheduled_tasks on 859 2026-12-04 ~13:40Z returned none. Cleared on 861/862 within the window (their retries are flaky/clean)",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "citrix-workspace-ltsr/windows",
+      "shape": "leftover",
+      "verdict": "not a bug: ctxusbm (Citrix USB Monitor driver) has DeleteFlag=1, DriverDelete=1, Start=4 on 859 and 861 (live 2026-12-04), neither rebooted since the uninstall: removed at reboot, same as 3dxware-10/cloudflare-warp/tailscale. The leftover Uninstall key {986E7997-F252-4ADF-B165-BEDF80604CA2} is 'Microsoft Teams VDI Citrix plugin' 26.46.1.1, Publisher Microsoft, a separate Microsoft MSI chained by Citrix's installer; the script's Citrix-publisher filter is right not to remove it (dymo-id precedent: chained third-party product)",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "dymo-id/windows",
+      "shape": "leftover",
+      "verdict": "not a bug: {90120000-00D1-0409-0000-0000000FF1CE} is 'Microsoft Office Access database engine 2007 (English)' 12.0.4518.1031, Publisher Microsoft Corporation (live on 859 and 861, 2026-12-04): a stock Microsoft redistributable DYMO's installer chains as a prerequisite (with its ose service and Office dir); a shared component an uninstall script shouldn't remove",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "dottrace/windows",
+      "shape": "S2",
+      "verdict": "not a bug: JetBrains.Etw.Collector.Host.exe (dotTrace's background ETW collector) faults 0xc0000005 in an unknown module on 859 while every Fleet step passes (installed x2, inventory 2026.3.0.2, patched passes, uninstall exit 0 x2); the harness never opened dotTrace itself. Same class as 1password/gog-galaxy/power-automate/zen-browser: the app's own process, not Fleet",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "ableton-live-suite/darwin",
+      "shape": "add",
+      "msg_contains": "502",
+      "verdict": "environment: the DMG is 5.47 GB (Content-Length 5471163633, checked 2026-12-04), 3.5x qgis@ltr's 1.55 GB that already outlasted Cloudflare's ~100 s; no Ableton title has ever appeared in fleet 65, even after the harness's 10-min late-title wait (Fleet's own FMA InstallerTimeout is 15 min). qa.fleetdm.com can't ingest it through this path; nothing Fleet-side can be shown from outside without server logs",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "the-unarchiver/darwin",
+      "shape": "S1",
+      "msg_contains": "inventory never reported",
+      "verdict": "already filed #59095: the FMA (com.macpaw.site.theunarchiver) lands on title 18223 'The Unarchiver', whose bundle_identifier is the Mac App Store copy's cx.c3.theunarchiver (host 507), through softwareInstallerTitleSelect's same-name fallback; the installed app's inventory goes to a second title. Same mechanism as the audacity repro",
+      "added": "2026-12-04"
     }
   ]
 }
