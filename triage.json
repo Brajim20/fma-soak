@@ -4880,6 +4880,12 @@
       "shape": "frozen_input",
       "verdict": "frozen on purpose (#39136, fixing #39032): Homebrew's evernote cask stopped at 10.105.4 (2024-09), so the input points at Evernote's own rolling Evernote-latest.dmg and the version is bumped by hand from Evernote's release notes (11.45.7 on 2026-12-01, #60324)",
       "added": "2026-12-04"
+    },
+    {
+      "app": "whispering/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose (#50264, 2026-07-30): the vendor re-uploaded Whispering_7.11.0_aarch64.dmg on 2026-06-15 (GitHub asset digest 7c15883a, matches the download 2026-12-04) and Homebrew's cask still has the old sha256 52b79ad2, so the ingest would publish a checksum every install fails; the freeze keeps the right one. 7.11.0 (2025-12-27) is still the latest release",
+      "added": "2026-12-04"
     }
   ]
 }
