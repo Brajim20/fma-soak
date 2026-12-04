@@ -5,7 +5,12 @@
  "started": "2026-12-04T04:50:46",
  "catalog_version": "26.7.1.4",
  "catalog_id": "6306f7a0bfcc",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 3 items the install created, still there 34 min later: dir:C:\\Program Files\\Citrix, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{986E7997-F252-4ADF-B165-BEDF80604CA2}, service:ctxusbm"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-04T08:50:35Z",
@@ -43,7 +48,17 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{986E7997-F252-4ADF-B165-BEDF80604CA2}"
    ]
   },
-  "recheck": "3 finding-kind item(s) left; rechecked from 05:32 before reporting"
+  "recheck": {
+   "at": "2026-12-04T05:36:43",
+   "minutes": 34,
+   "result": "still there: 3",
+   "still": [
+    "dir:C:\\Program Files\\Citrix",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{986E7997-F252-4ADF-B165-BEDF80604CA2}",
+    "service:ctxusbm"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -98,7 +113,7 @@
  "presence_query_errors": [
   "200 timeout waiting for results"
  ],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-04T05:02:25",
  "host_at_end": {
   "status": "online",
