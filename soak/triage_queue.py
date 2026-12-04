@@ -179,7 +179,11 @@ def frozen_alerts():
     shape "frozen_input", added on or after the freeze, takes it off (a freeze lifted and set again comes back).
     Only while the version is also stuck, triage.frozen_version_days (14) without a change: a freeze someone keeps
     bumping by hand (Evernote, weekly from the vendor's release notes) isn't one that's been forgotten. No change in
-    the whole (shallow) clone, or an audit from before the version fields existed, counts as stuck."""
+    the whole (shallow) clone, or an audit from before the version fields existed, counts as stuck.
+    And only while upstream (Homebrew cask / winget) has something newer: Whispering's 7.11.0, frozen since 2026-07-30
+    to keep the checksum of a re-uploaded DMG, is still its latest release, so the freeze costs nothing yet. A failed
+    or missing upstream lookup keeps the alert. Blind spot: an upstream that is itself stuck (Homebrew's Evernote cask
+    at 10.105.4) looks level; audit checks 1.11-1.13 cover that for winget."""
     files = sorted(glob.glob(os.path.join(AUDIT_DIR, "audit-*.json")))
     if not files:
         return []
@@ -201,6 +205,8 @@ def frozen_alerts():
         if vdays is not None and vdays < stuck:
             continue
         vdays = vdays if vdays is not None else f.get("days_version_unchanged_min")
+        if f.get("level_with_upstream") is True:
+            continue
         if f["slug"] in acked and acked[f["slug"]] >= (f.get("frozen_since") or ""):
             continue
         out.append(dict(f, days=days, vdays=vdays, audit=os.path.basename(files[-1])))
@@ -254,8 +260,8 @@ def inbox(root):
         L.append("")
     if frozen:
         L += ["## Frozen inputs", "",
-              "The nightly ingest skips these and nobody has bumped their version by hand either, so the app stays "
-              "where it is (#60163, #55546). Check whether the freeze's reason still holds, then add a triage.json "
+              "The nightly ingest skips these, nobody has bumped their version by hand, and upstream has a newer one "
+              "(or couldn't be checked), so the app is falling behind (#60163, #55546). Check whether the freeze's reason still holds, then add a triage.json "
               f"entry with shape `frozen_input` (from {frozen[0]['audit']}).", "",
               "| App | Frozen | Version | Commit |", "|---|---|---|---|"]
         for f in frozen:
@@ -263,6 +269,10 @@ def inbox(root):
                     else f"before {f.get('frozen_before') or '?'} (≥ {f['days']} d)")
             ver = ("—" if not f.get("version") else f"{f['version']}, since {f['version_since']}" if f.get("version_since")
                    else f"{f['version']}, since before {f.get('version_before') or '?'}")
+            if f.get("upstream") and not str(f["upstream"]).startswith("ERR"):
+                ver += f"; {f.get('upstream_source') or 'upstream'} has {f['upstream']}"
+            elif f.get("upstream"):
+                ver += f"; {f.get('upstream_source') or 'upstream'} lookup failed"
             L.append(f"| {f['slug']} | {when} | {ver} | {(f.get('commit') or '—').replace('|', '/')} |")
         L.append("")
     open(os.path.join(root, "INBOX.md"), "w").write("\n".join(L))

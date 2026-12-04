@@ -82,6 +82,23 @@ class FrozenAlerts(unittest.TestCase):
         self.assertIn("| claude/windows | since 2026-10-30 (35 d) | 4.4212.0, since 2026-10-30 | abc12345 Freeze it (#1) |",
                       open(os.path.join(self.root, "INBOX.md")).read())
 
+    def test_level_with_upstream_is_not_an_alert(self):
+        # Whispering: frozen since 07-30, 7.11.0 is still Homebrew's (and the vendor's) latest
+        audit(self.dir, [dict(F("whispering/darwin", "2026-07-30", 127), version="7.11.0", version_since="2026-06-09",
+                              days_version_unchanged=178, upstream_source="brew", upstream="7.11.0", level_with_upstream=True),
+                         dict(F("powershell/windows", "2026-11-11", 23), version="7.6.10.0", version_since="2026-11-11",
+                              days_version_unchanged=23, upstream_source="winget", upstream="7.7.0.0", level_with_upstream=False)])
+        self.assertEqual(self.slugs(), ["powershell/windows"])
+        T.inbox(self.root)
+        self.assertIn("7.6.10.0, since 2026-11-11; winget has 7.7.0.0", open(os.path.join(self.root, "INBOX.md")).read())
+
+    def test_failed_upstream_lookup_keeps_the_alert(self):
+        audit(self.dir, [dict(F("x/darwin", "2026-10-01", 60), version="1.0", version_since="2026-10-01",
+                              days_version_unchanged=60, upstream_source="brew", upstream="ERR HTTPError", level_with_upstream=None)])
+        self.assertEqual(self.slugs(), ["x/darwin"])
+        T.inbox(self.root)
+        self.assertIn("1.0, since 2026-10-01; brew lookup failed", open(os.path.join(self.root, "INBOX.md")).read())
+
     def test_no_audit_no_alerts(self):
         self.assertEqual(T.frozen_alerts(), [])
 
@@ -161,6 +178,14 @@ class ShallowFreezeDate(unittest.TestCase):
     def test_version_unchanged_in_a_shallow_clone_is_a_lower_bound(self):
         out = self.A.check_frozen("HEAD", {"old/darwin": {"frozen": True}})
         self.assertEqual((out[0]["version"], out[0]["version_since"], out[0]["version_before"]), ("1.0", None, "2026-11-24"))
+
+    def test_mark_frozen_upstream(self):
+        fr = [{"slug": "a/darwin", "version": "7.11.0"}, {"slug": "b/windows", "version": "7.6.10.0"},
+              {"slug": "c/darwin", "version": "1.0"}, {"slug": "d/darwin", "version": "11.45.7"}, {"slug": "e/darwin", "version": "1"}]
+        self.A.mark_frozen_upstream(fr, {"a/darwin": ("brew", "7.11.0"), "b/windows": ("winget", "7.7.0.0"),
+                                         "c/darwin": ("brew", "ERR HTTPError"), "d/darwin": ("brew", "10.105.4")})
+        self.assertEqual([f["level_with_upstream"] for f in fr], [True, False, None, True, None])
+        self.assertEqual((fr[1]["upstream_source"], fr[1]["upstream"]), ("winget", "7.7.0.0"))
 
     def test_full_clone_dates_it_exactly(self):
         with mock.patch.object(self.A, "REPO", self.src):

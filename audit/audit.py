@@ -272,6 +272,17 @@ def version_moved(ref, path, edge, today):
             "days_version_unchanged": (today - datetime.date.fromisoformat(last[1])).days}
 
 
+def mark_frozen_upstream(frozen, ups):
+    """Each frozen input's upstream (Homebrew cask / winget) version, and whether ours is level with it. A freeze
+    on an app upstream hasn't moved either costs nothing yet: Whispering's 7.11.0 (frozen 2026-07-30 to keep the
+    checksum of a re-uploaded DMG) is still its latest release. A failed lookup leaves level_with_upstream None."""
+    for f in frozen:
+        src, up = ups.get(f["slug"], (None, None))
+        f["upstream_source"], f["upstream"] = src, up
+        ok = up is not None and not str(up).startswith("ERR") and f.get("version")
+        f["level_with_upstream"] = not_behind(f["version"], up) if ok else None
+
+
 def shallow_edge():
     """Full hashes of a shallow clone's boundary commits (their parents weren't fetched); empty for a full clone."""
     try:
@@ -384,8 +395,14 @@ def winget_latest(pkg_id):
     return "ERR no versions"
 
 
-def check_freshness(ref, apps, manifests, inputs, lag_days):
-    """1.3: compare with upstream (Homebrew cask / winget) and flag macOS/Windows divergence."""
+def not_behind(ours, up):
+    """True when our version is at least upstream's (or upstream only says "latest")."""
+    return str(up) == "latest" or vnorm(up) == vnorm(ours) or vcmp(up, ours) <= 0 or same_release(ours, up)
+
+
+def check_freshness(ref, apps, manifests, inputs, lag_days, upstream=None):
+    """1.3: compare with upstream (Homebrew cask / winget) and flag macOS/Windows divergence. `upstream`, if given,
+    is filled with {slug: (source, upstream version or "ERR ...")} for every app looked up."""
     jobs = {}
     for a in apps:
         s, i = a["slug"], inputs.get(a["slug"], {})
@@ -398,13 +415,15 @@ def check_freshness(ref, apps, manifests, inputs, lag_days):
         return s, src, (brew_latest(key) if src == "brew" else winget_latest(key))
     with ThreadPoolExecutor(12) as ex:
         results = list(ex.map(work, jobs.items()))
+    if upstream is not None:
+        upstream.update({s: (src, up) for s, src, up in results})
     stale, errors, today = [], [], datetime.date.today()
     for s, src, up in results:
         ours = manifests.get(s, {}).get("versions", [{}])[0].get("version", "")
         if up is None or str(up).startswith("ERR"):
             errors.append({"slug": s, "source": src, "error": up})
             continue
-        if str(up) == "latest" or vnorm(up) == vnorm(ours) or vcmp(up, ours) <= 0 or same_release(ours, up):
+        if not_behind(ours, up):
             continue
         changed = last_changed(ref, s)
         age = (today - datetime.date.fromisoformat(changed)).days if changed else None
@@ -574,8 +593,10 @@ def main():
     c["frozen_inputs"] = check_frozen(a.ref, inputs)
     c["missing_manifest"] = [{"slug": x["slug"]} for x in apps if x["slug"] not in manifests]
     if a.network:
+        ups = {}
         c["behind_upstream"], c["platform_divergence"], rep["freshness_errors"] = check_freshness(
-            a.ref, apps, manifests, inputs, CFG["audit"]["freshness_lag_days"])
+            a.ref, apps, manifests, inputs, CFG["audit"]["freshness_lag_days"], upstream=ups)
+        mark_frozen_upstream(c["frozen_inputs"], ups)
         c["successor_package"], c["dormant_source"], c["publisher_drift"], rep["winget_health_errors"], rep["winget_quiet"] = WH.check(
             apps, manifests, inputs, WINGET, lambda s: last_changed(a.ref, s),
             dormant_days=CFG["audit"].get("dormant_days", 180), dormant_days_alone=CFG["audit"].get("dormant_days_alone", 365),
