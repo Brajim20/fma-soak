@@ -5,7 +5,12 @@
  "started": "2026-12-03T23:08:25",
  "catalog_version": "158.0.8127.282",
  "catalog_id": "7f299587e69f",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 3 items the install created, still there 35 min later: service:CometUpdaterInternalService158.0.8127.282, service:CometUpdaterService158.0.8127.282, task:\\PerplexitySystem\\CometUpdater\\CometUpdaterTaskSystem158.0.8127.282{1A113F1F-405B-4558-A509-60EA1435669F}"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-04T03:08:20Z",
@@ -32,7 +37,17 @@
     "task:\\PerplexitySystem\\CometUpdater\\CometUpdaterTaskSystem158.0.8127.282{1A113F1F-405B-4558-A509-60EA1435669F}"
    ]
   },
-  "recheck": "3 finding-kind item(s) left; rechecked from 23:47 before reporting"
+  "recheck": {
+   "at": "2026-12-03T23:52:25",
+   "minutes": 35,
+   "result": "still there: 3",
+   "still": [
+    "service:CometUpdaterInternalService158.0.8127.282",
+    "service:CometUpdaterService158.0.8127.282",
+    "task:\\PerplexitySystem\\CometUpdater\\CometUpdaterTaskSystem158.0.8127.282{1A113F1F-405B-4558-A509-60EA1435669F}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -164,7 +179,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-03T23:17:04",
  "host_at_end": {
   "status": "online",
