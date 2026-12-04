@@ -4803,7 +4803,7 @@
     {
       "app": "dropbox/windows",
       "shape": "leftover",
-      "verdict": "filed #60779: DbxSvc (auto-start LocalSystem service, System32\\DbxSvc.exe) stays after uninstall and keeps running across restarts (859: since the 2026-11-19 run). The empty Program Files dirs, the DisplayVersion-only Uninstall key {380BFD91} and the self-clearing DropboxUpdater services in the same finding are not part of the bug",
+      "verdict": "filed #60779: DbxSvc (auto-start LocalSystem service, System32\\DbxSvc.exe) stays after uninstall and keeps running across restarts (859: since the 2026-11-19 run). Also left: the Program Files Dropbox dirs (empty on 859/861; on 862 (x86)\\Dropbox\\OldBinaries\\bin_281.4.5455 kept 156 files incl. DropboxUninstaller.exe), the DisplayVersion-only Uninstall key {380BFD91} and the self-clearing DropboxUpdater services; not in the issue. 861 had DbxSvc too (from 2026-11-23). All cleaned 2026-12-04",
       "added": "2026-12-03"
     }
   ]
