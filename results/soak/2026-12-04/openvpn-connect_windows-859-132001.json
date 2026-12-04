@@ -5,7 +5,12 @@
  "started": "2026-12-04T13:20:01",
  "catalog_version": "3.9.0",
  "catalog_id": "04daeb7c0afb",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 2 items the install created, still there 38 min later: service:ovpn-dco, service:tap_ovpnconnect"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-04T17:19:56Z",
@@ -28,7 +33,16 @@
     "service:tap_ovpnconnect"
    ]
   },
-  "recheck": "2 finding-kind item(s) left; rechecked from 13:55 before reporting"
+  "recheck": {
+   "at": "2026-12-04T14:03:53",
+   "minutes": 38,
+   "result": "still there: 2",
+   "still": [
+    "service:ovpn-dco",
+    "service:tap_ovpnconnect"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -87,7 +101,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-04T13:25:57",
  "host_at_end": {
   "status": "online",
