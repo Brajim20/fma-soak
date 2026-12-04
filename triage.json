@@ -4805,6 +4805,20 @@
       "shape": "leftover",
       "verdict": "filed #60779: DbxSvc (auto-start LocalSystem service, System32\\DbxSvc.exe) stays after uninstall and keeps running across restarts (859: since the 2026-11-19 run). Also left: the Program Files Dropbox dirs (empty on 859/861; on 862 (x86)\\Dropbox\\OldBinaries\\bin_281.4.5455 kept 156 files incl. DropboxUninstaller.exe), the DisplayVersion-only Uninstall key {380BFD91} and the self-clearing DropboxUpdater services; not in the issue. 861 had DbxSvc too (from 2026-11-23). All cleaned 2026-12-04",
       "added": "2026-12-03"
+    },
+    {
+      "app": "phpstorm-arm64/windows@629",
+      "shape": "S1",
+      "msg_contains": "inventory never reported",
+      "verdict": "not a bug: prhost custom-package artifact (PR #56851 check, run 47246795409). Install, exists/patched and uninstall all clean; Fleet links a custom .exe to inventory by exact name, without the FMA's unique_identifier 'PhpStorm' + fuzzy_match_name, and programs lists 'PhpStorm 2026.2.3'. Control: the real phpstorm/windows FMA reports inventory 2026.3.0.1 (862). runner.inventory_findings no longer flags this for custom packages",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "python-3.13-arm64/windows@629",
+      "shape": "S1",
+      "msg_contains": "only the version Fleet displays is behind",
+      "verdict": "not a bug: prhost custom-package artifact (PR #56851 check, run 47246795409). 3.13.15150.0 is the version Fleet read from the .exe; the manifest (what the FMA gets) says 3.13.15, which is what inventory showed. The retry's blank version is custom name-linking too. The FMA's own inventory gap is #50077 (python-3.13-arm64/windows entry). runner now compares custom packages against the manifest version",
+      "added": "2026-12-04"
     }
   ]
 }
