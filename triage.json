@@ -4886,6 +4886,12 @@
       "shape": "frozen_input",
       "verdict": "frozen on purpose (#50264, 2026-07-30): the vendor re-uploaded Whispering_7.11.0_aarch64.dmg on 2026-06-15 (GitHub asset digest 7c15883a, matches the download 2026-12-04) and Homebrew's cask still has the old sha256 52b79ad2, so the ingest would publish a checksum every install fails; the freeze keeps the right one. 7.11.0 (2025-12-27) is still the latest release",
       "added": "2026-12-04"
+    },
+    {
+      "app": "cisco-jabber/darwin",
+      "shape": "frozen_input",
+      "verdict": "filed #60849: stuck at 15.2.1 (Jan build); Homebrew's 20260917083054 build is Cisco Jabber 15.3.1. CiscoJabberVersionTransformer hardcodes 15.2.1 and the input is frozen since #50939, so unfreezing alone would mislabel it",
+      "added": "2026-12-04"
     }
   ]
 }
