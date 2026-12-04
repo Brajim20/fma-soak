@@ -5,7 +5,12 @@
  "started": "2026-12-04T01:37:16",
  "catalog_version": "26.10.0.31",
  "catalog_id": "a513407b43bc",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 92 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{986E7997-F252-4ADF-B165-BEDF80604CA2}"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-04T05:37:12Z",
@@ -28,7 +33,15 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{986E7997-F252-4ADF-B165-BEDF80604CA2}"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 02:18 before reporting"
+  "recheck": {
+   "at": "2026-12-04T03:20:30",
+   "minutes": 92,
+   "result": "still there: 1",
+   "still": [
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{986E7997-F252-4ADF-B165-BEDF80604CA2}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -81,7 +94,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-04T01:48:12",
  "host_at_end": {
   "status": "online",
