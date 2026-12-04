@@ -146,11 +146,11 @@
   "apps": {
    "alacritty/windows": "pass",
    "allway-sync/windows": "fail",
-   "camtasia/windows": "pass",
-   "chatbox/windows": "pass",
+   "camtasia/windows": "fail",
+   "chatbox/windows": "fail",
    "cherry-keys/windows": "pass",
    "connect-fonts/windows": "pass",
-   "dell-command-update/windows": "pass",
+   "dell-command-update/windows": "fail",
    "devolutions-launcher/windows": "pass",
    "dymo-id/windows": "pass",
    "elgato-stream-deck/windows": "pass",
@@ -183,12 +183,6 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "allway-sync/windows",
-   "camtasia/windows",
-   "chatbox/windows",
-   "cherry-keys/windows",
-   "connect-fonts/windows",
-   "dell-command-update/windows",
    "devolutions-launcher/windows",
    "dymo-id/windows",
    "elgato-stream-deck/windows",
@@ -282,12 +276,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: Fleet couldn't add it: performing request for URL \"https://allwaysync.com/content/download/allwaysync-x64-22-0-1.msi\": Get \"https://allwaysync.com/content/download/allwaysync-x64-22-0-1.msi\": tls: failed to verify certifica (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "fail",
      "path": "ee/maintained-apps/outputs/allway-sync/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "camtasia/windows",
@@ -312,13 +306,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Camtasia Connector' could not be restarted. (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/camtasia/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "chatbox/windows",
@@ -343,13 +337,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S1] inventory never reported the app after install + refetch; [S6] reinstall over the open app: the install over the open app ended as pending_install; [S3] second uninstall: app still on host (status None) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/chatbox/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "cherry-keys/windows",
@@ -374,13 +368,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/cherry-keys/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "connect-fonts/windows",
@@ -406,12 +400,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: zip installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/connect-fonts/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "dell-command-update/windows",
@@ -436,13 +430,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S1] inventory never reported the app after install + refetch (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/dell-command-update/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "devolutions-launcher/windows",
@@ -1375,7 +1369,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-04T06:22:58"
  },
  "59457": {
   "head": "4cd3ea2da2618863f2a8aaf90dc9903c8d0b144c",
