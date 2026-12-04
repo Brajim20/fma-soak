@@ -5,7 +5,12 @@
  "started": "2026-12-03T21:51:56",
  "catalog_version": "5.9",
  "catalog_id": "e9e730f75781",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 85 min later: /Library/LaunchAgents/com.twocanoes.xcreds-overlay.plist"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-04T01:51:48Z",
@@ -27,7 +32,15 @@
     "/Library/LaunchAgents/com.twocanoes.xcreds-overlay.plist"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 22:28 before reporting"
+  "recheck": {
+   "at": "2026-12-03T23:23:33",
+   "minutes": 85,
+   "result": "still there: 1",
+   "still": [
+    "/Library/LaunchAgents/com.twocanoes.xcreds-overlay.plist"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -102,7 +115,7 @@
  "second_uninstall_exit_code": 0,
  "second_present_after_uninstall": false,
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-03T21:58:18",
  "host_at_end": {
   "status": "online",
