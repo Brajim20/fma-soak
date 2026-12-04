@@ -5,7 +5,12 @@
  "started": "2026-12-04T09:25:22",
  "catalog_version": "3.65.1.672",
  "catalog_id": "79e86816887a",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 4 items the install created, still there 76 min later: service:formlabs, service:formlabsm, task:\\FormlabsUpdateTaskMachineCore{C5BB009F-E15D-4B55-8859-7F0E0328AC32} and 1 more"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-04T13:25:22Z",
@@ -32,7 +37,18 @@
     "task:\\FormlabsUpdateTaskMachineUA{0778CD8E-850C-40F1-A894-23830499DCE4}"
    ]
   },
-  "recheck": "4 finding-kind item(s) left; rechecked from 10:05 before reporting"
+  "recheck": {
+   "at": "2026-12-04T10:51:17",
+   "minutes": 76,
+   "result": "still there: 4",
+   "still": [
+    "service:formlabs",
+    "service:formlabsm",
+    "task:\\FormlabsUpdateTaskMachineCore{C5BB009F-E15D-4B55-8859-7F0E0328AC32}",
+    "task:\\FormlabsUpdateTaskMachineUA{0778CD8E-850C-40F1-A894-23830499DCE4}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -97,7 +113,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "needs_restart": "second_uninstall: exit code: 3010",
  "finished": "2026-12-04T09:35:10",
  "host_at_end": {
