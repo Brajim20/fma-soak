@@ -27,7 +27,7 @@ head commit already checked is skipped until the PR gets a new one (results/stat
   python3 prcheck.py plan --out p.json --pr 56315 --force --app cursorsense/darwin   one app's host cycle again
   python3 prcheck.py run --no-download        skip the installer download (static checks only)
 """
-import argparse, datetime, hashlib, json, os, re, subprocess, sys, urllib.error, urllib.request
+import argparse, datetime, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -51,12 +51,35 @@ HOST_PLATFORMS = set(filter(None, os.environ.get("FMA_PR_HOST_PLATFORMS", "darwi
 
 # ---- GitHub ----
 
+# GitHub's API and raw.githubusercontent.com answer 5xx or time out now and then (a 503 "between bytes timeout" on
+# one manifest failed the whole 2026-12-02 00:15 plan, all 14 PRs; 502s from the API several times on 2026-12-03).
+# Those are retried; a PR that still can't be read is skipped for this run (run()) and checked again on the next.
+TRIES, RETRY_WAIT = 3, 10
+
+
+class GitHubError(RuntimeError):
+    """GitHub didn't answer (after the retries), or answered with an error."""
+
+
+def transient(text):
+    return bool(re.search(r"HTTP 5\d\d|timed? ?out|connection (reset|refused)|EOF", text, re.I))
+
+
 def gh(*args):
-    """`gh api` JSON (gh is signed in locally; in CI it uses the job's token). Raises on failure."""
-    out = subprocess.run(["gh", "api", *args], capture_output=True, text=True, timeout=120)
-    if out.returncode:
-        raise RuntimeError(f"gh api {' '.join(args)}: {out.stderr.strip()[:300]}")
-    return json.loads(out.stdout or "null")
+    """`gh api` JSON (gh is signed in locally; in CI it uses the job's token). Retries 5xx and timeouts; raises
+    GitHubError on failure."""
+    for i in range(TRIES):
+        try:
+            out = subprocess.run(["gh", "api", *args], capture_output=True, text=True, timeout=120)
+            err = out.stderr.strip()
+        except subprocess.TimeoutExpired:
+            out, err = None, "timed out after 120 s"
+        if out is not None and not out.returncode:
+            return json.loads(out.stdout or "null")
+        if i + 1 < TRIES and transient(err):
+            time.sleep(RETRY_WAIT * (i + 1))
+            continue
+        raise GitHubError(f"gh api {' '.join(args)}: {err[:300]}")
 
 
 def open_prs(numbers=None):
@@ -84,15 +107,22 @@ def merge_base(base, head):
 
 
 def fetch(sha, path):
-    """The file's JSON at that commit, or None when it isn't there (a new or removed app)."""
-    try:
-        with urllib.request.urlopen(urllib.request.Request(
-                f"https://raw.githubusercontent.com/{REPO}/{sha}/{path}", headers=UA), timeout=60) as r:
-            return json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return None
-        raise
+    """The file's JSON at that commit, or None when it isn't there (a new or removed app). Retries 5xx and
+    timeouts; raises GitHubError when it still can't read it."""
+    url = f"https://raw.githubusercontent.com/{REPO}/{sha}/{path}"
+    for i in range(TRIES):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            err, again = f"HTTP {e.code}: {e.reason}", e.code >= 500 or e.code == 429
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            err, again = f"{type(e).__name__}: {e}", True
+        if not (again and i + 1 < TRIES):
+            raise GitHubError(f"{url}: {err}")
+        time.sleep(RETRY_WAIT * (i + 1))
 
 
 # ---- checks ----
@@ -336,7 +366,12 @@ def run(numbers=None, force=False, do_download=True, plan_out=None, only=None):
         if not force and st.get(key, {}).get("head") == pr["head"] and not st[key].get("host_pending"):
             print(f"#{pr['number']}: head {pr['head'][:10]} already checked ({st[key]['verdict']})")
             continue
-        apps = check_pr(pr, do_download, redo_host=(set(only) if only else True) if force else False)
+        try:
+            apps = check_pr(pr, do_download, redo_host=(set(only) if only else True) if force else False)
+        except GitHubError as e:
+            # its state and draft stay as they were, so the next run checks this head again
+            print(f"#{pr['number']}: couldn't read it from GitHub, checked again next run ({e})")
+            continue
         checked.append((pr, apps))
         v = pr_verdict(apps)
         os.makedirs(DRAFTS, exist_ok=True)
