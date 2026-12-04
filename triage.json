@@ -4857,6 +4857,23 @@
       "msg_contains": "inventory never reported",
       "verdict": "already filed #59095: the FMA (com.macpaw.site.theunarchiver) lands on title 18223 'The Unarchiver', whose bundle_identifier is the Mac App Store copy's cx.c3.theunarchiver (host 507), through softwareInstallerTitleSelect's same-name fallback; the installed app's inventory goes to a second title. Same mechanism as the audacity repro",
       "added": "2026-12-04"
+    },
+    {
+      "app": "freecad/windows",
+      "verdict": "filed #60816: install over the open app still exits 2 after #59564's fix; FreeCAD 26.3 registers an empty InstallLocation, so the stop-process step (script e04b58e3) finds no directory and never stops freecad.exe (859, 861, 862)",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "xcreds/darwin",
+      "shape": "leftover",
+      "verdict": "filed #60817: uninstall leaves /Library/LaunchAgents/com.twocanoes.xcreds-overlay.plist (Fleet's custom-tap cask only names xcreds-launchagent); 2011 and 860, still on 860 2026-12-04",
+      "added": "2026-12-04"
+    },
+    {
+      "app": "dell-command-update/windows",
+      "shape": "leftover",
+      "verdict": "not filed (Brayan, 2026-12-04): the leftover Uninstall key {ED6E3A0E} is 'Dell Core Services' 1.15.18.0 (Dell, Inc., visible ARP entry) that DCU's installer adds as a separate product; possibly a shared Dell framework Dell leaves on purpose. On 859/861/862 (862 since 2026-11-27)",
+      "added": "2026-12-04"
     }
   ]
 }
