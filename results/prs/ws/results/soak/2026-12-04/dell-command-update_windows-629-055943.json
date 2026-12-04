@@ -9,6 +9,10 @@
   {
    "shape": "S1",
    "msg": "inventory never reported the app after install + refetch"
+  },
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 10 items the install created, still there 91 min later: dir:C:\\Program Files (x86)\\Dell, dir:C:\\Program Files\\Dell, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{6B9BDE96-B5FE-47CF-BBA2-B0C0FED0B12A} and 7 more"
   }
  ],
  "host_at_start": {
@@ -45,7 +49,24 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B198B6E8-FF66-4131-ACFF-BEAEAF82FF84}"
    ]
   },
-  "recheck": "10 finding-kind item(s) left; rechecked from 06:52 before reporting"
+  "recheck": {
+   "at": "2026-12-04T07:53:28",
+   "minutes": 91,
+   "result": "still there: 10",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Dell",
+    "dir:C:\\Program Files\\Dell",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{6B9BDE96-B5FE-47CF-BBA2-B0C0FED0B12A}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{888E927F-F300-4F16-882A-B9A04F9513FB}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{BD0EEAB8-3491-4132-A440-8A5900C1C691}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{D5FC86EF-1345-42F1-8C61-EE5BC9ECDED1}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ED6E3A0E-92DF-4CEF-B408-5D522E0CEE60}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B198B6E8-FF66-4131-ACFF-BEAEAF82FF84}",
+    "service:DellClientManagementService",
+    "service:DellTechHub"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
