@@ -5,7 +5,12 @@
  "started": "2026-12-03T23:40:26",
  "catalog_version": "26.7.1.4",
  "catalog_id": "6306f7a0bfcc",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 2 items the install created, still there 30 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{986E7997-F252-4ADF-B165-BEDF80604CA2}, service:ctxusbm"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-04T03:40:18Z",
@@ -30,7 +35,16 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{986E7997-F252-4ADF-B165-BEDF80604CA2}"
    ]
   },
-  "recheck": "2 finding-kind item(s) left; rechecked from 00:22 before reporting"
+  "recheck": {
+   "at": "2026-12-04T00:22:36",
+   "minutes": 30,
+   "result": "still there: 2",
+   "still": [
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{986E7997-F252-4ADF-B165-BEDF80604CA2}",
+    "service:ctxusbm"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -83,7 +97,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-03T23:52:09",
  "host_at_end": {
   "status": "online",
