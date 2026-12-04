@@ -139,7 +139,7 @@
  "59487": {
   "head": "3a9b2bdf01ea60a7807799501ca8fc4f2a43e04e",
   "verdict": "fail",
-  "checked": "2026-12-03T23:19:27",
+  "checked": "2026-12-04T03:25:35",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -160,7 +160,7 @@
    "handbrake/windows": "pass",
    "keepassxc/windows": "pass",
    "lapce/windows": "pass",
-   "libreoffice/windows": "fail",
+   "libreoffice/windows": "pass",
    "microsoft-odbc-driver-17/windows": "pass",
    "microsoft-odbc-driver-18/windows": "pass",
    "microsoft-ole-db-driver-18/windows": "pass",
@@ -741,8 +741,8 @@
       },
       {
        "check": "installer",
-       "ok": false,
-       "detail": "download failed: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (358.9 MB)"
       },
       {
        "check": "host cycle",
@@ -750,7 +750,7 @@
        "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/libreoffice/windows.json",
      "host_pending": true
     },
@@ -1375,8 +1375,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-04T01:08:08"
+  }
  },
  "59457": {
   "head": "4cd3ea2da2618863f2a8aaf90dc9903c8d0b144c",
@@ -2563,50 +2562,30 @@
    ]
   }
  },
- "60775": {
-  "head": "61e6aaad5988162e610d3ea7c5b83d2d6c1aa48c",
+ "60798": {
+  "head": "b4bc737c32d9615eccadd362ff0c27ce0b53cbc6",
   "verdict": "pass",
-  "checked": "2026-12-03T21:54:47",
+  "checked": "2026-12-04T03:22:40",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
-   "beeper/darwin": "pass",
-   "claude/darwin": "pass",
-   "devin-desktop/windows": "pass",
-   "dockside/darwin": "pass",
-   "figma/darwin": "pass",
-   "firefox-arm64/windows": "pass",
-   "firefox/windows": "pass",
-   "firefox@nightly-arm64/windows": "pass",
-   "firefox@nightly/windows": "pass",
-   "freecad/windows": "pass",
-   "github-copilot-app/windows": "pass",
-   "grok-bot/darwin": "pass",
-   "grok-bot/windows": "pass",
-   "herdr/darwin": "pass",
-   "intellij-idea-arm64/windows": "pass",
-   "intellij-idea/windows": "pass",
-   "mattermost/windows": "pass",
-   "microsoft-copilot/windows": "pass",
-   "mos/darwin": "pass",
-   "nordvpn/darwin": "pass",
-   "raycast/darwin": "pass",
-   "telegram/darwin": "pass",
-   "wispr-flow/windows": "pass"
+   "fellow/darwin": "pass",
+   "github-copilot-app/darwin": "pass",
+   "github-copilot-app/windows": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 60775,
-    "head": "61e6aaad5988162e610d3ea7c5b83d2d6c1aa48c",
+    "number": 60798,
+    "head": "b4bc737c32d9615eccadd362ff0c27ce0b53cbc6",
     "association": "CONTRIBUTOR"
    },
    "apps": [
     {
-     "slug": "beeper/darwin",
+     "slug": "fellow/darwin",
      "changes": [
-      "version 4.3.366 \u2192 4.3.386",
+      "version 5.7.30 \u2192 5.7.34",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -2625,12 +2604,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "4.3.366 \u2192 4.3.386"
+       "detail": "5.7.30 \u2192 5.7.34"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (161.8 MB)"
+       "detail": "downloads, SHA-256 matches (236.8 MB)"
       },
       {
        "check": "host cycle",
@@ -2639,13 +2618,13 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/beeper/darwin.json",
+     "path": "ee/maintained-apps/outputs/fellow/darwin.json",
      "host_pending": false
     },
     {
-     "slug": "claude/darwin",
+     "slug": "github-copilot-app/darwin",
      "changes": [
-      "version 18.19841.1 \u2192 18.35363.0",
+      "version 1.6.0 \u2192 1.6.1",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -2664,12 +2643,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "18.19841.1 \u2192 18.35363.0"
+       "detail": "1.6.0 \u2192 1.6.1"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (379.3 MB)"
+       "detail": "downloads, SHA-256 matches (467.6 MB)"
       },
       {
        "check": "host cycle",
@@ -2678,325 +2657,13 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/claude/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "devin-desktop/windows",
-     "changes": [
-      "version 3.16.11 \u2192 3.16.16",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "3.16.11 \u2192 3.16.16"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (336.0 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/devin-desktop/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "dockside/darwin",
-     "changes": [
-      "version 2.9.40 \u2192 2.9.41",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.9.40 \u2192 2.9.41"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (29.6 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/dockside/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "figma/darwin",
-     "changes": [
-      "version 126.11.11 \u2192 126.12.8",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "126.11.11 \u2192 126.12.8"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (132.1 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/figma/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "firefox-arm64/windows",
-     "changes": [
-      "version 160.0.1 \u2192 161.0.1",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "160.0.1 \u2192 161.0.1"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (88.1 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/firefox-arm64/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "firefox/windows",
-     "changes": [
-      "version 160.0.1 \u2192 161.0.1",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "160.0.1 \u2192 161.0.1"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (92.0 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/firefox/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "firefox@nightly-arm64/windows",
-     "changes": [
-      "version 163.2612.109.0 \u2192 164.2612.319.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "163.2612.109.0 \u2192 164.2612.319.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (181.9 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/firefox@nightly-arm64/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "firefox@nightly/windows",
-     "changes": [
-      "version 163.2612.109.0 \u2192 164.2612.319.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "163.2612.109.0 \u2192 164.2612.319.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (192.6 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/firefox@nightly/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "freecad/windows",
-     "changes": [
-      "version 1.1.4 \u2192 26.3",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "1.1.4 \u2192 26.3"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (430.9 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/freecad/windows.json",
+     "path": "ee/maintained-apps/outputs/github-copilot-app/darwin.json",
      "host_pending": false
     },
     {
      "slug": "github-copilot-app/windows",
      "changes": [
-      "version 1.5.0 \u2192 1.6.0",
+      "version 1.6.0 \u2192 1.6.1",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -3015,7 +2682,7 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "1.5.0 \u2192 1.6.0"
+       "detail": "1.6.0 \u2192 1.6.1"
       },
       {
        "check": "installer",
@@ -3030,467 +2697,6 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/github-copilot-app/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "grok-bot/darwin",
-     "changes": [
-      "version 1.6.0 \u2192 1.7.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "1.6.0 \u2192 1.7.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (155.2 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/grok-bot/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "grok-bot/windows",
-     "changes": [
-      "version 1.6.0 \u2192 1.7.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "1.6.0 \u2192 1.7.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (123.4 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/grok-bot/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "herdr/darwin",
-     "changes": [
-      "version 0.1.19 \u2192 0.1.20",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "0.1.19 \u2192 0.1.20"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (25.1 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/herdr/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "intellij-idea-arm64/windows",
-     "changes": [
-      "version 2026.3.0.1 \u2192 2026.3.1",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2026.3.0.1 \u2192 2026.3.1"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (1231.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/intellij-idea-arm64/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "intellij-idea/windows",
-     "changes": [
-      "version 2026.3.0.1 \u2192 2026.3.1",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2026.3.0.1 \u2192 2026.3.1"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (1234.9 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/intellij-idea/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "mattermost/windows",
-     "changes": [
-      "version 6.4.0 \u2192 6.4.1",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "6.4.0 \u2192 6.4.1"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (126.6 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/mattermost/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "microsoft-copilot/windows",
-     "changes": [
-      "version 158.0.4370.45 \u2192 158.0.4370.61",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "158.0.4370.45 \u2192 158.0.4370.61"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (406.5 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/microsoft-copilot/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "mos/darwin",
-     "changes": [
-      "version 4.4.0 \u2192 4.4.1",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "4.4.0 \u2192 4.4.1"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (11.5 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/mos/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "nordvpn/darwin",
-     "changes": [
-      "version 10.16.0 \u2192 10.17.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "10.16.0 \u2192 10.17.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (251.2 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/nordvpn/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "raycast/darwin",
-     "changes": [
-      "version 2.15.0.0 \u2192 2.15.1.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.15.0.0 \u2192 2.15.1.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (151.1 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/raycast/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "telegram/darwin",
-     "changes": [
-      "installer URL",
-      "SHA-256"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (213.1 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/telegram/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "wispr-flow/windows",
-     "changes": [
-      "version 1.6.1689 \u2192 1.6.1710",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "1.6.1689 \u2192 1.6.1710"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (348.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/wispr-flow/windows.json",
      "host_pending": false
     }
    ]
