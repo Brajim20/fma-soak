@@ -183,7 +183,6 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "alacritty/windows",
    "allway-sync/windows",
    "camtasia/windows",
    "chatbox/windows",
@@ -251,13 +250,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/alacritty/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "allway-sync/windows",
@@ -1376,7 +1375,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-04T01:08:08"
  },
  "59457": {
   "head": "4cd3ea2da2618863f2a8aaf90dc9903c8d0b144c",
@@ -1638,7 +1638,7 @@
    "intellij-idea-arm64/windows": "pass",
    "microsoft-teams-arm64/windows": "pass",
    "notepad++-arm64/windows": "pass",
-   "notepad++/windows": "pass",
+   "notepad++/windows": "fail",
    "phpstorm-arm64/windows": "fail",
    "powershell-arm64/windows": "pass",
    "powertoys-arm64/windows": "pass",
@@ -1646,17 +1646,11 @@
    "python-3.13-arm64/windows": "fail",
    "slack-arm64/windows": "pass",
    "tortoisegit-arm64/windows": "pass",
-   "visual-studio-code-arm64/windows": "pass",
+   "visual-studio-code-arm64/windows": "fail",
    "vlc-arm64/windows": "pass",
    "zoom-arm64/windows": "pass"
   },
-  "host_pending": [
-   "notepad++/windows",
-   "tortoisegit-arm64/windows",
-   "visual-studio-code-arm64/windows",
-   "vlc-arm64/windows",
-   "zoom-arm64/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 56851,
@@ -2091,13 +2085,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S1] patched query fails right after installing 8.981: the patch policy would flag an up-to-date host; [S1] inventory never reported the app after install + refetch (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/notepad++/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "phpstorm-arm64/windows",
@@ -2308,13 +2302,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/tortoisegit-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "visual-studio-code-arm64/windows",
@@ -2339,13 +2333,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S1] inventory never reported the app after install + refetch (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/visual-studio-code-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "vlc-arm64/windows",
@@ -2370,13 +2364,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/vlc-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "zoom-arm64/windows",
@@ -2401,16 +2395,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/zoom-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-04T01:08:08"
  },
  "42733": {
   "head": "66980a8bb78722374043bc4f89526c88ca57f417",
