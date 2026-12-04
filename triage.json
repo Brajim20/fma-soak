@@ -4758,6 +4758,47 @@
       "msg_contains": "before it was installed, Fleet lists it as installed",
       "verdict": "filed #60688: an earlier cycle's publisher-less bundle key {dbea5e2e} named 'Omnissa Horizon Client' (not another app's inventory)",
       "added": "2026-12-03"
+    },
+    {
+      "app": "surge/darwin",
+      "shape": "leftover",
+      "msg_contains": "Surge Dashboard.app",
+      "verdict": "filed #60777: the uninstall's rm line single-quotes '$APPDIR/Surge Dashboard.app', so the symlink the install creates is never removed (2005 twice, 860)",
+      "added": "2026-12-03"
+    },
+    {
+      "app": "cato-client/windows",
+      "shape": "leftover",
+      "verdict": "filed #60778: CatoNetworksVPN kernel driver + catonetworksvpn.sys stay after uninstall with no DeleteFlag and survive a restart (862: from the 2026-11-24 run, through that day's reboot). CatoClientDriver (DeleteFlag=1, Start=4) and wintun in the same finding are pending delete on reboot, not part of the bug",
+      "added": "2026-12-03"
+    },
+    {
+      "app": "prisma-browser/windows",
+      "shape": "leftover",
+      "msg_contains": "PrismaAccessBrowserUpdater",
+      "verdict": "not a bug: the Chromium-style updater's services and task removed themselves after the 36-min recheck (862 live 2026-12-03 22:10 UTC: no services, no task, no programs row); same as the Keystone/GoogleUpdater ruling",
+      "added": "2026-12-03"
+    },
+    {
+      "app": "microsoft-365-copilot/windows@862",
+      "shape": "install",
+      "verdict": "environment: 862 fails the appx deployment with WinInet -2147012867 (can't connect) on every try; 859 passed twice the same day (07:13, 17:32)",
+      "added": "2026-12-03"
+    },
+    {
+      "app": "microsoft-365-copilot/windows@859",
+      "shape": "install",
+      "after": "2026-12-03T07:00:13",
+      "before": "2026-12-03T07:00:14",
+      "verdict": "environment: one-off 90 s per-user registration timeout; the retry at 07:13 and the 17:32 run passed on the same host",
+      "added": "2026-12-03"
+    },
+    {
+      "app": "microsoft-365-copilot/windows@859",
+      "shape": "S2",
+      "msg_contains": "Level Screen Recorder Watchdog",
+      "verdict": "not a bug: RestartManager event names another app (Level Screen Recorder), not Copilot",
+      "added": "2026-12-03"
     }
   ]
 }
