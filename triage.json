@@ -4932,6 +4932,12 @@
       "shape": "leftover",
       "verdict": "not filed (same call as dell-command-update, Brayan 2026-12-04): leftover key {7AF25A53} is 'Dell Core Services' 1.14.151.0 (Dell, Inc., installed 2026-12-04 by the DDPM run at 17:30Z on 859), a separate Dell product the installer chains; DellClientManagementService and DellTechHub belong to it and are running",
       "added": "2026-12-04"
+    },
+    {
+      "app": "itsycal/darwin",
+      "shape": "frozen_input",
+      "verdict": "not a bug: frozen on purpose at 0.15.15 (fleetdm/fleet #55864, 2026-10-18), the day Homebrew split the cask by macOS release; 0.29.0 needs macOS 27 (Sparkle minimumSystemVersion 27.0), 0.15.15 is the last build for macOS 11-26, and an FMA carries one version. On macOS 27 the app self-updates (auto_updates) and patched (>= 0.15.15) still passes",
+      "added": "2026-12-04"
     }
   ]
 }
