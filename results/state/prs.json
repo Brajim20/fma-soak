@@ -139,7 +139,7 @@
  "59487": {
   "head": "4abdad4ef9c157a8bed6a356daec50144a9d9552",
   "verdict": "fail",
-  "checked": "2026-12-04T20:15:36",
+  "checked": "2026-12-05T01:28:05",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -160,7 +160,7 @@
    "handbrake/windows": "pass",
    "keepassxc/windows": "pass",
    "lapce/windows": "pass",
-   "libreoffice/windows": "fail",
+   "libreoffice/windows": "pass",
    "microsoft-odbc-driver-17/windows": "pass",
    "microsoft-odbc-driver-18/windows": "pass",
    "microsoft-ole-db-driver-18/windows": "pass",
@@ -730,8 +730,8 @@
       },
       {
        "check": "installer",
-       "ok": false,
-       "detail": "download failed: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (358.9 MB)"
       },
       {
        "check": "host cycle",
@@ -739,7 +739,7 @@
        "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/libreoffice/windows.json",
      "host_pending": true
     },
@@ -1364,8 +1364,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-04T21:08:54"
+  }
  },
  "59457": {
   "head": "4cd3ea2da2618863f2a8aaf90dc9903c8d0b144c",
