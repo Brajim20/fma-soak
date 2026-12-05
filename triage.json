@@ -4944,6 +4944,12 @@
       "shape": "frozen_input",
       "verdict": "frozen on purpose, no catalog bug: Homebrew switched the cask to a standalone binary 2026-10-31 (kirocli-universal-darwin.zip, bare kirocli/bin/kiro-cli, no app bundle) and fleetdm/fleet #57076 froze it at 2.37.0 the same day. Amazon's last DMG with Kiro CLI.app is 2.37.1 (2026-11-01); 3.0.0+ DMGs are 403 and the 3.8.2 manifest lists only zip/tar.gz for macOS, so the apps-table FMA can't follow. Patch policy (>= 2.37.0) passes forever; whether to drop or mark the app unmaintained is a product question for #g-auto-patching",
       "added": "2026-12-05"
+    },
+    {
+      "app": "logi-options+/windows",
+      "shape": "frozen_input",
+      "verdict": "filed fleetdm/fleet#60950: frozen at 2.8.981479 since #56384 (2026-10-23) until winget and the binary agree; they do now (3.0.1033036, rolling URL changed 2026-12-03 14:50Z, sha256 76ceef2c...), so adding the app fails with 500 'mismatch in maintained app SHA256 hash' (confirmed on qa fleet 65 2026-12-05)",
+      "added": "2026-12-05"
     }
   ]
 }
