@@ -275,12 +275,17 @@ def version_moved(ref, path, edge, today):
 def mark_frozen_upstream(frozen, ups):
     """Each frozen input's upstream (Homebrew cask / winget) version, and whether ours is level with it. A freeze
     on an app upstream hasn't moved either costs nothing yet: Whispering's 7.11.0 (frozen 2026-07-30 to keep the
-    checksum of a re-uploaded DMG) is still its latest release. A failed lookup leaves level_with_upstream None."""
+    checksum of a re-uploaded DMG) is still its latest release. A failed lookup leaves level_with_upstream None.
+    A version matching the build Homebrew serves older macOS releases counts as level (Itsycal 0.15.15: the
+    newer build needs macOS 27, and an FMA carries one version); upstream_older_macos records which build."""
     for f in frozen:
-        src, up = ups.get(f["slug"], (None, None))
+        src, up, *rest = ups.get(f["slug"], (None, None))
         f["upstream_source"], f["upstream"] = src, up
         ok = up is not None and not str(up).startswith("ERR") and f.get("version")
         f["level_with_upstream"] = not_behind(f["version"], up) if ok else None
+        old = older_macos_build(f["version"], rest[0]) if ok and rest and not f["level_with_upstream"] else None
+        if old:
+            f["level_with_upstream"], f["upstream_older_macos"] = True, old
 
 
 def shallow_edge():
@@ -369,10 +374,28 @@ def http_json(url, headers=None, timeout=20):
 
 
 def brew_latest(token):
+    return brew_lookup(token)[0]
+
+
+def brew_lookup(token):
+    """(version, older_macos_builds). A cask split by macOS release (Itsycal since 2026-10-18: 0.15.15 for
+    macOS 26 and older, 0.29.0 for macOS 27+) reports its newest build as `version`; the builds it serves
+    older releases are in `variations`. Only arm64_<release> variations count, so a cask whose Intel build
+    lags (an arch split, not an OS split) doesn't hide a stale Apple silicon version."""
     try:
-        return http_json(f"https://formulae.brew.sh/api/cask/{token}.json").get("version")
+        d = http_json(f"https://formulae.brew.sh/api/cask/{token}.json")
     except Exception as e:
-        return f"ERR {type(e).__name__}"
+        return f"ERR {type(e).__name__}", frozenset()
+    v = d.get("version")
+    older = {x.get("version") for k, x in (d.get("variations") or {}).items()
+             if k.startswith("arm64_") and not k.endswith("_linux") and isinstance(x, dict)
+             and x.get("version") and x.get("version") != v}
+    return v, frozenset(older)
+
+
+def older_macos_build(ours, older):
+    """The build Homebrew serves older macOS releases that ours matches, or None."""
+    return next((o for o in older if not_behind(ours, o) and not_behind(o, ours)), None)
 
 
 WINGET = WH.Winget(os.path.join(HERE, "..", "results", "winget-added.json"))  # shared with winget_health
@@ -412,18 +435,20 @@ def check_freshness(ref, apps, manifests, inputs, lag_days, upstream=None):
             jobs[s] = ("winget", i["package_identifier"])
     def work(item):
         s, (src, key) = item
-        return s, src, (brew_latest(key) if src == "brew" else winget_latest(key))
+        up, older = brew_lookup(key) if src == "brew" else (winget_latest(key), frozenset())
+        return s, src, up, older
     with ThreadPoolExecutor(12) as ex:
-        results = list(ex.map(work, jobs.items()))
+        found = list(ex.map(work, jobs.items()))
     if upstream is not None:
-        upstream.update({s: (src, up) for s, src, up in results})
+        upstream.update({s: (src, up, older) for s, src, up, older in found})
+    results = [(s, src, up) for s, src, up, _ in found]
     stale, errors, today = [], [], datetime.date.today()
-    for s, src, up in results:
+    for s, src, up, older in found:
         ours = manifests.get(s, {}).get("versions", [{}])[0].get("version", "")
         if up is None or str(up).startswith("ERR"):
             errors.append({"slug": s, "source": src, "error": up})
             continue
-        if not_behind(ours, up):
+        if not_behind(ours, up) or older_macos_build(ours, older):
             continue
         changed = last_changed(ref, s)
         age = (today - datetime.date.fromisoformat(changed)).days if changed else None

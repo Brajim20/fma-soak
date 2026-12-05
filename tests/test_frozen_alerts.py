@@ -187,6 +187,25 @@ class ShallowFreezeDate(unittest.TestCase):
         self.assertEqual([f["level_with_upstream"] for f in fr], [True, False, None, True, None])
         self.assertEqual((fr[1]["upstream_source"], fr[1]["upstream"]), ("winget", "7.7.0.0"))
 
+    def test_older_macos_build_counts_as_level(self):
+        # Itsycal: Homebrew serves 0.15.15 to macOS 26 and older, 0.29.0 (needs macOS 27) to newer
+        fr = [{"slug": "itsycal/darwin", "version": "0.15.15"}, {"slug": "x/darwin", "version": "0.15.14"}]
+        older = frozenset({"0.15.15"})
+        self.A.mark_frozen_upstream(fr, {"itsycal/darwin": ("brew", "0.29.0", older), "x/darwin": ("brew", "0.29.0", older)})
+        self.assertEqual([f["level_with_upstream"] for f in fr], [True, False])
+        self.assertEqual(fr[0]["upstream_older_macos"], "0.15.15")
+        self.assertNotIn("upstream_older_macos", fr[1])
+
+    def test_brew_lookup_keeps_os_splits_not_arch_splits(self):
+        os_split = {"version": "0.29.0", "variations": {"tahoe": {"version": "0.15.15"}, "arm64_tahoe": {"version": "0.15.15"},
+                                                         "x86_64_linux": None, "arm64_linux": {"version": "0.1"}}}
+        arch_split = {"version": "2.0", "variations": {"sequoia": {"version": "1.0"}, "tahoe": {"version": "1.0"}}}
+        with mock.patch.object(self.A, "http_json", side_effect=[os_split, arch_split]):
+            self.assertEqual(self.A.brew_lookup("itsycal"), ("0.29.0", frozenset({"0.15.15"})))
+            self.assertEqual(self.A.brew_lookup("archy"), ("2.0", frozenset()))
+        with mock.patch.object(self.A, "http_json", side_effect=OSError):
+            self.assertEqual(self.A.brew_lookup("down"), ("ERR OSError", frozenset()))
+
     def test_full_clone_dates_it_exactly(self):
         with mock.patch.object(self.A, "REPO", self.src):
             out = self.A.check_frozen("HEAD", {"old/darwin": {"frozen": True}})

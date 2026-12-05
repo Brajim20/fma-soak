@@ -182,7 +182,8 @@ def frozen_alerts():
     the whole (shallow) clone, or an audit from before the version fields existed, counts as stuck.
     And only while upstream (Homebrew cask / winget) has something newer: Whispering's 7.11.0, frozen since 2026-07-30
     to keep the checksum of a re-uploaded DMG, is still its latest release, so the freeze costs nothing yet. A failed
-    or missing upstream lookup keeps the alert. Blind spot: an upstream that is itself stuck (Homebrew's Evernote cask
+    or missing upstream lookup keeps the alert. A cask split by macOS release counts as level when ours is the build
+    it serves older releases (Itsycal 0.15.15; 0.29.0 needs macOS 27). Blind spot: an upstream that is itself stuck (Homebrew's Evernote cask
     at 10.105.4) looks level; audit checks 1.11-1.13 cover that for winget."""
     files = sorted(glob.glob(os.path.join(AUDIT_DIR, "audit-*.json")))
     if not files:
