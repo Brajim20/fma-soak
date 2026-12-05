@@ -9,6 +9,10 @@
   {
    "shape": "S2",
    "msg": "the Application event log has errors naming the app after Fleet installed and opened it: 1000 Application Error: Faulting application name: PAD.Java.Installer.Host.exe, version: 2.74.215.26322, time stamp: 0x6ae30000 Faulting module name: KERNELBASE.dll, version: 10.0.26100.9974, time stamp: 0x5455b3d9 Exception code: 0xe0434352 Fa"
+  },
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 7 items the install created, still there 170 min later: dir:C:\\Program Files (x86)\\Power Automate Desktop, dir:C:\\Program Files (x86)\\dotnet, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{77063E40-32CF-4A76-8806-542796596202} and 4 more"
   }
  ],
  "host_at_start": {
@@ -40,7 +44,21 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{D74BF523-E36D-4523-837B-775C39B795D0}"
    ]
   },
-  "recheck": "7 finding-kind item(s) left; rechecked from 07:49 before reporting"
+  "recheck": {
+   "at": "2026-12-05T10:09:31",
+   "minutes": 170,
+   "result": "still there: 7",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Power Automate Desktop",
+    "dir:C:\\Program Files (x86)\\dotnet",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{77063E40-32CF-4A76-8806-542796596202}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{7D93D16E-1FC5-4C1E-BB5E-FA81F5120758}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{BB62CE02-0102-406C-A9E8-D84C8FEFAFE8}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{BED70038-8B31-45E7-84D6-46B43A3CCEC0}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{D74BF523-E36D-4523-837B-775C39B795D0}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
