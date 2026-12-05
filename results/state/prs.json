@@ -177,18 +177,12 @@
    "tortoisegit-arm64/windows": "pass",
    "tortoisegit/windows": "pass",
    "tower/windows": "pass",
-   "twingate/windows": "pass",
+   "twingate/windows": "fail",
    "virtualbox/windows": "pass",
-   "viscosity/windows": "pass",
+   "viscosity/windows": "fail",
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "tortoisegit-arm64/windows",
-   "tortoisegit/windows",
-   "tower/windows",
-   "twingate/windows",
-   "virtualbox/windows",
-   "viscosity/windows",
    "wacom-tablet/windows"
   ],
   "detail": {
@@ -1151,13 +1145,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/tortoisegit-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "tortoisegit/windows",
@@ -1182,13 +1176,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/tortoisegit/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "tower/windows",
@@ -1213,13 +1207,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/tower/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "twingate/windows",
@@ -1244,13 +1238,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Twingate Service' could not be restarted. (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/twingate/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "virtualbox/windows",
@@ -1275,13 +1269,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/virtualbox/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "viscosity/windows",
@@ -1306,13 +1300,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S6] reinstall over the open app: the install over the open app ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/viscosity/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "wacom-tablet/windows",
@@ -1346,7 +1340,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-05T11:56:19"
  },
  "59457": {
   "head": "4cd3ea2da2618863f2a8aaf90dc9903c8d0b144c",
@@ -2543,9 +2538,7 @@
   "apps": {
    "microsoft-defender/darwin": "pass"
   },
-  "host_pending": [
-   "microsoft-defender/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 60946,
@@ -2583,16 +2576,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612041516 (3f555e702a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-defender/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-05T11:56:19"
  },
  "60943": {
   "head": "7a2525d1a8da3837ae4b1acb9f7a0a6ea390122a",
