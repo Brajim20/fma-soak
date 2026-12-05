@@ -139,7 +139,7 @@
  "59487": {
   "head": "4abdad4ef9c157a8bed6a356daec50144a9d9552",
   "verdict": "fail",
-  "checked": "2026-12-05T06:39:05",
+  "checked": "2026-12-05T10:08:40",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -160,7 +160,7 @@
    "handbrake/windows": "pass",
    "keepassxc/windows": "pass",
    "lapce/windows": "pass",
-   "libreoffice/windows": "pass",
+   "libreoffice/windows": "fail",
    "microsoft-odbc-driver-17/windows": "pass",
    "microsoft-odbc-driver-18/windows": "warn",
    "microsoft-ole-db-driver-18/windows": "pass",
@@ -174,8 +174,8 @@
    "remote-desktop-manager/windows": "fail",
    "snagit/windows": "pass",
    "topaz-gigapixel-ai/windows": "pass",
-   "tortoisegit-arm64/windows": "fail",
-   "tortoisegit/windows": "fail",
+   "tortoisegit-arm64/windows": "pass",
+   "tortoisegit/windows": "pass",
    "tower/windows": "pass",
    "twingate/windows": "pass",
    "virtualbox/windows": "pass",
@@ -712,8 +712,8 @@
       },
       {
        "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (358.9 MB)"
+       "ok": false,
+       "detail": "download failed: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
       },
       {
        "check": "host cycle",
@@ -721,7 +721,7 @@
        "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/libreoffice/windows.json",
      "host_pending": false
     },
@@ -1146,8 +1146,8 @@
       },
       {
        "check": "installer",
-       "ok": false,
-       "detail": "download failed: URLError: <urlopen error [Errno 101] Network is unreachable>"
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (14.8 MB)"
       },
       {
        "check": "host cycle",
@@ -1155,7 +1155,7 @@
        "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/tortoisegit-arm64/windows.json",
      "host_pending": true
     },
@@ -1177,8 +1177,8 @@
       },
       {
        "check": "installer",
-       "ok": false,
-       "detail": "download failed: URLError: <urlopen error [Errno 101] Network is unreachable>"
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (18.3 MB)"
       },
       {
        "check": "host cycle",
@@ -1186,7 +1186,7 @@
        "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/tortoisegit/windows.json",
      "host_pending": true
     },
@@ -1346,8 +1346,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-05T07:51:04"
+  }
  },
  "59457": {
   "head": "4cd3ea2da2618863f2a8aaf90dc9903c8d0b144c",
@@ -2534,26 +2533,92 @@
    ]
   }
  },
- "60942": {
-  "head": "a05e384e5402f8836bbcb781b23ed3daf1644c93",
+ "60946": {
+  "head": "50d20df8a5c0ab4575a324d2ac346e8d8b1d6d64",
   "verdict": "pass",
-  "checked": "2026-12-05T05:47:08",
+  "checked": "2026-12-05T10:05:19",
+  "title": "Bump Microsoft Defender FMA to 101.26102.0009",
+  "author": "allenhouchins",
+  "association": "MEMBER",
+  "apps": {
+   "microsoft-defender/darwin": "pass"
+  },
+  "host_pending": [
+   "microsoft-defender/darwin"
+  ],
+  "detail": {
+   "pr": {
+    "number": 60946,
+    "head": "50d20df8a5c0ab4575a324d2ac346e8d8b1d6d64",
+    "association": "MEMBER"
+   },
+   "apps": [
+    {
+     "slug": "microsoft-defender/darwin",
+     "changes": [
+      "version 101.26092.0012 \u2192 101.26102.0009",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "101.26092.0012 \u2192 101.26102.0009"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (477.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/microsoft-defender/darwin.json",
+     "host_pending": true
+    }
+   ]
+  }
+ },
+ "60943": {
+  "head": "7a2525d1a8da3837ae4b1acb9f7a0a6ea390122a",
+  "verdict": "pass",
+  "checked": "2026-12-05T10:05:47",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
    "altair-graphql-client/darwin": "pass",
+   "chatgpt/windows": "pass",
+   "clop/darwin": "pass",
+   "comet/darwin": "pass",
    "firefox@nightly/darwin": "pass",
+   "istherenet/darwin": "pass",
    "lm-studio/darwin": "pass",
    "notion/windows": "pass",
    "syncthing-app/darwin": "pass",
+   "webcatalog/darwin": "pass",
    "xmplify/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 60942,
-    "head": "a05e384e5402f8836bbcb781b23ed3daf1644c93",
+    "number": 60943,
+    "head": "7a2525d1a8da3837ae4b1acb9f7a0a6ea390122a",
     "association": "CONTRIBUTOR"
    },
    "apps": [
@@ -2597,6 +2662,121 @@
      "host_pending": false
     },
     {
+     "slug": "chatgpt/windows",
+     "changes": [
+      "version 26.1123.13983.0 \u2192 26.1201.5006.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "26.1123.13983.0 \u2192 26.1201.5006.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (694.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/chatgpt/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "clop/darwin",
+     "changes": [
+      "version 3.8.3 \u2192 3.8.4",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.8.3 \u2192 3.8.4"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (110.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/clop/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "comet/darwin",
+     "changes": [
+      "version 158.0.8127.280 \u2192 158.0.8127.331",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "158.0.8127.280 \u2192 158.0.8127.331"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads (312.0 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/comet/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "firefox@nightly/darwin",
      "changes": [
       "installer URL",
@@ -2626,6 +2806,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/firefox@nightly/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "istherenet/darwin",
+     "changes": [
+      "version 1.7.1 \u2192 1.7.3",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.7.1 \u2192 1.7.3"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (1.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/istherenet/darwin.json",
      "host_pending": false
     },
     {
@@ -2735,6 +2954,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/syncthing-app/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "webcatalog/darwin",
+     "changes": [
+      "version 82.7.0 \u2192 83.2.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "82.7.0 \u2192 83.2.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (232.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/webcatalog/darwin.json",
      "host_pending": false
     },
     {
