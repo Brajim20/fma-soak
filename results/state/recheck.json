@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T16:47:28",
+ "built": "2026-12-04T21:02:56",
  "items": [
   {
    "issue": 55961,
@@ -3598,7 +3598,7 @@
    "title": "Fleet-maintained apps: Comet (Windows) is never detected after install, so its patch policy always passes",
    "slug": "comet/windows",
    "platform": "windows",
-   "host": 862,
+   "host": 859,
    "kind": "lifecycle",
    "board": "closed",
    "seen": "2026-11-16T02:07:58",
@@ -3811,12 +3811,17 @@
      "number": 59707,
      "url": "https://github.com/fleetdm/fleet/pull/59707",
      "merged": "2026-11-24T13:16:20Z"
+    },
+    {
+     "number": 60897,
+     "url": "https://github.com/fleetdm/fleet/pull/60897",
+     "merged": "2026-12-04T21:05:17Z"
     }
    ],
-   "not_before": "2026-11-24T10:16:20",
-   "status": "still broken",
-   "record": "soak/2026-11-24/freecad_windows-862-115653.json",
-   "since": "2026-11-24T15:29:43"
+   "not_before": "2026-12-04T18:05:17",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
   },
   {
    "issue": 59565,
@@ -4095,7 +4100,7 @@
    "title": "Fleet-maintained apps: Docker Desktop (Windows) install always fails because the installer refuses a per-user install from SYSTEM",
    "slug": "docker/windows",
    "platform": "windows",
-   "host": 862,
+   "host": 859,
    "kind": "lifecycle",
    "board": "closed",
    "seen": "2026-11-24T11:31:17",
@@ -4301,6 +4306,27 @@
    "since": "2026-11-30T07:42:28"
   },
   {
+   "issue": 60113,
+   "title": "Fleet-maintained apps: Microsoft Word (macOS) uninstall leaves the Office licensing LaunchDaemon behind",
+   "slug": "microsoft-word/darwin",
+   "platform": "darwin",
+   "host": 2002,
+   "kind": "lifecycle",
+   "board": "closed",
+   "seen": "2026-12-04T21:02:56",
+   "fix_prs": [
+    {
+     "number": 60128,
+     "url": "https://github.com/fleetdm/fleet/pull/60128",
+     "merged": "2026-11-30T04:39:10Z"
+    }
+   ],
+   "not_before": "2026-11-30T01:39:10",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
+  },
+  {
    "issue": 60114,
    "title": "Fleet-maintained apps: Adobe Creative Cloud (macOS) uninstall leaves its installer LaunchDaemon and helper behind",
    "slug": "adobe-creative-cloud/darwin",
@@ -4318,7 +4344,7 @@
    ],
    "not_before": "2026-11-30T01:38:18",
    "status": "pending",
-   "record": "soak/2026-12-04/adobe-creative-cloud_darwin-865-141836.json",
+   "record": "soak/2026-12-04/adobe-creative-cloud_darwin-865-185601.json",
    "since": "2026-11-30T03:28:23"
   },
   {
@@ -4416,6 +4442,90 @@
    "since": "2026-12-03T12:37:45"
   },
   {
+   "issue": 60687,
+   "title": "Fleet-maintained apps: Harmony SASE (macOS) uninstall can't remove its immutable LaunchDaemon plists and still reports success",
+   "slug": "harmony-sase/darwin",
+   "platform": "darwin",
+   "host": 860,
+   "kind": "lifecycle",
+   "board": "closed",
+   "seen": "2026-12-04T21:02:56",
+   "fix_prs": [
+    {
+     "number": 60887,
+     "url": "https://github.com/fleetdm/fleet/pull/60887",
+     "merged": "2026-12-04T21:16:07Z"
+    }
+   ],
+   "not_before": "2026-12-04T18:16:07",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
+  },
+  {
+   "issue": 60688,
+   "title": "Fleet-maintained apps: Omnissa Horizon Client (Windows) uninstall leaves Horizon Client listed as installed, plus its Zoom VDI and HTML5 components",
+   "slug": "omnissa-horizon-client/windows",
+   "platform": "windows",
+   "host": 862,
+   "kind": "lifecycle",
+   "board": "closed",
+   "seen": "2026-12-04T21:02:56",
+   "fix_prs": [
+    {
+     "number": 60909,
+     "url": "https://github.com/fleetdm/fleet/pull/60909",
+     "merged": "2026-12-04T21:08:03Z"
+    }
+   ],
+   "not_before": "2026-12-04T18:08:03",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
+  },
+  {
+   "issue": 60689,
+   "title": "Fleet-maintained apps: Adobe Creative Cloud (macOS) install runs until Fleet kills it after 1 hour",
+   "slug": "adobe-creative-cloud/darwin",
+   "platform": "darwin",
+   "host": null,
+   "kind": "lifecycle",
+   "board": "closed",
+   "seen": "2026-12-04T21:02:56",
+   "fix_prs": [
+    {
+     "number": 60890,
+     "url": "https://github.com/fleetdm/fleet/pull/60890",
+     "merged": "2026-12-04T21:03:56Z"
+    }
+   ],
+   "not_before": "2026-12-04T18:03:56",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
+  },
+  {
+   "issue": 60701,
+   "title": "Fleet-maintained apps: SecureSafe (macOS) 2.25.4 install fails running the package's scripts and leaves the app behind",
+   "slug": "securesafe/darwin",
+   "platform": "darwin",
+   "host": 860,
+   "kind": "lifecycle",
+   "board": "closed",
+   "seen": "2026-12-04T21:02:56",
+   "fix_prs": [
+    {
+     "number": 60889,
+     "url": "https://github.com/fleetdm/fleet/pull/60889",
+     "merged": "2026-12-04T21:03:06Z"
+    }
+   ],
+   "not_before": "2026-12-04T18:03:06",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
+  },
+  {
    "issue": 60777,
    "title": "Fleet-maintained apps: Surge (macOS) uninstall leaves Surge Dashboard.app in /Applications",
    "slug": "surge/darwin",
@@ -4435,6 +4545,111 @@
    "status": "pending",
    "record": null,
    "since": "2026-12-04T16:47:28"
+  },
+  {
+   "issue": 60778,
+   "title": "Fleet-maintained apps: Cato Client (Windows) uninstall leaves the CatoNetworksVPN driver installed",
+   "slug": "cato-client/windows",
+   "platform": "windows",
+   "host": 861,
+   "kind": "lifecycle",
+   "board": "closed",
+   "seen": "2026-12-04T21:02:56",
+   "fix_prs": [
+    {
+     "number": 60901,
+     "url": "https://github.com/fleetdm/fleet/pull/60901",
+     "merged": "2026-12-04T21:06:40Z"
+    }
+   ],
+   "not_before": "2026-12-04T18:06:40",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
+  },
+  {
+   "issue": 60779,
+   "title": "Fleet-maintained apps: Dropbox (Windows) uninstall leaves the DbxSvc service installed and running",
+   "slug": "dropbox/windows",
+   "platform": "windows",
+   "host": 861,
+   "kind": "lifecycle",
+   "board": "closed",
+   "seen": "2026-12-04T21:02:56",
+   "fix_prs": [
+    {
+     "number": 60899,
+     "url": "https://github.com/fleetdm/fleet/pull/60899",
+     "merged": "2026-12-04T21:06:15Z"
+    }
+   ],
+   "not_before": "2026-12-04T18:06:15",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
+  },
+  {
+   "issue": 60816,
+   "title": "Fleet-maintained apps: FreeCAD (Windows) install still fails with exit code 2 while the app is open",
+   "slug": "freecad/windows",
+   "platform": "windows",
+   "host": null,
+   "kind": "lifecycle",
+   "board": "closed",
+   "seen": "2026-12-04T21:02:56",
+   "fix_prs": [
+    {
+     "number": 60897,
+     "url": "https://github.com/fleetdm/fleet/pull/60897",
+     "merged": "2026-12-04T21:05:17Z"
+    }
+   ],
+   "not_before": "2026-12-04T18:05:17",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
+  },
+  {
+   "issue": 60817,
+   "title": "Fleet-maintained apps: XCreds (macOS) uninstall leaves the xcreds-overlay LaunchAgent behind",
+   "slug": "xcreds/darwin",
+   "platform": "darwin",
+   "host": 860,
+   "kind": "lifecycle",
+   "board": "closed",
+   "seen": "2026-12-04T21:02:56",
+   "fix_prs": [
+    {
+     "number": 60886,
+     "url": "https://github.com/fleetdm/fleet/pull/60886",
+     "merged": "2026-12-04T21:01:16Z"
+    }
+   ],
+   "not_before": "2026-12-04T18:01:16",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
+  },
+  {
+   "issue": 60849,
+   "title": "Fleet-maintained apps: Cisco Jabber (macOS) stuck at 15.2.1; 15.3.1 available since 2026-09-17",
+   "slug": "cisco-jabber/darwin",
+   "platform": "darwin",
+   "host": null,
+   "kind": "lifecycle",
+   "board": "closed",
+   "seen": "2026-12-04T21:02:56",
+   "fix_prs": [
+    {
+     "number": 60888,
+     "url": "https://github.com/fleetdm/fleet/pull/60888",
+     "merged": "2026-12-04T20:57:23Z"
+    }
+   ],
+   "not_before": "2026-12-04T17:57:23",
+   "status": "pending",
+   "record": null,
+   "since": "2026-12-04T21:02:56"
   }
  ]
 }
