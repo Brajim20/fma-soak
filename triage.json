@@ -4938,6 +4938,12 @@
       "shape": "frozen_input",
       "verdict": "not a bug: frozen on purpose at 0.15.15 (fleetdm/fleet #55864, 2026-10-18), the day Homebrew split the cask by macOS release; 0.29.0 needs macOS 27 (Sparkle minimumSystemVersion 27.0), 0.15.15 is the last build for macOS 11-26, and an FMA carries one version. On macOS 27 the app self-updates (auto_updates) and patched (>= 0.15.15) still passes",
       "added": "2026-12-04"
+    },
+    {
+      "app": "kiro-cli/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose, no catalog bug: Homebrew switched the cask to a standalone binary 2026-10-31 (kirocli-universal-darwin.zip, bare kirocli/bin/kiro-cli, no app bundle) and fleetdm/fleet #57076 froze it at 2.37.0 the same day. Amazon's last DMG with Kiro CLI.app is 2.37.1 (2026-11-01); 3.0.0+ DMGs are 403 and the 3.8.2 manifest lists only zip/tar.gz for macOS, so the apps-table FMA can't follow. Patch policy (>= 2.37.0) passes forever; whether to drop or mark the app unmaintained is a product question for #g-auto-patching",
+      "added": "2026-12-05"
     }
   ]
 }
