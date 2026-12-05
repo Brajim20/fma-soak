@@ -5,7 +5,12 @@
  "started": "2026-12-05T06:25:04",
  "catalog_version": "14.43.7.0",
  "catalog_id": "f0caf4462bc0",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 47 min later: dir:C:\\Program Files\\Nitro"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-05T10:25:02Z",
@@ -32,7 +37,15 @@
     "dir:C:\\Program Files\\Nitro"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 07:02 before reporting"
+  "recheck": {
+   "at": "2026-12-05T07:19:24",
+   "minutes": 47,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\Nitro"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -88,7 +101,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-05T06:32:15",
  "host_at_end": {
   "status": "online",
