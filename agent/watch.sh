@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Runs the triage agent when the soak has saved new results (launchd, 07:00 and 17:00: agent/com.fleetdm.qa.fma-triage.plist).
+# Runs the triage agent when the soak has saved new results (launchd, 07:45, after the 07:00 audit has written its report, and 17:00: agent/com.fleetdm.qa.fma-triage.plist).
 # Twice a day on purpose: by then most findings have the other host's rerun (crosshost.py), so the agent decides with both.
 # Cheap when nothing changed: one git fetch. When the `results` branch moved, triage-agent.sh runs on up to
 # FMA_TRIAGE_MAX apps (it skips apps already decided, so a run with nothing new ends in seconds), then a macOS
