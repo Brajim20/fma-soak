@@ -9,6 +9,10 @@
   {
    "shape": "S2",
    "msg": "the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Twingate Service' could not be restarted."
+  },
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 4 items the install created, still there 252 min later: dir:C:\\Program Files (x86)\\TAP-Windows-Twingate, dir:C:\\Program Files\\Twingate, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\TAP-Windows-Twingate and 1 more"
   }
  ],
  "host_at_start": {
@@ -39,7 +43,18 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\TAP-Windows-Twingate"
    ]
   },
-  "recheck": "4 finding-kind item(s) left; rechecked from 11:10 before reporting"
+  "recheck": {
+   "at": "2026-12-05T14:52:45",
+   "minutes": 252,
+   "result": "still there: 4",
+   "still": [
+    "dir:C:\\Program Files (x86)\\TAP-Windows-Twingate",
+    "dir:C:\\Program Files\\Twingate",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\TAP-Windows-Twingate",
+    "service:taptwingate"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
