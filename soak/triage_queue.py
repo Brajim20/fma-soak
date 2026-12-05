@@ -172,6 +172,23 @@ def hosts_of(d):
 AUDIT_DIR = os.path.join(D.WS, "results")
 
 
+def audit_predates_frozen_filters(a):
+    """True when the audit was written by code older than the version/upstream fields (2026-12-04): every filter
+    below then fails open, and the 07:29 audit of 2026-12-04 listed 43 apps, 42 of them dated to CI's shallow-clone
+    edge, where the current code lists 13."""
+    fr = (a.get("checks") or {}).get("frozen_inputs") or []
+    return bool(fr) and not any("version" in f for f in fr)
+
+
+def frozen_audit_note():
+    """One line for INBOX.md when the latest audit is too old for the frozen-input filters, else None."""
+    files = sorted(glob.glob(os.path.join(AUDIT_DIR, "audit-*.json")))
+    if files and audit_predates_frozen_filters(json.load(open(files[-1]))):
+        return (f"Frozen inputs skipped: {os.path.basename(files[-1])} predates the version/upstream fields, so it can't "
+                "tell a stale freeze from a harmless one. The next audit run fills them in.")
+    return None
+
+
 def frozen_alerts():
     """Frozen catalog inputs (audit check 1.3) frozen at least triage.frozen_alert_days (7): the nightly ingest skips
     them without an error, so the app stays on its old version. Claude for Windows was frozen 2026-10-30 and listed in
@@ -189,6 +206,8 @@ def frozen_alerts():
     if not files:
         return []
     a = json.load(open(files[-1]))
+    if audit_predates_frozen_filters(a):
+        return []
     need = R_CFG.get("triage", {}).get("frozen_alert_days", 7)
     stuck = R_CFG.get("triage", {}).get("frozen_version_days", 14)
     acked = {}
@@ -259,6 +278,9 @@ def inbox(root):
         for run, d in needs:
             L.append(f"- **{d['slug']}**: {d.get('summary', '')} ([details]({os.path.basename(run)}/DECISIONS.md))")
         L.append("")
+    note = frozen_audit_note()
+    if note:
+        L += ["## Frozen inputs", "", note, ""]
     if frozen:
         L += ["## Frozen inputs", "",
               "The nightly ingest skips these, nobody has bumped their version by hand, and upstream has a newer one "

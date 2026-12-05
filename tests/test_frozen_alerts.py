@@ -16,7 +16,7 @@ def audit(dirname, frozen, day="2026-12-04"):
 
 F = lambda slug, since=None, days=None, before=None, mn=None: {
     "slug": slug, "kind": "frozen_input", "frozen_since": since, "days_frozen": days, "frozen_before": before,
-    "days_frozen_min": mn, "commit": "abc12345 Freeze it (#1)" if since else None}
+    "days_frozen_min": mn, "commit": "abc12345 Freeze it (#1)" if since else None, "version": None}
 
 
 class FrozenAlerts(unittest.TestCase):
@@ -32,6 +32,17 @@ class FrozenAlerts(unittest.TestCase):
 
     def slugs(self):
         return [f["slug"] for f in T.frozen_alerts()]
+
+    def test_audit_older_than_the_version_fields_lists_nothing(self):
+        old = [{k: v for k, v in F("claude/windows", "2026-10-30", 35).items() if k != "version"}]
+        audit(self.dir, old)
+        self.assertEqual(self.slugs(), [])
+        self.assertIn("predates", T.frozen_audit_note())
+
+    def test_current_audit_has_no_note(self):
+        audit(self.dir, [F("claude/windows", "2026-10-30", 35)])
+        self.assertIsNone(T.frozen_audit_note())
+        self.assertEqual(self.slugs(), ["claude/windows"])
 
     def test_only_freezes_a_week_or_older(self):
         audit(self.dir, [F("claude/windows", "2026-10-30", 35), F("new/darwin", "2026-12-01", 3), F("wk/darwin", "2026-11-27", 7)])
