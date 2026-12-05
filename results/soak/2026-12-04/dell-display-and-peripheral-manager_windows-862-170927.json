@@ -5,7 +5,12 @@
  "started": "2026-12-04T17:09:27",
  "catalog_version": "2.2.2.8",
  "catalog_id": "49c6fefe0332",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 9 items the install created, still there 222 min later: dir:C:\\Program Files\\Dell, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{091B2FD3-A3C7-4E3F-8633-02AE6F8306BB}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{1344E072-D68B-48FF-BD2A-C1CCCC511A50} and 6 more"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-04T21:09:26Z",
@@ -44,7 +49,23 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{93D141B9-9B5E-485B-8ED1-97DE741EE768}"
    ]
   },
-  "recheck": "9 finding-kind item(s) left; rechecked from 17:51 before reporting"
+  "recheck": {
+   "at": "2026-12-04T21:04:14",
+   "minutes": 222,
+   "result": "still there: 9",
+   "still": [
+    "dir:C:\\Program Files\\Dell",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{091B2FD3-A3C7-4E3F-8633-02AE6F8306BB}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{1344E072-D68B-48FF-BD2A-C1CCCC511A50}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{4EA9855C-3339-4AE3-977B-6DF8A369469D}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{7AF25A53-31D7-4E74-8D7C-B5D59B3A92C7}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{93D141B9-9B5E-485B-8ED1-97DE741EE768}",
+    "service:DPMDriver",
+    "service:DellClientManagementService",
+    "service:DellTechHub"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -97,7 +118,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-04T17:21:45",
  "host_at_end": {
   "status": "online",
