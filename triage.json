@@ -5040,6 +5040,24 @@
       "shape": "frozen_input",
       "verdict": "frozen on purpose, no bug: winget 11.0.1389+ is MSIX-bundle only, so #58365 froze the output at 11.0.1054, an 'eM Client (Updater)' stub MSI (#55209) that installs the current app per user from the vendor appinstaller feed. Versioned URL still serves the pinned sha256 b05eec28... and the feed serves 11.0.1725.0 (= winget), which the soak installed on 859 2026-12-04 (exit 0, 62 s). The alert compares the stub's version with the app's",
       "added": "2026-12-06"
+    },
+    {
+      "app": "codexbar/darwin",
+      "shape": "S4",
+      "verdict": "harness: Fleet 5 dropped the title's software_package object for a packages list (#58849, qa on Fleet 5 since 2026-11-30), so runner.title_pkg() returned {} and the watcher read Fleet's active version as None. qa has the title on 0.85.0 in fleet 65 (live 2026-12-06). Fixed: title_pkg reads packages (pkg_of)",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "spokenly/darwin",
+      "shape": "S4",
+      "verdict": "harness: Fleet 5 dropped the title's software_package object for a packages list (#58849, qa on Fleet 5 since 2026-11-30), so runner.title_pkg() returned {} and the watcher read Fleet's active version as None. qa has the title on 2.36.7 in fleet 65 (live 2026-12-06). Fixed: title_pkg reads packages (pkg_of)",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "tableau-prep/darwin",
+      "shape": "frozen_input",
+      "verdict": "filed fleetdm/fleet#60975 (frozen 2026-11-24 in #59844 with a mixed output: version 2026.3.1, URL/sha256 of the 2026.3.2 DMG). Since 2026-11-30 19:42Z Tableau serves a rebuilt 2026.3.2 at that URL (sha256 240bcb0f..., build 26.32.26.1125.1233), so the add fails with 500 'mismatch in maintained app SHA256 hash' (confirmed on qa fleet 65 2026-12-06)",
+      "added": "2026-12-06"
     }
   ]
 }
