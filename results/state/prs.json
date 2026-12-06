@@ -2526,35 +2526,30 @@
    ]
   }
  },
- "60970": {
-  "head": "96f972c45c236b24eb62fb17a46f43849c35ebc9",
+ "60976": {
+  "head": "25bdad58c342d20f07b5d2864e07a874c2783998",
   "verdict": "pass",
-  "checked": "2026-12-06T08:37:07",
+  "checked": "2026-12-06T10:44:05",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
-   "cato-client/windows": "pass",
+   "biscuit/windows": "pass",
    "cog-app/darwin": "pass",
-   "firefox@nightly/darwin": "pass",
-   "imazing/windows": "pass",
-   "postgresql-18/windows": "pass",
-   "shotcut/windows": "pass",
-   "superset/darwin": "pass",
    "vorssaint/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 60970,
-    "head": "96f972c45c236b24eb62fb17a46f43849c35ebc9",
+    "number": 60976,
+    "head": "25bdad58c342d20f07b5d2864e07a874c2783998",
     "association": "CONTRIBUTOR"
    },
    "apps": [
     {
-     "slug": "cato-client/windows",
+     "slug": "biscuit/windows",
      "changes": [
-      "version 6.18.0.9152 \u2192 6.20.1.9213",
+      "version 2.2.12 \u2192 2.2.13",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -2573,12 +2568,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "6.18.0.9152 \u2192 6.20.1.9213"
+       "detail": "2.2.12 \u2192 2.2.13"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (230.9 MB)"
+       "detail": "downloads, SHA-256 matches (122.8 MB)"
       },
       {
        "check": "host cycle",
@@ -2587,13 +2582,13 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/cato-client/windows.json",
+     "path": "ee/maintained-apps/outputs/biscuit/windows.json",
      "host_pending": false
     },
     {
      "slug": "cog-app/darwin",
      "changes": [
-      "version 4035 \u2192 4037",
+      "version 4037 \u2192 4039",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -2612,7 +2607,7 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "4035 \u2192 4037"
+       "detail": "4037 \u2192 4039"
       },
       {
        "check": "installer",
@@ -2630,192 +2625,9 @@
      "host_pending": false
     },
     {
-     "slug": "firefox@nightly/darwin",
-     "changes": [
-      "installer URL",
-      "SHA-256"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (178.5 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/firefox@nightly/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "imazing/windows",
-     "changes": [
-      "version 3.6.5.0 \u2192 3.6.7.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "3.6.5.0 \u2192 3.6.7.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (211.7 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/imazing/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "postgresql-18/windows",
-     "changes": [
-      "version 18.7-2 \u2192 18.7-3",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "18.7-2 \u2192 18.7-3"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (399.6 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/postgresql-18/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "shotcut/windows",
-     "changes": [
-      "SHA-256"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (136.2 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/shotcut/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "superset/darwin",
-     "changes": [
-      "version 2.0.14 \u2192 2.0.15",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.0.14 \u2192 2.0.15"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (241.3 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/superset/darwin.json",
-     "host_pending": false
-    },
-    {
      "slug": "vorssaint/darwin",
      "changes": [
-      "version 3.4.5 \u2192 3.4.6",
-      "installer URL",
-      "SHA-256",
-      "patched query"
+      "uninstall script"
      ],
      "rows": [
       {
@@ -2827,11 +2639,6 @@
        "check": "queries",
        "ok": true,
        "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "3.4.5 \u2192 3.4.6"
       },
       {
        "check": "installer",
