@@ -4968,6 +4968,78 @@
       "shape": "frozen_input",
       "verdict": "filed fleetdm/fleet#60974: frozen on the 7.6 LTS line like x64 (#58365), but created at 7.6.9 in #56802 the day after x64 was hand-bumped to 7.6.10, and never bumped (7.6.10 arm64 MSI sha256 732af00c...)",
       "added": "2026-12-06"
+    },
+    {
+      "app": "tableau-prep/darwin",
+      "shape": "frozen_input",
+      "verdict": "filed #60975: #59844 froze it but moved the output's url/sha256/uninstall to 2026.3.2 while version and patched stay 2026.3.1, so hosts get 2026.3.2 labelled 2026.3.1 (fleet 68 add 2026-12-06: proxy 502, no title)",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "microsoft-defender/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose (custom tap), bumped by hand to 101.26092.0012 on 2026-11-17 (#59005). The rolling fwlink pkg was re-served 2026-12-04, but adding it to fleet 68 on 2026-12-06 returned 200, so Fleet's download still matches the pinned sha256. Upstream lookup fails (custom tap)",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "powershell/windows",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose (#58365): PowerShell 7.7.0 ships no MSI (release assets checked 2026-12-06); 7.6.10 is the newest 7.6, already hand-edited in",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "powershell-arm64/windows",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose (#56802, same reason as x64), but it sits on 7.6.9 while x64 was hand-edited to 7.6.10 and PowerShell-7.6.10-win-arm64.msi exists: a one-patch gap, not filed",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "emclient/windows",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose (#58365): the pinned 11.0.1054 MSI is the eM Client updater stub that installs the current build; winget 11.0.1725.0 is still msixbundle-only",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "typora/windows",
+      "shape": "frozen_input",
+      "verdict": "frozen 2026-11-21 by #59544 'until a correctly versioned release is available'; winget 1.14.18 now has versioned x64 URLs, so the reason looks resolved: candidate to unfreeze, not a bug",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "xnconvert/windows",
+      "shape": "frozen_input",
+      "verdict": "frozen since 2026-08-08 in a bulk validation PR (#50811) with no reason recorded; the frozen URL is under old_versions/ so it still installs; 3 releases behind (1.118.0.0). Ask the team, not a bug",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "jamovi/darwin",
+      "shape": "frozen_input",
+      "verdict": "already filed #59362: the frozen 28.17.0.0 URL now returns an HTML page",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "box-tools/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: no_check rolling URL (currentrelease/BoxToolsInstaller.dmg), so the freeze pins only the version label (4.32); hosts get the current build",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "nvidia-geforce-now/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: no_check rolling URL (GeForceNOW-release.dmg), so the freeze pins only the version label; hosts get the current build",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "updf/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: no_check rolling URL (updf-mac-full.dmg), so the freeze pins only the version label (3.0.0); hosts get the current build",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "dockfix/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: no_check rolling URL (DockFix.dmg), so the freeze pins only the version label; the newer upstream is a beta (5.5.1-beta)",
+      "added": "2026-12-06"
     }
   ]
 }
