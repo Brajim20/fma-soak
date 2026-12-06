@@ -1,0 +1,88 @@
+{
+ "slug": "herdr/darwin",
+ "host": 865,
+ "kind": "patch_when_closed",
+ "build": "5.0.0-rc.2612041516 (3f555e702a)",
+ "started": "2026-12-06T12:48:07",
+ "findings": [
+  {
+   "shape": "S4",
+   "msg": "turning on patch + patch when closed returned 410 (Gone: The \"POST /fleets/{fleet_id}/policies\" endpoint is not available anymore. What to use instead: https://fleetdm.com/learn-more-about/fleet-5-upgrade); policy None"
+  }
+ ],
+ "outcome": "findings",
+ "scenario": {
+  "slug": "herdr/darwin",
+  "host": 865,
+  "title_id": 50014,
+  "older": "0.1.19",
+  "newest": "0.1.20",
+  "phase": "start",
+  "started": "2026-12-06T16:48:07+00:00",
+  "started_local": "2026-12-06T12:48:07",
+  "findings": [
+   {
+    "shape": "S4",
+    "msg": "turning on patch + patch when closed returned 410 (Gone: The \"POST /fleets/{fleet_id}/policies\" endpoint is not available anymore. What to use instead: https://fleetdm.com/learn-more-about/fleet-5-upgrade); policy None"
+   }
+  ],
+  "observations": [],
+  "pin_older": 200,
+  "old_install_request": 202,
+  "old_install_status": "installed",
+  "old_install_seconds": 16,
+  "old_install_output_tail": "/string>\n\t\t\t<key>mount-point</key>\n\t\t\t<string>/private/tmp/dmg_mount_Gbixfj</string>\n\t\t\t<key>potentially-mountable</key>\n\t\t\t<true/>\n\t\t\t<key>unmapped-content-hint</key>\n\t\t\t<string>48465300-0000-11AA-AA11-00306543ECAC</string>\n\t\t\t<key>volume-kind</key>\n\t\t\t<string>hfs</string>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>content-hint</key>\n\t\t\t<string>GUID_partition_scheme</string>\n\t\t\t<key>dev-entry</key>\n\t\t\t<string>/dev/disk63</string>\n\t\t\t<key>potentially-mountable</key>\n\t\t\t<false/>\n\t\t\t<key>unmapped-content-hint</key>\n\t\t\t<string>GUID_partition_scheme</string>\n\t\t</dict>\n\t</array>\n</dict>\n</plist>\n\"disk63\" ejected.\n",
+  "old_install_error_markers": [],
+  "old_install_app_lines": [],
+  "pin_latest": 200,
+  "pin_latest_statuses": [
+   200
+  ],
+  "context_old": {
+   "path": "/Applications/Herdr.app",
+   "bundle": "0:80 0755",
+   "executable": "0:80 0755",
+   "exe": "/Applications/Herdr.app/Contents/MacOS/Herdr",
+   "bundle_id": "dev.herdr.app",
+   "versions": [
+    "0.1.19"
+   ]
+  },
+  "open_open": {
+   "exit": 0,
+   "pids": [
+    "7346"
+   ],
+   "note": null
+  },
+  "target": {
+   "plat": "darwin",
+   "app": "/Applications/Herdr.app",
+   "exe": "/Applications/Herdr.app/Contents/MacOS/Herdr",
+   "bundle_id": "dev.herdr.app",
+   "pids": [
+    "7346"
+   ]
+  },
+  "pids": [
+   "7346"
+  ],
+  "before_uuid": "dc6a0eaf-6f9c-4266-89b8-a3d4e7333f23",
+  "patch_on": 410,
+  "end_close": "",
+  "patch_off": 200,
+  "policy_after_patch_off": null,
+  "end_uninstall_request": 202,
+  "end_uninstall_status": null,
+  "end_uninstall_seconds": 31,
+  "end_uninstall_output_tail": "removing /Users/<user>/.config/herdr-app.\n/Users/<user>/Library/Preferences/dev.herdr.app.plist doesn't exist.\n",
+  "end_uninstall_exit_code": 0,
+  "ended": "2026-12-06T16:50:17+00:00"
+ },
+ "finished": "2026-12-06T12:50:17",
+ "evidence": {
+  "library": "results/soak/2026-12-06/evidence/herdr_darwin-865-124807-library.png",
+  "inventory": "results/soak/2026-12-06/evidence/herdr_darwin-865-124807-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-06/herdr_darwin-865-124807.json"
+}
