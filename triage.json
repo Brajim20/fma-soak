@@ -4950,6 +4950,12 @@
       "shape": "frozen_input",
       "verdict": "filed fleetdm/fleet#60950: frozen at 2.8.981479 since #56384 (2026-10-23) until winget and the binary agree; they do now (3.0.1033036, rolling URL changed 2026-12-03 14:50Z, sha256 76ceef2c...), so adding the app fails with 500 'mismatch in maintained app SHA256 hash' (confirmed on qa fleet 65 2026-12-05)",
       "added": "2026-12-05"
+    },
+    {
+      "app": "rightfont/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose, no Fleet bug: Homebrew moved the cask to calendar versions 2026-11-20 but its url (rightfont.zip, sha256 :no_check) still 301s to RightFont-10.2.1.zip (checked 2026-12-05), so the nightly froze it (#59420) and Allen's unfreeze probe #59906 failed validation ('2026.1.1 not found by osquery'). The real build is at https://download.rightfontapp.com/mac/RightFont-2026.2.zip (same bundle id com.rightfontapp.RightFont5, team VABUY2Z595, min macOS 11); fix is upstream in the cask url. App self-updates and patched (>= 10.2.1) passes",
+      "added": "2026-12-05"
     }
   ]
 }
