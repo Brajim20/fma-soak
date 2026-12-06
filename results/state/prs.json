@@ -2526,28 +2526,62 @@
    ]
   }
  },
- "60946": {
-  "head": "50d20df8a5c0ab4575a324d2ac346e8d8b1d6d64",
+ "60964": {
+  "head": "a7bad4b301a23d490aa894199e14f58c12c9137b",
   "verdict": "pass",
-  "checked": "2026-12-05T10:05:19",
-  "title": "Bump Microsoft Defender FMA to 101.26102.0009",
-  "author": "allenhouchins",
-  "association": "MEMBER",
+  "checked": "2026-12-06T03:31:28",
+  "title": "Update Fleet-maintained apps",
+  "author": "fleet-release",
+  "association": "CONTRIBUTOR",
   "apps": {
-   "microsoft-defender/darwin": "pass"
+   "firefox@nightly/darwin": "pass",
+   "superset/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 60946,
-    "head": "50d20df8a5c0ab4575a324d2ac346e8d8b1d6d64",
-    "association": "MEMBER"
+    "number": 60964,
+    "head": "a7bad4b301a23d490aa894199e14f58c12c9137b",
+    "association": "CONTRIBUTOR"
    },
    "apps": [
     {
-     "slug": "microsoft-defender/darwin",
+     "slug": "firefox@nightly/darwin",
      "changes": [
-      "version 101.26092.0012 \u2192 101.26102.0009",
+      "installer URL",
+      "SHA-256"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (178.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/firefox@nightly/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "superset/darwin",
+     "changes": [
+      "version 2.0.14 \u2192 2.0.15",
+      "installer URL",
       "SHA-256",
       "patched query"
      ],
@@ -2565,25 +2599,24 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "101.26092.0012 \u2192 101.26102.0009"
+       "detail": "2.0.14 \u2192 2.0.15"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (477.2 MB)"
+       "detail": "downloads, SHA-256 matches (241.3 MB)"
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612041516 (3f555e702a)), not MDM-enrolled)"
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/microsoft-defender/darwin.json",
+     "path": "ee/maintained-apps/outputs/superset/darwin.json",
      "host_pending": false
     }
    ]
-  },
-  "refreshed": "2026-12-05T11:56:19"
+  }
  }
 }
