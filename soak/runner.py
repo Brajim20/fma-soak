@@ -836,7 +836,7 @@ def store_problem(tid, installer_url):
     if not stored or not vendor or stored >= vendor:
         return None
     st, d = api("GET", f"/software/titles/{tid}?fleet_id={FID}")
-    want = (((d.get("software_title") or {}).get("software_package") or {}).get("hash_sha256") or "") if st == 200 else ""
+    want = (pkg_of(d.get("software_title")).get("hash_sha256") or "") if st == 200 else ""
     got = stored_sha256(tid) if want else None
     if got and got != want:
         return f"the instance serves {stored} bytes of the vendor's {vendor} and the SHA-256 doesn't match the title's"
@@ -1246,8 +1246,17 @@ def release_harness_pins(host):
         print(f"{e['slug']}: harness pin to {e['version']} from {e['at']} {ok} (Latest -> {statuses}, active {pkg.get('version')})")
 
 
+def pkg_of(title):
+    """The title's package in this fleet. Fleet 5 dropped the title's `software_package` object for a `packages` list
+    (#58849, on qa since 2026-11-30), which left title_pkg() returning {} there: every watcher transition read
+    "active version None" (codexbar, spokenly) and the pin/self-service checks saw nothing. Fleet 4.x still sends
+    `software_package`."""
+    pk = (title or {}).get("packages") or []
+    return next((p for p in pk if p.get("fleet_id") == FID), pk[0] if pk else None) or (title or {}).get("software_package") or {}
+
+
 def title_pkg(tid):
-    return api("GET", f"/software/titles/{tid}?fleet_id={FID}")[1].get("software_title", {}).get("software_package") or {}
+    return pkg_of(api("GET", f"/software/titles/{tid}?fleet_id={FID}")[1].get("software_title", {}))
 
 
 def settle(host, h, was_offline):

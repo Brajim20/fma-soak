@@ -218,7 +218,7 @@ def drop_custom_titles():
     (guard()) and only titles with a package."""
     st, d = R.api("GET", f"/software/titles?fleet_id={R.FID}&available_for_install=true&per_page=500")
     for t in d.get("software_titles", []) if st == 200 else []:
-        if t.get("software_package"):
+        if t.get("packages") or t.get("software_package"):  # Fleet 5 lists `packages` (#58849)
             R.api("DELETE", f"/software/titles/{t['id']}/available_for_install?fleet_id={R.FID}")
 
 
