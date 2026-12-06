@@ -5058,6 +5058,204 @@
       "shape": "frozen_input",
       "verdict": "filed fleetdm/fleet#60975 (frozen 2026-11-24 in #59844 with a mixed output: version 2026.3.1, URL/sha256 of the 2026.3.2 DMG). Since 2026-11-30 19:42Z Tableau serves a rebuilt 2026.3.2 at that URL (sha256 240bcb0f..., build 26.32.26.1125.1233), so the add fails with 500 'mismatch in maintained app SHA256 hash' (confirmed on qa fleet 65 2026-12-06)",
       "added": "2026-12-06"
+    },
+    {
+      "app": "adobe-acrobat-pro/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: cc1fe9c6a0 (#60464, 2026-12-01) froze at 26.003.22110 because the version-less trials DMG still installs 22110 while the cask moved to 26.003.22182; DMG unchanged since 2026-11-18 (Last-Modified, 2026-12-06) and no_check, so adds work and the label matches what hosts get",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "avast-secure-browser/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: frozen 2026-10-09 (#55298/#55168), cask dead at 139 so the output was hand-pointed at Avast's rolling ARM pkg (no_check); it serves 151.0.7679.170 (pkg expanded 2026-12-06), newer than the 150.0.7646.188 label, so adds/installs work",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "aviatrix-vpn-client/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: catalog 3.0.2 = cask 3.0.2 = what the rolling AVPNC_mac.pkg serves (PackageInfo read 2026-12-06, pkg notarized); frozen after the validator Gatekeeper-rejected the app (#59270), nothing newer held back",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "bunch/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: frozen 2026-11-06 (#57894) because brettterpstra.com 403s the CI runner (probes #60071, #60957); catalog 1.4.19,188 = cask, sha matches the live file and Fleet's UA gets 206 from a residential IP (2026-12-06): IP-level vendor block, not a catalog bug",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "crestron-airmedia-peripherals/windows",
+      "shape": "frozen_input",
+      "verdict": "already filed #57827 (open): frozen in #59454 (2026-11-20) because crestron.com 403s Fleet's Go-http-client download UA; the MSI still 403s on 2026-12-06. #57827 names only AirMedia, not Peripherals; fix PR #57855 awaiting review. Catalog 1.11.1.164 = winget latest",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "crestron-airmedia/windows",
+      "shape": "frozen_input",
+      "verdict": "already filed #57827 (open): frozen 2026-11-20 (#59454) because crestron.com 403s Fleet's download UA; still true 2026-12-06 (fleet/<v> Go-http-client/1.1 -> 403, fleet/<v> -> 206); fix PR #57855 open. Catalog 5.11.1.164 = winget latest, so the freeze itself costs nothing",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "cursorsense/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: vendor re-uploaded CursorSense2.5.1.dmg 2026-11-12 and Homebrew still has the old sha (9a62...), so the freeze (#59062) pins the live hash 772f... (download verified 2026-12-06); unfreezing before Homebrew fixes its sha would make adds fail on hash mismatch",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "darktable/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: validator Gatekeeper-rejects darktable.app (probes #59270/#60193); Homebrew disabled the cask 2026-09-01 (fails_gatekeeper_check). Catalog 5.6.2 = latest upstream release, URL live (2026-12-06)",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "directory-opus/windows",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: #57347 (2026-11-03) pinned the re-uploaded 13.25 exe hash ef8905f9; the live file still hashes to it (2026-12-06) while winget still lists the stale d3dd29cc, so the freeze keeps adds working. No newer release",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "disk-drill/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: frozen 2026-12-01 (#60383) because the rolling DMG installs 6.4 (6.4.2420) while the cask/Sparkle feed still say 6.3.2326; re-checked 2026-12-06, DMG still 6.4/6.4.2420 = pin. Unfreeze when the cask passes 6.4",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "downie/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: frozen 2026-10-30 (#57031) because the vendor host drops CI downloads (probe #60956); re-pinned 12-02 (#60587) to build 5312, still live, sha matches, DMG 4.13.6 (2026-12-06). Vendor deletes old builds, so expect another 404 + re-pin",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "electronmail/darwin",
+      "shape": "frozen_input",
+      "verdict": "question for #g-auto-patching, not a bug: frozen via #57894 (2026-11-06) because Gatekeeper rejects 5.3.8 (probe #60194); Homebrew disabled the cask 2026-09-01 so it will never move. #57217 removed 10 such apps; this one stays listed. Remove or keep?",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "icon-composer/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: #57894 (2026-11-06), Gatekeeper rejects the 1.2 build (probe #60195, 2026-11-30); upstream still 1.2 and the DMG sha matches the pin (2026-12-06). Question for the team: Gatekeeper-rejected apps were removed in #57217, this one stays",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "intune-company-portal/darwin",
+      "shape": "frozen_input",
+      "verdict": "question, no bug: hand-pinned 5.2608.0 (ahead of the stale Homebrew 5.2606.0, hence frozen); adds work and the hash matches (2026-12-06), but Microsoft ships 5.2611.22 (versioned Upgrade.pkg live), so it needs a manual bump if the team wants current",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "keystore-explorer/windows",
+      "shape": "frozen_input",
+      "verdict": "harmless, freeze obsolete: frozen 2026-11-23 (#59625) when the vendor re-uploaded kse-571-setup.exe; winget corrected its hash 2026-11-24 to FD1313..., which equals the pin and the live file (2026-12-06). Catalog 5.7.1 = upstream; safe to unfreeze",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "logi-options+/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: frozen via #59598, re-pinned to 2.9.1013853 by #60127 (closed #60012); the no_check stub zip now delivers 3.0.1033036 (replaced 2026-12-03, probe #60848), adds work and '< 2.9.1013853' patched passes on 3.0 hosts; only the label lags. Unlike Windows #60950, no hash is pinned",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "meetingbar/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: frozen 2026-11-08 (#58067): the v5.0.0 release DMG installs 5.0.1 (172), so the output pins 5.0.1 at the v5.0.0 URL; re-checked 2026-12-06, sha matches, no newer release or cask. Version/URL mismatch is deliberate",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "redis-pro/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: Homebrew disabled the cask 2026-09-01 (fails_gatekeeper_check), 3.1.0 is final; the GitHub asset still matches the pinned sha (2026-12-06); app unnotarized",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "roboform/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: #58026 (2026-11-07) when the v9 URL began serving RoboForm 10; hand-pinned 10.0.2. The URL (308 -> vsub.dmg) still serves 10.0.2 and the install script's zip glob matches (2026-12-06); cask says 10.0.1, so unfreezing would regress. Keep until cask >= 10.0.2",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "securesafe/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: #60889 (2026-12-04) reverted to 2.25.0 because 2.25.4's macFUSE pkg scripts time out (closed #60701); 2.25.0 pkg still served (unchanged since 2026-07-09). Unfreeze only after DSwiss ships a pkg whose macFUSE component installs silently",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "sigmaos/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: #59598 (2026-11-23) stopgap, SigmaOS 1.19.0.4 is unnotarized and the vendor is dormant since Feb 2025; removal PR #59655 open; sha still matches (2026-12-06)",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "topaz-gigapixel-ai/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: Topaz discontinued Gigapixel AI (cask disabled 2026-09-27, successor cask topaz-gigapixel); final 8.4.4 pkg still downloads, notarized, sha matches (2026-12-06). Fleet has no FMA for the successor (team question)",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "topaz-photo-ai/darwin",
+      "shape": "frozen_input",
+      "verdict": "question, not a bug: re-frozen 12-03 (#60647, after probe #60566) for a Gatekeeper 'sealed resource' failure; Homebrew deprecated and disabled the cask as discontinued (successor topaz-photo). 4.0.4 URL live, sha = cask's. Retire it / add Topaz Photo?",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "twobird/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless: frozen in #56136 (2026-10-20) only because twobird.com's Cloudflare 403s GitHub runners (still 403 in #60958); from a residential IP the no_check URL serves 1.0.52 (DMG read 2026-12-06) = catalog = cask",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "usage-app/darwin",
+      "shape": "frozen_input",
+      "verdict": "covered by #57827 (Usage comment): catalog 1.4.6 = upstream, sha matches. On 2026-12-06 Fleet's UA got 206 from a residential IP (11-11 UA block looks lifted there) but CI still 403 on 12-05 (#60959), so the block now looks IP-based",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "via/darwin",
+      "shape": "frozen_input",
+      "verdict": "question for #g-auto-patching, not a bug: frozen via #57894 (2026-11-06) because Gatekeeper rejects VIA 3.0.0 (no usable signature, #60197); Homebrew disabled the cask 2026-09-01; pinned hash still matches (2026-12-06). #57217 removed 10 such apps; remove or keep?",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "visual-paradigm/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: #60129 (2026-11-29) points at the rolling vp18.1 link (no_check) because the vendor deletes dated builds and the cask is stuck on a 404; 2026-12-06 the link 302s to the 20261211 build (200 DMG). #60013 fixed; needs a manual bump at 18.2",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "weektodo/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: Homebrew disabled the cask 2026-09-01 (fails_gatekeeper_check), 2.2.0 final; the asset still downloads via the repo-rename 301 and matches the pinned sha (2026-12-06)",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "wifiman/darwin",
+      "shape": "frozen_input",
+      "verdict": "not a Fleet bug: frozen for validator 'sealed resource missing'; the vendor's postinstall moves WiFiman Companion.app into the app bundle after install (pkg and app as shipped are notarized, 2026-12-06). Catalog 1.3.0 = upstream, sha matches",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "wins/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: #57370 (2026-11-03) froze at 3.6 because the version-less Wins.zip holds 3.6 (55) while the cask says 3.6.1,59; still true 2026-12-06 (zip unchanged since 2026-09-15, Info.plist 3.6/55)",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "wrike/windows",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: #60044 (2026-11-27) because winget carries duplicate 4.6.3 manifests (machine 4.6.3 + user 4.6.3.3073) that broke ingestion; both still present 2026-12-06; catalog 4.6.3 current, MSI sha matches. Unfreeze when winget drops one",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "xld/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose: Homebrew disabled the cask 2026-09-01 (fails_gatekeeper_check), 20250302 final; the SourceForge DMG still matches the pinned sha (2026-12-06); app unnotarized",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "typora/windows",
+      "shape": "frozen_input",
+      "verdict": "filed fleetdm/fleet#60978: frozen 2026-11-21 (#59544) until a correctly versioned release; winget 1.14.18 (2026-11-27) setup exe is stamped 1.14.18 (1.14.16 was stamped 1.14.15), so only the freeze holds the catalog on 1.14.15",
+      "added": "2026-12-06"
     }
   ]
 }
