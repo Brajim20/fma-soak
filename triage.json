@@ -4956,6 +4956,18 @@
       "shape": "frozen_input",
       "verdict": "frozen on purpose, no Fleet bug: Homebrew moved the cask to calendar versions 2026-11-20 but its url (rightfont.zip, sha256 :no_check) still 301s to RightFont-10.2.1.zip (checked 2026-12-05), so the nightly froze it (#59420) and Allen's unfreeze probe #59906 failed validation ('2026.1.1 not found by osquery'). The real build is at https://download.rightfontapp.com/mac/RightFont-2026.2.zip (same bundle id com.rightfontapp.RightFont5, team VABUY2Z595, min macOS 11); fix is upstream in the cask url. App self-updates and patched (>= 10.2.1) passes",
       "added": "2026-12-05"
+    },
+    {
+      "app": "powershell/windows",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose, current: held on the 7.6 LTS line because 7.7.0 ships no MSI and winget 7.7.0.0 is MSIX-only (fleetdm/fleet #58365); 7.6.10.0 is the latest 7.6 (2026-11-10). 7.6.x patches are hand edits and nothing alerts on them (winget only shows 7.7+): check github.com/PowerShell/PowerShell/releases",
+      "added": "2026-12-06"
+    },
+    {
+      "app": "powershell-arm64/windows",
+      "shape": "frozen_input",
+      "verdict": "filed fleetdm/fleet#60974: frozen on the 7.6 LTS line like x64 (#58365), but created at 7.6.9 in #56802 the day after x64 was hand-bumped to 7.6.10, and never bumped (7.6.10 arm64 MSI sha256 732af00c...)",
+      "added": "2026-12-06"
     }
   ]
 }
