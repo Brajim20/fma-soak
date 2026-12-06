@@ -5034,6 +5034,12 @@
       "shape": "frozen_input",
       "verdict": "harmless: no_check rolling URL (DockFix.dmg), so the freeze pins only the version label; the newer upstream is a beta (5.5.1-beta)",
       "added": "2026-12-06"
+    },
+    {
+      "app": "emclient/windows",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose, no bug: winget 11.0.1389+ is MSIX-bundle only, so #58365 froze the output at 11.0.1054, an 'eM Client (Updater)' stub MSI (#55209) that installs the current app per user from the vendor appinstaller feed. Versioned URL still serves the pinned sha256 b05eec28... and the feed serves 11.0.1725.0 (= winget), which the soak installed on 859 2026-12-04 (exit 0, 62 s). The alert compares the stub's version with the app's",
+      "added": "2026-12-06"
     }
   ]
 }
