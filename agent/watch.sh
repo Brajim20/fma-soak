@@ -12,7 +12,21 @@ SEEN=$OUTROOT/last-results-sha
 [[ -f ~/.fma-triage-paused ]] && exit 0
 mkdir -p $OUTROOT
 [[ -d $OUTROOT/.agent-running ]] && exit 0   # a run is going (triage-agent.sh holds the lock)
-git -C $REPO fetch -q origin results || exit 0
+# A failed fetch used to exit 0 silently: 2026-12-05 17:00 and 2026-12-06 07:45 both hit "Could not resolve host:
+# github.com" (the Mac just woke, DNS not up yet) and nothing triaged for ~27 h. Retry once after a minute, then log
+# it and say so in a notification, with how many runs in a row have missed.
+MISSED=$OUTROOT/fetch-failures
+if ! err=$(git -C $REPO fetch -q origin results 2>&1); then
+  sleep ${FMA_TRIAGE_FETCH_RETRY:-60}
+  if ! err=$(git -C $REPO fetch -q origin results 2>&1); then
+    n=$(( $(cat $MISSED 2>/dev/null || echo 0) + 1 )); echo $n > $MISSED
+    lines=("${(@f)err}"); err=${lines[-1]}
+    echo "--- $(date '+%F %T') fetch failed (run $n in a row, no triage): $err"
+    osascript -e "display notification \"Fetch failed ($n in a row), nothing triaged: ${err//\"/}. Rerun: zsh agent/watch.sh\" with title \"FMA triage\" subtitle \"skipped this run\"" 2>/dev/null
+    exit 0
+  fi
+fi
+rm -f $MISSED
 sha=$(git -C $REPO rev-parse origin/results)
 [[ -f $SEEN && $(cat $SEEN) == $sha ]] && exit 0
 echo "--- $(date '+%F %T') results moved to ${sha:0:9}"
