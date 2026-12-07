@@ -3040,18 +3040,19 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T07:37:27"
  },
  "61000": {
   "head": "f1d28bd229137971d71913bd215fc460f7d1144a",
-  "verdict": "pass",
+  "verdict": "fail",
   "checked": "2026-12-07T06:34:35",
   "title": "Add 14 Windows Fleet-maintained apps (MSI batch 1 of 2)",
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
    "amazon-cloudwatch-agent/windows": "pass",
-   "deskflow/windows": "pass",
+   "deskflow/windows": "fail",
    "double-commander/windows": "pass",
    "flameshot/windows": "pass",
    "ganttproject/windows": "pass",
@@ -3066,12 +3067,6 @@
    "password-safe/windows": "pass"
   },
   "host_pending": [
-   "amazon-cloudwatch-agent/windows",
-   "deskflow/windows",
-   "double-commander/windows",
-   "flameshot/windows",
-   "ganttproject/windows",
-   "github-cli/windows",
    "headlamp/windows",
    "mongodb-database-tools/windows",
    "neovim/windows",
@@ -3111,13 +3106,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/amazon-cloudwatch-agent/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "deskflow/windows",
@@ -3142,13 +3137,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Deskflow' could not be restarted. (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/deskflow/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "double-commander/windows",
@@ -3173,13 +3168,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/double-commander/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "flameshot/windows",
@@ -3204,13 +3199,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/flameshot/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "ganttproject/windows",
@@ -3235,13 +3230,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/ganttproject/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "github-cli/windows",
@@ -3266,13 +3261,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/github-cli/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "headlamp/windows",
@@ -3523,7 +3518,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T07:37:27"
  },
  "60999": {
   "head": "df89d24467cac4580ffd10a27a030b3455d99337",
