@@ -5273,6 +5273,15 @@
       "shape": "install",
       "verdict": "environment: fails only on 862 (8/8 since 2026-11-22). Cause found 2026-12-07: user qa had a per-user WinINet proxy 127.0.0.1:9090 (ProxyEnable=1, set 2026-11-14 08:27Z) with nothing listening. OneDriveSetup does its downloads in qa's session, so every one failed (0x80072EFD x120, 0x800C0005 x72 in Install_2026-12-06_174654.log, 17:46Z-00:18Z) and it never registered; as SYSTEM 862 reaches g.live.com/oneclient.sfx.ms fine, and 861's log fetches the same config in 6 s. Proxy turned off 2026-12-07 (ProxyEnable=0, connection flags 0x0B->0x09); not the second explorer.exe. Drop this entry if the next 862 cycle passes",
       "added": "2026-12-06"
+    },
+    {
+      "app": "freefilesync/darwin",
+      "shape": "add",
+      "msg_contains": "mismatch in maintained app SHA256 hash",
+      "after": "2026-12-07T12:54:26",
+      "before": "2026-12-07T12:54:27",
+      "verdict": "environment: one transient upstream download on host 2097 (5.0.0-rc.2612071407). FreeFileSync serves the zip through a one-time get_file.static.php?hash= redirect; whatever Fleet got at 12:54 wasn't the real file. Verified 2026-12-07 14:21: FreeFileSync_14.13_macOS.zip is 26,178,927 bytes, sha256 1b682340...aa05225 = the catalog's. Retry on 2097 at 13:04 was clean and 860 passed at 13:46. Not an app or Fleet bug",
+      "added": "2026-12-07"
     }
   ]
 }
