@@ -5,7 +5,12 @@
  "started": "2026-12-07T09:03:22",
  "catalog_version": "7.3",
  "catalog_id": "56d6f9798d53",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 30 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-07T13:03:11Z",
@@ -27,7 +32,15 @@
     "/Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 09:41 before reporting"
+  "recheck": {
+   "at": "2026-12-07T09:41:39",
+   "minutes": 30,
+   "result": "still there: 1",
+   "still": [
+    "/Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -104,7 +117,7 @@
  "second_uninstall_exit_code": 0,
  "second_present_after_uninstall": false,
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-07T09:11:27",
  "host_at_end": {
   "status": "online",
