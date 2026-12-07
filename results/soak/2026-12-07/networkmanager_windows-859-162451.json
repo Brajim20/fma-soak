@@ -1,0 +1,104 @@
+{
+ "slug": "networkmanager/windows",
+ "host": 859,
+ "build": "5.0.0-rc.2612071407 (150066a959)",
+ "started": "2026-12-07T16:24:51",
+ "catalog_version": "2026.11.15.0",
+ "catalog_id": "409786aba512",
+ "findings": [
+  {
+   "shape": "S1",
+   "msg": "inventory shows ['26.11.15'] after installing 2026.11.15.0; the patch query passes, so only the version Fleet displays is behind"
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-07T20:24:47Z",
+  "restarted": "2026-12-04T02:48:18.431128Z",
+  "software_updated": "2026-12-07T20:24:04Z"
+ },
+ "title_id": 66081,
+ "title_added_by_harness": false,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 39,
+  "created": 2,
+  "left": 0,
+  "items": {}
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 31,
+ "first_install_output_tail": "3:552]: Note: 1: 2265 2:  3: -2147287035 \r\nMSI (s) (14:A4) [20:25:53:552]: Note: 1: 1402 2: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (14:A4) [20:25:53:552]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (08:58) [20:25:53:554]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (08:58) [20:25:53:556]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/7/2026  20:25:53 ===\r\n\r\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [
+  "=== Logging stopped: 12/7/2026  20:25:53 ===",
+  "=== Verbose logging stopped: 12/7/2026  20:25:53 ==="
+ ],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "26.11.15"
+ ],
+ "package_version": "2026.11.15.0",
+ "context_after_install": {
+  "install_locations": [
+   ""
+  ],
+  "names": [
+   "NETworkManager 2026.11.15.0"
+  ],
+  "versions": [
+   "26.11.15"
+  ]
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 31,
+ "first_uninstall_output_tail": "",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_via": "self_service",
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 31,
+ "second_install_output_tail": "1:138]: Note: 1: 2265 2:  3: -2147287035 \r\nMSI (s) (14:A4) [20:28:31:138]: Note: 1: 1402 2: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (14:A4) [20:28:31:140]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (E0:40) [20:28:31:142]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (E0:40) [20:28:31:144]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/7/2026  20:28:31 ===\r\n\r\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [
+  "=== Logging stopped: 12/7/2026  20:28:31 ===",
+  "=== Verbose logging stopped: 12/7/2026  20:28:31 ==="
+ ],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 4,
+  "pids": [],
+  "note": "NO_TARGET"
+ },
+ "open_reinstall": "skipped: couldn't open the app ({'exit': 4, 'pids': [], 'note': 'NO_TARGET'})",
+ "event_log_errors": [],
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 31,
+ "second_uninstall_output_tail": "",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "findings (reproduced on retry)",
+ "finished": "2026-12-07T16:30:53",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-07T20:30:51Z",
+  "restarted": "2026-12-04T02:48:18.431128Z",
+  "software_updated": "2026-12-07T20:30:29Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-07/evidence/networkmanager_windows-859-162451-library.png",
+  "inventory": "results/soak/2026-12-07/evidence/networkmanager_windows-859-162451-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-07/networkmanager_windows-859-162451.json",
+ "retry_of": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-07/networkmanager_windows-859-161750.json"
+}
