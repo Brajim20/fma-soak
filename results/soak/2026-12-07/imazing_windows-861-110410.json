@@ -5,7 +5,12 @@
  "started": "2026-12-07T11:04:10",
  "catalog_version": "3.6.7.0",
  "catalog_id": "2190fa4a23b0",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 5 items the install created, still there 53 min later: task:\\SoftLanding\\S-1-5-21-931869457-683489797-4032596054-1000\\ActionCenterDeferralTask-{82d51531-0566-4dd2-abfc-1162b5890b0c}, task:\\SoftLanding\\S-1-5-21-931869457-683489797-4032596054-1000\\ActionCenterRefreshForExpirationTask-{1aaf8327-11f4-4d0e-9cc2-0b3b0f575685}, task:\\SoftLanding\\S-1-5-21-931869457-683489797-4032596054-1000\\ActionCenterTriggerTask-128000000001627409-render-{c0305681-bfdd-49b7-ba67-6ece6bf2b5e0} and 2 more"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-07T15:04:09Z",
@@ -31,7 +36,19 @@
     "task:\\SoftLanding\\S-1-5-21-931869457-683489797-4032596054-1000\\SoftLandingTriggerTask-WW_128000000006495509_EN-US-userIdle-{f67fd2ac-265d-41ed-a703-a0731b9b0537}"
    ]
   },
-  "recheck": "5 finding-kind item(s) left; rechecked from 11:48 before reporting"
+  "recheck": {
+   "at": "2026-12-07T12:11:51",
+   "minutes": 53,
+   "result": "still there: 5",
+   "still": [
+    "task:\\SoftLanding\\S-1-5-21-931869457-683489797-4032596054-1000\\ActionCenterDeferralTask-{82d51531-0566-4dd2-abfc-1162b5890b0c}",
+    "task:\\SoftLanding\\S-1-5-21-931869457-683489797-4032596054-1000\\ActionCenterRefreshForExpirationTask-{1aaf8327-11f4-4d0e-9cc2-0b3b0f575685}",
+    "task:\\SoftLanding\\S-1-5-21-931869457-683489797-4032596054-1000\\ActionCenterTriggerTask-128000000001627409-render-{c0305681-bfdd-49b7-ba67-6ece6bf2b5e0}",
+    "task:\\SoftLanding\\S-1-5-21-931869457-683489797-4032596054-1000\\SoftLandingRefreshForExpirationTask-{4f7b80c3-08a9-49e8-aa77-16ff901e286e}",
+    "task:\\SoftLanding\\S-1-5-21-931869457-683489797-4032596054-1000\\SoftLandingTriggerTask-WW_128000000006495509_EN-US-userIdle-{f67fd2ac-265d-41ed-a703-a0731b9b0537}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -102,7 +119,7 @@
  "presence_query_errors": [
   "200 timeout waiting for results"
  ],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-07T11:18:45",
  "host_at_end": {
   "status": "online",
