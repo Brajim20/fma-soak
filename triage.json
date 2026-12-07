@@ -4888,12 +4888,6 @@
       "added": "2026-12-04"
     },
     {
-      "app": "cisco-jabber/darwin",
-      "shape": "frozen_input",
-      "verdict": "filed #60849: stuck at 15.2.1 (Jan build); Homebrew's 20260917083054 build is Cisco Jabber 15.3.1. CiscoJabberVersionTransformer hardcodes 15.2.1 and the input is frozen since #50939, so unfreezing alone would mislabel it",
-      "added": "2026-12-04"
-    },
-    {
       "app": "keeper-password-manager/darwin",
       "verdict": "filed #60933: catalog lists 18.7.0 (#60564 bumped it 12-02) but the rolling no_check KeeperSetup.dmg still installs 18.6.6, so the patched query fails right after install (hosts 2019, 860, 865)",
       "added": "2026-12-04"
@@ -4943,12 +4937,6 @@
       "app": "kiro-cli/darwin",
       "shape": "frozen_input",
       "verdict": "frozen on purpose, no catalog bug: Homebrew switched the cask to a standalone binary 2026-10-31 (kirocli-universal-darwin.zip, bare kirocli/bin/kiro-cli, no app bundle) and fleetdm/fleet #57076 froze it at 2.37.0 the same day. Amazon's last DMG with Kiro CLI.app is 2.37.1 (2026-11-01); 3.0.0+ DMGs are 403 and the 3.8.2 manifest lists only zip/tar.gz for macOS, so the apps-table FMA can't follow. Patch policy (>= 2.37.0) passes forever; whether to drop or mark the app unmaintained is a product question for #g-auto-patching",
-      "added": "2026-12-05"
-    },
-    {
-      "app": "logi-options+/windows",
-      "shape": "frozen_input",
-      "verdict": "filed fleetdm/fleet#60950: frozen at 2.8.981479 since #56384 (2026-10-23) until winget and the binary agree; they do now (3.0.1033036, rolling URL changed 2026-12-03 14:50Z, sha256 76ceef2c...), so adding the app fails with 500 'mismatch in maintained app SHA256 hash' (confirmed on qa fleet 65 2026-12-05)",
       "added": "2026-12-05"
     },
     {
@@ -5069,12 +5057,6 @@
       "app": "crestron-airmedia/windows",
       "shape": "frozen_input",
       "verdict": "already filed #57827 (open): frozen 2026-11-20 (#59454) because crestron.com 403s Fleet's download UA; still true 2026-12-06 (fleet/<v> Go-http-client/1.1 -> 403, fleet/<v> -> 206); fix PR #57855 open. Catalog 5.11.1.164 = winget latest, so the freeze itself costs nothing",
-      "added": "2026-12-06"
-    },
-    {
-      "app": "cursorsense/darwin",
-      "shape": "frozen_input",
-      "verdict": "frozen on purpose: vendor re-uploaded CursorSense2.5.1.dmg 2026-11-12 and Homebrew still has the old sha (9a62...), so the freeze (#59062) pins the live hash 772f... (download verified 2026-12-06); unfreezing before Homebrew fixes its sha would make adds fail on hash mismatch",
       "added": "2026-12-06"
     },
     {
@@ -5257,6 +5239,12 @@
       "after": "2026-12-07T12:54:26",
       "before": "2026-12-07T12:54:27",
       "verdict": "environment: one transient upstream download on host 2097 (5.0.0-rc.2612071407). FreeFileSync serves the zip through a one-time get_file.static.php?hash= redirect; whatever Fleet got at 12:54 wasn't the real file. Verified 2026-12-07 14:21: FreeFileSync_14.13_macOS.zip is 26,178,927 bytes, sha256 1b682340...aa05225 = the catalog's. Retry on 2097 at 13:04 was clean and 860 passed at 13:46. Not an app or Fleet bug",
+      "added": "2026-12-07"
+    },
+    {
+      "app": "keeper-password-manager/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose (#61051, 2026-12-07, fixes #60933): no_check rolling KeeperSetup.dmg (last modified 2026-10-29) still holds 18.6.6, while the cask's 18.7.0 comes from release-notes livecheck. #60564's unfreeze to 18.7.0 made the patch policy fail right after install. Unfreeze once the DMG ships the cask's version",
       "added": "2026-12-07"
     }
   ]
