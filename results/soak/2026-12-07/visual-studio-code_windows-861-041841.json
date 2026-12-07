@@ -1,0 +1,117 @@
+{
+ "slug": "visual-studio-code/windows",
+ "host": 861,
+ "kind": "patch_when_closed",
+ "build": "5.0.0-rc.2612041516 (3f555e702a)",
+ "started": "2026-12-07T04:18:41",
+ "findings": [
+  {
+   "shape": "S4",
+   "msg": "turning on patch + patch when closed returned 410 (Gone: The \"POST /fleets/{fleet_id}/policies\" endpoint is not available anymore. What to use instead: https://fleetdm.com/learn-more-about/fleet-5-upgrade); policy None"
+  }
+ ],
+ "outcome": "findings",
+ "scenario": {
+  "slug": "visual-studio-code/windows",
+  "host": 861,
+  "title_id": 23299,
+  "older": "1.148.0",
+  "newest": "1.149.0",
+  "phase": "start",
+  "started": "2026-12-07T08:18:41+00:00",
+  "started_local": "2026-12-07T04:18:41",
+  "findings": [
+   {
+    "shape": "S4",
+    "msg": "turning on patch + patch when closed returned 410 (Gone: The \"POST /fleets/{fleet_id}/policies\" endpoint is not available anymore. What to use instead: https://fleetdm.com/learn-more-about/fleet-5-upgrade); policy None"
+   }
+  ],
+  "observations": [],
+  "pin_older": 200,
+  "old_install_request": 202,
+  "old_install_status": "installed",
+  "old_install_seconds": 76,
+  "old_install_output_tail": "Installing software...\nSuccess\nInstall exit code: 0\n",
+  "old_install_error_markers": [],
+  "old_install_app_lines": [],
+  "pin_latest": 200,
+  "pin_latest_statuses": [
+   200
+  ],
+  "context_old": {
+   "install_locations": [
+    "C:\\Program Files\\Microsoft VS Code\\"
+   ],
+   "names": [
+    "Microsoft Visual Studio Code"
+   ],
+   "versions": [
+    "1.148.0"
+   ]
+  },
+  "open_open": {
+   "exit": 0,
+   "pids": [
+    "2164",
+    "3040",
+    "3420",
+    "4640",
+    "4812",
+    "7616",
+    "9760",
+    "11148",
+    "11248"
+   ],
+   "note": null
+  },
+  "target": {
+   "plat": "windows",
+   "names": [
+    "Microsoft Visual Studio Code"
+   ],
+   "locations": [
+    "C:\\Program Files\\Microsoft VS Code\\"
+   ],
+   "exe": "C:\\Program Files\\Microsoft VS Code\\Code.exe",
+   "pids": [
+    "11148",
+    "11248",
+    "2164",
+    "3040",
+    "3420",
+    "4640",
+    "4812",
+    "7616",
+    "9760"
+   ]
+  },
+  "pids": [
+   "2164",
+   "3040",
+   "3420",
+   "4640",
+   "4812",
+   "7616",
+   "9760",
+   "11148",
+   "11248"
+  ],
+  "before_uuid": "37f424df-fafa-402e-b862-472fdd8bd014",
+  "patch_on": 410,
+  "end_close": "0",
+  "patch_off": 200,
+  "policy_after_patch_off": null,
+  "end_uninstall_request": 202,
+  "end_uninstall_status": null,
+  "end_uninstall_seconds": 31,
+  "end_uninstall_output_tail": "Uninstall command: C:\\Program Files\\Microsoft VS Code\\unins000.exe\nUninstall args: /SILENT /VERYSILENT\nUninstall exit code: 0\n",
+  "end_uninstall_exit_code": 0,
+  "ended": "2026-12-07T08:21:50+00:00"
+ },
+ "finished": "2026-12-07T04:21:50",
+ "evidence": {
+  "library": "results/soak/2026-12-07/evidence/visual-studio-code_windows-861-041841-library.png",
+  "inventory": "results/soak/2026-12-07/evidence/visual-studio-code_windows-861-041841-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-07/visual-studio-code_windows-861-041841.json"
+}
