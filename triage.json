@@ -5210,12 +5210,6 @@
       "added": "2026-12-06"
     },
     {
-      "app": "typora/windows",
-      "shape": "frozen_input",
-      "verdict": "filed fleetdm/fleet#60978: frozen 2026-11-21 (#59544) until a correctly versioned release; winget 1.14.18 (2026-11-27) setup exe is stamped 1.14.18 (1.14.16 was stamped 1.14.15), so only the freeze holds the catalog on 1.14.15",
-      "added": "2026-12-06"
-    },
-    {
       "app": "mindmanager/windows",
       "shape": "S1",
       "verdict": "already filed #57139 (MindManager is in its comments): the installed MSI reports an upgrade code, the manifest has none, so ingestion skips the Windows FMA name match (server/datastore/mysql/software.go:1521) and the program lands on a separate title. Confirmed on 5.0.0-rc.2612041516 2026-12-06 on host 629 (fleet 68): exists/patched match ('MindManager 25', Corel Corporation, 25.0.208.0) but inventory put it on new title 64764 'MindManager 25', not FMA title 64763. Scan of qa's 654 Windows program titles found no other split for an FMA currently added",
