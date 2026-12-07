@@ -4978,7 +4978,7 @@
     {
       "app": "microsoft-defender/darwin",
       "shape": "frozen_input",
-      "verdict": "frozen on purpose (custom tap), bumped by hand to 101.26092.0012 on 2026-11-17 (#59005). The rolling fwlink pkg was re-served 2026-12-04, but adding it to fleet 68 on 2026-12-06 returned 200, so Fleet's download still matches the pinned sha256. Upstream lookup fails (custom tap)",
+      "verdict": "frozen on purpose (custom tap, so no upstream lookup): bumped by hand, now 101.26102.0009 (#60946, 2026-12-05; before that 101.26092.0012, #59005, 2026-11-17). The rolling fwlink pkg was re-served 2026-12-04; adding it to fleet 68 on 2026-12-06 returned 200, so the download still matches the pinned sha256",
       "added": "2026-12-06"
     },
     {
@@ -5014,7 +5014,7 @@
     {
       "app": "box-tools/darwin",
       "shape": "frozen_input",
-      "verdict": "harmless: no_check rolling URL (currentrelease/BoxToolsInstaller.dmg), so the freeze pins only the version label (4.32); hosts get the current build",
+      "verdict": "harmless: no_check rolling URL (currentrelease/BoxToolsInstaller.dmg) still serves 4.32.0 (built 2026-04-23), which matches the 4.32 label. Homebrew's 4.33 comes from Box's release notes and isn't what that URL serves, so the freeze holds nothing back",
       "added": "2026-12-06"
     },
     {
