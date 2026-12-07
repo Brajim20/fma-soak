@@ -5267,6 +5267,12 @@
       "app": "xld/darwin",
       "verdict": "already filed #57148: on 865 Fleet killed Adobe Creative Cloud's install at the 1 h mark (23:58Z 2026-12-03, #60689); XLD was queued at 00:00:12Z and installed at 00:59:17Z behind the orphaned installer, then installed again normally. Not XLD-specific",
       "added": "2026-12-06"
+    },
+    {
+      "app": "onedrive/windows@862",
+      "shape": "install",
+      "verdict": "environment: fails only on 862 (8/8 since 2026-11-22: OneDrive 26.195/26.212/26.213, 4.95 and 5.0 RCs); OneDriveSetup exits 0 but nothing registers (Fleet inventory and the uninstall's DisplayName search find no OneDrive either, so not the script's key check). 859 and 861 install clean on the same builds (12-03, 12-06). 862 runs a second explorer.exe and has stuck MDM sessions; cause on 862 not isolated",
+      "added": "2026-12-06"
     }
   ]
 }
