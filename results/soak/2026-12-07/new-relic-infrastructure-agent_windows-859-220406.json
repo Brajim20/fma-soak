@@ -5,7 +5,12 @@
  "started": "2026-12-07T22:04:06",
  "catalog_version": "2.2.0",
  "catalog_id": "d7f4ebe7960a",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 33 min later: dir:C:\\Program Files\\New Relic"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-08T02:04:03Z",
@@ -30,7 +35,15 @@
     "dir:C:\\Program Files\\New Relic"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 22:39 before reporting"
+  "recheck": {
+   "at": "2026-12-07T22:42:40",
+   "minutes": 33,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\New Relic"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -89,7 +102,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-07T22:09:56",
  "host_at_end": {
   "status": "online",
