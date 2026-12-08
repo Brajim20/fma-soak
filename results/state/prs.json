@@ -2579,7 +2579,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:34"
  },
  "61069": {
   "head": "6c980bc4751732babdd5d840838af960b8bcea75",
@@ -2591,9 +2592,7 @@
   "apps": {
    "springtoolsforeclipse/darwin": "pass"
   },
-  "host_pending": [
-   "springtoolsforeclipse/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61069,
@@ -2624,16 +2623,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/springtoolsforeclipse/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:34"
  },
  "61068": {
   "head": "943c8a761b68e6555e8a1e6f0c5af6004f3b2057",
@@ -5657,7 +5657,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:34"
  },
  "61067": {
   "head": "f7af1aeb3a3c9425c351da79aa992e18ec7d346a",
@@ -8615,7 +8616,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:34"
  },
  "61066": {
   "head": "86f8fe863ff976599667e04d308838c773698b89",
@@ -11672,7 +11674,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:35"
  },
  "61065": {
   "head": "355f3a524551cbdd25d1a0092d0226144610771a",
@@ -14762,7 +14765,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:35"
  },
  "61064": {
   "head": "f42ef9748466a808ca0c1a92b2255c1a44583392",
@@ -17885,7 +17889,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:35"
  },
  "61063": {
   "head": "54b023419dcd500e49de880e7f7cfa01e6c16717",
@@ -20975,7 +20980,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:35"
  },
  "61062": {
   "head": "0467ea83fd9836367e3bc1e220fce7fb42b848fc",
@@ -23933,7 +23939,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:35"
  },
  "61061": {
   "head": "027d1584f7f4e7f3b490f17a03359aefc06fc6df",
@@ -26924,19 +26931,20 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:35"
  },
  "61060": {
   "head": "1df507946eda8ed4e4b68a2a60fc14c12ba3dd2d",
-  "verdict": "pass",
+  "verdict": "fail",
   "checked": "2026-12-07T14:52:01",
   "title": "Keep macOS Fleet-maintained apps in the Dock during updates (1/9)",
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
    "010-editor/darwin": "pass",
-   "4k-slideshow-maker/darwin": "pass",
-   "4k-stogram/darwin": "pass",
+   "4k-slideshow-maker/darwin": "fail",
+   "4k-stogram/darwin": "warn",
    "4k-video-downloader/darwin": "pass",
    "4k-video-to-mp3/darwin": "pass",
    "4k-youtube-to-mp3/darwin": "pass",
@@ -27030,11 +27038,6 @@
    "boop/darwin": "pass"
   },
   "host_pending": [
-   "010-editor/darwin",
-   "4k-slideshow-maker/darwin",
-   "4k-stogram/darwin",
-   "4k-video-downloader/darwin",
-   "4k-video-to-mp3/darwin",
    "4k-youtube-to-mp3/darwin",
    "8x8-work/darwin",
    "a-better-finder-rename/darwin",
@@ -27155,13 +27158,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/010-editor/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "4k-slideshow-maker/darwin",
@@ -27186,13 +27189,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (different on retry): [S6] reinstall over the open app: the install closed the open app and didn't reopen it; the script didn't try to (#56809 shape) (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/4k-slideshow-maker/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "4k-stogram/darwin",
@@ -27217,13 +27220,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": "warn",
+       "detail": "flaky: findings on the first run, clean on the retry (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "warn",
      "path": "ee/maintained-apps/outputs/4k-stogram/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "4k-video-downloader/darwin",
@@ -27248,13 +27251,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/4k-video-downloader/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "4k-video-to-mp3/darwin",
@@ -27279,13 +27282,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/4k-video-to-mp3/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "4k-youtube-to-mp3/darwin",
@@ -30047,7 +30050,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:35"
  },
  "61059": {
   "head": "7ce7f97cafd058780d00a3f2a917f0ad24f17add",
@@ -30109,7 +30113,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:36"
  },
  "61054": {
   "head": "c83cfd3bddf81dbd5ddedfb5017edfacc6259948",
@@ -30121,9 +30126,7 @@
   "apps": {
    "cursorsense/darwin": "pass"
   },
-  "host_pending": [
-   "cursorsense/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61054,
@@ -30162,16 +30165,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/cursorsense/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:36"
  },
  "61029": {
   "head": "99bf442533a036c181416fef7e29951bc9e21a5b",
@@ -30687,11 +30691,12 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:36"
  },
  "61028": {
   "head": "42e7751e62050d8e3f6e6ebe85b3cad54870b35c",
-  "verdict": "pass",
+  "verdict": "fail",
   "checked": "2026-12-07T14:53:29",
   "title": "Add 15 Windows Fleet-maintained apps (MSI batch 3)",
   "author": "allenhouchins",
@@ -30700,7 +30705,7 @@
    "bonjour/windows": "pass",
    "cmtrace-open/windows": "pass",
    "greenfoot/windows": "pass",
-   "gsudo/windows": "pass",
+   "gsudo/windows": "fail",
    "handy/windows": "pass",
    "intune-debug-toolkit/windows": "pass",
    "jabref/windows": "pass",
@@ -30714,12 +30719,6 @@
    "parallels-client/windows": "pass"
   },
   "host_pending": [
-   "bonjour/windows",
-   "cmtrace-open/windows",
-   "greenfoot/windows",
-   "gsudo/windows",
-   "handy/windows",
-   "intune-debug-toolkit/windows",
    "jabref/windows",
    "jpegview/windows",
    "kreya/windows",
@@ -30760,13 +30759,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/bonjour/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "cmtrace-open/windows",
@@ -30791,13 +30790,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/cmtrace-open/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "greenfoot/windows",
@@ -30822,13 +30821,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/greenfoot/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "gsudo/windows",
@@ -30853,13 +30852,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/gsudo/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "handy/windows",
@@ -30884,13 +30883,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/handy/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "intune-debug-toolkit/windows",
@@ -30915,13 +30914,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/intune-debug-toolkit/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "jabref/windows",
@@ -31203,6 +31202,7 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-07T22:28:36"
  }
 }
