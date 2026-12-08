@@ -5,7 +5,12 @@
  "started": "2026-12-08T00:03:29",
  "catalog_version": "7.2.27220",
  "catalog_id": "648cdddd17fc",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 4 items the install created, still there 33 min later: dir:C:\\Program Files\\ZoomVDIPluginManagement, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{1BD373A4-890E-454F-838F-9B9AFA9D47B7}, service:ZoomCptServiceForVDIPluginMgmt and 1 more"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-08T04:03:23Z",
@@ -36,7 +41,18 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{1BD373A4-890E-454F-838F-9B9AFA9D47B7}"
    ]
   },
-  "recheck": "4 finding-kind item(s) left; rechecked from 00:38 before reporting"
+  "recheck": {
+   "at": "2026-12-08T00:41:50",
+   "minutes": 33,
+   "result": "still there: 4",
+   "still": [
+    "dir:C:\\Program Files\\ZoomVDIPluginManagement",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{1BD373A4-890E-454F-838F-9B9AFA9D47B7}",
+    "service:ZoomCptServiceForVDIPluginMgmt",
+    "task:\\ZoomVDIMGMTTaskUser"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -80,7 +96,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-08T00:08:25",
  "host_at_end": {
   "status": "online",
