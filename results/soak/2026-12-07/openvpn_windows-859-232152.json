@@ -5,7 +5,12 @@
  "started": "2026-12-07T23:21:52",
  "catalog_version": "2.7.1001",
  "catalog_id": "110e21cf4aa7",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 30 min later: service:tap0901"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-08T03:21:52Z",
@@ -27,7 +32,15 @@
     "service:tap0901"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 23:58 before reporting"
+  "recheck": {
+   "at": "2026-12-07T23:58:12",
+   "minutes": 30,
+   "result": "still there: 1",
+   "still": [
+    "service:tap0901"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -84,7 +97,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-07T23:28:04",
  "host_at_end": {
   "status": "online",
