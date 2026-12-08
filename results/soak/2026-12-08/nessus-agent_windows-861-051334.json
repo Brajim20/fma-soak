@@ -1,0 +1,110 @@
+{
+ "slug": "nessus-agent/windows",
+ "host": 861,
+ "build": "5.0.0-rc.2612071407 (150066a959)",
+ "started": "2026-12-08T05:13:34",
+ "catalog_version": "11.2.4.20033",
+ "catalog_id": "f6cb24ceeac1",
+ "findings": [
+  {
+   "shape": "S2",
+   "msg": "the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Tenable Nessus Agent' could not be restarted."
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-08T09:13:33Z",
+  "restarted": "2026-12-06T10:32:23.283183Z",
+  "software_updated": "2026-12-08T09:12:59Z"
+ },
+ "title_id": 27048,
+ "title_added_by_harness": false,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 39,
+  "created": 4,
+  "left": 0,
+  "items": {}
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 16,
+ "first_install_output_tail": "indows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (4C:64) [09:14:14:505]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (4C:64) [09:14:14:509]: Destroying RemoteAPI object.\r\nMSI (s) (4C:38) [09:14:14:509]: Custom Action Manager thread ending.\r\nMSI (c) (2C:18) [09:14:14:513]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (2C:18) [09:14:14:513]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/8/2026  9:14:14 ===\r\n\r\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [
+  "=== Logging stopped: 12/8/2026  9:14:14 ===",
+  "=== Verbose logging stopped: 12/8/2026  9:14:14 ==="
+ ],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "11.2.4.20033"
+ ],
+ "package_version": "11.2.4.20033",
+ "context_after_install": {
+  "install_locations": [
+   "C:\\Program Files\\Tenable\\Nessus Agent\\"
+  ],
+  "names": [
+   "Nessus Agent (x64)"
+  ],
+  "versions": [
+   "11.2.4.20033"
+  ]
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 46,
+ "first_uninstall_output_tail": "",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_via": "self_service",
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 31,
+ "second_install_output_tail": "indows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (4C:64) [09:17:51:832]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (4C:64) [09:17:51:836]: Destroying RemoteAPI object.\r\nMSI (s) (4C:28) [09:17:51:836]: Custom Action Manager thread ending.\r\nMSI (c) (5C:C8) [09:17:51:839]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (5C:C8) [09:17:51:839]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/8/2026  9:17:51 ===\r\n\r\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [
+  "=== Logging stopped: 12/8/2026  9:17:51 ===",
+  "=== Verbose logging stopped: 12/8/2026  9:17:51 ==="
+ ],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 4,
+  "pids": [],
+  "note": "NO_TARGET"
+ },
+ "open_reinstall": "skipped: couldn't open the app ({'exit': 4, 'pids': [], 'note': 'NO_TARGET'})",
+ "event_log_errors": [
+  "10007 Microsoft-Windows-RestartManager: Application or service 'Tenable Nessus Agent' could not be restarted.",
+  "10006 Microsoft-Windows-RestartManager: Application or service 'nessus-agent-module' could not be shut down.",
+  "10006 Microsoft-Windows-RestartManager: Application or service 'nessusd' could not be shut down.",
+  "10007 Microsoft-Windows-RestartManager: Application or service 'Tenable Nessus Agent' could not be restarted.",
+  "10006 Microsoft-Windows-RestartManager: Application or service 'nessus-agent-module' could not be shut down."
+ ],
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 62,
+ "second_uninstall_output_tail": "",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "findings (reproduced on retry)",
+ "finished": "2026-12-08T05:20:47",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-08T09:20:38Z",
+  "restarted": "2026-12-06T10:32:23.283183Z",
+  "software_updated": "2026-12-08T09:20:12Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-08/evidence/nessus-agent_windows-861-051334-library.png",
+  "inventory": "results/soak/2026-12-08/evidence/nessus-agent_windows-861-051334-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-08/nessus-agent_windows-861-051334.json",
+ "retry_of": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-08/nessus-agent_windows-861-050649.json"
+}
