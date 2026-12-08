@@ -1,0 +1,88 @@
+{
+ "slug": "slack/darwin",
+ "host": 865,
+ "kind": "patch_when_closed",
+ "build": "5.0.0-rc.2612071407 (150066a959)",
+ "started": "2026-12-07T22:05:24",
+ "findings": [
+  {
+   "shape": "S4",
+   "msg": "turning on patch + patch when closed returned 410 (Gone: The \"POST /fleets/{fleet_id}/policies\" endpoint is not available anymore. What to use instead: https://fleetdm.com/learn-more-about/fleet-5-upgrade); policy None"
+  }
+ ],
+ "outcome": "findings",
+ "scenario": {
+  "slug": "slack/darwin",
+  "host": 865,
+  "title_id": 12956,
+  "older": "4.53.287",
+  "newest": "4.53.292",
+  "phase": "start",
+  "started": "2026-12-08T02:05:24+00:00",
+  "started_local": "2026-12-07T22:05:24",
+  "findings": [
+   {
+    "shape": "S4",
+    "msg": "turning on patch + patch when closed returned 410 (Gone: The \"POST /fleets/{fleet_id}/policies\" endpoint is not available anymore. What to use instead: https://fleetdm.com/learn-more-about/fleet-5-upgrade); policy None"
+   }
+  ],
+  "observations": [],
+  "pin_older": 200,
+  "old_install_request": 202,
+  "old_install_status": "installed",
+  "old_install_seconds": 16,
+  "old_install_output_tail": "Installing software...\nSuccess\ninstaller: Package name is Slack-4.53.287-macOS\ninstaller: Upgrading at base path /\ninstaller: The upgrade was successful.\n",
+  "old_install_error_markers": [],
+  "old_install_app_lines": [],
+  "pin_latest": 200,
+  "pin_latest_statuses": [
+   200
+  ],
+  "context_old": {
+   "path": "/Applications/Slack.app",
+   "bundle": "0:80 0775",
+   "executable": "0:80 0775",
+   "exe": "/Applications/Slack.app/Contents/MacOS/Slack",
+   "bundle_id": "com.tinyspeck.slackmacgap",
+   "versions": [
+    "4.53.287"
+   ]
+  },
+  "open_open": {
+   "exit": 0,
+   "pids": [
+    "48044"
+   ],
+   "note": null
+  },
+  "target": {
+   "plat": "darwin",
+   "app": "/Applications/Slack.app",
+   "exe": "/Applications/Slack.app/Contents/MacOS/Slack",
+   "bundle_id": "com.tinyspeck.slackmacgap",
+   "pids": [
+    "48044"
+   ]
+  },
+  "pids": [
+   "48044"
+  ],
+  "before_uuid": "2f171c72-2d3a-4e62-82d7-cd291e9539d4",
+  "patch_on": 410,
+  "end_close": "",
+  "patch_off": 200,
+  "policy_after_patch_off": null,
+  "end_uninstall_request": 202,
+  "end_uninstall_status": null,
+  "end_uninstall_seconds": 31,
+  "end_uninstall_output_tail": "s/*.slack doesn't exist.\nremoving /Users/<user>/Library/HTTPStorages/com.tinyspeck.slackmacgap.binarycookies.\nremoving /Users/<user>/Library/HTTPStorages/com.tinyspeck.slackmacgap.\n/Users/<user>/Library/Logs/Slack doesn't exist.\nremoving /Users/<user>/Library/Preferences/ByHost/com.tinyspeck.slackmacgap.ShipIt.81FCA5C3-07BB-555A-92D1-9718D55778A7.plist.\n/Users/<user>/Library/Preferences/com.tinyspeck.slackmacgap* doesn't exist.\n/Users/<user>/Library/Saved Application State/com.tinyspeck.slackmacgap.savedState doesn't exist.\n/Users/<user>/Library/WebKit/com.tinyspeck.slackmacgap doesn't exist.\n",
+  "end_uninstall_exit_code": 0,
+  "ended": "2026-12-08T02:07:34+00:00"
+ },
+ "finished": "2026-12-07T22:07:34",
+ "evidence": {
+  "library": "results/soak/2026-12-07/evidence/slack_darwin-865-220524-library.png",
+  "inventory": "results/soak/2026-12-07/evidence/slack_darwin-865-220524-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-07/slack_darwin-865-220524.json"
+}
