@@ -1,0 +1,93 @@
+{
+ "slug": "aws-vpn-client-arm64/windows",
+ "host": 864,
+ "build": "5.0.0-rc.2612071407 (150066a959)",
+ "started": "2026-12-08T03:11:18",
+ "catalog_version": "6.3.1",
+ "catalog_id": "a057f5ec5e47",
+ "findings": [
+  {
+   "shape": "S2",
+   "msg": "the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'AWS VPN Client Service' could not be restarted."
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-08T07:11:18Z",
+  "restarted": "2026-12-05T14:13:25.651937Z",
+  "software_updated": "2026-12-08T07:10:46Z"
+ },
+ "title_id": 66656,
+ "title_added_by_harness": false,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 33,
+  "created": 3,
+  "left": 0,
+  "items": {}
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 31,
+ "first_install_output_tail": "indows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (18:80) [07:12:08:707]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (18:80) [07:12:08:707]: Destroying RemoteAPI object.\r\nMSI (s) (18:68) [07:12:08:707]: Custom Action Manager thread ending.\r\nMSI (c) (2C:AC) [07:12:08:707]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (2C:AC) [07:12:08:707]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/8/2026  7:12:08 ===\r\n\r\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [
+  "=== Logging stopped: 12/8/2026  7:12:08 ===",
+  "=== Verbose logging stopped: 12/8/2026  7:12:08 ==="
+ ],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "6.3.1"
+ ],
+ "package_version": "6.3.1",
+ "context_after_install": null,
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 16,
+ "first_uninstall_output_tail": "",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 31,
+ "second_install_output_tail": "indows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (18:3C) [07:13:46:536]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (18:3C) [07:13:46:538]: Destroying RemoteAPI object.\r\nMSI (s) (18:7C) [07:13:46:538]: Custom Action Manager thread ending.\r\nMSI (c) (44:FC) [07:13:46:538]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (44:FC) [07:13:46:538]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/8/2026  7:13:46 ===\r\n\r\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [
+  "=== Logging stopped: 12/8/2026  7:13:46 ===",
+  "=== Verbose logging stopped: 12/8/2026  7:13:46 ==="
+ ],
+ "second_present_after_install": true,
+ "open_reinstall": "skipped: no app path or name to open",
+ "event_log_errors": [
+  "10007 Microsoft-Windows-RestartManager: Application or service 'AWS VPN Client Service' could not be restarted.",
+  "10007 Microsoft-Windows-RestartManager: Application or service 'AWS VPN Client Service' could not be restarted.",
+  "10007 Microsoft-Windows-RestartManager: Application or service 'AWS VPN Client Service' could not be restarted."
+ ],
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 46,
+ "second_uninstall_output_tail": "",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "findings (reproduced on retry)",
+ "finished": "2026-12-08T03:15:29",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-08T07:15:23Z",
+  "restarted": "2026-12-05T14:13:25.651937Z",
+  "software_updated": "2026-12-08T07:14:57Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-08/evidence/aws-vpn-client-arm64_windows-864-031118-library.png",
+  "inventory": "results/soak/2026-12-08/evidence/aws-vpn-client-arm64_windows-864-031118-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-08/aws-vpn-client-arm64_windows-864-031118.json",
+ "retry_of": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-08/aws-vpn-client-arm64_windows-864-030617.json",
+ "crosshost_of": "soak/2026-12-07/aws-vpn-client-arm64_windows-863-235716.json"
+}
