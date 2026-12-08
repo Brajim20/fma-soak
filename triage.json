@@ -5240,6 +5240,44 @@
       "shape": "frozen_input",
       "verdict": "frozen on purpose (#61051, 2026-12-07, fixes #60933): no_check rolling KeeperSetup.dmg (last modified 2026-10-29) still holds 18.6.6, while the cask's 18.7.0 comes from release-notes livecheck. #60564's unfreeze to 18.7.0 made the patch policy fail right after install. Unfreeze once the DMG ships the cask's version",
       "added": "2026-12-07"
+    },
+    {
+      "app": "directory-opus/windows",
+      "verdict": "filed #61165: after a Fleet uninstall (exit 0) every reinstall fails with Inno exit 8 (restart needed) until the host restarts; C:\\Program Files\\GPSoftware keeps dopuslib.dll/dopuslib32.dll, not loaded by any process (859, 861, 862; 2026-12-08). Supersedes the 2026-11-06 'pending-reboot class' environment verdict: the uninstall is what leaves the host needing a restart",
+      "added": "2026-12-08"
+    },
+    {
+      "app": "networkmanager/windows",
+      "shape": "S1",
+      "verdict": "filed #61166: catalog version 2026.11.15.0 (winget PackageVersion) vs registered DisplayVersion 26.11.15, so the host shows 'Update available' after installing the current build (compareVersions in frontend/pages/hosts/details/cards/Software/helpers.tsx); patch query passes via use_display_version_for_patch",
+      "added": "2026-12-08"
+    },
+    {
+      "app": "microsoft-excel/darwin",
+      "shape": "leftover",
+      "msg_contains": "PrivilegedHelperTools/com.microsoft.office.licensingV3.helper",
+      "verdict": "by design, same as Outlook/PowerPoint: the SMJobBless helper binary stays in /Library/PrivilegedHelperTools; the launchd job and plist are removed. The Homebrew cask's uninstall stanza (and zap) doesn't delete it either (checked 2026-12-08)",
+      "added": "2026-12-08"
+    },
+    {
+      "app": "logitech-g-hub/darwin",
+      "shape": "leftover",
+      "msg_contains": "sysext:com.logi.ghub.hidfilter",
+      "verdict": "not a bug: the snapshot lists the system extension without its state, and neither host (2012, 2095) restarted after the uninstall; macOS removes a deleted app's system extension at the next restart, and the cask also only deletes lghub.app. Removing it from a script (systemextensionsctl uninstall) needs SIP off. Both hosts are gone from qa, so the state can't be read",
+      "added": "2026-12-08"
+    },
+    {
+      "app": "adobe-creative-cloud/darwin@865",
+      "shape": "install",
+      "verdict": "environment, not a #60689 regression: the fix fires (2026-12-08 07:23 and 08:25Z installs ended failed_install, 'didn't finish within 30 minutes; stopping it', exit 124). The Creative Cloud installer itself hangs on long-lived 865 every cycle since 2026-12-04; host 1 installs the same build in 61 s",
+      "added": "2026-12-08"
+    },
+    {
+      "app": "adobe-creative-cloud/darwin@860",
+      "shape": "install",
+      "after": "2026-12-07T00:00:00",
+      "verdict": "environment: same as 865, the Creative Cloud installer hangs on long-lived 860 until #60689's 30-minute bound stops it; host 1 installs in 61 s",
+      "added": "2026-12-08"
     }
   ]
 }
