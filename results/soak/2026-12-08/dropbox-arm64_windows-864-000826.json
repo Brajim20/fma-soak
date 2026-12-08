@@ -5,7 +5,12 @@
  "started": "2026-12-08T00:08:26",
  "catalog_version": "281.4.5455",
  "catalog_id": "d097ca14fcd4",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 3 items the install created, still there 165 min later: dir:C:\\Program Files (x86)\\Dropbox, dir:C:\\Program Files\\Dropbox, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{380BFD91-E332-5468-ADD4-3FFA56E40EEE}"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-08T04:08:19Z",
@@ -31,7 +36,17 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{380BFD91-E332-5468-ADD4-3FFA56E40EEE}"
    ]
   },
-  "recheck": "3 finding-kind item(s) left; rechecked from 00:45 before reporting"
+  "recheck": {
+   "at": "2026-12-08T03:00:21",
+   "minutes": 165,
+   "result": "still there: 3",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Dropbox",
+    "dir:C:\\Program Files\\Dropbox",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{380BFD91-E332-5468-ADD4-3FFA56E40EEE}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -75,7 +90,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-08T00:15:01",
  "host_at_end": {
   "status": "online",
