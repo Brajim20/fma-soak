@@ -5,7 +5,12 @@
  "started": "2026-12-08T11:29:19",
  "catalog_version": "10.3.6",
  "catalog_id": "13221dbaea3f",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 271 min later: dir:C:\\Program Files\\SonicWall"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-08T15:29:18Z",
@@ -31,7 +36,15 @@
     "dir:C:\\Program Files\\SonicWall"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 12:03 before reporting"
+  "recheck": {
+   "at": "2026-12-08T16:04:42",
+   "minutes": 271,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\SonicWall"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -77,7 +90,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-08T11:33:49",
  "host_at_end": {
   "status": "online",
