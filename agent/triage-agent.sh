@@ -32,8 +32,21 @@ fi
 OUT=$OUTROOT/$(date +%F-%H%M)
 mkdir -p $OUT
 
+# A fetch that fails is retried, then the run goes on with what's already fetched: a few hours stale is fine for both
+# the harness and the catalog (only read for manifests). 2026-12-07 07:58 and 2026-12-09 08:10 both died on the catalog
+# fetch ("Connection reset by peer") under set -e, with 25 apps queued.
+fetch_soft() {   # fetch_soft <dir> <refs...>
+  local d=$1 i err; local -a lines; shift
+  for i in 1 2 3; do
+    err=$(git -C $d fetch -q origin "$@" 2>&1) && return 0
+    (( i < 3 )) && sleep ${FMA_TRIAGE_FETCH_RETRY:-30}
+  done
+  lines=("${(@f)err}")
+  echo "warning: fetch of $* in $d failed 3 times, going on with what's already fetched: ${lines[-1]}"
+}
+
 # the harness at origin/main with the CI results, in a throwaway worktree (the local checkout's results/ is stale)
-git -C $REPO fetch -q origin main results
+fetch_soft $REPO main results
 W=$(mktemp -d)/h
 git -C $REPO worktree add -q --detach $W origin/main
 trap 'git -C $REPO worktree remove --force $W; rmdir $LOCK' EXIT
@@ -45,7 +58,7 @@ if [[ $(jq length $OUT/queue.json) == 0 && $(jq length $OUT/rules.json) == 0 ]];
   python3 $W/soak/triage_queue.py --inbox $OUTROOT   # a new audit can still add frozen inputs
   exit 0
 fi
-git -C $CATALOG fetch -q origin main
+fetch_soft $CATALOG main
 
 cat > $OUT/.settings.json <<EOF
 {"permissions": {
