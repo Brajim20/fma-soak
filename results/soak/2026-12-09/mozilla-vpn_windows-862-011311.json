@@ -5,7 +5,12 @@
  "started": "2026-12-09T01:13:11",
  "catalog_version": "2.41.0",
  "catalog_id": "68b39b411a90",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 80 min later: service:MozillaVPNSplitTunnel"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-09T05:13:09Z",
@@ -36,7 +41,15 @@
     "service:MozillaVPNSplitTunnel"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 01:49 before reporting"
+  "recheck": {
+   "at": "2026-12-09T02:39:04",
+   "minutes": 80,
+   "result": "still there: 1",
+   "still": [
+    "service:MozillaVPNSplitTunnel"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -89,7 +102,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-09T01:19:01",
  "host_at_end": {
   "status": "online",
