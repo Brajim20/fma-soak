@@ -5138,12 +5138,6 @@
       "added": "2026-12-06"
     },
     {
-      "app": "sigmaos/darwin",
-      "shape": "frozen_input",
-      "verdict": "frozen on purpose: #59598 (2026-11-23) stopgap, SigmaOS 1.19.0.4 is unnotarized and the vendor is dormant since Feb 2025; removal PR #59655 open; sha still matches (2026-12-06)",
-      "added": "2026-12-06"
-    },
-    {
       "app": "topaz-gigapixel-ai/darwin",
       "shape": "frozen_input",
       "verdict": "frozen on purpose: Topaz discontinued Gigapixel AI (cask disabled 2026-09-27, successor cask topaz-gigapixel); final 8.4.4 pkg still downloads, notarized, sha matches (2026-12-06). Fleet has no FMA for the successor (team question)",
@@ -5353,6 +5347,18 @@
       "shape": "S2",
       "msg_contains": "999 eDrawings",
       "verdict": "not a bug: the app's own eDrawings event source logs event 999 after opening; install, detection and uninstall pass on 861 and 862",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "free-download-manager/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose (#61161, 2026-12-08): the no_check rolling fdm.dmg installs 6.37.0 while the cask still says 6.36.0; catalog pinned to the installed 6.37.0 and frozen so the nightly update doesn't roll it back. Unfreeze once the cask reaches 6.37.0",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "origami-studio/darwin",
+      "shape": "frozen_input",
+      "verdict": "frozen on purpose (#61161, 2026-12-08): the no_check rolling download installed 234.0 while the cask said 233.0; catalog pinned to 234.0 and frozen. The cask has since moved to 234.0.0.0.0, so this may be ready to unfreeze",
       "added": "2026-12-09"
     }
   ]
