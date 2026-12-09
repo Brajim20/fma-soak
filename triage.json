@@ -5298,6 +5298,62 @@
       "msg_contains": "Uninstall",
       "verdict": "not a bug: the 4 GUID Uninstall keys are Microsoft .NET 10.0.14 runtimes (Host FX Resolver, .NET Runtime, Windows Desktop Runtime x2) NordVPN's installer chains in, not NordVPN leftovers (live query 2026-12-08)",
       "added": "2026-12-09"
+    },
+    {
+      "app": "rust-msvc/windows",
+      "shape": "install",
+      "msg_contains": "second install ended as failed_install",
+      "verdict": "already filed #57552 + #57148: the uninstall is killed at fleetd's 5-min host-script limit (exit -1 at 305 s), its orphaned msiexec then blocks the reinstall with MSI 1618 ('Failed to grab execution mutex'); 859 and 861, reproduced on retry on both. Same pair as vagrant/qgis",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "putty-cac/windows",
+      "shape": "S1",
+      "msg_contains": "inventory never reported",
+      "verdict": "already filed #57139: the MSI (puttycac-0.85u2-x64.msi) carries UpgradeCode {C9EAA861-2B72-4FAF-9FEE-EEB1AD5FD15E} while the manifest has upgrade_code null, so software.go:1521 skips the FMA name match and 'PuTTY CAC 0.85.2.0 (64-bit)' lands off title 67354. Install, patch query and uninstall pass (862, 2/2)",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "level-screen-recorder/windows",
+      "shape": "S2",
+      "msg_contains": "could not be restarted",
+      "verdict": "not a bug: RestartManager 10007 ('Level Screen Recorder Watchdog' could not be restarted) during the MSI install, same shape as druva-insync/windows; install, detection, patch and uninstall all pass on both hosts (5.0.0-rc.2612071407)",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "poly-studio/windows",
+      "shape": "S2",
+      "msg_contains": "could not be restarted",
+      "verdict": "not a bug: RestartManager 10007 ('Poly Lens Control Service' could not be restarted) during the MSI install, same shape as druva-insync/windows; install, detection, patch and uninstall all pass on both hosts (5.0.0-rc.2612071407)",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "aws-vpn-client-arm64/windows",
+      "shape": "S2",
+      "msg_contains": "could not be restarted",
+      "verdict": "not a bug: RestartManager 10007 ('AWS VPN Client Service' could not be restarted) during the MSI install, same shape as druva-insync/windows; install, detection, patch and uninstall all pass on both hosts (5.0.0-rc.2612071407); ARM hosts 863/864",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "parallels-client/windows",
+      "shape": "S2",
+      "msg_contains": "ParallelsClient.exe",
+      "verdict": "not a bug (vendor): ParallelsClient.exe 22.0.28160 crashes in Microsoft.UI.Xaml.dll 3.1.7.0 (0xc000027b) when opened, on 862 and 861; Fleet's install, detection and uninstall all pass",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "veracrypt/windows",
+      "shape": "S2",
+      "msg_contains": "VeraCryptSystemFavorites",
+      "verdict": "not a bug: the app's own VeraCryptSystemFavorites event source logs an error with an empty message after opening; install, detection and uninstall pass on 861 and 859",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "edrawings/windows",
+      "shape": "S2",
+      "msg_contains": "999 eDrawings",
+      "verdict": "not a bug: the app's own eDrawings event source logs event 999 after opening; install, detection and uninstall pass on 861 and 862",
+      "added": "2026-12-09"
     }
   ]
 }
