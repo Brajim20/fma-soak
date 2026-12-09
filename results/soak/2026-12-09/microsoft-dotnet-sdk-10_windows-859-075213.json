@@ -9,6 +9,10 @@
   {
    "shape": "S1",
    "msg": "inventory never reported the app after install + refetch"
+  },
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 32 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{8C703CEA-7627-4DFD-8338-3D8D39B73CBC}"
   }
  ],
  "host_at_start": {
@@ -32,7 +36,15 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{8C703CEA-7627-4DFD-8338-3D8D39B73CBC}"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 08:52 before reporting"
+  "recheck": {
+   "at": "2026-12-09T08:54:29",
+   "minutes": 32,
+   "result": "still there: 1",
+   "still": [
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{8C703CEA-7627-4DFD-8338-3D8D39B73CBC}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
