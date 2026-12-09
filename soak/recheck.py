@@ -17,7 +17,7 @@ reads it and decides whether to post it. Nothing here posts, moves or closes an 
                                          `recheck.settle_minutes` after the fix PR merged, with `recheck_of` on the
                                          record.
 
-Verdicts, from the newest recheck record:
+Verdicts, from the newest recheck record, unless a later run of the app (ordinary, or a recheck for another issue) came back clean (that one wins):
   fixed           a clean run, with the title freshly added (so Fleet fetched the current manifest)
   still broken    the finding the issue was filed for came back (its triage.json entry matches again)
   different       other findings: look before saying anything on the issue
@@ -127,12 +127,25 @@ def origin(entry, recs):
 
 
 def verdict(item, entries, recs):
+    """From the newest real recheck run, then overridden by a clean later soak run of the app. An item with a verdict
+    is never rerun, so the first verdict used to stick: on 2026-12-09, 24 items said "still broken" from November
+    recheck runs while 20 of those apps had passed on Fleet 5 since (some in rechecks for another issue on the same
+    app). Only a clean run overrides (to fixed or
+    inconclusive): a failing ordinary run can't speak for the issue, because most "filed #N" entries match any finding
+    of the app, and a new failure reaches triage anyway once the issue is closed."""
     after = item["not_before"]
     mine = [r for r in recs if r.get("recheck_of") == item["issue"] and r["slug"] == item["slug"] and r["started"] >= after]
     real = [r for r in mine if D.category(r) not in ("skipped", "environment", "error", "harness")]
-    if not real:
-        return "pending", (D.rel(mine[-1]["_path"]) if mine else None)
-    r = real[-1]
+    status, rec = _verdict(real[-1], entries) if real else ("pending", (D.rel(mine[-1]["_path"]) if mine else None))
+    since = real[-1]["started"] if real else after
+    later = [r for r in recs if r["slug"] == item["slug"] and r["started"] > since  # incl. rechecks for other issues on the app
+             and D.category(r) not in ("skipped", "environment", "error", "harness")]
+    if later and D.category(later[-1]) not in ("findings", "flaky") and (real or status == "pending"):
+        return _verdict(later[-1], entries)
+    return status, rec
+
+
+def _verdict(r, entries):
     app = f"{r['slug']}@{r['host']}"
     if any(D.triage_match(app, f, r, live=False) in entries or D.triage_match(r["slug"], f, r, live=False) in entries for f in r.get("findings", [])):
         return "still broken", D.rel(r["_path"])

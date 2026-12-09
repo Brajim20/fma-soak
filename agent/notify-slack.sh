@@ -25,13 +25,19 @@ summary=$(sed -n 3p $INBOX | cut -d. -f2 | sed 's/^ //')
 drafts=$(awk '/^## Bug drafts/{f=1;next} /^## /{f=0} f && /^- \*\*\[/{sub(/^- \*\*\[/,"• "); sub(/\]\(.*/,""); print}' $INBOX)
 needs=$(awk '/^## Needs a check/{f=1;next} /^## /{f=0} f && /^- \*\*/{sub(/^- \*\*/,"• "); sub(/\*\*:.*/,""); print}' $INBOX)
 # filed bugs the soak retested after their fix (soak/recheck.py), each with its drafted QA comment copied next to the
-# inbox; only verdicts worth a look: fixed, still broken, different. Nothing is posted.
-retested=""
+# inbox; only verdicts worth a look: fixed, still broken, different, and only those whose verdict changed since the
+# last post (the list had grown to ~190 lines of old verdicts by 2026-12-09), after one line of totals. Nothing is
+# posted to GitHub. $MARK keeps the queue's `built` time from the last post.
+retested=""; totals=""
+MARK=$OUT/.slack-recheck-built
 git -C $REPO fetch -q origin results 2>/dev/null
 q=$(git -C $REPO show origin/results:results/state/recheck.json 2>/dev/null)
+last=$(cat $MARK 2>/dev/null)
 if [[ -n $q ]]; then
+  built=$(print -r -- "$q" | jq -r '.built // ""')
+  totals=$(print -r -- "$q" | jq -r '[.items[].status] | group_by(.) | map(select(.[0] == "fixed" or .[0] == "still broken" or .[0] == "different") | "\(length) \(.[0])") | join(", ")')
   mkdir -p $OUT/recheck
-  while IFS=$'\t' read -r n slug st; do
+  while IFS=$'\t' read -r n slug st new; do
     [[ -n $n ]] || continue
     case $st in
       fixed) mark="✅ retested, passed" ;;
@@ -41,11 +47,12 @@ if [[ -n $q ]]; then
     line="• #$n $slug: $mark"
     git -C $REPO show "origin/results:results/recheck/${n}.md" > $OUT/recheck/$n.md 2>/dev/null \
       && line+=" (comment draft: qa-stuff/fma-soak/triage/recheck/$n.md)" || rm -f $OUT/recheck/$n.md
-    retested+="$line"$'\n'
-  done < <(print -r -- "$q" | jq -r '.items[]? | select(.status == "fixed" or .status == "still broken" or .status == "different")
-                                     | [.issue, .slug, .status] | @tsv')
+    [[ $new == 1 ]] && retested+="$line"$'\n'
+  done < <(print -r -- "$q" | jq -r --arg last "$last" '.items[]? | select(.status == "fixed" or .status == "still broken" or .status == "different")
+                                     | [.issue, .slug, .status, (if (.since // "") > $last then 1 else 0 end)] | @tsv')
 fi
 retested=${retested%$'\n'}
+[[ -n $totals ]] && retested="${retested:-• nothing changed since the last post}"$'\n'"(all retests: $totals; drafts in qa-stuff/fma-soak/triage/recheck/)"
 payload=$(jq -n --arg s "$summary" --arg d "${drafts:-none}" --arg n "${needs:-none}" --arg r "${retested:-none}" \
   --arg i "qa-stuff/fma-soak/triage/INBOX.md" \
   '{summary: $s, drafts: $d, needs: $n, retested: $r, inbox: $i,
@@ -54,3 +61,4 @@ payload=$(jq -n --arg s "$summary" --arg d "${drafts:-none}" --arg n "${needs:-n
 [[ -n $FMA_TRIAGE_DRY_RUN ]] && { print -r -- "$payload" | jq -r .text; exit 0; }
 code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d "$payload" "$(cat $URLF)")
 echo "slack: HTTP $code"
+[[ $code == 200 && -n ${built:-} ]] && echo $built > $MARK
