@@ -183,7 +183,6 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "dell-command-update/windows",
    "devolutions-launcher/windows",
    "dymo-id/windows",
    "elgato-stream-deck/windows",
@@ -431,13 +430,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/dell-command-update/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "devolutions-launcher/windows",
@@ -1370,7 +1369,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-09T17:58:35"
  },
  "59457": {
   "head": "e59f510770f10228b074659bf2329d4f27e40bc4",
@@ -2559,7 +2559,7 @@
  },
  "61267": {
   "head": "8890fc824c0ed918857c79c5051b810805e1e158",
-  "verdict": "pass",
+  "verdict": "fail",
   "checked": "2026-12-09T15:30:05",
   "title": "Add Windows versions of 11 Fleet-maintained apps (batch 8)",
   "author": "allenhouchins",
@@ -2573,17 +2573,11 @@
    "microsoft-azure-storage-explorer/windows": "pass",
    "proton-mail-bridge/windows": "pass",
    "scribus/windows": "pass",
-   "stellarium/windows": "pass",
+   "stellarium/windows": "fail",
    "tabby/windows": "pass",
    "ticktick/windows": "pass"
   },
-  "host_pending": [
-   "proton-mail-bridge/windows",
-   "scribus/windows",
-   "stellarium/windows",
-   "tabby/windows",
-   "ticktick/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61267,
@@ -2800,13 +2794,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/proton-mail-bridge/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "scribus/windows",
@@ -2832,12 +2826,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: this installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/scribus/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "stellarium/windows",
@@ -2862,13 +2856,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/stellarium/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "tabby/windows",
@@ -2893,13 +2887,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/tabby/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "ticktick/windows",
@@ -2924,16 +2918,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/ticktick/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-09T17:58:36"
  },
  "61266": {
   "head": "e02890d95d6846a26be0d0f1f44958d686f2d579",
@@ -3350,9 +3345,7 @@
   "apps": {
    "origami-studio/darwin": "pass"
   },
-  "host_pending": [
-   "origami-studio/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61351,
@@ -3383,16 +3376,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/origami-studio/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-09T17:58:36"
  },
  "61350": {
   "head": "4d2413c4194ece9471f81b923d0f07f88a3c5876",
@@ -3404,9 +3398,7 @@
   "apps": {
    "nvidia-geforce-now/darwin": "pass"
   },
-  "host_pending": [
-   "nvidia-geforce-now/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61350,
@@ -3443,16 +3435,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/nvidia-geforce-now/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-09T17:58:36"
  },
  "61347": {
   "head": "eeaa6257289707a23c91a3673a6d7113620fa76f",
@@ -3464,9 +3457,7 @@
   "apps": {
    "adobe-acrobat-pro/darwin": "pass"
   },
-  "host_pending": [
-   "adobe-acrobat-pro/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61347,
@@ -3503,16 +3494,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/adobe-acrobat-pro/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-09T17:58:36"
  },
  "61346": {
   "head": "445a5c586ae96f27ec54d599e753e87c47daa620",
@@ -3524,9 +3516,7 @@
   "apps": {
    "bunch/darwin": "pass"
   },
-  "host_pending": [
-   "bunch/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61346,
@@ -3565,16 +3555,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612071407 (150066a959)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/bunch/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-09T17:58:36"
  },
  "61332": {
   "head": "81a7beacb939988b97b3e966d02d6cb1921c3243",
