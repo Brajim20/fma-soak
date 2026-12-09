@@ -5,7 +5,12 @@
  "started": "2026-12-08T23:12:05",
  "catalog_version": "4.14.11",
  "catalog_id": "30b45dbb1a3c",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 33 min later: dir:C:\\Program Files (x86)\\ossec-agent"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-09T03:12:04Z",
@@ -27,7 +32,15 @@
     "dir:C:\\Program Files (x86)\\ossec-agent"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 23:48 before reporting"
+  "recheck": {
+   "at": "2026-12-08T23:51:34",
+   "minutes": 33,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files (x86)\\ossec-agent"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -86,7 +99,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-08T23:18:38",
  "host_at_end": {
   "status": "online",
