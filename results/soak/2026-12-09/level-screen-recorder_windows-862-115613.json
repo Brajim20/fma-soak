@@ -1,0 +1,111 @@
+{
+ "slug": "level-screen-recorder/windows",
+ "host": 862,
+ "build": "5.0.0-rc.2612071407 (150066a959)",
+ "started": "2026-12-09T11:56:13",
+ "catalog_version": "4.6.1",
+ "catalog_id": "f39f425035d7",
+ "findings": [
+  {
+   "shape": "S2",
+   "msg": "the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Level Screen Recorder Watchdog' could not be restarted."
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-09T15:56:12Z",
+  "restarted": "2026-12-04T07:01:08.59754Z",
+  "software_updated": "2026-12-09T15:55:40Z"
+ },
+ "host_variety": "second explorer.exe always running for the signed-in user (SeparateProcess=1 + logon task fleet-qa-second-explorer, since 2026-11-21; #51127 class)",
+ "title_id": 68579,
+ "title_added_by_harness": false,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 39,
+  "created": 6,
+  "left": 0,
+  "items": {}
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 91,
+ "first_install_output_tail": "ndows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (E8:A4) [15:58:15:174]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (E8:A4) [15:58:15:175]: Destroying RemoteAPI object.\r\nMSI (s) (E8:C0) [15:58:15:175]: Custom Action Manager thread ending.\r\nMSI (c) (E0:A4) [15:58:15:178]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (E0:A4) [15:58:15:180]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/9/2026  15:58:15 ===\r\n\r\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [
+  "WixQuietExec:  Transcript stopped, output file is C:\\WINDOWS\\TEMP\\LevelRecorderMsiCA_1776848532012_0f0b5ae2.log",
+  "=== Logging stopped: 12/9/2026  15:58:15 ===",
+  "=== Verbose logging stopped: 12/9/2026  15:58:15 ==="
+ ],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "4.6.1",
+  "4.6.1.0"
+ ],
+ "package_version": "4.6.1",
+ "context_after_install": {
+  "install_locations": [
+   ""
+  ],
+  "names": [
+   "Level Screen Recorder (Machine - MSI)"
+  ],
+  "versions": [
+   "4.6.1.0"
+  ]
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 76,
+ "first_uninstall_output_tail": "",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 66,
+ "second_install_output_tail": "ndows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (E8:F4) [16:02:12:039]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (E8:F4) [16:02:12:041]: Destroying RemoteAPI object.\r\nMSI (s) (E8:44) [16:02:12:041]: Custom Action Manager thread ending.\r\nMSI (c) (C4:B8) [16:02:12:043]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (C4:B8) [16:02:12:045]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/9/2026  16:02:12 ===\r\n\r\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [
+  "WixQuietExec:  Transcript stopped, output file is C:\\WINDOWS\\TEMP\\LevelRecorderMsiCA_1776848532012_0f0b5ae2.log",
+  "=== Logging stopped: 12/9/2026  16:02:12 ===",
+  "=== Verbose logging stopped: 12/9/2026  16:02:12 ==="
+ ],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 4,
+  "pids": [],
+  "note": "NO_TARGET"
+ },
+ "open_reinstall": "skipped: couldn't open the app ({'exit': 4, 'pids': [], 'note': 'NO_TARGET'})",
+ "event_log_errors": [
+  "10007 Microsoft-Windows-RestartManager: Application or service 'Level Screen Recorder Watchdog' could not be restarted.",
+  "10007 Microsoft-Windows-RestartManager: Application or service 'Level Screen Recorder Watchdog' could not be restarted."
+ ],
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 96,
+ "second_uninstall_output_tail": "",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "findings (reproduced on retry)",
+ "finished": "2026-12-09T12:06:03",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-09T16:05:57Z",
+  "restarted": "2026-12-04T07:01:08.59754Z",
+  "software_updated": "2026-12-09T16:05:28Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-09/evidence/level-screen-recorder_windows-862-115613-library.png",
+  "inventory": "results/soak/2026-12-09/evidence/level-screen-recorder_windows-862-115613-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-09/level-screen-recorder_windows-862-115613.json",
+ "retry_of": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-09/level-screen-recorder_windows-862-114714.json",
+ "crosshost_of": "soak/2026-12-09/level-screen-recorder_windows-859-094939.json"
+}
