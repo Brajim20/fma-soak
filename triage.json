@@ -5278,6 +5278,26 @@
       "after": "2026-12-07T00:00:00",
       "verdict": "environment: same as 865, the Creative Cloud installer hangs on long-lived 860 until #60689's 30-minute bound stops it; host 1 installs in 61 s",
       "added": "2026-12-08"
+    },
+    {
+      "app": "headlamp/windows",
+      "shape": "leftover",
+      "verdict": "filed #61300: uninstall (msiexec /x, exit 0) doesn't stop a running Headlamp; it keeps running from C:\\Config.Msi rollback copies and C:\\Program Files\\Headlamp\\app-0.46.0 stays (859, 862; the harness's open check started it without seeing the pids)",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "nordvpn/windows",
+      "shape": "leftover",
+      "msg_contains": "WireGuard",
+      "verdict": "filed #61301: WireGuard kernel driver service + System32\\drivers\\wireguard.sys stay after uninstall (demand start, stopped, no DeleteFlag; 859, 862)",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "nordvpn/windows@859",
+      "shape": "leftover",
+      "msg_contains": "Uninstall",
+      "verdict": "not a bug: the 4 GUID Uninstall keys are Microsoft .NET 10.0.14 runtimes (Host FX Resolver, .NET Runtime, Windows Desktop Runtime x2) NordVPN's installer chains in, not NordVPN leftovers (live query 2026-12-08)",
+      "added": "2026-12-09"
     }
   ]
 }
