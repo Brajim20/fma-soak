@@ -5,7 +5,12 @@
  "started": "2026-12-09T13:59:49",
  "catalog_version": "1.5.1.71",
  "catalog_id": "1a26902e00b0",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 3 items the install created, still there 40 min later: dir:C:\\Program Files (x86)\\Microsoft Office, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{90120000-00D1-0409-0000-0000000FF1CE}, service:ose"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-09T17:59:48Z",
@@ -33,7 +38,17 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{90120000-00D1-0409-0000-0000000FF1CE}"
    ]
   },
-  "recheck": "3 finding-kind item(s) left; rechecked from 14:36 before reporting"
+  "recheck": {
+   "at": "2026-12-09T14:46:56",
+   "minutes": 40,
+   "result": "still there: 3",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Microsoft Office",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{90120000-00D1-0409-0000-0000000FF1CE}",
+    "service:ose"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -86,7 +101,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-09T14:06:42",
  "host_at_end": {
   "status": "online",
