@@ -123,6 +123,17 @@ def assemble(out):
         notes = os.path.join(d, "notes.md")
         dec["notes"] = open(notes).read().strip() if os.path.exists(notes) else ""
         drafts = sorted(glob.glob(os.path.join(d, "BUG_DRAFT_*.md")))
+        # The review writes REJECTED_<name>.md and then decision.json last; a review session that dies in between
+        # (2026-12-09 qgis@ltr/windows: REJECTED as #57552, then "session exited 1") left the draft and the agent's
+        # "bug" call in place, and the rejected draft reached the inbox and Slack as "not reviewed". The REJECTED file
+        # wins over a draft of the same name.
+        rejected = sorted(glob.glob(os.path.join(d, "REJECTED_*.md")))
+        gone = {os.path.basename(p)[len("REJECTED_"):] for p in rejected}
+        drafts = [p for p in drafts if os.path.basename(p) not in gone and os.path.basename(p)[len("BUG_DRAFT_"):] not in gone]
+        if rejected and not drafts and dec.get("decision") == "bug" and not dec.get("reviewed"):
+            why = next((l.strip() for l in open(rejected[0]) if l.strip()), "")[:200]
+            dec.update(decision="rejected-on-review",
+                       reviewed=f"overturned: {why} (review session ended before writing decision.json)")
         dec["drafts"] = [os.path.relpath(p, out) for p in drafts]
         dec["titles"] = [next((l[6:].strip() for l in open(p) if l.startswith("Title:")), os.path.basename(p)) for p in drafts]
         agent.append(dec)
