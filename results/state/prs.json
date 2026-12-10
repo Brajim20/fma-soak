@@ -168,7 +168,7 @@
    "mindmanager/windows": "pass",
    "mysqlworkbench/windows": "pass",
    "nitro-pdf-pro/windows": "pass",
-   "nordvpn/windows": "pass",
+   "nordvpn/windows": "fail",
    "p4v/windows": "pass",
    "power-automate/windows": "pass",
    "remote-desktop-manager/windows": "pass",
@@ -183,12 +183,6 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "microsoft-ole-db-driver-18/windows",
-   "microsoft-ole-db-driver-19/windows",
-   "mindmanager/windows",
-   "mysqlworkbench/windows",
-   "nitro-pdf-pro/windows",
-   "nordvpn/windows",
    "p4v/windows",
    "power-automate/windows",
    "remote-desktop-manager/windows",
@@ -821,13 +815,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-ole-db-driver-18/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "microsoft-ole-db-driver-19/windows",
@@ -852,13 +846,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-ole-db-driver-19/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "mindmanager/windows",
@@ -883,13 +877,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/mindmanager/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "mysqlworkbench/windows",
@@ -914,13 +908,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/mysqlworkbench/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "nitro-pdf-pro/windows",
@@ -945,13 +939,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/nitro-pdf-pro/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "nordvpn/windows",
@@ -976,13 +970,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/nordvpn/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "p4v/windows",
@@ -1357,7 +1351,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-10T05:27:41"
  },
  "59457": {
   "head": "e59f510770f10228b074659bf2329d4f27e40bc4",
