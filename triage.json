@@ -5402,6 +5402,14 @@
       "msg_contains": "/Applications/Adobe After Effects 2025",
       "verdict": "not a bug (cosmetic): the pkg drops its AE plugin into /Applications/Adobe After Effects 2025/Plug-ins even without AE; uninstall removes the plugin but leaves the empty folder tree (empty on 860, live 2026-12-09; no app bundle, not in inventory). Later passes on 860/865 were only because the folder pre-existed",
       "added": "2026-12-09"
+    },
+    {
+      "app": "*",
+      "shape": "S4",
+      "msg_contains": "\"POST /fleets/{fleet_id}/policies\" endpoint is not available anymore",
+      "before": "2026-12-10T12:00:00",
+      "verdict": "harness: Fleet 5 removed /fleets/{id}/policies (#59255, e8bb785458; in qa's builds since 3f555e702a), so patch_closed.py couldn't turn patch on and every patch-when-closed run since 2026-12-06 failed with 410 (herdr, 1password, slack, visual-studio-code/windows, 8x8-work). Not the apps. Fixed in 39de2de76 (/policies with fleet_id); the window covers the pass that was running at the push. Found by intake.py's contract probe",
+      "added": "2026-12-09"
     }
   ]
 }
