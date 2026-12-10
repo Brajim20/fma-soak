@@ -5518,6 +5518,34 @@
       "msg_contains": "{C59102DF-AA8D-4EF6-AE9F-6B14953C02F9}",
       "verdict": "filed #61483: the key is 'JetBrains ETW Host Service (x64)' 16.46.0, which the uninstall script never selects (it only runs 'JetBrains dotTrace*' entries); its JetBrainsEtwHost.16 service stays Automatic and runs after a restart (859, 861; stopped on 862, not restarted). No other JetBrains product on the hosts (live 2026-12-10)",
       "added": "2026-12-10"
+    },
+    {
+      "app": "another-redis-desktop-manager/windows",
+      "shape": "S6",
+      "msg_contains": "ended as pending_install",
+      "verdict": "filed #61485: install over the open app hangs with no output until Fleet stops it ~1 h later, blocking the host's queue (861: queued 2026-12-09T01:59Z, killed 02:59Z); the install script never stops the app, the uninstall script does",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "elgato-camera-hub/windows",
+      "shape": "leftover",
+      "msg_contains": "Bonjour",
+      "verdict": "filed #61486 for the ElgatoVirtualCamera kernel driver (still registered after a restart on 859; 861, 862). The Bonjour 3.0.0.10 dirs/service/key in the same finding are Apple's shared component, left out of the issue (#61301 reasoning)",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "megasync/windows",
+      "shape": "add",
+      "msg_contains": "mismatch in maintained app SHA256 hash",
+      "verdict": "filed #61487: catalog pins 6.7.1 / 405c2ab1... to the unversioned https://mega.nz/MEGAsyncSetup64.exe; add fails 500 since 2026-12-09 (5/5) and on fleet 68 2026-12-10",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "pritunl/darwin",
+      "shape": "leftover",
+      "msg_contains": "PrivilegedHelperTools/pritunl-client",
+      "verdict": "filed #61488: /Library/PrivilegedHelperTools/pritunl-client stays after uninstall (not in the pkg receipt, not named after a launchd label); 4 hosts, 2 instances, 3 builds",
+      "added": "2026-12-10"
     }
   ]
 }
