@@ -5466,6 +5466,51 @@
       "msg_contains": "service:formlabs",
       "verdict": "filed #61477: uninstall (exit 3010) leaves the Formlabs updater: formlabs (auto) and formlabsm services, 2 enabled FormlabsUpdateTask* tasks and Program Files (x86)\\Formlabs\\Update, still there after a restart; on 859 the UA task ran 10 h after the uninstall (live 2026-12-10). 859, 861, 862; 3.65.1.672 and 3.65.2.676",
       "added": "2026-12-10"
+    },
+    {
+      "app": "adobe-creative-cloud/windows",
+      "shape": "add",
+      "msg_contains": "mismatch in maintained app SHA256 hash",
+      "before": "2026-12-10T16:30:00",
+      "verdict": "catalog drift, fixed: #61261 (merged 2026-12-09) re-pinned the sha256 to b42469fa...; the add succeeds on qa fleet 68 (2026-12-10 16:2xZ, title deleted after)",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "isobuster/windows",
+      "shape": "add",
+      "msg_contains": "mismatch in maintained app SHA256 hash",
+      "before": "2026-12-10T16:30:00",
+      "verdict": "catalog drift, fixed: the add succeeds on qa fleet 68 with the current catalog (5.9.1, sha dddd5ad4...; 2026-12-10 16:2xZ, title deleted after)",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "brave-browser/windows",
+      "shape": "S6",
+      "msg_contains": "install over the open app ended as failed_install",
+      "before": "2026-12-24T00:00:00",
+      "verdict": "environment (4th time: 11-27, 12-01, 12-03, 12-10): Brave's own updater moves the host past the pinned build, so Fleet's reinstall is a downgrade (exit 0x80040902); one run on 861, the harness retry passed. Window, not permanent, so a real open-app failure can still surface",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "zen-browser/windows",
+      "shape": "S2",
+      "msg_contains": "Zen Default Browser Agent",
+      "verdict": "not a bug: the app's own 'Zen Default Browser Agent' logs event 1332 after opening (same as veracrypt/edrawings); install, detection, patch and uninstall pass",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "anydesk/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files (x86)\\AnyDesk",
+      "verdict": "not a bug: the only thing left is the uninstaller's self-copy AnyDesk__Remove1be0.exe (8.7 MB) on 861 (live 2026-12-10); 1 of 3 runs, 629 and 859 clean. Program Files-only (new-relic/tableau-prep precedent)",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "kensington-konnect/windows",
+      "shape": "leftover",
+      "msg_contains": "service:virCombo",
+      "verdict": "not a bug: the virCombo driver is deleted at the next reboot: DeleteFlag=1 on 862 (up 6 days); gone on 859 and 861 after their reboots (live 2026-12-10). 3dxware/openvpn shape",
+      "added": "2026-12-10"
     }
   ]
 }
