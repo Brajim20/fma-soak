@@ -139,7 +139,7 @@
  "59487": {
   "head": "7f8e551bc45a9c591eebedea42401c584c7ad439",
   "verdict": "fail",
-  "checked": "2026-12-10T00:25:57",
+  "checked": "2026-12-10T04:40:03",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -150,7 +150,7 @@
    "chatbox/windows": "fail",
    "cherry-keys/windows": "pass",
    "connect-fonts/windows": "pass",
-   "dell-command-update/windows": "pass",
+   "dell-command-update/windows": "fail",
    "devolutions-launcher/windows": "pass",
    "dymo-id/windows": "pass",
    "elgato-stream-deck/windows": "pass",
@@ -259,7 +259,7 @@
       {
        "check": "installer",
        "ok": false,
-       "detail": "download failed: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+       "detail": "download failed: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
       },
       {
        "check": "host cycle",
@@ -413,8 +413,8 @@
       },
       {
        "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (86.6 MB)"
+       "ok": false,
+       "detail": "download failed: RemoteDisconnected: Remote end closed connection without response"
       },
       {
        "check": "host cycle",
@@ -422,7 +422,7 @@
        "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/dell-command-update/windows.json",
      "host_pending": false
     },
@@ -1357,8 +1357,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-10T01:19:57"
+  }
  },
  "59457": {
   "head": "e59f510770f10228b074659bf2329d4f27e40bc4",
@@ -3555,22 +3554,26 @@
   },
   "refreshed": "2026-12-09T17:58:36"
  },
- "61422": {
-  "head": "6e98f76a7c343a2448c16d251f2e1fd1e8be88f1",
+ "61424": {
+  "head": "4507da72a24dd41c9e6e6107b09fa00259a21ff1",
   "verdict": "pass",
-  "checked": "2026-12-10T00:19:51",
+  "checked": "2026-12-10T04:37:29",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
+   "alfaview/windows": "pass",
    "aws-cli/windows": "pass",
    "aws-sam-cli/windows": "pass",
+   "bdash/windows": "pass",
+   "certify-the-web/windows": "pass",
    "claude-arm64/windows": "pass",
    "claude/windows": "pass",
    "clipboardfusion/windows": "pass",
    "coteditor/darwin": "pass",
    "devolutions-launcher/windows": "pass",
    "devolutions-workspace/windows": "pass",
+   "discord/windows": "pass",
    "dockside/darwin": "pass",
    "figma/windows": "pass",
    "firefox-arm64/windows": "pass",
@@ -3582,11 +3585,14 @@
    "grok-bot/darwin": "pass",
    "grok-bot/windows": "pass",
    "imazing/windows": "pass",
+   "isobuster/windows": "pass",
    "loom/darwin": "pass",
    "loom/windows": "pass",
    "melodics/darwin": "pass",
    "neovim/windows": "pass",
+   "postman/windows": "pass",
    "read-ai/windows": "pass",
+   "snowflake-cli/windows": "pass",
    "standard-notes/windows": "pass",
    "syncovery/darwin": "pass",
    "wispr-flow/darwin": "pass",
@@ -3596,11 +3602,50 @@
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 61422,
-    "head": "6e98f76a7c343a2448c16d251f2e1fd1e8be88f1",
+    "number": 61424,
+    "head": "4507da72a24dd41c9e6e6107b09fa00259a21ff1",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "alfaview/windows",
+     "changes": [
+      "version 9.30.5 \u2192 9.31.3",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "9.30.5 \u2192 9.31.3"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (78.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/alfaview/windows.json",
+     "host_pending": false
+    },
     {
      "slug": "aws-cli/windows",
      "changes": [
@@ -3677,6 +3722,84 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/aws-sam-cli/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "bdash/windows",
+     "changes": [
+      "version 1.35.4 \u2192 1.36.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.35.4 \u2192 1.36.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (132.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/bdash/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "certify-the-web/windows",
+     "changes": [
+      "version 7.5.0 \u2192 7.5.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "7.5.0 \u2192 7.5.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (108.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/certify-the-web/windows.json",
      "host_pending": false
     },
     {
@@ -3911,6 +4034,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/devolutions-workspace/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "discord/windows",
+     "changes": [
+      "version 1.0.9272 \u2192 1.0.9273",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.0.9272 \u2192 1.0.9273"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (157.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/discord/windows.json",
      "host_pending": false
     },
     {
@@ -4336,6 +4498,44 @@
      "host_pending": false
     },
     {
+     "slug": "isobuster/windows",
+     "changes": [
+      "version 5.9 \u2192 5.9.1.00",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "5.9 \u2192 5.9.1.00"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (13.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/isobuster/windows.json",
+     "host_pending": false
+    },
+    {
      "slug": "loom/darwin",
      "changes": [
       "version 0.390.0 \u2192 0.391.0",
@@ -4492,6 +4692,45 @@
      "host_pending": false
     },
     {
+     "slug": "postman/windows",
+     "changes": [
+      "version 12.40.2 \u2192 12.40.3",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "12.40.2 \u2192 12.40.3"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (210.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/postman/windows.json",
+     "host_pending": false
+    },
+    {
      "slug": "read-ai/windows",
      "changes": [
       "version 1.49.1 \u2192 1.50.0",
@@ -4528,6 +4767,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/read-ai/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "snowflake-cli/windows",
+     "changes": [
+      "version 3.33.0.0 \u2192 3.35.0.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.33.0.0 \u2192 3.35.0.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (65.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/snowflake-cli/windows.json",
      "host_pending": false
     },
     {
