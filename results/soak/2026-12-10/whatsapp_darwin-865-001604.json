@@ -1,0 +1,82 @@
+{
+ "slug": "whatsapp/darwin",
+ "host": 865,
+ "kind": "patch_when_closed",
+ "build": "5.0.0-rc.2612071407 (150066a959)",
+ "started": "2026-12-10T00:16:04",
+ "findings": [],
+ "outcome": "harness: the patch policy has no install automation (#57141 shape); not judged: {'id': 1271, 'name': 'macOS - \\u200eWhatsApp up to date', 'patch_when_closed': True, 'continuous_automations_enabled': True, 'patch_title': 13118, 'install_title': None}",
+ "scenario": {
+  "slug": "whatsapp/darwin",
+  "host": 865,
+  "title_id": 13118,
+  "older": "26.48.23",
+  "newest": "26.49.16",
+  "phase": "start",
+  "started": "2026-12-10T04:16:04+00:00",
+  "started_local": "2026-12-10T00:16:04",
+  "findings": [],
+  "observations": [],
+  "pin_older": 200,
+  "old_install_request": 202,
+  "old_install_status": "installed",
+  "old_install_seconds": 31,
+  "old_install_output_tail": "/string>\n\t\t\t<key>mount-point</key>\n\t\t\t<string>/private/tmp/dmg_mount_nsKg1q</string>\n\t\t\t<key>potentially-mountable</key>\n\t\t\t<true/>\n\t\t\t<key>unmapped-content-hint</key>\n\t\t\t<string>48465300-0000-11AA-AA11-00306543ECAC</string>\n\t\t\t<key>volume-kind</key>\n\t\t\t<string>hfs</string>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>content-hint</key>\n\t\t\t<string>GUID_partition_scheme</string>\n\t\t\t<key>dev-entry</key>\n\t\t\t<string>/dev/disk63</string>\n\t\t\t<key>potentially-mountable</key>\n\t\t\t<false/>\n\t\t\t<key>unmapped-content-hint</key>\n\t\t\t<string>GUID_partition_scheme</string>\n\t\t</dict>\n\t</array>\n</dict>\n</plist>\n\"disk63\" ejected.\n",
+  "old_install_error_markers": [],
+  "old_install_app_lines": [],
+  "pin_latest": 200,
+  "pin_latest_statuses": [
+   200
+  ],
+  "context_old": {
+   "path": "/Applications/WhatsApp.app",
+   "bundle": "0:80 0755",
+   "executable": "0:80 0755",
+   "exe": "/Applications/WhatsApp.app/Contents/MacOS/WhatsApp",
+   "bundle_id": "net.whatsapp.WhatsApp",
+   "versions": [
+    "26.48.23"
+   ]
+  },
+  "open_open": {
+   "exit": 0,
+   "pids": [
+    "99734"
+   ],
+   "note": null
+  },
+  "target": {
+   "plat": "darwin",
+   "app": "/Applications/WhatsApp.app",
+   "exe": "/Applications/WhatsApp.app/Contents/MacOS/WhatsApp",
+   "bundle_id": "net.whatsapp.WhatsApp",
+   "pids": [
+    "99734"
+   ]
+  },
+  "pids": [
+   "99734"
+  ],
+  "before_uuid": "946707a1-39ed-458d-822b-5f3b9e08ee2d",
+  "patch_on": 200,
+  "policy": {
+   "id": 1271,
+   "name": "macOS - \u200eWhatsApp up to date",
+   "patch_when_closed": true,
+   "continuous_automations_enabled": true,
+   "patch_title": 13118,
+   "install_title": null
+  },
+  "end_close": "",
+  "patch_off": 200,
+  "policy_after_patch_off": null,
+  "end_uninstall_request": 202,
+  "end_uninstall_status": null,
+  "end_uninstall_seconds": 16,
+  "end_uninstall_output_tail": "pp.WhatsApp.\nremoving /Users/<user>/Library/Containers/net.whatsapp.WhatsApp.WAAppKitBridgeService.\nremoving /Users/<user>/Library/Group Containers/group.com.facebook.family.\nremoving /Users/<user>/Library/Group Containers/group.net.whatsapp.WhatsApp.private.\nremoving /Users/<user>/Library/Group Containers/group.net.whatsapp.WhatsApp.shared.\nremoving /Users/<user>/Library/Group Containers/group.net.whatsapp.family.\nremoving /Users/<user>/Library/Group Containers/group.net.whatsapp.WhatsAppSMB.shared.\n/Users/<user>/Library/Saved Application State/net.whatsapp.WhatsApp.savedState doesn't exist.\n",
+  "end_uninstall_exit_code": 0,
+  "ended": "2026-12-10T04:18:47+00:00"
+ },
+ "finished": "2026-12-10T00:18:47",
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-10/whatsapp_darwin-865-001604.json"
+}
