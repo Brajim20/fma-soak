@@ -5452,6 +5452,13 @@
       "msg_contains": "service:tap0901",
       "verdict": "not a bug: the TAP/DCO driver services are deleted at the next reboot: tap0901 has DeleteFlag=1 on 862 (up 6 days); 859 and 861 rebooted since and tap0901 and ovpn-dco are both gone there (live 2026-12-10)",
       "added": "2026-12-10"
+    },
+    {
+      "app": "sql-server-management-studio/windows",
+      "shape": "S6",
+      "msg_contains": "install over the open app ended as failed_install",
+      "verdict": "filed #61466: any reinstall over an existing SSMS 22 copy exits 1, open or not (closed-app test on 862 2026-12-10: fresh install exit 0, reinstall + Fleet's 2 retries exit 1 in ~10 s). #59566's stop-SSMS fix targeted the wrong cause; its stop line never appears",
+      "added": "2026-12-10"
     }
   ]
 }
