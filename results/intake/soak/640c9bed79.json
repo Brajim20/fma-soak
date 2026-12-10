@@ -1,0 +1,200 @@
+{
+ "version": "5.0.0-rc.2612080136",
+ "revision": "640c9bed79478a129ee232d927d1bc0bd6624abc",
+ "branch": "rc-major-fleet-v5.0.0",
+ "seen": "2026-12-10T17:08:45+00:00",
+ "prev": "150066a959248f943ded893a0c38b09690c693ec",
+ "prev_version": "5.0.0-rc.2612071407",
+ "range": {
+  "status": "ahead",
+  "ahead_by": 5,
+  "behind_by": 0,
+  "total_commits": 5,
+  "prs": [
+   59645,
+   61045,
+   61074,
+   61100,
+   61101
+  ],
+  "areas": {
+   "other": 236,
+   "frontend": 6
+  },
+  "files": 242,
+  "truncated": false,
+  "frontend": true
+ },
+ "bundle": {
+  "js": "bundle-5a8758a87603c746976d.js",
+  "css": "bundle-1015e4714d82c3913a27.css"
+ },
+ "bundle_verdict": [
+  "new",
+  "bundle-69f4dc393d0605b57735.js -> bundle-5a8758a87603c746976d.js"
+ ],
+ "probes": [
+  {
+   "id": "version",
+   "call": "GET /version",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "me",
+   "call": "GET /me",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "host",
+   "call": "GET /hosts/{host}",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "hosts-list",
+   "call": "GET /hosts?fleet_id={fleet}&per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "fleet",
+   "call": "GET /fleets/{fleet}",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "fma-list",
+   "call": "GET /software/fleet_maintained_apps?fleet_id={fleet}&per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "titles-list",
+   "call": "GET /software/titles?fleet_id={fleet}&per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "title",
+   "call": "GET /software/titles/{title}?fleet_id={fleet}",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "policies",
+   "call": "GET /policies?fleet_id={fleet}&per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "upcoming",
+   "call": "GET /hosts/{host}/activities/upcoming",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "past",
+   "call": "GET /hosts/{host}/activities?per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "host-software",
+   "call": "GET /hosts/{host}/software?per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "script-result",
+   "call": "GET /scripts/results/intake-probe",
+   "result": "error",
+   "detail": "auth 403: forbidden"
+  },
+  {
+   "id": "install-result",
+   "call": "GET /software/install/{zero_uuid}/results",
+   "result": "error",
+   "detail": "auth 403: forbidden"
+  },
+  {
+   "id": "batch-status",
+   "call": "GET /software/batch/{zero_uuid}?fleet_id={fleet}",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "installer-download",
+   "call": "GET /software/titles/0/package?alt=media&fleet_id={fleet}",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "fma-add",
+   "call": "POST /software/fleet_maintained_apps",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "policy-create",
+   "call": "POST /policies",
+   "result": "pass",
+   "detail": "refused 400"
+  },
+  {
+   "id": "policy-delete",
+   "call": "POST /policies/delete",
+   "result": "pass",
+   "detail": "404"
+  },
+  {
+   "id": "script-run",
+   "call": "POST /scripts/run",
+   "result": "error",
+   "detail": "auth 403: forbidden"
+  },
+  {
+   "id": "command-run",
+   "call": "POST /commands/run",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "install",
+   "call": "POST /hosts/{host}/software/0/install",
+   "result": "pass",
+   "detail": "refused 400"
+  },
+  {
+   "id": "uninstall",
+   "call": "POST /hosts/{host}/software/0/uninstall",
+   "result": "pass",
+   "detail": "refused 400"
+  },
+  {
+   "id": "package-edit",
+   "call": "PATCH /software/titles/0/package",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "title-remove",
+   "call": "DELETE /software/titles/0/available_for_install?fleet_id={fleet}",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "upcoming-cancel",
+   "call": "DELETE /hosts/{host}/activities/upcoming/{zero_uuid}",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "host-delete",
+   "call": "DELETE /hosts/0",
+   "result": "pass",
+   "detail": "refused 404"
+  }
+ ]
+}
