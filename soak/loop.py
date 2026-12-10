@@ -40,7 +40,7 @@ def heartbeat(**kw):
 
 
 def health():
-    """(ok, build or reason). /version is public; a token check catches an expired or revoked harness token."""
+    """(ok, build or reason). /version needs the token since Fleet 5 (runner.build); /me also catches a revoked one."""
     sys.path.insert(0, HERE)
     import runner
     try:

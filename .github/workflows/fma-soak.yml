@@ -208,8 +208,10 @@ jobs:
           retention-days: 30
 
   watch:
-    # Beside the pass, for as long as it runs. Only reads Fleet and runs live queries (no installs). Owns
-    # results/transitions/, results/state/outages.json and the audit files; the pass skips its own watcher check.
+    # Beside the pass, for as long as it runs. Only reads Fleet and runs live queries (no installs); intake.py's
+    # contract probe also sends writes built to be refused (ids that can't exist). Owns results/transitions/,
+    # results/state/outages.json, results/intake/, results/state/intake-soak.json and the audit files; the pass
+    # skips its own watcher check.
     if: github.event.schedule == '15 */6 * * *' || (github.event_name == 'workflow_dispatch' && inputs.job == 'soak')
     runs-on: ubuntu-latest
     environment: fma-soak
@@ -253,6 +255,9 @@ jobs:
             python3 -u held.py > "$RUNNER_TEMP/held.out" 2>&1; rc=$?
             cat "$RUNNER_TEMP/held.out"
             ../ci/alert.sh "$RUNNER_TEMP/held.out" $rc "Soak items held over 3 days"
+            # once per new Fleet revision (one /version call otherwise): range, UI bundle, harness contract probe.
+            # Alert only: comments "New Fleet build", opens "Harness contract break"; never pauses or relabels.
+            python3 -u intake.py --alert || true
             if (( tick % 4 == 0 )); then
               for p in darwin windows; do python3 -u watcher.py check --platform $p || true; done
             fi

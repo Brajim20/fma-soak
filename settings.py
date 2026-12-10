@@ -13,6 +13,9 @@ local run's instance), then environment variables (CI: repository variables). La
   FMA_SOAK_POOL_DARWIN   optional: pool slots, comma-separated numbers (e.g. 90001,90002). Each slot is one GitHub
                          macOS runner that enrolls itself, samples its share of new apps and deletes its host when its
                          job ends (pool.py). Slots are named, not host IDs: the runner's host ID changes every run.
+  FMA_SOAK_FLEETCTL_CONTEXT
+                         optional, local runs: the fleetctl context whose token to use (default: config's
+                         fleetctl_context). CI passes FMA_SOAK_TOKEN instead
   FMA_CATALOG_REPO       a fleetdm/fleet checkout (CI: a sparse clone of ee/maintained-apps)
 """
 import json, os
@@ -28,6 +31,8 @@ def load():
     env = os.environ
     if env.get("FLEET_URL"):
         cfg["instance"] = env["FLEET_URL"]
+    if env.get("FMA_SOAK_FLEETCTL_CONTEXT"):
+        cfg["fleetctl_context"] = env["FMA_SOAK_FLEETCTL_CONTEXT"]
     if env.get("FMA_SOAK_FLEET_ID"):
         cfg["soak_fleet_id"] = int(env["FMA_SOAK_FLEET_ID"])
     for plat in ("darwin", "windows"):

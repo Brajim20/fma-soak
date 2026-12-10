@@ -1,0 +1,16 @@
+{
+  "about": "Teeth fixture: the harness's calls as they were at d5ba4b3e, before the Fleet 5 fixes (memory: fma-soak-fleet5-breaks; pkg_of / #58849). Probed against a 4.x and a 5.0 instance, it must pass on 4.x and break on 5.0. Root GET /version (410 on Fleet 5) is outside the API base the probe uses, so it isn't here; the current harness no longer calls it.",
+  "markers": ["is not available anymore", "was removed in Fleet"],
+  "probes": [
+    {"id": "version", "call": "GET /version", "expect": "ok", "fields": ["version", "revision"]},
+    {"id": "host-team-id", "call": "GET /hosts/{host}", "expect": "ok", "fields": ["host.team_id"]},
+    {"id": "hosts-list-team-id", "call": "GET /hosts?fleet_id={fleet}&per_page=5", "expect": "ok", "fields": ["hosts[].team_id"]},
+    {"id": "title-software-package", "call": "GET /software/titles/{title}?fleet_id={fleet}", "expect": "ok", "needs": "title",
+     "fields": ["software_title.software_package.version"]},
+    {"id": "policy-patch-software-title-id", "call": "POST /fleets/{fleet}/policies", "expect": "reject",
+     "body": {"type": "patch", "patch_software_title_id": 0, "software_title_id": 0}, "cleanup": "policy"},
+    {"id": "upload-team-id-form", "call": "POST /software/package", "expect": "reject",
+     "form": {"fleet_id": "{fleet}", "team_id": "{fleet}", "install_script": "echo intake-probe"}}
+  ],
+  "not_probed": []
+}
