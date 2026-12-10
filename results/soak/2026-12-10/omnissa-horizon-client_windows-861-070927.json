@@ -9,6 +9,10 @@
   {
    "shape": "S2",
    "msg": "the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Omnissa KSM Session Notifier' could not be restarted."
+  },
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 5 items the install created, still there 41 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{3887007B-C74B-4DF7-8155-F3838C013D2C}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{64BFC674-D664-480B-AFF2-D47C5531D6D2}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{7A1A9C6B-1386-478E-9C35-7242968A5634} and 2 more"
   }
  ],
  "host_at_start": {
@@ -36,7 +40,19 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{29A18B06-B190-4463-9FFC-BC0D70D80B7C}"
    ]
   },
-  "recheck": "5 finding-kind item(s) left; rechecked from 07:48 before reporting"
+  "recheck": {
+   "at": "2026-12-10T07:59:10",
+   "minutes": 41,
+   "result": "still there: 5",
+   "still": [
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{3887007B-C74B-4DF7-8155-F3838C013D2C}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{64BFC674-D664-480B-AFF2-D47C5531D6D2}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{7A1A9C6B-1386-478E-9C35-7242968A5634}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{941B1F64-FCD9-4C40-B927-E75F49DD96D8}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{29A18B06-B190-4463-9FFC-BC0D70D80B7C}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
