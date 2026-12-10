@@ -74,7 +74,7 @@ def resident_slugs():
 
 def find_policy(slug):
     """Harness-owned patch policies are found by their name; nothing else in the soak fleet is touched."""
-    st, d = R.api("GET", f"/fleets/{R.FID}/policies?per_page=500")
+    st, d = R.api("GET", f"/policies?fleet_id={R.FID}&per_page=500")
     return next((p for p in d.get("policies") or [] if p.get("name") == f"{POLICY_PREFIX}{slug}"), None)
 
 
@@ -88,8 +88,8 @@ def setup(plat):
         s["title_id"] = tid
         pol = find_policy(slug)
         if not pol:
-            code, d = R.api("POST", f"/fleets/{R.FID}/policies",
-                            {"type": "patch", "software_title_id": tid,
+            code, d = R.api("POST", "/policies",
+                            {"fleet_id": R.FID, "type": "patch", "software_title_id": tid,
                              "name": f"{POLICY_PREFIX}{slug}"})
             if code >= 300:
                 print(f"{key}: patch policy create failed {code}: {d.get('message')}")

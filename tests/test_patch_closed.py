@@ -17,7 +17,9 @@ class PatchOn(unittest.TestCase):
         # the package API (patch=true) leaves install_software null (#57141); the Deploy modal's request doesn't
         P.patch_on(18027)
         method, path, body = self.calls[0]
-        self.assertEqual((method, path), ("POST", f"/fleets/{P.R.FID}/policies"))
+        # Fleet 5 removed /fleets/{id}/policies (410, #59255): /policies with fleet_id in the body
+        self.assertEqual((method, path), ("POST", "/policies"))
+        self.assertEqual(body["fleet_id"], P.R.FID)
         self.assertEqual(body["type"], "patch")
         self.assertNotIn("patch_software_title_id", body)  # Fleet 5 rejects it (422)
         self.assertEqual(body["software_title_id"], 18027)

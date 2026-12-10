@@ -85,8 +85,8 @@ def edit(tid, **fields):
 def patch_on(tid):
     """Turn on patch + patch when closed the way the Deploy modal does (DeployModal.tsx, 5790b6cafd): create the patch
     policy through the policies API, with software_title_id so it gets the install automation."""
-    return R.api("POST", f"/fleets/{R.FID}/policies", {
-        "type": "patch", "software_title_id": tid,
+    return R.api("POST", "/policies", {
+        "fleet_id": R.FID, "type": "patch", "software_title_id": tid,
         "patch_when_closed": True, "notify_before_patching": False, "patch_deadline": False,
         "continuous_automations_enabled": True})
 
@@ -101,11 +101,11 @@ def policy_summary(pol):
 
 
 def delete_policy(pid):
-    return R.api("POST", f"/fleets/{R.FID}/policies/delete", {"ids": [pid]})[0]
+    return R.api("POST", "/policies/delete", {"ids": [pid]})[0]
 
 
 def patch_policy(tid):
-    st, d = R.api("GET", f"/fleets/{R.FID}/policies?per_page=500")
+    st, d = R.api("GET", f"/policies?fleet_id={R.FID}&per_page=500")
     return next((p for p in d.get("policies") or [] if (p.get("patch_software") or {}).get("software_title_id") == tid), None)
 
 
