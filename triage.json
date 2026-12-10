@@ -5367,6 +5367,41 @@
       "shape": "frozen_input",
       "verdict": "frozen on purpose (#61161, 2026-12-08): the no_check rolling download installed 234.0 while the cask said 233.0, so the catalog was pinned to 234.0 and frozen. Ready to unfreeze (checked 2026-12-09): cask is now 234.0.0.0.0, shortened to 234.0 = pinned output, and the DMG ships 234.0; raised with Allen",
       "added": "2026-12-09"
+    },
+    {
+      "app": "sonicwall-netextender-arm64/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\SonicWall",
+      "verdict": "not a bug: Program Files-only leftover after a clean exit-0 uninstall (new-relic/tableau-prep precedent). C:\\Program Files\\SonicWall holds one 814-byte SSL-VPN\\NetExtender\\properties.json on 863 and 864; ProgramData folders removed, not pending a reboot delete (live 2026-12-09)",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "wacom-tablet/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\Tablet",
+      "verdict": "not a bug: Program Files-only leftover (new-relic/tableau-prep precedent). C:\\Program Files\\Tablet\\Wacom\\32 holds the vendor uninstaller's own Remove.exe (4.3 MB), libxml2.dll, Installer.dat, Common.dat on 861 and 862; not pending a reboot delete (live 2026-12-09)",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "wazuh-agent/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files (x86)\\ossec-agent",
+      "verdict": "not a bug: Program Files-only leftover (new-relic/tableau-prep precedent). ossec-agent holds only config backups the MSI keeps for a reinstall (ossec.conf.save, client.keys.save 0 B, local_internal_options.conf.save) and an empty upgrade\\ on 859, 861, 862; not pending a reboot delete (live 2026-12-09)",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "xpipe/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\XPipe",
+      "verdict": "not a bug: Program Files-only leftover after a plain msiexec /x exit 0 (new-relic/tableau-prep precedent). One 209 MB runtime\\lib\\modules file left by the vendor MSI on 859, 861, 862; XPipe not running, not pending a reboot delete, hosts not rebooted since 12-04/12-06 (live 2026-12-09)",
+      "added": "2026-12-09"
+    },
+    {
+      "app": "topaz-video-ai/darwin",
+      "shape": "leftover",
+      "msg_contains": "/Applications/Adobe After Effects 2025",
+      "verdict": "not a bug (cosmetic): the pkg drops its AE plugin into /Applications/Adobe After Effects 2025/Plug-ins even without AE; uninstall removes the plugin but leaves the empty folder tree (empty on 860, live 2026-12-09; no app bundle, not in inventory). Later passes on 860/865 were only because the folder pre-existed",
+      "added": "2026-12-09"
     }
   ]
 }
