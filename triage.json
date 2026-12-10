@@ -5459,6 +5459,13 @@
       "msg_contains": "install over the open app ended as failed_install",
       "verdict": "filed #61466: any reinstall over an existing SSMS 22 copy exits 1, open or not (closed-app test on 862 2026-12-10: fresh install exit 0, reinstall + Fleet's 2 retries exit 1 in ~10 s). #59566's stop-SSMS fix targeted the wrong cause; its stop line never appears",
       "added": "2026-12-10"
+    },
+    {
+      "app": "preform/windows",
+      "shape": "leftover",
+      "msg_contains": "service:formlabs",
+      "verdict": "filed #61477: uninstall (exit 3010) leaves the Formlabs updater: formlabs (auto) and formlabsm services, 2 enabled FormlabsUpdateTask* tasks and Program Files (x86)\\Formlabs\\Update, still there after a restart; on 859 the UA task ran 10 h after the uninstall (live 2026-12-10). 859, 861, 862; 3.65.1.672 and 3.65.2.676",
+      "added": "2026-12-10"
     }
   ]
 }
