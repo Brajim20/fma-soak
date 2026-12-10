@@ -1,0 +1,113 @@
+{
+ "slug": "omnissa-horizon-client/windows",
+ "host": 861,
+ "build": "5.0.0-rc.2612071407 (150066a959)",
+ "started": "2026-12-10T06:59:43",
+ "catalog_version": "8.20.1",
+ "catalog_id": "5bc00adad7ac",
+ "findings": [
+  {
+   "shape": "S2",
+   "msg": "the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Omnissa KSM Session Notifier' could not be restarted."
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-10T10:59:43Z",
+  "restarted": "2026-12-10T06:59:27.386778Z",
+  "software_updated": "2026-12-10T10:59:06Z"
+ },
+ "title_id": 69498,
+ "title_added_by_harness": true,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 39,
+  "created": 21,
+  "left": 5,
+  "items": {
+   "uninstall_key": [
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{3887007B-C74B-4DF7-8155-F3838C013D2C}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{64BFC674-D664-480B-AFF2-D47C5531D6D2}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{7A1A9C6B-1386-478E-9C35-7242968A5634}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{941B1F64-FCD9-4C40-B927-E75F49DD96D8}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{29A18B06-B190-4463-9FFC-BC0D70D80B7C}"
+   ]
+  },
+  "recheck": "5 finding-kind item(s) left; rechecked from 07:39 before reporting"
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 107,
+ "first_install_output_tail": "Installing software...\nSuccess\nInstall exit code: 0\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "8.20.1",
+  "8.20.1.47112793152"
+ ],
+ "package_version": "8.20.1",
+ "context_after_install": {
+  "install_locations": [
+   "",
+   "C:\\Program Files\\Omnissa\\Omnissa Horizon Client\\"
+  ],
+  "names": [
+   "Omnissa Horizon Client"
+  ],
+  "versions": [
+   "8.20.1",
+   "8.20.1.47112793152"
+  ]
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 61,
+ "first_present_after_uninstall": false,
+ "second_install_via": "self_service",
+ "second_install_self_service_enabled": 200,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 76,
+ "second_install_output_tail": "Installing software...\nSuccess\nInstall exit code: 0\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 0,
+  "pids": [],
+  "note": null
+ },
+ "open_reinstall": "skipped: couldn't open the app ({'exit': 0, 'pids': [], 'note': None})",
+ "open_reinstall_before_close": "0",
+ "event_log_errors": [
+  "10007 Microsoft-Windows-RestartManager: Application or service 'Omnissa KSM Session Notifier' could not be restarted.",
+  "10007 Microsoft-Windows-RestartManager: Application or service 'Omnissa Experience Management Service' could not be restarted.",
+  "10006 Microsoft-Windows-RestartManager: Application or service 'Omnissa KSM Session Notifier' could not be shut down."
+ ],
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 62,
+ "second_uninstall_output_tail": "Running: \"C:\\ProgramData\\Package Cache\\{c602f0cb-d413-45c4-9d58-d4412500253b}\\Omnissa-Horizon-Client-2609-8.20.1-47112793152.exe\" /uninstall /quiet /norestart\nBundle uninstall exit code: 0\n",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "findings",
+ "finished": "2026-12-10T07:09:15",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-10T11:09:13Z",
+  "restarted": "2026-12-10T06:59:27.386778Z",
+  "software_updated": "2026-12-10T11:08:41Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-10/evidence/omnissa-horizon-client_windows-861-065943-library.png",
+  "inventory": "results/soak/2026-12-10/evidence/omnissa-horizon-client_windows-861-065943-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-10/omnissa-horizon-client_windows-861-065943.json"
+}
