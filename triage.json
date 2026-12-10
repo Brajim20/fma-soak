@@ -5410,6 +5410,48 @@
       "before": "2026-12-10T12:00:00",
       "verdict": "harness: Fleet 5 removed /fleets/{id}/policies (#59255, e8bb785458; in qa's builds since 3f555e702a), so patch_closed.py couldn't turn patch on and every patch-when-closed run since 2026-12-06 failed with 410 (herdr, 1password, slack, visual-studio-code/windows, 8x8-work). Not the apps. Fixed in 39de2de76 (/policies with fleet_id); the window covers the pass that was running at the push. Found by intake.py's contract probe",
       "added": "2026-12-09"
+    },
+    {
+      "app": "new-relic-infrastructure-agent/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\New Relic",
+      "verdict": "not a bug (overturned on review 2026-12-08, run 2026-12-07-1700; never recorded here, so it was redrafted 12-10): service, task and Uninstall key all removed, reinstall works; what's left is newrelic-infra\\newrelic-infra.yml (44 B) on 862 (live 2026-12-10). Program Files-only, same as tableau-prep and #60779's left-out dirs",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "urbackup-client/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\UrBackup",
+      "verdict": "not a bug: Program Files-only leftover (new-relic/tableau-prep precedent). Only data the client wrote at runtime: urbackup\\backup_client.db (+wal/shm), pw.txt/pw_change.txt (30 B), prefilebackup.bat, empty debug.log, identical on 859, 861, 862 (live 2026-12-10); no service left",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "dbeaver-enterprise/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\DBeaverEE",
+      "verdict": "not a bug: Program Files-only leftover (new-relic/tableau-prep precedent). The folder holds one 1489-byte dbeaver.ini.bak on 859 and 861 (live 2026-12-10). Review held the 12-10 draft without looking at the contents",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "dbeaverultimate/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\DBeaverUltimate",
+      "verdict": "not a bug: Program Files-only leftover (new-relic/tableau-prep precedent). The folder holds one 1489-byte dbeaver.ini.bak on 861 (live 2026-12-10), so the draft's NSIS-without-_?= theory doesn't change anything: the uninstall itself completed",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "openssl-light/windows",
+      "shape": "leftover",
+      "msg_contains": "AppData\\Local\\Programs\\Common",
+      "verdict": "not a bug: %LOCALAPPDATA%\\Programs\\Common is Windows' UserProgramFilesCommon known folder, created on demand (it also exists empty in the Default profile on 861), not OpenSSL's; empty on 861 and gone on 859/862 (live 2026-12-10)",
+      "added": "2026-12-10"
+    },
+    {
+      "app": "openvpn/windows",
+      "shape": "leftover",
+      "msg_contains": "service:tap0901",
+      "verdict": "not a bug: the TAP/DCO driver services are deleted at the next reboot: tap0901 has DeleteFlag=1 on 862 (up 6 days); 859 and 861 rebooted since and tap0901 and ovpn-dco are both gone there (live 2026-12-10)",
+      "added": "2026-12-10"
     }
   ]
 }
