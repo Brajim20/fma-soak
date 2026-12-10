@@ -5,7 +5,12 @@
  "started": "2026-12-10T10:44:22",
  "catalog_version": "1.21",
  "catalog_id": "f98cd03e07d4",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 56 min later: dir:C:\\Program Files\\GLPI-Agent"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-10T14:44:13Z",
@@ -27,7 +32,15 @@
     "dir:C:\\Program Files\\GLPI-Agent"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 11:24 before reporting"
+  "recheck": {
+   "at": "2026-12-10T11:50:07",
+   "minutes": 56,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\GLPI-Agent"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -86,7 +99,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-10T10:54:23",
  "host_at_end": {
   "status": "online",
