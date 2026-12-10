@@ -137,20 +137,20 @@
   }
  },
  "59487": {
-  "head": "7f8e551bc45a9c591eebedea42401c584c7ad439",
+  "head": "b5f817e19c62aa3f8b25c4ca6fb0286397f32bb7",
   "verdict": "fail",
-  "checked": "2026-12-10T04:40:03",
+  "checked": "2026-12-10T06:03:58",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
    "alacritty/windows": "pass",
    "allway-sync/windows": "fail",
-   "camtasia/windows": "fail",
-   "chatbox/windows": "fail",
+   "camtasia/windows": "pass",
+   "chatbox/windows": "pass",
    "cherry-keys/windows": "pass",
    "connect-fonts/windows": "pass",
-   "dell-command-update/windows": "fail",
+   "dell-command-update/windows": "pass",
    "devolutions-launcher/windows": "pass",
    "dymo-id/windows": "pass",
    "elgato-stream-deck/windows": "pass",
@@ -162,13 +162,13 @@
    "lapce/windows": "pass",
    "libreoffice/windows": "pass",
    "microsoft-odbc-driver-17/windows": "pass",
-   "microsoft-odbc-driver-18/windows": "warn",
+   "microsoft-odbc-driver-18/windows": "pass",
    "microsoft-ole-db-driver-18/windows": "pass",
    "microsoft-ole-db-driver-19/windows": "pass",
    "mindmanager/windows": "pass",
    "mysqlworkbench/windows": "pass",
    "nitro-pdf-pro/windows": "pass",
-   "nordvpn/windows": "fail",
+   "nordvpn/windows": "pass",
    "p4v/windows": "pass",
    "power-automate/windows": "pass",
    "remote-desktop-manager/windows": "pass",
@@ -183,6 +183,31 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
+   "alacritty/windows",
+   "allway-sync/windows",
+   "camtasia/windows",
+   "chatbox/windows",
+   "cherry-keys/windows",
+   "connect-fonts/windows",
+   "dell-command-update/windows",
+   "devolutions-launcher/windows",
+   "dymo-id/windows",
+   "elgato-stream-deck/windows",
+   "genesys-cloud/windows",
+   "git-extensions/windows",
+   "goldendict-ng/windows",
+   "handbrake/windows",
+   "keepassxc/windows",
+   "lapce/windows",
+   "libreoffice/windows",
+   "microsoft-odbc-driver-17/windows",
+   "microsoft-odbc-driver-18/windows",
+   "microsoft-ole-db-driver-18/windows",
+   "microsoft-ole-db-driver-19/windows",
+   "mindmanager/windows",
+   "mysqlworkbench/windows",
+   "nitro-pdf-pro/windows",
+   "nordvpn/windows",
    "p4v/windows",
    "power-automate/windows",
    "remote-desktop-manager/windows",
@@ -199,7 +224,7 @@
   "detail": {
    "pr": {
     "number": 59487,
-    "head": "7f8e551bc45a9c591eebedea42401c584c7ad439",
+    "head": "b5f817e19c62aa3f8b25c4ca6fb0286397f32bb7",
     "association": "MEMBER"
    },
    "apps": [
@@ -226,13 +251,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/alacritty/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "allway-sync/windows",
@@ -258,12 +283,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: Fleet lost track of the add (request not found) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "fail",
      "path": "ee/maintained-apps/outputs/allway-sync/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "camtasia/windows",
@@ -288,13 +313,13 @@
       },
       {
        "check": "host cycle",
-       "ok": false,
-       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Camtasia Connector' could not be restarted. (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/camtasia/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "chatbox/windows",
@@ -319,13 +344,13 @@
       },
       {
        "check": "host cycle",
-       "ok": false,
-       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/chatbox/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "cherry-keys/windows",
@@ -350,13 +375,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/cherry-keys/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "connect-fonts/windows",
@@ -382,12 +407,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: zip installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/connect-fonts/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "dell-command-update/windows",
@@ -407,18 +432,18 @@
       },
       {
        "check": "installer",
-       "ok": false,
-       "detail": "download failed: RemoteDisconnected: Remote end closed connection without response"
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (86.6 MB)"
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/dell-command-update/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "devolutions-launcher/windows",
@@ -443,13 +468,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/devolutions-launcher/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "dymo-id/windows",
@@ -474,13 +499,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/dymo-id/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "elgato-stream-deck/windows",
@@ -505,13 +530,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/elgato-stream-deck/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "genesys-cloud/windows",
@@ -536,13 +561,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/genesys-cloud/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "git-extensions/windows",
@@ -567,13 +592,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/git-extensions/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "goldendict-ng/windows",
@@ -598,13 +623,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/goldendict-ng/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "handbrake/windows",
@@ -629,13 +654,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/handbrake/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "keepassxc/windows",
@@ -660,13 +685,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/keepassxc/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "lapce/windows",
@@ -691,13 +716,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/lapce/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "libreoffice/windows",
@@ -722,13 +747,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/libreoffice/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "microsoft-odbc-driver-17/windows",
@@ -753,13 +778,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-odbc-driver-17/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "microsoft-odbc-driver-18/windows",
@@ -784,13 +809,13 @@
       },
       {
        "check": "host cycle",
-       "ok": "warn",
-       "detail": "environment (known); [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "warn",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-odbc-driver-18/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "microsoft-ole-db-driver-18/windows",
@@ -815,13 +840,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-ole-db-driver-18/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "microsoft-ole-db-driver-19/windows",
@@ -846,13 +871,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-ole-db-driver-19/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "mindmanager/windows",
@@ -877,13 +902,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/mindmanager/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "mysqlworkbench/windows",
@@ -908,13 +933,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/mysqlworkbench/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "nitro-pdf-pro/windows",
@@ -939,13 +964,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/nitro-pdf-pro/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "nordvpn/windows",
@@ -970,13 +995,13 @@
       },
       {
        "check": "host cycle",
-       "ok": false,
-       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/nordvpn/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "p4v/windows",
@@ -1351,8 +1376,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-10T05:27:41"
+  }
  },
  "59457": {
   "head": "e59f510770f10228b074659bf2329d4f27e40bc4",
