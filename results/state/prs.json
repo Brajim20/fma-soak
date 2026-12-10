@@ -162,7 +162,7 @@
    "lapce/windows": "pass",
    "libreoffice/windows": "pass",
    "microsoft-odbc-driver-17/windows": "pass",
-   "microsoft-odbc-driver-18/windows": "pass",
+   "microsoft-odbc-driver-18/windows": "warn",
    "microsoft-ole-db-driver-18/windows": "pass",
    "microsoft-ole-db-driver-19/windows": "pass",
    "mindmanager/windows": "pass",
@@ -183,12 +183,6 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "handbrake/windows",
-   "keepassxc/windows",
-   "lapce/windows",
-   "libreoffice/windows",
-   "microsoft-odbc-driver-17/windows",
-   "microsoft-odbc-driver-18/windows",
    "microsoft-ole-db-driver-18/windows",
    "microsoft-ole-db-driver-19/windows",
    "mindmanager/windows",
@@ -641,13 +635,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/handbrake/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "keepassxc/windows",
@@ -672,13 +666,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/keepassxc/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "lapce/windows",
@@ -703,13 +697,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/lapce/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "libreoffice/windows",
@@ -734,13 +728,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/libreoffice/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "microsoft-odbc-driver-17/windows",
@@ -765,13 +759,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-odbc-driver-17/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "microsoft-odbc-driver-18/windows",
@@ -796,13 +790,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": "warn",
+       "detail": "environment (known); [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "warn",
      "path": "ee/maintained-apps/outputs/microsoft-odbc-driver-18/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "microsoft-ole-db-driver-18/windows",
@@ -1363,7 +1357,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-10T01:19:57"
  },
  "59457": {
   "head": "e59f510770f10228b074659bf2329d4f27e40bc4",
