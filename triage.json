@@ -5511,6 +5511,13 @@
       "msg_contains": "service:virCombo",
       "verdict": "not a bug: the virCombo driver is deleted at the next reboot: DeleteFlag=1 on 862 (up 6 days); gone on 859 and 861 after their reboots (live 2026-12-10). 3dxware/openvpn shape",
       "added": "2026-12-10"
+    },
+    {
+      "app": "dottrace/windows",
+      "shape": "leftover",
+      "msg_contains": "{C59102DF-AA8D-4EF6-AE9F-6B14953C02F9}",
+      "verdict": "filed #61483: the key is 'JetBrains ETW Host Service (x64)' 16.46.0, which the uninstall script never selects (it only runs 'JetBrains dotTrace*' entries); its JetBrainsEtwHost.16 service stays Automatic and runs after a restart (859, 861; stopped on 862, not restarted). No other JetBrains product on the hosts (live 2026-12-10)",
+      "added": "2026-12-10"
     }
   ]
 }
