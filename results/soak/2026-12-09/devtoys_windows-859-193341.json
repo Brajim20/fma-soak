@@ -5,7 +5,12 @@
  "started": "2026-12-09T19:33:41",
  "catalog_version": "2.0-preview.9",
  "catalog_id": "189d688a16fd",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 63 min later: dir:C:\\Users\\<user>\\AppData\\Local\\Programs\\Common"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-09T23:33:33Z",
@@ -27,7 +32,15 @@
     "dir:C:\\Users\\<user>\\AppData\\Local\\Programs\\Common"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 20:10 before reporting"
+  "recheck": {
+   "at": "2026-12-09T20:43:03",
+   "minutes": 63,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Users\\<user>\\AppData\\Local\\Programs\\Common"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -80,7 +93,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-09T19:40:20",
  "host_at_end": {
   "status": "online",
