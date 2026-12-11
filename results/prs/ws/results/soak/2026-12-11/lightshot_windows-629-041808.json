@@ -5,7 +5,12 @@
  "started": "2026-12-11T04:18:08",
  "catalog_version": "5.5.0.7",
  "catalog_id": "9c02ecc9fbaa",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 2 items the install created, still there 264 min later: dir:C:\\Program Files (x86)\\Skillbrains, task:\\update-sys"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-11T08:18:03Z",
@@ -30,7 +35,16 @@
     "task:\\update-sys"
    ]
   },
-  "recheck": "2 finding-kind item(s) left; rechecked from 05:09 before reporting"
+  "recheck": {
+   "at": "2026-12-11T09:03:40",
+   "minutes": 264,
+   "result": "still there: 2",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Skillbrains",
+    "task:\\update-sys"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -86,7 +100,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-11T04:39:41",
  "host_at_end": {
   "status": "online",
