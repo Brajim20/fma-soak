@@ -1,0 +1,102 @@
+{
+ "slug": "everything/windows",
+ "host": 861,
+ "build": "5.0.0-rc.2612080136 (640c9bed79)",
+ "started": "2026-12-11T01:16:12",
+ "catalog_version": "1.4.1.1032",
+ "catalog_id": "b6eeccebe8a1",
+ "findings": [
+  {
+   "shape": "S1",
+   "msg": "inventory never reported the app after install + refetch"
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-11T05:16:11Z",
+  "restarted": "2026-12-10T06:59:27.386778Z",
+  "software_updated": "2026-12-11T05:15:25Z"
+ },
+ "title_id": 70259,
+ "title_added_by_harness": true,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 39,
+  "created": 4,
+  "left": 0,
+  "items": {}
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 31,
+ "first_install_output_tail": "ndows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (90:A4) [05:17:14:661]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (90:A4) [05:17:14:663]: Destroying RemoteAPI object.\r\nMSI (s) (90:1C) [05:17:14:663]: Custom Action Manager thread ending.\r\nMSI (c) (A4:B0) [05:17:14:665]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (A4:B0) [05:17:14:667]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/11/2026  5:17:14 ===\r\n\r\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [
+  "=== Logging stopped: 12/11/2026  5:17:14 ===",
+  "=== Verbose logging stopped: 12/11/2026  5:17:14 ==="
+ ],
+ "first_present_after_install": true,
+ "inventory_versions": [],
+ "package_version": "1.4.1.1032",
+ "context_after_install": {
+  "install_locations": [
+   ""
+  ],
+  "names": [
+   "Everything 1.4.1.1032 (x64)"
+  ],
+  "versions": [
+   "1.4.1.1032"
+  ]
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 16,
+ "first_uninstall_output_tail": "Exit 0\r\n",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 46,
+ "second_install_output_tail": "ndows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (68:DC) [05:34:24:286]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (68:DC) [05:34:24:286]: Destroying RemoteAPI object.\r\nMSI (s) (68:EC) [05:34:24:286]: Custom Action Manager thread ending.\r\nMSI (c) (58:A0) [05:34:24:290]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (58:A0) [05:34:24:290]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/11/2026  5:34:24 ===\r\n\r\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [
+  "=== Logging stopped: 12/11/2026  5:34:24 ===",
+  "=== Verbose logging stopped: 12/11/2026  5:34:24 ==="
+ ],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 4,
+  "pids": [],
+  "note": "NO_TARGET"
+ },
+ "open_reinstall": "skipped: couldn't open the app ({'exit': 4, 'pids': [], 'note': 'NO_TARGET'})",
+ "event_log_errors": [],
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 31,
+ "second_uninstall_output_tail": "Exit 0\r\n",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "findings (reproduced on retry)",
+ "finished": "2026-12-11T01:37:13",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-11T05:37:11Z",
+  "restarted": "2026-12-10T06:59:27.386778Z",
+  "software_updated": "2026-12-11T05:36:38Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-11/evidence/everything_windows-861-011612-library.png",
+  "inventory": "results/soak/2026-12-11/evidence/everything_windows-861-011612-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-11/everything_windows-861-011612.json",
+ "retry_of": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-11/everything_windows-861-005544.json",
+ "crosshost_of": "soak/2026-12-10/everything_windows-859-233742.json"
+}
