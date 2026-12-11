@@ -1,0 +1,82 @@
+{
+ "slug": "affinity/darwin",
+ "host": 865,
+ "kind": "patch_when_closed",
+ "build": "5.0.0-rc.2612080136 (640c9bed79)",
+ "started": "2026-12-10T20:46:16",
+ "findings": [],
+ "outcome": "harness: the patch policy has no install automation (#57141 shape); not judged: {'id': 1272, 'name': 'macOS - Affinity up to date', 'patch_when_closed': True, 'continuous_automations_enabled': True, 'patch_title': 20416, 'install_title': None}",
+ "scenario": {
+  "slug": "affinity/darwin",
+  "host": 865,
+  "title_id": 20416,
+  "older": "3.3.1",
+  "newest": "3.3.3",
+  "phase": "start",
+  "started": "2026-12-11T00:46:16+00:00",
+  "started_local": "2026-12-10T20:46:16",
+  "findings": [],
+  "observations": [],
+  "pin_older": 200,
+  "old_install_request": 202,
+  "old_install_status": "installed",
+  "old_install_seconds": 61,
+  "old_install_output_tail": "Installing software...\nSuccess\n",
+  "old_install_error_markers": [],
+  "old_install_app_lines": [],
+  "pin_latest": 200,
+  "pin_latest_statuses": [
+   200
+  ],
+  "context_old": {
+   "path": "/Applications/Affinity.app",
+   "bundle": "0:80 0755",
+   "executable": "0:80 0755",
+   "exe": "/Applications/Affinity.app/Contents/MacOS/Affinity Affinity Store",
+   "bundle_id": "com.canva.affinity",
+   "versions": [
+    "3.3.1"
+   ]
+  },
+  "open_open": {
+   "exit": 0,
+   "pids": [
+    "10285"
+   ],
+   "note": null
+  },
+  "target": {
+   "plat": "darwin",
+   "app": "/Applications/Affinity.app",
+   "exe": "/Applications/Affinity.app/Contents/MacOS/Affinity Affinity Store",
+   "bundle_id": "com.canva.affinity",
+   "pids": [
+    "10285"
+   ]
+  },
+  "pids": [
+   "10285"
+  ],
+  "before_uuid": "d3938f21-3bf2-492e-b802-84ff8c711a13",
+  "patch_on": 200,
+  "policy": {
+   "id": 1272,
+   "name": "macOS - Affinity up to date",
+   "patch_when_closed": true,
+   "continuous_automations_enabled": true,
+   "patch_title": 20416,
+   "install_title": null
+  },
+  "end_close": "",
+  "patch_off": 200,
+  "policy_after_patch_off": null,
+  "end_uninstall_request": 202,
+  "end_uninstall_status": null,
+  "end_uninstall_seconds": 16,
+  "end_uninstall_output_tail": " Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.canva.affinity.sfl* doesn't exist.\nremoving /Users/<user>/Library/Caches/com.canva.affinity.\n/Users/<user>/Library/Containers/com.canva.affinity.* doesn't exist.\nremoving /Users/<user>/Library/Group Containers/5HD2ARTBFS.com.canva.affinity.\nremoving /Users/<user>/Library/HTTPStorages/com.canva.affinity.\n/Users/<user>/Library/HTTPStorages/com.canva.affinity.* doesn't exist.\nremoving /Users/<user>/Library/Preferences/com.canva.affinity.plist.\n/Users/<user>/Library/WebKit/com.canva.affinity doesn't exist.\n",
+  "end_uninstall_exit_code": 0,
+  "ended": "2026-12-11T00:49:36+00:00"
+ },
+ "finished": "2026-12-10T20:49:36",
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-10/affinity_darwin-865-204616.json"
+}
