@@ -5,7 +5,12 @@
  "started": "2026-12-11T13:43:23",
  "catalog_version": "3.1.11",
  "catalog_id": "e3e3578beaf5",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 31 min later: dir:C:\\Program Files\\AirParrot 3"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-11T17:43:19Z",
@@ -30,7 +35,15 @@
     "dir:C:\\Program Files\\AirParrot 3"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 14:49 before reporting"
+  "recheck": {
+   "at": "2026-12-11T14:50:32",
+   "minutes": 31,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\AirParrot 3"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -86,7 +99,7 @@
  "second_uninstall_seconds": null,
  "second_present_after_uninstall": false,
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-11T14:19:11",
  "host_at_end": {
   "status": "online",
