@@ -5,7 +5,12 @@
  "started": "2026-12-11T00:15:57",
  "catalog_version": "5.7.2",
  "catalog_id": "8d35b9853e05",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 43 min later: dir:C:\\Program Files (x86)\\teraterm5"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-11T04:15:52Z",
@@ -27,7 +32,15 @@
     "dir:C:\\Program Files (x86)\\teraterm5"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 00:54 before reporting"
+  "recheck": {
+   "at": "2026-12-11T01:07:53",
+   "minutes": 43,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files (x86)\\teraterm5"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -100,7 +113,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-11T00:24:26",
  "host_at_end": {
   "status": "online",
