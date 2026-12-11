@@ -5,7 +5,12 @@
  "started": "2026-12-10T21:40:36",
  "catalog_version": "8.5.1",
  "catalog_id": "a2ea0e821461",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 35 min later: dir:C:\\Program Files\\Fiddler Everywhere"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-11T01:40:34Z",
@@ -28,7 +33,15 @@
     "dir:C:\\Program Files\\Fiddler Everywhere"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 22:22 before reporting"
+  "recheck": {
+   "at": "2026-12-10T22:27:30",
+   "minutes": 35,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\Fiddler Everywhere"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -109,7 +122,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-10T21:52:15",
  "host_at_end": {
   "status": "online",
