@@ -5561,6 +5561,72 @@
       "before": "2027-01-15T00:00:00",
       "verdict": "known osquery bug, not the catalog: osquery 5.24.1 package_receipts serves a stale PackageKit cache in long-running osqueryd (osquery#8969, Fleet #44626); core receipt 7.4.2.5903 is on disk after install but missing from the table (860, 2026-12-10). Fixed in osquery 5.25.0, not yet on Fleet's update channels; re-check once hosts run >= 5.25.0",
       "added": "2026-12-10"
+    },
+    {
+      "app": "cryptomator/windows",
+      "shape": "S6",
+      "msg_contains": "install over the open app ended as failed_install",
+      "verdict": "filed #61546: install over the open app fails MSI 1603, old processes keep running; closed-app reinstall over an existing copy succeeds (862, 2026-12-11)",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "mozilla-vpn/windows",
+      "shape": "leftover",
+      "msg_contains": "service:MozillaVPNSplitTunnel",
+      "verdict": "filed #61543: split-tunnel kernel driver stays registered AUTO_START, no DeleteFlag, .sys deleted; running on 862, stopped on 859/861 (859's clean run only because it pre-existed)",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "endnote/windows",
+      "shape": "leftover",
+      "msg_contains": "ResearchSoft Direct Export Helper",
+      "verdict": "filed #61544: the EndNote install adds 'ResearchSoft Direct Export Helper' (own uninstall key) and the uninstall's RelatedProducts loop never removes it; present on 861 and 859 (859's clean run only because it pre-existed). The empty Program Files dir alongside is the usual not-a-bug",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "amazon-workspaces/darwin",
+      "shape": "leftover",
+      "msg_contains": "/Applications/WorkSpaces.app",
+      "verdict": "filed #61545: pkg installs into /Applications/WorkSpaces.app itself, so remove_receipt_files leaves a shell of empty dirs + symlinks; on 865 and 860 (860's clean run only because it pre-existed)",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "lenovo-system-update/windows@859",
+      "shape": "install",
+      "msg_contains": "install ended as failed_install",
+      "before": "2026-12-11T00:00:00",
+      "verdict": "environment: 859 busy on 2026-12-09; rerun alone on 859 2026-12-11 installed, registered within the 120s wait, uninstalled clean",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "google-chrome/darwin@865",
+      "shape": "S3",
+      "msg_contains": "Fleet says failed but the app is on the host",
+      "before": "2026-12-10T00:00:00",
+      "verdict": "environment: one-off Chrome pkg postinstall-script error, once in ~13 records; retry and later runs clean",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "windows-app-arm64/windows",
+      "shape": "S3",
+      "msg_contains": "another app's inventory matches this title",
+      "verdict": "already-filed (#58084 mechanism, commented 2026-12-10): the three 2.6.5.0 rows are 'Windows App Runtime DDLM 2.6.5.0-a6/x6/x8' matching the 'Windows App' prefix (864, live 2026-12-11)",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "windows-app-arm64/windows@863",
+      "shape": "install",
+      "msg_contains": "install ended as None",
+      "before": "2026-12-10T00:00:00",
+      "verdict": "harness: 400 'Software title is not available for install' on 863 both attempts, title not on the host's fleet at that moment; not a Fleet defect",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "microsoft-word/darwin",
+      "shape": "leftover",
+      "msg_contains": "PrivilegedHelperTools/com.microsoft.office.licensingV3.helper",
+      "verdict": "same licensingV3 helper gap as #61499 (Excel); goes on #61499 as a comment, not a separate issue",
+      "added": "2026-12-11"
     }
   ]
 }
