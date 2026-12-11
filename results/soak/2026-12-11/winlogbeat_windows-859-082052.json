@@ -5,7 +5,12 @@
  "started": "2026-12-11T08:20:52",
  "catalog_version": "9.6.0",
  "catalog_id": "817ed07f9bc6",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 51 min later: dir:C:\\Program Files\\Elastic"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-11T12:20:50Z",
@@ -27,7 +32,15 @@
     "dir:C:\\Program Files\\Elastic"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 08:56 before reporting"
+  "recheck": {
+   "at": "2026-12-11T09:17:27",
+   "minutes": 51,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\Elastic"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -86,7 +99,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-11T08:26:49",
  "host_at_end": {
   "status": "online",
