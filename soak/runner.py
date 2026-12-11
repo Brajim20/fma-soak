@@ -313,6 +313,43 @@ echo "swept $n $mb"
 """
 
 
+# An app that updates itself stages the new copy next to the old one before swapping (Herdr:
+# /Applications/Herdr.app.new.noindex). If the soak quits the app mid-update, the staged copy stays after Fleet's
+# uninstall, which removes only <App>.app. It has the app's bundle id, so the exists query keeps matching: the app
+# never leaves harness_installed, held.py alerts on it daily, and the stale copy breaks later cycles (860 2026-12-11:
+# S1 "patched query fails" from a 0.1.18 staged copy; 865 skipped herdr as "app already on host"). Verdict in
+# triage.json (herdr/darwin, 2026-11-26): the app's own staged update, not a Fleet bug.
+STAGED_COPY_GLOB = "/Applications/*.new.noindex"
+
+
+def staged_copy_script(exists_query):
+    """macOS: remove the staged update copies (STAGED_COPY_GLOB) whose CFBundleIdentifier is the one the exists
+    query matches, and nothing else. Prints "staged removed <path>" per copy. None when the query isn't a plain
+    bundle_identifier match."""
+    m = re.search(r"\bbundle_identifier\s*=\s*'([A-Za-z0-9._-]+)'", exists_query or "")
+    if not m:
+        return None
+    return f"""#!/bin/sh
+for p in {STAGED_COPY_GLOB}; do
+  [ -d "$p" ] || continue
+  [ "$(/usr/bin/defaults read "$p/Contents/Info" CFBundleIdentifier 2>/dev/null)" = "{m.group(1)}" ] || continue
+  rm -rf "$p" && echo "staged removed $p"
+  # the updater's sidecar for that copy (Herdr: Herdr.app.new.json.noindex), a file the exists query never sees
+  s="${{p%.noindex}}.json.noindex"; [ -f "$s" ] && rm -f "$s" && echo "staged removed $s"
+done
+exit 0
+"""
+
+
+def remove_staged_copies(host, exists_query):
+    """Run staged_copy_script on the host; the paths it removed ([] when none or not applicable)."""
+    body = staged_copy_script(exists_query)
+    if not body:
+        return []
+    res = run_script(host, body, timeout=600)
+    return re.findall(r"staged removed (\S.*)", res.get("output") or "")
+
+
 def empty_fma_trash(host):
     """Sweep the FMA uninstall leftovers out of a macOS soak host's Trash (trash_sweep_script); refetch the host when
     anything went, so the disk gate (low_disk) reads the new free space. Returns (items, MB) or None."""
@@ -1370,13 +1407,20 @@ def cleanup_leftovers(host):
             # successful uninstall (status cleared to None) it still lists it
             sw = host_sw(host, tid) or {}
             on_host = present(host, exists_q) or sw.get("status") == "failed_uninstall"
+        staged = []
+        if on_host and slug.endswith("/darwin") and sw.get("status") != "failed_uninstall":
+            staged = remove_staged_copies(host, exists_q)
+            if staged:
+                api("POST", f"/hosts/{host}/refetch")
+                on_host = present(host, exists_q)
         if on_host:
             out.append((slug, f"still on the host after uninstall (status {rec.get('cleanup_status')}, exit {rec.get('cleanup_exit_code')})"))
             continue
         state = load_state(host)
         state["harness_installed"].pop(key, None)
         save_state(state, host)
-        out.append((slug, "removed; title " + S.remove_if_added(slug, host, {})))
+        out.append((slug, (f"removed staged copy {', '.join(staged)}; " if staged else "")
+                    + "removed; title " + S.remove_if_added(slug, host, {})))
     for slug, what in out:
         print(f"cleanup {slug} on {host}: {what}")
     return out
