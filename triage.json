@@ -5627,6 +5627,62 @@
       "msg_contains": "PrivilegedHelperTools/com.microsoft.office.licensingV3.helper",
       "verdict": "already-filed: same licensingV3 helper gap as #61499 (Excel); draft fix PR #61541 resolves #61499 and covers Word, PowerPoint and Outlook too (helper kept while another Office app is installed, by design). No separate issue or comment",
       "added": "2026-12-11"
+    },
+    {
+      "app": "citrix-workspace/darwin",
+      "shape": "leftover",
+      "msg_contains": "CitrixEpaAgent",
+      "verdict": "filed #61578: uninstall script's remove_launchctl_service list omits com.citrix.CitrixEpaAgent, so ~/Library/LaunchAgents/com.citrix.CitrixEpaAgent.plist survives uninstall (pool host 2176, two uninstalls in a row)",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "treesize-free/windows",
+      "shape": "S1",
+      "msg_contains": "after installing 4.8.1.610",
+      "verdict": "filed #61579: catalog stores 4.8.1.610 but installer registers 4.8.1; use_display_version_when_listed only fixes the patch query, so 'Update available' forever (859, 861, 862). Same as #61166, fixed per-app by #61197",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "libreoffice-arm64/windows",
+      "shape": "leftover",
+      "msg_contains": "service:LibreOfficeMaintenance",
+      "verdict": "filed #61580: LibreOfficeMaintenance stays registered (LocalSystem, demand, stopped, no DeleteFlag) pointing at a deleted update_service.exe; survives restarts. The Program Files\\LibreOffice dir alongside holds only maintenanceservice-install.log (usual not-a-bug). 863, 864 (live 2026-12-11)",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "libreoffice/windows",
+      "shape": "leftover",
+      "msg_contains": "service:LibreOfficeMaintenance",
+      "verdict": "filed #61580: same orphaned LibreOfficeMaintenance service on x64 859, 861, 862 (live 2026-12-11); earlier x64 runs read clean only because the service pre-existed",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "minikube/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\Kubernetes",
+      "verdict": "not a bug: Program Files-only leftover (new-relic/tableau-prep precedent). C:\\Program Files\\Kubernetes is an empty parent folder on 859, 861, 862 (live 2026-12-11)",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "tera-term/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files (x86)\\teraterm5",
+      "verdict": "not a bug: Program Files-only leftover (new-relic/tableau-prep precedent). teraterm5 holds only lang\\Default.lng (353 B) and lang_utf16le\\Default.lng (708 B) on 859, 861, 862 (live 2026-12-11); the draft's TERATERM.INI theory was wrong",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "glpi-agent/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\GLPI-Agent",
+      "verdict": "not a bug: Program Files-only leftover (urbackup precedent). Only runtime files: logs\\glpi-agent.log (126-252 B) and var\\GLPI-Agent.dump (99 B) on 859, 861, 862 (live 2026-12-11); build doesn't matter",
+      "added": "2026-12-11"
+    },
+    {
+      "app": "docker/windows",
+      "shape": "S6",
+      "msg_contains": "the install over the open app ended as failed_install",
+      "verdict": "already-filed #60282: install over an existing 4.102.0 fails with exit 3 with the app CLOSED too (861, 2026-12-11, no Docker processes before the install; qa-reports/2026-12-11/docker_closed_reinstall.log), so it isn't the open app; same install-over-existing failure as #60282 at a newer version",
+      "added": "2026-12-11"
     }
   ]
 }
