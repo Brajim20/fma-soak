@@ -5,7 +5,12 @@
  "started": "2026-12-11T06:53:57",
  "catalog_version": "9.8.5",
  "catalog_id": "c4bad63d3509",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 43 min later: dir:C:\\Program Files (x86)\\AnyDesk"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-11T10:53:55Z",
@@ -32,7 +37,15 @@
     "dir:C:\\Program Files (x86)\\AnyDesk"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 07:33 before reporting"
+  "recheck": {
+   "at": "2026-12-11T07:46:34",
+   "minutes": 43,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files (x86)\\AnyDesk"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -111,7 +124,7 @@
  "presence_query_errors": [
   "200 timeout waiting for results"
  ],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-11T07:03:57",
  "host_at_end": {
   "status": "online",
