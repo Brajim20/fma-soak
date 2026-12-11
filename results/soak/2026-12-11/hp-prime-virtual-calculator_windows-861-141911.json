@@ -5,7 +5,12 @@
  "started": "2026-12-11T14:19:11",
  "catalog_version": "2.4.2",
  "catalog_id": "2073b7197fb2",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 32 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{56DDDFB8-7F79-4480-89D5-25E1F52AB28F}"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-11T18:19:08Z",
@@ -27,7 +32,15 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{56DDDFB8-7F79-4480-89D5-25E1F52AB28F}"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 14:57 before reporting"
+  "recheck": {
+   "at": "2026-12-11T15:00:05",
+   "minutes": 32,
+   "result": "still there: 1",
+   "still": [
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{56DDDFB8-7F79-4480-89D5-25E1F52AB28F}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -103,7 +116,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-11T14:27:50",
  "host_at_end": {
   "status": "online",
