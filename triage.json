@@ -4982,12 +4982,6 @@
       "added": "2026-12-06"
     },
     {
-      "app": "nvidia-geforce-now/darwin",
-      "shape": "frozen_input",
-      "verdict": "harmless: no_check rolling URL (GeForceNOW-release.dmg), so the freeze pins only the version label; hosts get the current build",
-      "added": "2026-12-06"
-    },
-    {
       "app": "updf/darwin",
       "shape": "frozen_input",
       "verdict": "harmless: no_check rolling URL (updf-mac-full.dmg), so the freeze pins only the version label (3.0.0); hosts get the current build",
@@ -5024,12 +5018,6 @@
       "added": "2026-12-06"
     },
     {
-      "app": "adobe-acrobat-pro/darwin",
-      "shape": "frozen_input",
-      "verdict": "frozen on purpose: cc1fe9c6a0 (#60464, 2026-12-01) froze at 26.003.22110 because the version-less trials DMG still installs 22110 while the cask moved to 26.003.22182; DMG unchanged since 2026-11-18 (Last-Modified, 2026-12-06) and no_check, so adds work and the label matches what hosts get",
-      "added": "2026-12-06"
-    },
-    {
       "app": "avast-secure-browser/darwin",
       "shape": "frozen_input",
       "verdict": "harmless: frozen 2026-10-09 (#55298/#55168), cask dead at 139 so the output was hand-pointed at Avast's rolling ARM pkg (no_check); it serves 151.0.7679.170 (pkg expanded 2026-12-06), newer than the 150.0.7646.188 label, so adds/installs work",
@@ -5039,12 +5027,6 @@
       "app": "aviatrix-vpn-client/darwin",
       "shape": "frozen_input",
       "verdict": "harmless: catalog 3.0.2 = cask 3.0.2 = what the rolling AVPNC_mac.pkg serves (PackageInfo read 2026-12-06, pkg notarized); frozen after the validator Gatekeeper-rejected the app (#59270), nothing newer held back",
-      "added": "2026-12-06"
-    },
-    {
-      "app": "bunch/darwin",
-      "shape": "frozen_input",
-      "verdict": "harmless: frozen 2026-11-06 (#57894) because brettterpstra.com 403s the CI runner (probes #60071, #60957); catalog 1.4.19,188 = cask, sha matches the live file and Fleet's UA gets 206 from a residential IP (2026-12-06): IP-level vendor block, not a catalog bug",
       "added": "2026-12-06"
     },
     {
@@ -5363,10 +5345,10 @@
       "added": "2026-12-09"
     },
     {
-      "app": "origami-studio/darwin",
+      "app": "gdevelop/windows",
       "shape": "frozen_input",
-      "verdict": "frozen on purpose (#61161, 2026-12-08): the no_check rolling download installed 234.0 while the cask said 233.0, so the catalog was pinned to 234.0 and frozen. Ready to unfreeze (checked 2026-12-09): cask is now 234.0.0.0.0, shortened to 234.0 = pinned output, and the DMG ships 234.0; raised with Allen",
-      "added": "2026-12-09"
+      "verdict": "frozen on purpose (#61430, commit a183f46f8c, 2026-12-10): winget's 5.6.289 manifest (winget-pkgs #502083) points at a nonexistent v.5.6.289 tag (404); the real v5.6.289 asset has the same sha256 1e013fb5, so it's only the URL typo. Output reverted to 5.6.288 (URL 200, still installs). Unfreeze once winget fixes the 5.6.289 URL or ships 5.6.290",
+      "added": "2026-12-11"
     },
     {
       "app": "sonicwall-netextender-arm64/windows",
