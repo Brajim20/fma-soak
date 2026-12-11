@@ -1370,7 +1370,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:41"
  },
  "59457": {
   "head": "e59f510770f10228b074659bf2329d4f27e40bc4",
@@ -2609,7 +2610,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:41"
  },
  "61556": {
   "head": "10f2baa57c24599899c603e72c2507a18080a49d",
@@ -3004,7 +3006,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:41"
  },
  "61555": {
   "head": "2c97246b2d41b69baa94fa522d1651a9ef8ca019",
@@ -3058,7 +3061,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:41"
  },
  "61554": {
   "head": "a82c55a1b409500a18ac05ad5b733a707a627fc3",
@@ -3112,7 +3116,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:41"
  },
  "61553": {
   "head": "2b7747b8b8ab85672f56ec68f98ce87f24afcf94",
@@ -3166,7 +3171,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:41"
  },
  "61552": {
   "head": "3398f8a94e7f52bad8b96efdc26f5ff3c1d3f4c3",
@@ -3178,9 +3184,7 @@
   "apps": {
    "amazon-workspaces/darwin": "pass"
   },
-  "host_pending": [
-   "amazon-workspaces/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61552,
@@ -3211,16 +3215,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612080136 (640c9bed79)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/amazon-workspaces/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:41"
  },
  "61551": {
   "head": "9ebf53e4a583bdfcd391c6bc8f6deef231afa5e5",
@@ -3274,7 +3279,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:42"
  },
  "61550": {
   "head": "292159f44e0b5d2afbf03a00eb9b9dfa02b3348e",
@@ -3335,7 +3341,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:42"
  },
  "61549": {
   "head": "acc161414981d98a65cb66ffb82a87efe76ede73",
@@ -3686,11 +3693,12 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:42"
  },
  "61548": {
   "head": "a483aee1d0cac9c9ae9bca60f0073007833b6712",
-  "verdict": "pass",
+  "verdict": "fail",
   "checked": "2026-12-11T02:52:55",
   "title": "Add 10 Windows Fleet-maintained apps (batch 11)",
   "author": "allenhouchins",
@@ -3698,7 +3706,7 @@
   "apps": {
    "aegisub/windows": "pass",
    "ditto/windows": "pass",
-   "greenshot/windows": "pass",
+   "greenshot/windows": "fail",
    "kinovea/windows": "pass",
    "lightshot/windows": "pass",
    "marktext/windows": "pass",
@@ -3708,12 +3716,6 @@
    "workrave/windows": "pass"
   },
   "host_pending": [
-   "aegisub/windows",
-   "ditto/windows",
-   "greenshot/windows",
-   "kinovea/windows",
-   "lightshot/windows",
-   "marktext/windows",
    "rambox/windows",
    "simplenote/windows",
    "tenacity/windows",
@@ -3749,13 +3751,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/aegisub/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "ditto/windows",
@@ -3780,13 +3782,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/ditto/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "greenshot/windows",
@@ -3811,13 +3813,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 1000 Application Error: Faulting application name: Greenshot.exe, version: 1.3.328.42865, time stamp: 0xcec3a18f Faulting module name: KERNELBASE.dll, version: 10.0.26100.10248, time stamp: 0xe02e5eed Exception code: 0xe0434352 Fault offset: 0x (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/greenshot/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "kinovea/windows",
@@ -3842,13 +3844,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/kinovea/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "lightshot/windows",
@@ -3873,13 +3875,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/lightshot/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "marktext/windows",
@@ -3904,13 +3906,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/marktext/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "rambox/windows",
@@ -4037,6 +4039,7 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-11T04:49:42"
  }
 }
