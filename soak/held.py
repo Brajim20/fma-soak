@@ -8,6 +8,13 @@ don't, so this records when it first saw each one (results/state/held.json).
 Once a day, from 07:00 local, it lists every item held longer than held.days as ::error:: lines and exits 1, so
 ci/alert.sh opens or comments on the "Soak items held over 3 days" issue. Other checks only update held.json.
 
+A leftover someone already adjudicated isn't alerted: triage.json covers it when an entry (app@host first, then the
+plain slug, with digest.py's rules: expiry, before/after windows, "filed #N" until the issue closes as completed)
+matches shape "held", or the S3 "app still on host" the uninstall reported. It's listed as triaged instead, and
+comes back once the entry stops matching. Herdr's staged update copy held 860 and 865 for 16 and 4 days
+(2026-12-11) under a "not a bug" verdict from 2026-11-26, failing the report job every morning. Quarantine entries
+are always alerted: removing one is a decision, not a verdict.
+
   python3 held.py [--now]   (--now: report regardless of the time and of today's digest)
 """
 import datetime, glob, json, os, re, sys
@@ -33,6 +40,21 @@ def current():
     return items
 
 
+def triage_entry(item, now):
+    """The triage.json entry covering a leftover item ("leftover <slug>@<host>"), or None. Quarantine items: None."""
+    if not item.startswith("leftover "):
+        return None
+    import digest as D
+    slug, _, host = item[len("leftover "):].rpartition("@")
+    r = {"slug": slug, "host": int(host) if host.isdigit() else host, "started": now.isoformat(timespec="seconds")}
+    for f in ({"shape": "held", "msg": "installed by the harness, still on the host"},
+              {"shape": "S3", "msg": "uninstall: app still on host"}):
+        t = D.triaged(r, f)
+        if t:
+            return t
+    return None
+
+
 def check(now_flag=False):
     now = datetime.datetime.now()
     days = R.CFG.get("held", {}).get("days", 3)
@@ -46,7 +68,13 @@ def check(now_flag=False):
     due = now_flag or (now.hour >= 7 and st.get("last_digest") != now.date().isoformat())
     old = sorted((i for i in items if (now - datetime.datetime.fromisoformat(seen[i])).days >= days),
                  key=lambda i: seen[i])
-    print(f"{len(items)} held, {len(old)} for {days}+ days" + ("" if due else "; digest not due"))
+    known = {i: t for i in old for t in [triage_entry(i, now)] if t}
+    old = [i for i in old if i not in known]
+    print(f"{len(items)} held, {len(old)} for {days}+ days" + (f", {len(known)} more triaged" if known else "")
+          + ("" if due else "; digest not due"))
+    for i, t in known.items():
+        age = (now - datetime.datetime.fromisoformat(seen[i])).days
+        print(f"triaged {i}: held {age} days (since {seen[i][:10]}): {t['verdict'][:160]}")
     if due:
         st["last_digest"] = now.date().isoformat()
     os.makedirs(STATE, exist_ok=True)
