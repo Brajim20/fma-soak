@@ -5,7 +5,12 @@
  "started": "2026-12-11T08:55:42",
  "catalog_version": "26.11.0",
  "catalog_id": "9d73f30e7aaa",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 259 min later: /Users/<user>/Library/LaunchAgents/com.citrix.CitrixEpaAgent.plist"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-11T12:55:41Z",
@@ -40,7 +45,15 @@
     "/Users/<user>/Library/LaunchAgents/com.citrix.CitrixEpaAgent.plist"
    ]
   },
-  "recheck": "2 finding-kind item(s) left; rechecked from 09:33 before reporting"
+  "recheck": {
+   "at": "2026-12-11T13:22:48",
+   "minutes": 259,
+   "result": "still there: 1",
+   "still": [
+    "/Users/<user>/Library/LaunchAgents/com.citrix.CitrixEpaAgent.plist"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -117,7 +130,7 @@
  "second_uninstall_exit_code": 0,
  "second_present_after_uninstall": false,
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-11T09:03:50",
  "host_at_end": {
   "status": "online",
