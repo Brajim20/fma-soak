@@ -137,16 +137,16 @@
   }
  },
  "59487": {
-  "head": "45d2cae1d47450fccc451bfc1721a3d5bb329f1e",
+  "head": "db05f9aaa58988a3a11fac7ab8bab83ab7c60eb0",
   "verdict": "fail",
-  "checked": "2026-12-11T13:28:04",
+  "checked": "2026-12-11T17:46:06",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
    "alacritty/windows": "pass",
    "allway-sync/windows": "fail",
-   "camtasia/windows": "fail",
+   "camtasia/windows": "pass",
    "chatbox/windows": "pass",
    "cherry-keys/windows": "pass",
    "connect-fonts/windows": "pass",
@@ -183,6 +183,12 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
+   "alacritty/windows",
+   "allway-sync/windows",
+   "camtasia/windows",
+   "chatbox/windows",
+   "cherry-keys/windows",
+   "connect-fonts/windows",
    "dell-command-update/windows",
    "devolutions-launcher/windows",
    "dymo-id/windows",
@@ -218,7 +224,7 @@
   "detail": {
    "pr": {
     "number": 59487,
-    "head": "45d2cae1d47450fccc451bfc1721a3d5bb329f1e",
+    "head": "db05f9aaa58988a3a11fac7ab8bab83ab7c60eb0",
     "association": "MEMBER"
    },
    "apps": [
@@ -245,13 +251,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/alacritty/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "allway-sync/windows",
@@ -277,12 +283,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: Fleet couldn't add it: performing request for URL \"https://allwaysync.com/content/download/allwaysync-x64-22-0-1.msi\": Get \"https://allwaysync.com/content/download/allwaysync-x64-22-0-1.msi\": tls: failed to verify certifica (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "fail",
      "path": "ee/maintained-apps/outputs/allway-sync/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "camtasia/windows",
@@ -307,13 +313,13 @@
       },
       {
        "check": "host cycle",
-       "ok": false,
-       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Camtasia Connector' could not be restarted. (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/camtasia/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "chatbox/windows",
@@ -338,13 +344,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/chatbox/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "cherry-keys/windows",
@@ -369,13 +375,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/cherry-keys/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "connect-fonts/windows",
@@ -401,12 +407,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: zip installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/connect-fonts/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "dell-command-update/windows",
@@ -1370,8 +1376,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-11T15:25:19"
+  }
  },
  "59457": {
   "head": "e59f510770f10228b074659bf2329d4f27e40bc4",
@@ -2558,381 +2563,250 @@
    ]
   }
  },
- "61549": {
-  "head": "acc161414981d98a65cb66ffb82a87efe76ede73",
-  "verdict": "fail",
-  "checked": "2026-12-11T13:24:56",
-  "title": "Add 10 Windows Fleet-maintained apps (batch 12)",
-  "author": "allenhouchins",
-  "association": "MEMBER",
+ "61647": {
+  "head": "fac76d5294e4e9b9366dbd83a0685a3274b1f1cf",
+  "verdict": "pass",
+  "checked": "2026-12-11T17:43:30",
+  "title": "Update Fleet-maintained apps",
+  "author": "fleet-release",
+  "association": "CONTRIBUTOR",
   "apps": {
-   "advanced-renamer/windows": "pass",
-   "balsamiq-wireframes/windows": "fail",
-   "bulk-rename-utility/windows": "pass",
-   "doxygen/windows": "pass",
-   "ferdium/windows": "pass",
-   "lunacy/windows": "fail",
-   "openlens/windows": "pass",
-   "renamer/windows": "pass",
-   "upscayl/windows": "pass",
-   "wizfile/windows": "pass"
-  },
-  "host_pending": [
-   "upscayl/windows",
-   "wizfile/windows"
-  ],
-  "detail": {
-   "pr": {
-    "number": 61549,
-    "head": "acc161414981d98a65cb66ffb82a87efe76ede73",
-    "association": "MEMBER"
-   },
-   "apps": [
-    {
-     "slug": "advanced-renamer/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (14.1 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/advanced-renamer/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "balsamiq-wireframes/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": false,
-       "detail": "download failed: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "fail",
-     "path": "ee/maintained-apps/outputs/balsamiq-wireframes/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "bulk-rename-utility/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (12.2 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/bulk-rename-utility/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "doxygen/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (69.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/doxygen/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "ferdium/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (129.3 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/ferdium/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "lunacy/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": "warn",
-       "detail": "downloads (92.1 MB); sha256 is no_check, so the hash isn't pinned"
-      },
-      {
-       "check": "host cycle",
-       "ok": false,
-       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "fail",
-     "path": "ee/maintained-apps/outputs/lunacy/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "openlens/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (104.4 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/openlens/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "renamer/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (8.5 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: this installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/renamer/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "upscayl/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (248.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/upscayl/windows.json",
-     "host_pending": true
-    },
-    {
-     "slug": "wizfile/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (5.1 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/wizfile/windows.json",
-     "host_pending": true
-    }
-   ]
-  },
-  "refreshed": "2026-12-11T15:25:20"
- },
- "61548": {
-  "head": "a483aee1d0cac9c9ae9bca60f0073007833b6712",
-  "verdict": "fail",
-  "checked": "2026-12-11T08:59:50",
-  "title": "Add 10 Windows Fleet-maintained apps (batch 11)",
-  "author": "allenhouchins",
-  "association": "MEMBER",
-  "apps": {
-   "aegisub/windows": "pass",
-   "ditto/windows": "pass",
-   "greenshot/windows": "fail",
-   "kinovea/windows": "pass",
-   "lightshot/windows": "pass",
-   "marktext/windows": "pass",
-   "rambox/windows": "pass",
-   "simplenote/windows": "pass",
-   "tenacity/windows": "pass",
-   "workrave/windows": "pass"
+   "superkey/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 61548,
-    "head": "a483aee1d0cac9c9ae9bca60f0073007833b6712",
+    "number": 61647,
+    "head": "fac76d5294e4e9b9366dbd83a0685a3274b1f1cf",
+    "association": "CONTRIBUTOR"
+   },
+   "apps": [
+    {
+     "slug": "superkey/darwin",
+     "changes": [
+      "version 1.69 \u2192 1.70",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.69 \u2192 1.70"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (4.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/superkey/darwin.json",
+     "host_pending": false
+    }
+   ]
+  }
+ },
+ "61646": {
+  "head": "be40dd103f5a2d5c492eec0d3ec43944bcfaf40d",
+  "verdict": "pass",
+  "checked": "2026-12-11T17:43:31",
+  "title": "Update Fleet-maintained apps",
+  "author": "fleet-release",
+  "association": "CONTRIBUTOR",
+  "apps": {
+   "grammarly-desktop/windows": "pass"
+  },
+  "host_pending": [],
+  "detail": {
+   "pr": {
+    "number": 61646,
+    "head": "be40dd103f5a2d5c492eec0d3ec43944bcfaf40d",
+    "association": "CONTRIBUTOR"
+   },
+   "apps": [
+    {
+     "slug": "grammarly-desktop/windows",
+     "changes": [
+      "version 1.2.320.2019 \u2192 1.2.322.2021",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.2.320.2019 \u2192 1.2.322.2021"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (80.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/grammarly-desktop/windows.json",
+     "host_pending": false
+    }
+   ]
+  }
+ },
+ "61645": {
+  "head": "09a7187b9d4df1a51cc5a06423f0d6a3601b7387",
+  "verdict": "pass",
+  "checked": "2026-12-11T17:43:34",
+  "title": "Update Fleet-maintained apps",
+  "author": "fleet-release",
+  "association": "CONTRIBUTOR",
+  "apps": {
+   "grammarly-desktop/windows": "pass",
+   "greenfoot/windows": "pass"
+  },
+  "host_pending": [],
+  "detail": {
+   "pr": {
+    "number": 61645,
+    "head": "09a7187b9d4df1a51cc5a06423f0d6a3601b7387",
+    "association": "CONTRIBUTOR"
+   },
+   "apps": [
+    {
+     "slug": "grammarly-desktop/windows",
+     "changes": [
+      "version 1.2.320.2019 \u2192 1.2.322.2021",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.2.320.2019 \u2192 1.2.322.2021"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (80.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/grammarly-desktop/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "greenfoot/windows",
+     "changes": [
+      "version 3.9.0 \u2192 4.0.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.9.0 \u2192 4.0.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (312.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/greenfoot/windows.json",
+     "host_pending": false
+    }
+   ]
+  }
+ },
+ "61636": {
+  "head": "918914eb63b855ca430a0230fa328dca38786f24",
+  "verdict": "pass",
+  "checked": "2026-12-11T17:43:35",
+  "title": "Another Redis Desktop Manager (Windows) FMA: close the app before installing",
+  "author": "allenhouchins",
+  "association": "MEMBER",
+  "apps": {
+   "another-redis-desktop-manager/windows": "pass"
+  },
+  "host_pending": [
+   "another-redis-desktop-manager/windows"
+  ],
+  "detail": {
+   "pr": {
+    "number": 61636,
+    "head": "918914eb63b855ca430a0230fa328dca38786f24",
     "association": "MEMBER"
    },
    "apps": [
     {
-     "slug": "aegisub/windows",
+     "slug": "another-redis-desktop-manager/windows",
      "changes": [
-      "new app"
+      "install script"
      ],
      "rows": [
       {
@@ -2948,299 +2822,19 @@
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (45.9 MB)"
+       "detail": "downloads, SHA-256 matches (59.1 MB)"
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/aegisub/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "ditto/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (5.5 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/ditto/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "greenshot/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (3.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": false,
-       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 1000 Application Error: Faulting application name: Greenshot.exe, version: 1.3.328.42865, time stamp: 0xcec3a18f Faulting module name: KERNELBASE.dll, version: 10.0.26100.10248, time stamp: 0xe02e5eed Exception code: 0xe0434352 Fault offset: 0x (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "fail",
-     "path": "ee/maintained-apps/outputs/greenshot/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "kinovea/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (33.6 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/kinovea/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "lightshot/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (2.7 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/lightshot/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "marktext/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (148.6 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/marktext/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "rambox/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (112.5 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/rambox/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "simplenote/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (108.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/simplenote/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "tenacity/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (13.5 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/tenacity/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "workrave/windows",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (56.3 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/workrave/windows.json",
-     "host_pending": false
+     "path": "ee/maintained-apps/outputs/another-redis-desktop-manager/windows.json",
+     "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-11T10:35:41"
+  }
  }
 }
