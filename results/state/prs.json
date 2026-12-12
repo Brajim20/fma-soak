@@ -168,10 +168,10 @@
    "mindmanager/windows": "pass",
    "mysqlworkbench/windows": "pass",
    "nitro-pdf-pro/windows": "pass",
-   "nordvpn/windows": "pass",
+   "nordvpn/windows": "fail",
    "p4v/windows": "pass",
-   "power-automate/windows": "pass",
-   "remote-desktop-manager/windows": "pass",
+   "power-automate/windows": "fail",
+   "remote-desktop-manager/windows": "fail",
    "snagit/windows": "pass",
    "topaz-gigapixel-ai/windows": "pass",
    "tortoisegit-arm64/windows": "pass",
@@ -183,12 +183,6 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "nordvpn/windows",
-   "p4v/windows",
-   "power-automate/windows",
-   "remote-desktop-manager/windows",
-   "snagit/windows",
-   "topaz-gigapixel-ai/windows",
    "tortoisegit-arm64/windows",
    "tortoisegit/windows",
    "tower/windows",
@@ -971,13 +965,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/nordvpn/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "p4v/windows",
@@ -1002,13 +996,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/p4v/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "power-automate/windows",
@@ -1033,13 +1027,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 1000 Application Error: Faulting application name: PAD.Java.Installer.Host.exe, version: 2.74.215.26322, time stamp: 0x6ae30000 Faulting module name: KERNELBASE.dll, version: 10.0.26100.10248, time stamp: 0xe02e5eed Exception code: 0xe0434352 F (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/power-automate/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "remote-desktop-manager/windows",
@@ -1064,13 +1058,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/remote-desktop-manager/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "snagit/windows",
@@ -1095,13 +1089,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/snagit/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "topaz-gigapixel-ai/windows",
@@ -1126,13 +1120,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/topaz-gigapixel-ai/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "tortoisegit-arm64/windows",
@@ -1352,7 +1346,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-12T10:06:58"
  },
  "59457": {
   "head": "e59f510770f10228b074659bf2329d4f27e40bc4",
