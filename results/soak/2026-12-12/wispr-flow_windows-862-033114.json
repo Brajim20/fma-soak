@@ -1,0 +1,87 @@
+{
+ "slug": "wispr-flow/windows",
+ "host": 862,
+ "build": "5.0.0-rc.2612080136 (640c9bed79)",
+ "started": "2026-12-12T03:31:14",
+ "catalog_version": "1.6.1785",
+ "catalog_id": "59f2781bac0b",
+ "findings": [],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-12T07:31:11Z",
+  "restarted": "2026-12-04T07:01:08.59754Z",
+  "software_updated": "2026-12-12T07:30:45Z"
+ },
+ "host_variety": "second explorer.exe always running for the signed-in user (SeparateProcess=1 + logon task fleet-qa-second-explorer, since 2026-11-21; #51127 class)",
+ "title_id": 72040,
+ "title_added_by_harness": true,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 39,
+  "created": 2,
+  "left": 0,
+  "items": {}
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 76,
+ "first_install_output_tail": "Installing software...\nSuccess\nInstalling Wispr Flow for <host>\\<user>\nInstall exit code: 0\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "1.6.1785"
+ ],
+ "package_version": "1.6.1785",
+ "context_after_install": {
+  "install_locations": [
+   "C:\\Users\\<user>\\AppData\\Local\\WisprFlow"
+  ],
+  "names": [
+   "Wispr Flow"
+  ],
+  "versions": [
+   "1.6.1785"
+  ]
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 46,
+ "first_uninstall_output_tail": "Removing 'Wispr Flow' (Microsoft.PowerShell.Core\\Registry::HKEY_USERS\\S-1-5-21-317055473-2139834807-2198717243-1000\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\WisprFlow)\n  Running as <host>\\<user>: C:\\Users\\<user>\\AppData\\Local\\WisprFlow\\Update.exe --uninstall -s\n  Uninstall exit code: 0\n  Uninstaller left C:\\Users\\<user>\\AppData\\Local\\WisprFlow behind; removing it.\n  Running as <host>\\<user>: C:\\WINDOWS\\System32\\cmd.exe /d /c rd /s /q \"C:\\Users\\<user>\\AppData\\Local\\WisprFlow\"\nWispr Flow removed.\n",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 61,
+ "second_install_output_tail": "Installing software...\nSuccess\nInstalling Wispr Flow for <host>\\<user>\nInstall exit code: 0\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 0,
+  "pids": [],
+  "note": null
+ },
+ "open_reinstall": "skipped: couldn't open the app ({'exit': 0, 'pids': [], 'note': None})",
+ "open_reinstall_before_close": "0",
+ "event_log_errors": [],
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 61,
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "pass",
+ "finished": "2026-12-12T03:39:44",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-12T07:39:42Z",
+  "restarted": "2026-12-04T07:01:08.59754Z",
+  "software_updated": "2026-12-12T07:39:09Z"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-12/wispr-flow_windows-862-033114.json"
+}
