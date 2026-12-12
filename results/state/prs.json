@@ -162,7 +162,7 @@
    "lapce/windows": "pass",
    "libreoffice/windows": "pass",
    "microsoft-odbc-driver-17/windows": "pass",
-   "microsoft-odbc-driver-18/windows": "pass",
+   "microsoft-odbc-driver-18/windows": "warn",
    "microsoft-ole-db-driver-18/windows": "pass",
    "microsoft-ole-db-driver-19/windows": "pass",
    "mindmanager/windows": "pass",
@@ -183,12 +183,6 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "microsoft-odbc-driver-18/windows",
-   "microsoft-ole-db-driver-18/windows",
-   "microsoft-ole-db-driver-19/windows",
-   "mindmanager/windows",
-   "mysqlworkbench/windows",
-   "nitro-pdf-pro/windows",
    "nordvpn/windows",
    "p4v/windows",
    "power-automate/windows",
@@ -791,13 +785,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": "warn",
+       "detail": "environment (known); [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "warn",
      "path": "ee/maintained-apps/outputs/microsoft-odbc-driver-18/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "microsoft-ole-db-driver-18/windows",
@@ -822,13 +816,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-ole-db-driver-18/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "microsoft-ole-db-driver-19/windows",
@@ -853,13 +847,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-ole-db-driver-19/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "mindmanager/windows",
@@ -884,13 +878,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/mindmanager/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "mysqlworkbench/windows",
@@ -915,13 +909,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/mysqlworkbench/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "nitro-pdf-pro/windows",
@@ -946,13 +940,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/nitro-pdf-pro/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "nordvpn/windows",
@@ -1358,7 +1352,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-12T03:36:42"
  },
  "59457": {
   "head": "e59f510770f10228b074659bf2329d4f27e40bc4",
