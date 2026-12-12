@@ -5,7 +5,12 @@
  "started": "2026-12-12T07:20:46",
  "catalog_version": "22.13.0",
  "catalog_id": "e6cea7453dee",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 3 items the install created, still there 34 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{24486C0E-319F-4DF7-A234-5F6B153E4846}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B3040AC3-4248-4745-83E9-DD2B95B3CF73}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{be2c4202-8de2-4274-95c7-ef71b2bfdcad}"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-12T11:20:33Z",
@@ -29,7 +34,17 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{be2c4202-8de2-4274-95c7-ef71b2bfdcad}"
    ]
   },
-  "recheck": "3 finding-kind item(s) left; rechecked from 08:08 before reporting"
+  "recheck": {
+   "at": "2026-12-12T08:13:17",
+   "minutes": 34,
+   "result": "still there: 3",
+   "still": [
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{24486C0E-319F-4DF7-A234-5F6B153E4846}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B3040AC3-4248-4745-83E9-DD2B95B3CF73}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{be2c4202-8de2-4274-95c7-ef71b2bfdcad}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -101,7 +116,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-12T07:38:47",
  "host_at_end": {
   "status": "online",
