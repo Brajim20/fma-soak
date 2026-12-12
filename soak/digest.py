@@ -315,7 +315,7 @@ def digest(date):
     L += ["## Needs a look", ""]
     # (shape) -> (app) -> {msgs, records}; one line per app and shape, however many rounds or runs hit it
     groups = collections.defaultdict(lambda: collections.defaultdict(lambda: {"msgs": [], "recs": []}))
-    triaged = collections.defaultdict(lambda: {"n": 0, "rec": None})
+    covered = collections.defaultdict(lambda: {"n": 0, "rec": None})
     for r in today:
         if category(r) != "findings":
             continue
@@ -325,8 +325,8 @@ def digest(date):
                 continue
             t = triaged(r, f)
             if t:
-                triaged[(app, t["verdict"])]["n"] += 1
-                triaged[(app, t["verdict"])]["rec"] = r
+                covered[(app, t["verdict"])]["n"] += 1
+                covered[(app, t["verdict"])]["rec"] = r
                 continue
             g = groups[f["shape"]][app]
             if f["msg"] not in g["msgs"]:
@@ -352,9 +352,9 @@ def digest(date):
                           "other_host": other, "record": os.path.relpath(rs[-1]["_path"], WS), "context": context.line(ctx)})
         L.append("")
     json.dump(needs, open(os.path.join(RES, f"needs-{date}.json"), "w"), indent=1)  # read by notify.py
-    if triaged:
+    if covered:
         L += ["## Triaged", ""]
-        for (app, verdict), t in sorted(triaged.items()):
+        for (app, verdict), t in sorted(covered.items()):
             L.append(f"- {app}: {verdict} — {evidence_links(t['rec'])}")
         L.append("")
 
