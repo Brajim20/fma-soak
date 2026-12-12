@@ -156,6 +156,14 @@ def _verdict(r, entries):
     return "fixed", D.rel(r["_path"])
 
 
+def rerun_after(n, not_before):
+    """recheck.rerun {"<issue>": "<local ISO time>"}: QA asked for a fresh run, so records before that time no longer
+    give a verdict and the item goes back to pending (an inconclusive run on a pre-existing title, a run before a
+    second fix, ...). Remove the entry once the new verdict is in."""
+    t = cfg().get("rerun", {}).get(str(n))
+    return max(not_before, t) if t else not_before
+
+
 def refresh():
     by_issue = filed()
     numbers = mine()
@@ -196,7 +204,7 @@ def refresh():
                     "host": host, "kind": kind,
                     "board": "closed" if meta["state"] == "CLOSED" else ("awaiting QA" if meta["boards"] else "fix merged"),
                     "seen": seen, "fix_prs": [{"number": p[1], "url": p[2], "merged": p[0]} for p in meta["prs"]],
-                    "not_before": (base + settle).isoformat(timespec="seconds")}
+                    "not_before": rerun_after(n, (base + settle).isoformat(timespec="seconds"))}
             item["status"], item["record"] = verdict(item, e, recs)
             item["since"] = prev.get("since") if prev.get("status") == item["status"] else now.isoformat(timespec="seconds")
             items.append(item)

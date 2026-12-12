@@ -477,7 +477,9 @@
   "settle_minutes": 60,
   "max_per_pass": 5,
   "note": "closed FMA catalog bugs rerun on the host that found them, at least settle_minutes after the close (fixes ship ~1 h after merge); recheck.py",
-  "label": "~fma-soak"
+  "label": "~fma-soak",
+  "_rerun_doc": "QA-requested fresh reruns (recheck.rerun_after): records before the time stop counting and the item goes back to pending; drop the entry once the new verdict is in. 2026-12-12 (Brayan): 59578 Docker (one Nov 24 run), 60348 Antigravity (inconclusive: title pre-existing), 60688 Omnissa (different: event-log finding).",
+  "rerun": {"59578": "2026-12-12T15:00:00", "60348": "2026-12-12T15:00:00", "60688": "2026-12-12T15:00:00"}
  },
  "title_cleanup": {
   "_doc": "titles.py sweep (report job, after every soak and pool job): removes the soak's FMA titles from the soak fleet so stored installers don't fill the instance's disk (#57132 on qa.fleetdm.com, 2026-11-06). keep_title_ids: titles Brayan added before the soak (fleet 65 activity log, 2026-11-07); canaries, residents, patch_closed apps, apps still on a host and queued titles are kept by rule.",
