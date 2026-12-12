@@ -5,7 +5,12 @@
  "started": "2026-12-11T20:21:52",
  "catalog_version": "158.0.8127.333",
  "catalog_id": "d4092a602bd3",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 88 min later: dir:C:\\Program Files (x86)\\Perplexity"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-12T00:21:51Z",
@@ -34,7 +39,19 @@
     "task:\\PerplexitySystem\\CometUpdater\\CometUpdaterTaskSystem158.0.8127.333{0B7AEEFC-CECB-45E3-9636-868479C11400}"
    ]
   },
-  "recheck": "4 finding-kind item(s) left; rechecked from 21:01 before reporting"
+  "recheck": {
+   "at": "2026-12-11T21:58:39",
+   "minutes": 88,
+   "result": "still there: 1, cleared: 3",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Perplexity"
+   ],
+   "cleared": [
+    "service:CometUpdaterInternalService158.0.8127.333",
+    "service:CometUpdaterService158.0.8127.333",
+    "task:\\PerplexitySystem\\CometUpdater\\CometUpdaterTaskSystem158.0.8127.333{0B7AEEFC-CECB-45E3-9636-868479C11400}"
+   ]
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -160,7 +177,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-11T20:31:04",
  "host_at_end": {
   "status": "online",
