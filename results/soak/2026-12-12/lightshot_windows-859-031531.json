@@ -9,6 +9,10 @@
   {
    "shape": "S1",
    "msg": "inventory never reported the app after install + refetch"
+  },
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 2 items the install created, still there 53 min later: dir:C:\\Program Files (x86)\\Skillbrains, task:\\update-sys"
   }
  ],
  "host_at_start": {
@@ -35,7 +39,16 @@
     "task:\\update-sys"
    ]
   },
-  "recheck": "2 finding-kind item(s) left; rechecked from 04:06 before reporting"
+  "recheck": {
+   "at": "2026-12-12T04:29:49",
+   "minutes": 53,
+   "result": "still there: 2",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Skillbrains",
+    "task:\\update-sys"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",

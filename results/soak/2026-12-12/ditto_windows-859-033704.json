@@ -5,7 +5,12 @@
  "started": "2026-12-12T03:37:04",
  "catalog_version": "3.25.113.0",
  "catalog_id": "fa875e090808",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 44 min later: dir:C:\\Program Files\\Ditto"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-12T07:37:01Z",
@@ -27,7 +32,15 @@
     "dir:C:\\Program Files\\Ditto"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 04:15 before reporting"
+  "recheck": {
+   "at": "2026-12-12T04:29:49",
+   "minutes": 44,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\Ditto"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -96,7 +109,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-12T03:45:52",
  "host_at_end": {
   "status": "online",
