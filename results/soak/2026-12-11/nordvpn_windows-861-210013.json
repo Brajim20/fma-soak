@@ -5,7 +5,12 @@
  "started": "2026-12-11T21:00:13",
  "catalog_version": "8.17.3.0",
  "catalog_id": "c4bb92f4660c",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 2 items the install created, still there 32 min later: service:WireGuard, service:ovpn-dco"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-12T01:00:00Z",
@@ -28,7 +33,16 @@
     "service:ovpn-dco"
    ]
   },
-  "recheck": "2 finding-kind item(s) left; rechecked from 21:41 before reporting"
+  "recheck": {
+   "at": "2026-12-11T21:43:50",
+   "minutes": 32,
+   "result": "still there: 2",
+   "still": [
+    "service:WireGuard",
+    "service:ovpn-dco"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -99,7 +113,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-11T21:11:44",
  "host_at_end": {
   "status": "online",
