@@ -139,7 +139,7 @@
  "59487": {
   "head": "db05f9aaa58988a3a11fac7ab8bab83ab7c60eb0",
   "verdict": "fail",
-  "checked": "2026-12-12T02:57:30",
+  "checked": "2026-12-12T08:59:35",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1352,8 +1352,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-12T03:36:42"
+  }
  },
  "59457": {
   "head": "e59f510770f10228b074659bf2329d4f27e40bc4",
@@ -2540,39 +2539,86 @@
    ]
   }
  },
- "61662": {
-  "head": "b548352cf1e7b7aa15df9ae6806e234a5e49688c",
+ "61666": {
+  "head": "93308e48972686292f4bebb4d99b7e847c515a1f",
   "verdict": "pass",
-  "checked": "2026-12-12T02:55:32",
+  "checked": "2026-12-12T08:56:32",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
+   "antigravity/darwin": "pass",
    "bettertouchtool/darwin": "pass",
+   "chatgpt/darwin": "pass",
    "codexbar/darwin": "pass",
    "cog-app/darwin": "pass",
    "cursor/darwin": "pass",
+   "daisydisk/darwin": "pass",
    "displaylink/darwin": "pass",
+   "extradock/darwin": "pass",
    "firefox@nightly/darwin": "pass",
    "godot/darwin": "pass",
+   "grok-bot/darwin": "pass",
+   "iterm2/darwin": "pass",
    "kiro/darwin": "pass",
    "loom/darwin": "pass",
    "netron/darwin": "pass",
    "nextcloud-talk/darwin": "pass",
+   "notesnook/darwin": "pass",
    "nvidia-geforce-now/darwin": "pass",
    "purevpn/darwin": "pass",
    "tailscale-app/darwin": "pass",
    "thaw/darwin": "pass",
-   "wispr-flow/darwin": "pass"
+   "wispr-flow/darwin": "pass",
+   "xnapper/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 61662,
-    "head": "b548352cf1e7b7aa15df9ae6806e234a5e49688c",
+    "number": 61666,
+    "head": "93308e48972686292f4bebb4d99b7e847c515a1f",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "antigravity/darwin",
+     "changes": [
+      "version 2.39.0 \u2192 2.40.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2.39.0 \u2192 2.40.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (241.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/antigravity/darwin.json",
+     "host_pending": false
+    },
     {
      "slug": "bettertouchtool/darwin",
      "changes": [
@@ -2610,6 +2656,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/bettertouchtool/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "chatgpt/darwin",
+     "changes": [
+      "version 26.1209.22210 \u2192 26.1209.32027",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "26.1209.22210 \u2192 26.1209.32027"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (655.8 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/chatgpt/darwin.json",
      "host_pending": false
     },
     {
@@ -2722,6 +2807,43 @@
      "host_pending": false
     },
     {
+     "slug": "daisydisk/darwin",
+     "changes": [
+      "version 4.34.2 \u2192 4.34.5",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "4.34.2 \u2192 4.34.5"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads (7.7 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/daisydisk/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "displaylink/darwin",
      "changes": [
       "version 17.1 \u2192 18",
@@ -2758,6 +2880,47 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/displaylink/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "extradock/darwin",
+     "changes": [
+      "version 4.4.20 \u2192 4.4.24",
+      "installer URL",
+      "SHA-256",
+      "patched query",
+      "install script",
+      "uninstall script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "4.4.20 \u2192 4.4.24"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (21.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/extradock/darwin.json",
      "host_pending": false
     },
     {
@@ -2829,6 +2992,84 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/godot/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "grok-bot/darwin",
+     "changes": [
+      "version 1.11.1 \u2192 1.11.2",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.11.1 \u2192 1.11.2"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (157.8 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/grok-bot/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "iterm2/darwin",
+     "changes": [
+      "version 3.7.9 \u2192 3.7.10",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.7.9 \u2192 3.7.10"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (77.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/iterm2/darwin.json",
      "host_pending": false
     },
     {
@@ -2985,6 +3226,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/nextcloud-talk/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "notesnook/darwin",
+     "changes": [
+      "version 3.4.14 \u2192 3.4.15",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.4.14 \u2192 3.4.15"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (119.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/notesnook/darwin.json",
      "host_pending": false
     },
     {
@@ -3176,6 +3456,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/wispr-flow/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "xnapper/darwin",
+     "changes": [
+      "version 1.18.2 \u2192 1.18.4",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.18.2 \u2192 1.18.4"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (7.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/xnapper/darwin.json",
      "host_pending": false
     }
    ]
