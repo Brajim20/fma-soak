@@ -1351,9 +1351,7 @@
   "apps": {
    "jamovi/darwin": "fail"
   },
-  "host_pending": [
-   "jamovi/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 59457,
@@ -1392,16 +1390,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [add] add failed 500: mismatch in maintained app SHA256 hash (GitHub macOS runner (throwaway Fleet 5.0.0-rc.2612080136 (640c9bed79)), not MDM-enrolled)"
       }
      ],
      "verdict": "fail",
      "path": "ee/maintained-apps/outputs/jamovi/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-13T06:03:21"
  },
  "58980": {
   "head": "ac49d7d0a100817bd0f9fa65ad894a821cb7292a",
