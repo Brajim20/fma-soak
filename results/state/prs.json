@@ -2526,10 +2526,70 @@
    ]
   }
  },
- "61700": {
-  "head": "a0a9a4cff7245a3cdb9cd73845e29db53f266add",
+ "61702": {
+  "head": "0f461d4335c6061583dc1a1fb3199fd5fd8d86d2",
+  "verdict": "pass",
+  "checked": "2026-12-13T15:48:14",
+  "title": "Unfreeze UPDF (darwin)",
+  "author": "allenhouchins",
+  "association": "MEMBER",
+  "apps": {
+   "updf/darwin": "pass"
+  },
+  "host_pending": [
+   "updf/darwin"
+  ],
+  "detail": {
+   "pr": {
+    "number": 61702,
+    "head": "0f461d4335c6061583dc1a1fb3199fd5fd8d86d2",
+    "association": "MEMBER"
+   },
+   "apps": [
+    {
+     "slug": "updf/darwin",
+     "changes": [
+      "version 3.0.0 \u2192 3.0.1",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.0.0 \u2192 3.0.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads (160.1 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/updf/darwin.json",
+     "host_pending": true
+    }
+   ]
+  }
+ },
+ "61701": {
+  "head": "45068c38cc9d14ab93e1adbab9d336a06044723f",
   "verdict": "warn",
-  "checked": "2026-12-13T11:31:38",
+  "checked": "2026-12-13T15:48:37",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
@@ -2542,6 +2602,7 @@
    "google-chrome/windows": "warn",
    "macpilot/darwin": "pass",
    "putty-cac/windows": "pass",
+   "stats/darwin": "pass",
    "stirling-pdf/windows": "pass",
    "teamviewer/darwin": "pass",
    "testfully/windows": "pass",
@@ -2552,8 +2613,8 @@
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 61700,
-    "head": "a0a9a4cff7245a3cdb9cd73845e29db53f266add",
+    "number": 61701,
+    "head": "45068c38cc9d14ab93e1adbab9d336a06044723f",
     "association": "CONTRIBUTOR"
    },
    "apps": [
@@ -2846,6 +2907,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/putty-cac/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "stats/darwin",
+     "changes": [
+      "version 3.1.3 \u2192 3.1.4",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.1.3 \u2192 3.1.4"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (8.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/stats/darwin.json",
      "host_pending": false
     },
     {
