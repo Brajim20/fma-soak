@@ -3,7 +3,7 @@
  "current_rev": "640c9bed79",
  "baseline": "5.0.0-rc.2612071407 (150066a959)",
  "baseline_rev": "150066a959",
- "current_runs": 1129,
+ "current_runs": 1162,
  "regressions": [
   {
    "app": "mongodb-database-tools/windows@861",
@@ -68,6 +68,29 @@
    ]
   },
   {
+   "app": "visual-studio-code/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-08/visual-studio-code_windows-863-113354.json",
+   "current_record": "soak/2026-12-13/visual-studio-code_windows-863-085115.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: 1.149.0 -> 1.149.1",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "wechat/darwin@860",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -89,7 +112,31 @@
  ],
  "same_build": [],
  "new_check": [],
- "elsewhere": [],
+ "elsewhere": [
+  {
+   "app": "microsoft-defender/darwin@860",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-10/microsoft-defender_darwin-860-001540.json",
+   "current_record": "soak/2026-12-13/microsoft-defender_darwin-860-081610.json",
+   "findings": [
+    "S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [
+    865
+   ],
+   "passes_elsewhere": [
+    865
+   ]
+  }
+ ],
  "host_only": [],
  "fixed": [
   {
@@ -233,6 +280,6 @@
    "triaged": []
   }
  ],
- "compared": 140,
+ "compared": 148,
  "canaries_not_yet_on_current": []
 }
