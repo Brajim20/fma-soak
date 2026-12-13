@@ -1,6 +1,6 @@
 # RC regression report: 5.0.0-rc.2612080136 (640c9bed79)
 
-Baseline: **5.0.0-rc.2612071407 (150066a959)** · app runs on the current build: 1162 · compared on both builds: 148
+Baseline: **5.0.0-rc.2612071407 (150066a959)** · app runs on the current build: 1181 · compared on both builds: 150
 
 **1 regression suspect** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -26,4 +26,4 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 |---|---|---|---|---|
 | microsoft-defender/darwin@860 | update_path | 865 | S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape) | **new** |
 
-Fixed on this build (14): amazon-workspaces/darwin@865 (lifecycle), another-redis-desktop-manager/windows@859 (lifecycle), antigravity-ide/windows@859 (lifecycle), dottrace/windows@861 (lifecycle), elgato-camera-hub/windows@861 (lifecycle), endnote/windows@861 (lifecycle), glpi-agent/windows@862 (lifecycle), libreoffice-arm64/windows@863 (lifecycle), mozilla-vpn/windows@862 (lifecycle), new-relic-infrastructure-agent/windows@861 (lifecycle), preform/windows@859 (lifecycle), pritunl/darwin@865 (lifecycle), sql-server-management-studio/windows@861 (lifecycle), sql-server-management-studio/windows@862 (lifecycle)
+Fixed on this build (15): amazon-workspaces/darwin@865 (lifecycle), another-redis-desktop-manager/windows@859 (lifecycle), antigravity-ide/windows@859 (lifecycle), dottrace/windows@861 (lifecycle), elgato-camera-hub/windows@861 (lifecycle), endnote/windows@861 (lifecycle), glpi-agent/windows@862 (lifecycle), libreoffice-arm64/windows@863 (lifecycle), mozilla-vpn/windows@862 (lifecycle), new-relic-infrastructure-agent/windows@861 (lifecycle), preform/windows@859 (lifecycle), pritunl/darwin@865 (lifecycle), sql-server-management-studio/windows@861 (lifecycle), sql-server-management-studio/windows@862 (lifecycle), tailscale/windows@859 (lifecycle)
