@@ -2526,28 +2526,124 @@
    ]
   }
  },
- "61673": {
-  "head": "f8c72727b6b017efce08e70e5a57f118cd618095",
+ "61672": {
+  "head": "47e235a6012598f99702b31f62fcbce4e5bfa11c",
   "verdict": "pass",
-  "checked": "2026-12-12T17:03:11",
+  "checked": "2026-12-12T17:03:12",
+  "title": "Add Rex (macOS) as a Fleet-maintained app",
+  "author": "mfairley",
+  "association": "NONE",
+  "apps": {
+   "rex/darwin": "pass"
+  },
+  "host_pending": [],
+  "detail": {
+   "pr": {
+    "number": 61672,
+    "head": "47e235a6012598f99702b31f62fcbce4e5bfa11c",
+    "association": "NONE"
+   },
+   "apps": [
+    {
+     "slug": "rex/darwin",
+     "changes": [
+      "new app"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (48.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (NONE)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/rex/darwin.json",
+     "host_pending": false
+    }
+   ]
+  }
+ },
+ "61675": {
+  "head": "9da01366fd810792d7c1f2916a3a62d4861be72a",
+  "verdict": "pass",
+  "checked": "2026-12-12T22:59:36",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
+   "clop/darwin": "pass",
    "coconutbattery/darwin": "pass",
    "grok-bot/windows": "pass",
+   "jitsi-meet/darwin": "pass",
    "localsend/darwin": "pass",
+   "marked-app/darwin": "pass",
    "netbird-app/darwin": "pass",
+   "only-switch/darwin": "pass",
+   "orbstack/darwin": "pass",
    "wispr-flow/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 61673,
-    "head": "f8c72727b6b017efce08e70e5a57f118cd618095",
+    "number": 61675,
+    "head": "9da01366fd810792d7c1f2916a3a62d4861be72a",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "clop/darwin",
+     "changes": [
+      "version 3.8.6 \u2192 3.8.7",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.8.6 \u2192 3.8.7"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (110.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/clop/darwin.json",
+     "host_pending": false
+    },
     {
      "slug": "coconutbattery/darwin",
      "changes": [
@@ -2627,6 +2723,45 @@
      "host_pending": false
     },
     {
+     "slug": "jitsi-meet/darwin",
+     "changes": [
+      "version 2026.10.0 \u2192 2026.12.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2026.10.0 \u2192 2026.12.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (215.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/jitsi-meet/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "localsend/darwin",
      "changes": [
       "version 1.19.0 \u2192 1.19.1",
@@ -2663,6 +2798,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/localsend/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "marked-app/darwin",
+     "changes": [
+      "version 3.2.42 \u2192 3.2.43",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.2.42 \u2192 3.2.43"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (87.8 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/marked-app/darwin.json",
      "host_pending": false
     },
     {
@@ -2706,6 +2880,76 @@
      "host_pending": false
     },
     {
+     "slug": "only-switch/darwin",
+     "changes": [
+      "version 3.9.0 \u2192 3.9.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.9.0 \u2192 3.9.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (38.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/only-switch/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "orbstack/darwin",
+     "changes": [
+      "uninstall script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (447.8 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/orbstack/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "wispr-flow/darwin",
      "changes": [
       "version 1.6.1802 \u2192 1.6.1810",
@@ -2742,58 +2986,6 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/wispr-flow/darwin.json",
-     "host_pending": false
-    }
-   ]
-  }
- },
- "61672": {
-  "head": "47e235a6012598f99702b31f62fcbce4e5bfa11c",
-  "verdict": "pass",
-  "checked": "2026-12-12T17:03:12",
-  "title": "Add Rex (macOS) as a Fleet-maintained app",
-  "author": "mfairley",
-  "association": "NONE",
-  "apps": {
-   "rex/darwin": "pass"
-  },
-  "host_pending": [],
-  "detail": {
-   "pr": {
-    "number": 61672,
-    "head": "47e235a6012598f99702b31f62fcbce4e5bfa11c",
-    "association": "NONE"
-   },
-   "apps": [
-    {
-     "slug": "rex/darwin",
-     "changes": [
-      "new app"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (48.9 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (NONE)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/rex/darwin.json",
      "host_pending": false
     }
    ]
