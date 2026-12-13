@@ -1,22 +1,28 @@
 ## FMA soak — December 2026 update
 
-**Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427)
+**Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79)
 
-**1. Runs** — 447 cycles: pass 336, findings 75, flaky 9, environment 22, harness 1, skipped 4
+**1. Runs** — 5131 cycles: pass 3796, findings 801, flaky 41, environment 347, harness 5, skipped 141
 
-**2. Coverage** — darwin 983/969 (101.4%), quarter 1/1 this week 623/919, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 25/25 on time; windows 521/520 (100.2%), quarter 1/1 this week 229/470, twice_daily 8/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 986/971 (101.5%), quarter 1/1 this week 921/921, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/700 (100.1%), quarter 1/1 this week 641/650, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
 | Issue | State | Title |
 |---|---|---|
 | #38583 | open | Ingest and persist `bundle_version` for mac os software |
+| #39032 | closed | Out of date FMA - Evernote |
+| #39136 | merged | Evernote: update darwin to latest and freeze |
 | #42082 | open | Windows FMAs: Support multiple architectures |
+| #44626 | open | Policy automation-installed applications not returned in package_receipts |
 | #45895 | merged | DMG install script use yes and update scripts |
 | #47037 | merged | Add several Windows FMAs |
 | #49123 | closed | Send browser User-Agent when downloading FMA installers |
 | #49682 | closed | Show a clear error when adding Mozilla Firefox and Firefox ESR to the same fleet |
 | #50077 | open | Windows software with version in name still matches wrong title for apps needing a custom match pattern |
+| #50208 | merged | Moved changes file |
+| #50264 | merged | Regenerate macOS FMA install scripts |
+| #50811 | merged | Validate all Fleet-maintained apps |
 | #50937 | open | Allow multi-file software installers via archive extraction |
 | #51793 | open | Build dependency checking and installation into Windows FMAs |
 | #51875 | closed | Per-user Windows Fleet-maintained apps install into SYSTEM's profile, where they are unusable and often unremovable |
@@ -25,26 +31,34 @@
 | #53828 | merged | Keep Go-http-client token in FMA installer User-Agent |
 | #53892 | merged | Add WezTerm as a macOS FMA |
 | #55093 | closed | Firefox installed or updated by Fleet on macOS has root:admin rwxr-xr-x permissions, triggering a looping helper tool prompt |
+| #55168 | merged | Fix FMA installer downloads for Avast Secure Browser, DbVisualizer, and Visual Paradigm |
+| #55209 | merged | Redesign eM Client Windows FMA for eM Client 11 |
 | #55246 | merged | Match both ChatGPT bundle identifiers in macOS FMA queries |
+| #55298 | merged | Update macOS Fleet-maintained apps: Defender bump, nightly version bumps, and freezes |
 | #55360 | closed | Adding a Fleet-maintained app returns 500 "mismatch in maintained app SHA256 hash" with an unhelpful message |
+| #55864 | merged | Update Fleet-maintained apps |
 | #55961 | closed | Explore Fleet-maintained apps and build sustained FMA automation |
+| #56136 | merged | Update Fleet-maintained apps: nightly version bumps; MEGAsync, Mobirise, and Twobird freezes |
 | #56532 | closed | Sourcetree Fleet-maintained app installs with root-only permissions, so users can't open it |
 | #56589 | merged | Unfreeze MEGAsync (darwin) |
 | #56802 | merged | Add ARM64 Windows Fleet-maintained apps for 23 popular apps |
+| #56851 | open | Support both x64 and ARM64 Windows FMA builds in one fleet |
 | #56873 | open | Fleet-maintained apps: pinning a hashless app to an older version installs the latest version |
 | #56891 | open | Fleet-maintained apps: a failed installer download returns 500 with the raw network error |
 | #56948 | open | Windows uninstall reports success when the app wasn't installed by its MSI, and the app stays installed |
 | #56971 | closed | Fleet-maintained apps: AWS CLI (Windows) is never detected, so its patch policy always passes |
 | #57008 | closed | Fleet-maintained apps: MEGAsync (macOS) patch policy fails on up-to-date hosts |
 | #57025 | open | macOS `ChatGPT.app` (bundle id `com.openai.codex`) is listed as "Codex" in software inventory — search for "ChatGPT" misses it; three different "Codex" titles on the Software page |
+| #57031 | merged | Updating all macOS Fleet-maintained app scripts |
 | #57051 | closed | Druva InSync (GovCloud) colliding with Druva InSync |
+| #57076 | merged | Fix Kiro CLI and update Fleet-maintained apps |
 | #57113 | closed | Fleet-maintained apps: REAPER (Windows) is never detected, so its patch policy always passes |
 | #57114 | closed | Fleet-maintained apps: Arduino IDE (Windows) install always fails with 1603 (per-user MSI under SYSTEM hits the 260-character path limit) |
 | #57116 | closed | Fleet-maintained apps: Evernote (macOS) installs a 2024 build (10.105.4) labeled as 11.40.3 |
 | #57118 | closed | Fleet-maintained apps: Sublime Text (Windows) registers no version, so its patch policy fails on every host |
 | #57119 | closed | Fleet-maintained apps: Sequel Ace (macOS) detection uses the wrong bundle ID, so installs land on a separate title |
 | #57120 | closed | Fleet-maintained apps: JASP (macOS) detection uses an outdated bundle ID (org.jasp-stats.JASP → org.jaspstats.jasp) |
-| #57132 | open | Software installers: after a failed upload, uploading the same package again serves a truncated installer (local filesystem store) |
+| #57132 | closed | Software installers: after a failed upload, uploading the same package again serves a truncated installer (local filesystem store) |
 | #57133 | open | Fleet-maintained apps: a failed add returns 500 but leaves the app added, so adding it again returns 409 |
 | #57136 | closed | Fleet-maintained apps: Galaxy Modeler (Windows) is never detected, so its patch policy always passes |
 | #57137 | closed | Fleet-maintained apps: PostgreSQL 18 (Windows) is never detected (installer registers "PostgreSQL 18 " with a trailing space) |
@@ -59,6 +73,7 @@
 | #57157 | closed | Fleet-maintained apps: Snagit (Windows) is never detected, so its patch policy always passes |
 | #57186 | merged | Check Sublime Text (Windows) version from sublime_text.exe |
 | #57190 | merged | Regenerate macOS zip FMA outputs for ditto extraction (2/4) |
+| #57217 | merged | Remove 10 macOS FMAs that Gatekeeper rejects |
 | #57224 | closed | Fleet-maintained apps: Evernote (Windows) is never detected, so its patch policy always passes |
 | #57225 | closed | Fleet-maintained apps: AnyBurn (Windows) patch policy fails right after installing the current version (6.9.0.0 vs 6.9) |
 | #57321 | closed | Fleet-maintained apps: Webex (Windows) is never detected, so its patch policy always passes |
@@ -69,6 +84,8 @@
 | #57337 | closed | Fleet-maintained apps: Wondershare Filmora (macOS) is never detected (bundle ID com.wondershare.filmoramac vs filmoramacos) |
 | #57338 | closed | Fleet-maintained apps: WeChat (macOS) patch policy fails right after installing the current version (4.2.0.16 vs 4.2.0) |
 | #57341 | closed | Fleet-maintained apps: BitBox (macOS) is never detected (bundle ID ch.shiftcrypto.BitBoxApp vs ch.shiftcrypto.wallet) |
+| #57347 | merged | Stop running apps before Inno Setup installs in Windows FMAs |
+| #57370 | merged | Fix macOS FMA patch policies that fail on up-to-date hosts |
 | #57390 | closed | Fleet-maintained apps: Google Drive (Windows) can't be installed again after Fleet uninstalls it (exit 1610) |
 | #57391 | closed | Fleet-maintained apps: MonitorControl (macOS) never detected after install (bundle ID mismatch) |
 | #57497 | open | Keep apps.json name and unique_identifier in sync with FMA inputs |
@@ -111,8 +128,10 @@
 | #57818 | closed | Fleet-maintained apps: Elgato Wave Link (macOS) is never detected after install (bundle ID com.elgato.WaveLink vs com.elgato.WaveLink3) |
 | #57819 | closed | Fleet-maintained apps: OnionShare (macOS) is never detected after install (bundle ID org.onionshare.onionshare vs OnionShare) |
 | #57827 | open | Fleet-maintained apps: Crestron AirMedia (Windows) can't be added — vendor returns 403 to Fleet's download User-Agent (regression of #49123) |
+| #57855 | open | Fix Crestron AirMedia FMA download 403: retry without the Go User-Agent token |
 | #57883 | merged | Fleet-maintained apps: fix Visual Studio Professional 2022 (Windows) reinstall failing with exit code 1 |
 | #57888 | merged | Fix GoLand (Windows) reinstall hanging on the installer's non-empty-directory prompt |
+| #57894 | merged | Full pass of macOS Fleet-maintained apps |
 | #57915 | closed | Fleet-maintained apps: Novabench (macOS) installs root-only, so users can't open it |
 | #57916 | open | Software: adding a macOS app attaches it to another app's title when only the name matches (Recents → Apple's Finder Recents) |
 | #57917 | closed | Fleet-maintained apps: Requestly (Windows) installs into the SYSTEM profile and can't be uninstalled |
@@ -128,11 +147,13 @@
 | #58022 | closed | Fleet-maintained apps: Krita (Windows) exists query never matches, so its patch policy always passes |
 | #58023 | closed | Fleet-maintained apps: Smartsheet (Windows) installs into the SYSTEM profile and can't be uninstalled |
 | #58024 | closed | Fleet-maintained apps: Wrike (Windows) installs into the SYSTEM profile instead of a machine-wide location |
+| #58026 | merged | Update Fleet-maintained apps |
 | #58043 | closed | Fleet-maintained apps: Burp Suite Community Edition (Windows) install fails with exit code 1 while the app is open |
 | #58044 | closed | Fleet-maintained apps: Ferdium (macOS) is never detected after install, so its patch policy always passes |
 | #58045 | closed | Fleet-maintained apps: Vernier Spectral Analysis (Windows) is never detected, so its patch policy always passes |
 | #58051 | closed | Fleet-maintained apps: NordVPN (Windows) is never detected, so its patch policy always passes |
 | #58052 | closed | Fleet-maintained apps: SigmaOS and Malwarebytes for Mac (macOS) show "Update available" forever after installing the current version |
+| #58067 | merged | Update Fleet-maintained apps |
 | #58069 | closed | Fleet-maintained apps: grepWin (Windows) is never detected, so its patch policy always passes |
 | #58070 | closed | Fleet-maintained apps: Rtools (Windows) install fails because its script stops the installer after 480 seconds |
 | #58075 | closed | Fleet-maintained apps: Cursor (Windows) install fails with exit code 5 while the app is open |
@@ -153,6 +174,7 @@
 | #58228 | closed | Fleet-maintained apps: Notesnook (Windows) can't be uninstalled — every uninstall fails "The system cannot find the file specified" |
 | #58319 | closed | Fleet-maintained apps: Tableau Prep (Windows) install fails with exit code 65535 while the app is open |
 | #58320 | closed | Fleet-maintained apps: Fellow (Windows on ARM) can't be uninstalled, and later installs stay pending |
+| #58365 | merged | Fix FMA ingestion for eM Client, Grok Bot, and PowerShell (Windows) |
 | #58497 | closed | Fleet-maintained apps: REDCINE-X PRO (macOS) shows version 1.0 and its patch policy always fails (catalog bundle ID is the bundled RED Tether app) |
 | #58530 | closed | Fleet-maintained apps: SuperCollider (Windows) is never detected after install, so its patch policy always passes |
 | #58624 | closed | Fleet-maintained apps: Visual Studio Community 2022 (Windows) reinstall over an existing install fails with exit code 1 |
@@ -160,10 +182,12 @@
 | #58756 | closed | Fleet-maintained apps: Garmin BaseCamp (Windows) is never detected by its exists/patched queries, so its patch policy always passes |
 | #58757 | closed | Fleet-maintained apps: Comet (Windows) is never detected after install, so its patch policy always passes |
 | #58758 | closed | Fleet-maintained apps: Adobe Creative Cloud (Windows) uninstall soon after install reports success but leaves the app installed |
+| #58849 | merged | Remove software package object from software title responses |
 | #58861 | open | Fleet-maintained apps: Webex Recorder and Player (Windows) installs land on a second title with the same name |
 | #58888 | open | Software: reinstalling right after an uninstall can leave the install with no status (macOS) |
 | #58942 | closed | Fleet-maintained apps: Notion Calendar (Windows) install times out after 15 minutes while the app is open |
 | #58946 | closed | Windows FMAs Burp Suite Community/Professional stuck at 2026.3.3 (winget packages replaced by PortSwigger.BurpSuite) |
+| #59005 | merged | Bump Microsoft Defender FMA to 101.26092.0012 |
 | #59021 | closed | Fleet-maintained apps: DB Browser for SQLite (Windows) is never detected, so its patch policy always passes |
 | #59031 | merged | macOS FMAs: force-quit an app that won't quit instead of failing the install |
 | #59093 | closed | Fleet-maintained apps: Druva inSync (macOS) never shows an installed version (catalog bundle ID is the nested client app) |
@@ -174,10 +198,14 @@
 | #59193 | closed | Fleet-maintained apps (macOS): relaunch_application should open by path, retry, and log open's error |
 | #59238 | open | Fleet-maintained apps: pinning a version turns Self-service off (and unpinning turns it back on) |
 | #59242 | open | Fleet-maintained app install script doesn't quit a running app on macOS: "application id … is running" returns false when run by fleetd as root |
+| #59255 | merged | Remove the old policy endpoints, policy_ids, and old policy fields |
 | #59267 | merged | Unfreeze Dialpad for Windows (2610.1.0) |
+| #59270 | closed | Unfreeze probe: validate 52 frozen FMAs (do not merge) |
 | #59297 | merged | Unfreeze 16 Fleet-maintained apps that pass validation |
 | #59362 | open | Fleet-maintained apps: jamovi (macOS) can't be added — its catalog URL is gone (404) |
 | #59366 | closed | Fleet-maintained apps: WinRAR (Windows) install over the open app hangs until Fleet kills it, blocking the host's queue for an hour |
+| #59420 | merged | Update Fleet-maintained apps |
+| #59454 | merged | Exit nonzero when UpgradeCode uninstall scripts can't list installed products |
 | #59532 | closed | Fleet-maintained apps: Windscribe (Windows) install fails with exit code 1603 while the app is open, and the app is left unregistered |
 | #59564 | closed | Fleet-maintained apps: FreeCAD (Windows) install fails with exit code 2 while the app is open |
 | #59565 | closed | Fleet-maintained apps: Wrike (Windows) install fails with a fatal MSI error while the app is open |
@@ -196,61 +224,164 @@
 | #59578 | closed | Fleet-maintained apps: Docker Desktop (Windows) install always fails because the installer refuses a per-user install from SYSTEM |
 | #59579 | closed | Fleet-maintained apps: DisplayLink Manager (macOS) install fails on a host that already has the same version |
 | #59598 | merged | Full macOS Fleet-maintained app catalog validation |
+| #59625 | merged | Update Fleet-maintained apps |
 | #59708 | merged | Install DevToys, Webex and Docker Desktop where users can run them |
 | #59709 | merged | Fix four Fleet-maintained app identifiers that don't match the installer |
 | #59740 | closed | Fleet-maintained apps: Elmedia Player (macOS) never shows an installed version after install |
 | #59834 | closed | Fleet-maintained apps: Infix PDF Editor (Windows) install hangs after the app is already installed, and stays pending |
 | #59835 | closed | Fleet-maintained apps: ProtoPie (Windows) installs into the SYSTEM profile instead of the signed-in user's |
 | #59843 | merged | Fix Evernote (Windows) installs that always fail with exit code 2 |
+| #59844 | merged | Validating updated Fleet-maintained apps |
+| #59906 | closed | Unfreeze RightFont (darwin) |
 | #59961 | closed | Fleet-maintained apps: Evernote (Windows) install never finishes while the app is open, and the old copy keeps running |
 | #60012 | closed | Fleet-maintained apps: Logi Options+ (macOS) installs 2.9.1013853 while the catalog lists 3.0.1024647, so its patch policy can't pass |
 | #60013 | closed | Fleet-maintained apps: Visual Paradigm (macOS) can't be added because the catalog's pinned installer URL returns 404 |
+| #60044 | merged | Fix Wrike (Windows) FMA ingestion after winget added a user-scope manifest |
 | #60052 | closed | Fleet-maintained apps: Windsurf (Windows) can't be added because the catalog's pinned installer URL returns 404 |
 | #60053 | closed | Fleet-maintained apps: XnConvert (Windows) patch policy never detects the app, so it always passes |
-| #60113 | open | Fleet-maintained apps: Microsoft Word (macOS) uninstall leaves the Office licensing LaunchDaemon behind |
+| #60113 | closed | Fleet-maintained apps: Microsoft Word (macOS) uninstall leaves the Office licensing LaunchDaemon behind |
 | #60114 | closed | Fleet-maintained apps: Adobe Creative Cloud (macOS) uninstall leaves its installer LaunchDaemon and helper behind |
+| #60127 | merged | Pin Logi Options+ (macOS) to the build its installer serves every host |
+| #60129 | merged | Point Visual Paradigm (macOS) at the vendor's rolling 18.1 download |
+| #60193 | closed | Unfreeze darktable (darwin) |
+| #60194 | closed | Unfreeze ElectronMail (darwin) |
+| #60195 | closed | Unfreeze Icon Composer (darwin) |
+| #60197 | closed | Unfreeze VIA (darwin) |
+| #60234 | merged | Update Fleet-maintained apps |
 | #60279 | closed | Fleet-maintained apps: Infix PDF Editor (Windows) install fails with exit code 5 while the app is open |
 | #60280 | closed | Fleet-maintained apps: Infix PDF Editor (Windows) uninstall leaves its printer service and startup entry running |
+| #60282 | open | Fleet-maintained apps: Docker Desktop (Windows) reinstall hangs and leaves its installer running |
+| #60324 | merged | Update Evernote (macOS) Fleet-maintained app to 11.45.7 |
 | #60347 | closed | Fleet-maintained apps: Garmin Express (macOS) uninstall leaves Garmin Express.app in /Applications |
 | #60348 | closed | Fleet-maintained apps: Antigravity IDE (Windows) uninstall leaves its install directory behind and is reported as failed |
+| #60383 | merged | Validating dmg based Fleet-maintained apps |
+| #60564 | merged | Unfreeze Keeper Password Manager (darwin) |
+| #60566 | merged | Unfreeze Topaz Photo AI (darwin) |
+| #60587 | merged | Re-pin Downie (macOS) to 4.13.6 (frozen) |
+| #60647 | merged | Update multiple Fleet-maintained apps |
+| #60687 | closed | Fleet-maintained apps: Harmony SASE (macOS) uninstall can't remove its immutable LaunchDaemon plists and still reports success |
+| #60688 | closed | Fleet-maintained apps: Omnissa Horizon Client (Windows) uninstall leaves Horizon Client listed as installed, plus its Zoom VDI and HTML5 components |
+| #60689 | closed | Fleet-maintained apps: Adobe Creative Cloud (macOS) install runs until Fleet kills it after 1 hour |
+| #60701 | closed | Fleet-maintained apps: SecureSafe (macOS) 2.25.4 install fails running the package's scripts and leaves the app behind |
+| #60777 | closed | Fleet-maintained apps: Surge (macOS) uninstall leaves Surge Dashboard.app in /Applications |
+| #60778 | closed | Fleet-maintained apps: Cato Client (Windows) uninstall leaves the CatoNetworksVPN driver installed |
+| #60779 | closed | Fleet-maintained apps: Dropbox (Windows) uninstall leaves the DbxSvc service installed and running |
+| #60816 | closed | Fleet-maintained apps: FreeCAD (Windows) install still fails with exit code 2 while the app is open |
+| #60817 | closed | Fleet-maintained apps: XCreds (macOS) uninstall leaves the xcreds-overlay LaunchAgent behind |
+| #60848 | closed | Unfreeze Logi Options+ (darwin) |
+| #60889 | merged | SecureSafe (macOS): revert to 2.25.0 and freeze |
+| #60933 | closed | Fleet-maintained apps: Keeper Password Manager (macOS) installs 18.6.6 while the catalog lists 18.7.0, so its patch policy can't pass |
+| #60946 | merged | Bump Microsoft Defender FMA to 101.26102.0009 |
+| #60950 | closed | Fleet-maintained apps: Logi Options+ (Windows) can't be added since 2026-12-03 (SHA-256 mismatch; frozen at 2.8.981479) |
+| #60956 | closed | Unfreeze Downie (darwin) |
+| #60958 | closed | Unfreeze Twobird (darwin) |
+| #60959 | closed | Unfreeze Usage (darwin) |
+| #60974 | closed | Fleet-maintained apps: PowerShell (ARM64) is on 7.6.9 while 7.6.10 and the x64 app are on 7.6.10 |
+| #60975 | closed | Fleet-maintained apps: Tableau Prep (macOS) is frozen at 2026.3.1 but its catalog entry installs 2026.3.2 |
+| #61051 | merged | Fix five Fleet-maintained app bugs: Docker Desktop Dock, Tableau Prep, PowerShell ARM64, Logi Options+, Keeper |
+| #61161 | merged | Update Fleet-maintained apps |
+| #61165 | closed | Fleet-maintained apps: Directory Opus (Windows) can't be installed again after Fleet uninstalls it (install exit code 8) |
+| #61166 | closed | Fleet-maintained apps: NETworkManager (Windows) shows "Update available" forever after installing the current version |
+| #61197 | merged | Fleet-maintained apps: match NETworkManager (Windows) version to what its installer registers |
+| #61261 | merged | Full macOS Fleet-maintained apps validation |
+| #61300 | closed | Fleet-maintained apps: Headlamp (Windows) uninstall doesn't stop the running app, which keeps running and leaves its folder behind |
+| #61301 | closed | Fleet-maintained apps: NordVPN (Windows) uninstall leaves the WireGuard driver service behind |
+| #61430 | merged | Update Fleet-maintained apps |
+| #61466 | closed | Fleet-maintained apps: SQL Server Management Studio 22 (Windows) reinstall over an existing copy fails with exit 1, even with the app closed |
+| #61477 | closed | Fleet-maintained apps: PreForm (Windows) uninstall leaves the Formlabs updater's services and scheduled tasks behind |
+| #61483 | closed | Fleet-maintained apps: dotTrace (Windows) uninstall leaves the JetBrains ETW Host Service installed and running |
+| #61485 | closed | Fleet-maintained apps: Another Redis Desktop Manager (Windows) install over the open app hangs until Fleet stops it, blocking the host's queue for an hour |
+| #61486 | closed | Fleet-maintained apps: Elgato Camera Hub (Windows) uninstall leaves the ElgatoVirtualCamera driver installed |
+| #61487 | closed | Fleet-maintained apps: MEGAsync (Windows) can't be added (SHA-256 mismatch; catalog pinned at 6.7.1) |
+| #61488 | closed | Fleet-maintained apps: Pritunl (macOS) uninstall leaves its privileged helper behind |
+| #61499 | closed | Fleet-maintained apps: Microsoft Excel (macOS) uninstall leaves the Office licensing helper binary behind |
+| #61541 | merged | Office FMAs (macOS): remove the shared licensing helper only with the last Office app |
+| #61543 | closed | Fleet-maintained apps: Mozilla VPN (Windows) uninstall leaves the split-tunnel kernel driver registered and running |
+| #61544 | closed | Fleet-maintained apps: EndNote (Windows) uninstall leaves "ResearchSoft Direct Export Helper" installed |
+| #61545 | closed | Fleet-maintained apps: Amazon WorkSpaces (macOS) uninstall leaves an empty WorkSpaces.app in /Applications |
+| #61546 | closed | Fleet-maintained apps: Cryptomator (Windows) install fails with exit code 1603 while the app is open |
+| #61578 | closed | Fleet-maintained apps: Citrix Workspace (macOS) uninstall leaves the CitrixEpaAgent LaunchAgent behind |
+| #61579 | closed | Fleet-maintained apps: TreeSize Free (Windows) shows "Update available" forever after installing the current version |
+| #61580 | closed | Fleet-maintained apps: LibreOffice (Windows) uninstall leaves the LibreOfficeMaintenance service registered |
 
 **4. Build changes**
 
-### 5.0.0-rc.2611301918 (25457173c7) → 5.0.0-rc.2612022138 (219e695427)
-43 app runs seen on both builds; 30 changed.
+### 5.0.0-rc.2612032103 (5219266507) → 5.0.0-rc.2612022138 (219e695427)
+47 app runs seen on both builds; 6 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
-| antigravity-ide/windows@859 (lifecycle) | findings | pass | ✅ fixed |
-| claude/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| claude/windows@861 (lifecycle) | environment | pass | ✅ fixed |
-| darkmodebuddy/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| dbeaverultimate/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| docker-desktop/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| figma/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| figma/windows@861 (lifecycle) | environment | findings | changed |
-| firefox/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| firefox/windows@861 (lifecycle) | environment | pass | ✅ fixed |
-| firefox@developer-edition/windows@861 (lifecycle) | environment | pass | ✅ fixed |
-| firefox@nightly/windows@861 (lifecycle) | environment | pass | ✅ fixed |
-| fleet-desktop/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| garmin-express/darwin@860 (lifecycle) | findings | pass | ✅ fixed |
-| google-chrome/darwin@865 (lifecycle) | skipped | findings | changed |
-| google-chrome/windows@861 (lifecycle) | environment | pass | ✅ fixed |
-| microsoft-defender/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| omnissa-horizon-client/windows@861 (lifecycle) | findings | pass | ✅ fixed |
-| omnissa-horizon-client/windows@862 (lifecycle) | findings | pass | ✅ fixed |
-| onedrive/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| plugdata/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| postgres-app/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| postman/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| postman/windows@861 (lifecycle) | environment | pass | ✅ fixed |
-| santa/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| signal/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| signal/windows@861 (lifecycle) | environment | pass | ✅ fixed |
-| teleport-suite/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| zoom/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
-| zoom/windows@861 (lifecycle) | environment | pass | ✅ fixed |
+| brave-browser/windows@861 (lifecycle) | findings | flaky | changed |
+| burp-suite/darwin@860 (lifecycle) | pass | environment | 🔴 regressed |
+| microsoft-365-copilot/windows@859 (lifecycle) | pass | flaky | 🔴 regressed |
+| microsoft-teams/darwin@865 (lifecycle) | pass | skipped | 🔴 regressed |
+| tailscale/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
+| vlc/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+### 5.0.0-rc.2612022138 (219e695427) → 5.0.0-rc.2612041516 (3f555e702a)
+94 app runs seen on both builds; 10 changed.
+
+| App | Old build | New build | |
+|---|---|---|---|
+| brave-browser/windows@861 (lifecycle) | flaky | findings | changed |
+| brave-browser/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
+| cloudflare-warp/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| google-chrome/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
+| logi-options+/windows@861 (lifecycle) | pass | findings | 🔴 regressed |
+| microsoft-teams/darwin@865 (lifecycle) | skipped | pass | ✅ fixed |
+| omnissa-horizon-client/windows@861 (lifecycle) | pass | findings | 🔴 regressed |
+| omnissa-horizon-client/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
+| onedrive/windows@859 (lifecycle) | flaky | pass | ✅ fixed |
+| teleport-suite/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
+### 5.0.0-rc.2612041516 (3f555e702a) → 5.0.0-rc.2612071407 (150066a959)
+209 app runs seen on both builds; 14 changed.
+
+| App | Old build | New build | |
+|---|---|---|---|
+| brave-browser/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| brave-browser/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| cloudflare-warp/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| dell-display-and-peripheral-manager/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| docker-desktop/darwin@865 (lifecycle) | pass | flaky | 🔴 regressed |
+| docker-desktop/darwin@865 (update_path) | pass | findings | 🔴 regressed |
+| docker/windows@861 (update_path) | findings | pass | ✅ fixed |
+| dropbox/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| firefox/darwin@865 (update_path) | pass | findings | 🔴 regressed |
+| isobuster/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
+| logi-options+/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| microsoft-defender/darwin@865 (update_path) | pass | findings | 🔴 regressed |
+| openvpn-connect/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| spotify/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
+### 5.0.0-rc.2612071407 (150066a959) → 5.0.0-rc.2612080136 (640c9bed79)
+146 app runs seen on both builds; 26 changed.
+
+| App | Old build | New build | |
+|---|---|---|---|
+| adobe-creative-cloud/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| amazon-workspaces/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
+| another-redis-desktop-manager/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| another-redis-desktop-manager/windows@861 (lifecycle) | findings | flaky | changed |
+| another-redis-desktop-manager/windows@862 (lifecycle) | environment | findings | changed |
+| aptakube/windows@861 (update_path) | pass | flaky | 🔴 regressed |
+| azure-cli/windows@861 (lifecycle) | pass | flaky | 🔴 regressed |
+| brave-browser/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
+| brave-browser/windows@861 (lifecycle) | flaky | pass | ✅ fixed |
+| cloudflare-warp/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
+| docker/windows@859 (lifecycle) | findings | environment | changed |
+| dottrace/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| elgato-camera-hub/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| endnote/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| glpi-agent/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| libreoffice-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
+| microsoft-defender/darwin@865 (update_path) | findings | pass | ✅ fixed |
+| microsoft-teams/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
+| mongodb-database-tools/windows@861 (lifecycle) | pass | findings | 🔴 regressed |
+| mozilla-vpn/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| netlogo/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
+| new-relic-infrastructure-agent/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| preform/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| pritunl/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
+| sql-server-management-studio/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| sql-server-management-studio/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 
 **5. Plan changes**
 
