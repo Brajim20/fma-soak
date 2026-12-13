@@ -2,7 +2,7 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79)
 
-**1. Runs** — 5169 cycles: pass 3809, findings 807, flaky 41, environment 359, harness 6, skipped 147
+**1. Runs** — 5183 cycles: pass 3814, findings 808, flaky 41, environment 365, harness 6, skipped 149
 
 **2. Coverage** — darwin 987/972 (101.5%), quarter 1/1 this week 922/922, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/700 (100.1%), quarter 1/1 this week 641/650, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
@@ -352,11 +352,10 @@
 | openvpn-connect/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.0.0-rc.2612071407 (150066a959) → 5.0.0-rc.2612080136 (640c9bed79)
-152 app runs seen on both builds; 28 changed.
+154 app runs seen on both builds; 28 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
-| adobe-creative-cloud/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | amazon-workspaces/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | another-redis-desktop-manager/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | another-redis-desktop-manager/windows@861 (lifecycle) | findings | flaky | changed |
@@ -382,6 +381,7 @@
 | preform/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | pritunl/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | slack/darwin@865 (patch_when_closed) | findings | harness | changed |
+| spotify/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | sql-server-management-studio/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | sql-server-management-studio/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 
