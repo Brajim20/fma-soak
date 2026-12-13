@@ -2,7 +2,7 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79)
 
-**1. Runs** — 5131 cycles: pass 3796, findings 801, flaky 41, environment 347, harness 5, skipped 141
+**1. Runs** — 5155 cycles: pass 3806, findings 804, flaky 41, environment 353, harness 6, skipped 145
 
 **2. Coverage** — darwin 986/971 (101.5%), quarter 1/1 this week 921/921, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/700 (100.1%), quarter 1/1 this week 641/650, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
@@ -352,15 +352,15 @@
 | openvpn-connect/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.0.0-rc.2612071407 (150066a959) → 5.0.0-rc.2612080136 (640c9bed79)
-146 app runs seen on both builds; 26 changed.
+148 app runs seen on both builds; 27 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
-| adobe-creative-cloud/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | amazon-workspaces/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | another-redis-desktop-manager/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | another-redis-desktop-manager/windows@861 (lifecycle) | findings | flaky | changed |
 | another-redis-desktop-manager/windows@862 (lifecycle) | environment | findings | changed |
+| antigravity-ide/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | aptakube/windows@861 (update_path) | pass | flaky | 🔴 regressed |
 | azure-cli/windows@861 (lifecycle) | pass | flaky | 🔴 regressed |
 | brave-browser/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
@@ -380,6 +380,7 @@
 | new-relic-infrastructure-agent/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | preform/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | pritunl/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
+| slack/darwin@865 (patch_when_closed) | findings | harness | changed |
 | sql-server-management-studio/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | sql-server-management-studio/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 
