@@ -1,0 +1,80 @@
+{
+ "slug": "slack/darwin",
+ "host": 865,
+ "kind": "patch_when_closed",
+ "build": "5.0.0-rc.2612080136 (640c9bed79)",
+ "started": "2026-12-12T20:34:36",
+ "findings": [],
+ "outcome": "harness: the patch policy has no install automation (#57141 shape); not judged: {'id': 1275, 'name': 'macOS - Slack up to date', 'patch_when_closed': True, 'continuous_automations_enabled': True, 'patch_title': 12956, 'install_title': None}",
+ "scenario": {
+  "slug": "slack/darwin",
+  "host": 865,
+  "title_id": 12956,
+  "older": "4.53.292",
+  "newest": "4.53.304",
+  "phase": "start",
+  "started": "2026-12-13T00:34:36+00:00",
+  "started_local": "2026-12-12T20:34:36",
+  "findings": [],
+  "observations": [],
+  "pin_older": 200,
+  "old_install_request": 202,
+  "old_install_status": "installed",
+  "old_install_seconds": 31,
+  "old_install_output_tail": "Installing software...\nSuccess\ninstaller: Package name is Slack-4.53.292-macOS\ninstaller: Upgrading at base path /\ninstaller: The upgrade was successful.\n",
+  "old_install_error_markers": [],
+  "old_install_app_lines": [],
+  "pin_latest": 200,
+  "pin_latest_statuses": [
+   200
+  ],
+  "context_old": {
+   "path": "/Applications/Slack.app",
+   "bundle": "0:80 0775",
+   "executable": "0:80 0775",
+   "exe": "/Applications/Slack.app/Contents/MacOS/Slack",
+   "bundle_id": "com.tinyspeck.slackmacgap",
+   "versions": [
+    "4.53.292"
+   ]
+  },
+  "open_open": {
+   "exit": 0,
+   "pids": [
+    "58411"
+   ],
+   "note": null
+  },
+  "target": {
+   "plat": "darwin",
+   "app": "/Applications/Slack.app",
+   "exe": "/Applications/Slack.app/Contents/MacOS/Slack",
+   "bundle_id": "com.tinyspeck.slackmacgap",
+   "pids": [
+    "58411"
+   ]
+  },
+  "pids": [
+   "58411"
+  ],
+  "before_uuid": "94c17392-c50e-4def-878f-3d9c6f6de5e8",
+  "patch_on": 200,
+  "policy": {
+   "id": 1275,
+   "name": "macOS - Slack up to date",
+   "patch_when_closed": true,
+   "continuous_automations_enabled": true,
+   "patch_title": 12956,
+   "install_title": null
+  },
+  "end_close": "",
+  "patch_off": 200,
+  "policy_after_patch_off": null,
+  "end_uninstall_request": 202,
+  "end_uninstall_status": null,
+  "end_uninstall_seconds": 31,
+  "ended": "2026-12-13T00:37:19+00:00"
+ },
+ "finished": "2026-12-12T20:37:19",
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-12/slack_darwin-865-203436.json"
+}
