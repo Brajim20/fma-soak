@@ -2,7 +2,7 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79)
 
-**1. Runs** — 5294 cycles: pass 3874, findings 816, flaky 42, environment 397, harness 6, skipped 159
+**1. Runs** — 5344 cycles: pass 3912, findings 819, flaky 42, environment 404, harness 6, skipped 161
 
 **2. Coverage** — darwin 987/972 (101.5%), quarter 1/1 this week 922/922, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/700 (100.1%), quarter 1/1 this week 641/650, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
@@ -352,7 +352,7 @@
 | openvpn-connect/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.0.0-rc.2612071407 (150066a959) → 5.0.0-rc.2612080136 (640c9bed79)
-165 app runs seen on both builds; 31 changed.
+167 app runs seen on both builds; 31 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
