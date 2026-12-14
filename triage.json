@@ -4829,7 +4829,7 @@
     {
       "app": "citrix-workspace-ltsr/windows",
       "shape": "leftover",
-      "verdict": "not a bug: ctxusbm (Citrix USB Monitor driver) has DeleteFlag=1, DriverDelete=1, Start=4 on 859 and 861 (live 2026-12-04), neither rebooted since the uninstall: removed at reboot, same as 3dxware-10/cloudflare-warp/tailscale. The leftover Uninstall key {986E7997-F252-4ADF-B165-BEDF80604CA2} is 'Microsoft Teams VDI Citrix plugin' 26.46.1.1, Publisher Microsoft, a separate Microsoft MSI chained by Citrix's installer; the script's Citrix-publisher filter is right not to remove it (dymo-id precedent: chained third-party product)",
+      "verdict": "not a bug: ctxusbm (Citrix USB Monitor driver) has DeleteFlag=1, DriverDelete=1, Start=4 on 859 and 861 (live 2026-12-04), neither rebooted since the uninstall: removed at reboot, same as 3dxware-10/cloudflare-warp/tailscale. Confirmed 2026-12-14: ctxusbm is gone on 859 and 861, which rebooted after their last Citrix run (859 booted 12-11, 861 booted 12-10), and still DeleteFlag=1 on 862 (no reboot since 12-04). The leftover Uninstall key {986E7997-F252-4ADF-B165-BEDF80604CA2} is 'Microsoft Teams VDI Citrix plugin' 26.46.1.1, Publisher Microsoft, a separate Microsoft MSI chained by Citrix's installer; the script's Citrix-publisher filter is right not to remove it (dymo-id precedent: chained third-party product)",
       "added": "2026-12-04"
     },
     {
@@ -4906,7 +4906,7 @@
     {
       "app": "openvpn-connect/windows",
       "shape": "leftover",
-      "verdict": "not a bug: ovpn-dco and tap_ovpnconnect are STOPPED, start DISABLED, DeleteFlag=1 on 859 (live 2026-12-04 ~23:45Z, no reboot since): removed at reboot, same as tailscale/cloudflare-warp/3dxware-10",
+      "verdict": "not a bug: ovpn-dco and tap_ovpnconnect are STOPPED, start DISABLED, DeleteFlag=1 on 859 (live 2026-12-04 ~23:45Z, no reboot since): removed at reboot, same as tailscale/cloudflare-warp/3dxware-10. Confirmed 2026-12-14: both are gone on 859 and 861, which rebooted after their last OpenVPN Connect run (859 booted 12-11, 861 booted 12-10), and still DeleteFlag=1 on 862 (no reboot since 12-04)",
       "added": "2026-12-04"
     },
     {
