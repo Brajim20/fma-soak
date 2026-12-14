@@ -436,8 +436,8 @@
   "recheck_minutes": 30,
   "recheck_max_hours": 24,
   "_recheck_doc": "A finding-kind leftover becomes a finding only if it is still there this many minutes after the uninstall (leftovers.recheck, from runner.run and pass.sh): app updaters tidy up after themselves (Chrome's GoogleUpdater wake daemon on 865, 2026-11-28, gone within the hour). 0 = report right after the uninstall. Pool runners always report right away.",
-  "ignore": ["^task:\\\\Microsoft\\\\Windows\\\\", "^service:.+_[0-9a-f]{4,8}$"],
-  "_ignore_doc": "regexes for the OS's own churn during a cycle (Windows MDM's EnterpriseMgmt tasks, per-sign-in user-service suffixes); never reported"
+  "ignore": ["^task:\\\\Microsoft\\\\Windows\\\\", "^task:\\\\SoftLanding\\\\", "^service:.+_[0-9a-f]{4,8}$"],
+  "_ignore_doc": "regexes for the OS's own churn during a cycle (Windows MDM's EnterpriseMgmt tasks; Windows tips/Action Center tasks under \\SoftLanding\\<SID>\\, which Windows adds for the signed-in user mid-cycle and which were blamed on firefox, infix-pdf-editor, granola and imazing; per-sign-in user-service suffixes); never reported"
  },
  "replace_preexisting": {
   "_doc": "runner.py: when an app is already on the host and the harness didn't install it, uninstall it with the FMA's uninstall script and test the FMA (Brayan, 2026-11-05). Otherwise the cycle is skipped. except_hosts: hosts where existing apps are never removed (635 is the physical NucBox people use). keep: slugs never removed (fleetd's own Desktop).",

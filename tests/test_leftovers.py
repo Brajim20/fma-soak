@@ -132,6 +132,18 @@ class Diff(unittest.TestCase):
         self.assertEqual(found, [])
         self.assertEqual(rec["leftovers"]["pending_reboot"], [svc])
 
+    def test_windows_softlanding_tasks_are_ignored(self):
+        # 2026-12-07 imazing on 861: Windows' tips tasks appeared mid-cycle and were reported as the app's leftovers
+        sid = "S-1-5-21-931869457-683489797-4032596054-1000"
+        tips = ["task:\\SoftLanding\\%s\\SoftLandingTriggerTask-WW_128000000006495509_EN-US-userIdle-{c4f41042}" % sid,
+                "task:\\SoftLanding\\%s\\ActionCenterDeferralTask-{29e12aa2}" % sid]
+        task = "task:\\iMazingUpdate"
+        rec, found = run("windows", ["service:Spooler"], ["service:Spooler", task] + tips,
+                         ["service:Spooler", task] + tips, slug="imazing/windows")
+        self.assertEqual(rec["leftovers"]["items"], {"task": [task]})
+        self.assertEqual(len(found), 1)
+        self.assertNotIn("SoftLanding", found[0][1])
+
     def test_carry_only_counts_items_still_there(self):
         L.CARRY["foo/windows@1"] = ["service:Gone"]
         _, found = run("windows", ["service:Spooler"], ["service:Spooler"], ["service:Spooler"], slug="foo/windows")

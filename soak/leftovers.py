@@ -56,8 +56,10 @@ FINDING_KINDS = set(CFG.get("finding_kinds", ["app", "launchd", "helper", "exten
                                                "uninstall_key", "service", "task", "run_key"]))
 MAX_ITEMS = CFG.get("max_items", 80)  # per kind, on the record
 # the OS's own churn during a cycle, never the app's (2026-11-28 on 635: Windows MDM added an EnterpriseMgmt
-# SessionRetry task mid-cycle; per-user services get a new suffix, "CDPUserSvc_6f65b", each sign-in)
-IGNORE = [re.compile(p) for p in CFG.get("ignore", [r"^task:\\Microsoft\\Windows\\", r"^service:.+_[0-9a-f]{4,8}$"])]
+# SessionRetry task mid-cycle; per-user services get a new suffix, "CDPUserSvc_6f65b", each sign-in; Windows' tips /
+# Action Center tasks appear under \SoftLanding\<SID>\ whenever Windows decides, and were blamed on imazing, 2026-12-07)
+IGNORE = [re.compile(p) for p in CFG.get("ignore", [r"^task:\\Microsoft\\Windows\\", r"^task:\\SoftLanding\\",
+                                                     r"^service:.+_[0-9a-f]{4,8}$"])]
 CARRY = {}  # "slug@host" -> finding-kind items the first run of a retry pair left (unscrubbed)
 SNAPS = {}  # "slug@host" -> {phase: set of items}, this cycle's snapshots (process memory only, never saved)
 RAW = {}    # "slug@host" -> the last cycle's finding-kind leftovers, unscrubbed: the record's copy gets user names
