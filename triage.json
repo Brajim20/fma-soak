@@ -4769,7 +4769,7 @@
     {
       "app": "cato-client/windows",
       "shape": "leftover",
-      "verdict": "filed #60778: CatoNetworksVPN kernel driver + catonetworksvpn.sys stay after uninstall with no DeleteFlag and survive a restart (862: from the 2026-11-24 run, through that day's reboot). CatoClientDriver (DeleteFlag=1, Start=4) and wintun in the same finding are pending delete on reboot, not part of the bug",
+      "verdict": "filed #60778: CatoNetworksVPN kernel driver + catonetworksvpn.sys stay after uninstall with no DeleteFlag and survive a restart (862: from the 2026-11-24 run, through that day's reboot). Also in the finding but not part of the bug: CatoClientDriver (DeleteFlag=1, Start=4: pending delete, gone at reboot) and wintun, the shared third-party WireGuard TUN driver, which Cato's own uninstaller leaves in place (#61301 precedent)",
       "added": "2026-12-03"
     },
     {
@@ -5683,7 +5683,7 @@
     {
       "app": "cato-client/windows",
       "shape": "leftover",
-      "verdict": "not a bug: #60778's own CatoNetworksVPN driver leftover is fixed (PR #60901, ref 429b15d2) and absent from both records. What remains — CatoClientDriver (861, 859) and wintun (859 only) — are expected: CatoClientDriver is an MSI-managed driver marked pending-delete until restart per #60778's own text, and neither record shows a restart in its 45-100 min recheck window; wintun is the shared third-party WireGuard TUN driver, already settled not-a-bug for tailscale/windows and cloudflare-warp/windows (DeleteFlag=1, Start=4, no RUNNING state) and precedented by NordVPN's #61301 closing NOT_PLANNED as expected vendor behavior (no vendor cleans up a shared driver other apps may still need). See project memory fma-soak-driver-service-leftover-tailscale-cloudflarewarp.md.",
+      "verdict": "not a bug: #60778's own CatoNetworksVPN driver leftover is fixed (PR #60901, ref 429b15d2) and absent from both records. What remains is expected. CatoClientDriver (861, 859): DeleteFlag=1, Start=4, stopped on 859/861/862 (live 2026-12-14), pending delete until restart as #60778's own text says, and gone after 862's 2026-12-04 restart; no record shows a restart in its 45-100 min recheck window. wintun (859): the shared third-party WireGuard TUN driver. Cato's install registers or re-enables it and Cato's uninstall leaves it untouched, neither disabled nor marked for deletion: System event log on 859/861/862, 2026-12-14, a 7045/7040 'disabled -> demand start' at each Cato install and no 7040 after any Cato uninstall. The DeleteFlag=1 on 859/862's wintun is from tailscale/windows runs, whose uninstall disables and marks it every time. On 861, which had no Tailscale run after 2026-12-03, Cato's wintun stayed registered with no DeleteFlag through three restarts. So it is not pending delete. It is a shared driver the vendor's own uninstaller leaves, which #61301 (NordVPN WireGuard/ovpn-dco, closed NOT_PLANNED as expected vendor behavior) settles as not a bug.",
       "added": "2026-12-12"
     },
     {
