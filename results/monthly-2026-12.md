@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79)
 
-**1. Runs** — 5652 cycles: pass 4174, findings 846, flaky 43, environment 416, harness 7, skipped 166
+**1. Runs** — 5842 cycles: pass 4332, findings 867, flaky 44, environment 424, harness 7, skipped 168
 
-**2. Coverage** — darwin 987/972 (101.5%), quarter 1/1 this week 149/922, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/700 (100.1%), quarter 1/1 this week 112/650, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 987/972 (101.5%), quarter 1/1 this week 234/922, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/700 (100.1%), quarter 1/1 this week 169/650, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -358,7 +358,7 @@
 | openvpn-connect/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.0.0-rc.2612071407 (150066a959) → 5.0.0-rc.2612080136 (640c9bed79)
-248 app runs seen on both builds; 40 changed.
+279 app runs seen on both builds; 42 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -379,6 +379,7 @@
 | elgato-camera-hub/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | endnote/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | glpi-agent/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| headlamp/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | libreoffice-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
 | microsoft-defender/darwin@860 (update_path) | pass | findings | 🔴 regressed |
 | microsoft-defender/darwin@865 (update_path) | findings | pass | ✅ fixed |
@@ -387,6 +388,7 @@
 | mongodb-database-tools/windows@861 (lifecycle) | pass | findings | 🔴 regressed |
 | mozilla-vpn/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | netlogo/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
+| new-relic-infrastructure-agent/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | new-relic-infrastructure-agent/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | power-bi/windows@859 (lifecycle) | flaky | pass | ✅ fixed |
 | preform/windows@859 (lifecycle) | findings | pass | ✅ fixed |

@@ -3,7 +3,7 @@
  "current_rev": "640c9bed79",
  "baseline": "5.0.0-rc.2612071407 (150066a959)",
  "baseline_rev": "150066a959",
- "current_runs": 1559,
+ "current_runs": 1749,
  "regressions": [
   {
    "app": "microsoft-dotnet-sdk-10/windows@862",
@@ -50,6 +50,50 @@
   }
  ],
  "catalog": [
+  {
+   "app": "brave-browser/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-09/brave-browser_windows-859-025346.json",
+   "current_record": "soak/2026-12-14/brave-browser_windows-859-075552.json",
+   "findings": [
+    "leftover: the uninstall left 2 items the install created, still there 37 min later: task:\\BraveSoftwareUpdateTaskUserS-1-5-21-1583507874-718133821-835641035-1000Core{D571459A-2A7F-4C12-9BCA-87AF012B8CBA}, task:\\BraveSoftwareUpdateTaskUserS-1-5-21-1583507874-718133821-835641035-1000UA{A3A33229-BB18-43C8-BC60-D7DEE838BE5D}"
+   ],
+   "triaged": [
+    "not a bug: BraveSoftwareUpdateTaskUser*Core/UA (Brave's Omaha updater) self-cleaned, just slower than the 30-min recheck; live scheduled_tasks on 859 2026-12-04 ~13:40Z returned none. Cleared on 861/862 within the window (their retries are flaky/clean)"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": "catalog: 158.1.100.62 -> 159.1.101.63",
+   "check": null,
+   "passed_on_current": "2026-12-12T07:38:52",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    861
+   ]
+  },
+  {
+   "app": "brave-browser/windows@861",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-08/brave-browser_windows-861-031231.json",
+   "current_record": "soak/2026-12-14/brave-browser_windows-861-081554.json",
+   "findings": [
+    "leftover: the uninstall left 2 items the install created, still there 33 min later: task:\\BraveSoftwareUpdateTaskUserS-1-5-21-931869457-683489797-4032596054-1000Core{BD27F0AF-9874-4154-839B-6FBBE3021474}, task:\\BraveSoftwareUpdateTaskUserS-1-5-21-931869457-683489797-4032596054-1000UA{77720D92-8D21-455E-ADE0-628756C07795}"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": "catalog: 158.1.100.62 -> 159.1.101.63",
+   "check": null,
+   "passed_on_current": "2026-12-11T06:17:37",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    859
+   ]
+  },
   {
    "app": "netlogo/windows@862",
    "kind": "lifecycle",
@@ -117,25 +161,6 @@
    "passes_elsewhere": [
     864
    ]
-  },
-  {
-   "app": "wechat/darwin@860",
-   "kind": "lifecycle",
-   "baseline": "findings",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-08/wechat_darwin-860-212839.json",
-   "current_record": "soak/2026-12-10/wechat_darwin-860-145150.json",
-   "findings": [
-    "add: add failed 504: error code: 504\n"
-   ],
-   "triaged": [],
-   "why": "new failure shape add",
-   "reproduced": true,
-   "cause": "catalog: same version, manifest changed (scripts, hash or queries)",
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
   }
  ],
  "same_build": [],
@@ -184,6 +209,7 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": [
+    861,
     862
    ]
   }
@@ -280,6 +306,16 @@
    "triaged": []
   },
   {
+   "app": "headlamp/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-07/headlamp_windows-859-160301.json",
+   "current_record": "soak/2026-12-14/headlamp_windows-859-094322.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "libreoffice-arm64/windows@863",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -296,6 +332,16 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-09/mozilla-vpn_windows-862-011311.json",
    "current_record": "soak/2026-12-11/mozilla-vpn_windows-862-175408.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "new-relic-infrastructure-agent/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-07/new-relic-infrastructure-agent_windows-859-220406.json",
+   "current_record": "soak/2026-12-14/new-relic-infrastructure-agent_windows-859-111934.json",
    "findings": [],
    "triaged": []
   },
@@ -385,7 +431,7 @@
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-10/tailscale_windows-859-115853.json",
-   "current_record": "soak/2026-12-13/tailscale_windows-859-113920.json",
+   "current_record": "soak/2026-12-14/tailscale_windows-859-105427.json",
    "findings": [],
    "triaged": []
   },
@@ -400,6 +446,6 @@
    "triaged": []
   }
  ],
- "compared": 231,
+ "compared": 262,
  "canaries_not_yet_on_current": []
 }
