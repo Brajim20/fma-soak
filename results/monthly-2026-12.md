@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79)
 
-**1. Runs** — 5379 cycles: pass 3936, findings 820, flaky 42, environment 410, harness 7, skipped 164
+**1. Runs** — 5652 cycles: pass 4174, findings 846, flaky 43, environment 416, harness 7, skipped 166
 
-**2. Coverage** — darwin 987/972 (101.5%), quarter 1/1 this week 14/922, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/700 (100.1%), quarter 1/1 this week 0/650, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 987/972 (101.5%), quarter 1/1 this week 149/922, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/700 (100.1%), quarter 1/1 this week 112/650, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -193,6 +193,8 @@
 | #59093 | closed | Fleet-maintained apps: Druva inSync (macOS) never shows an installed version (catalog bundle ID is the nested client app) |
 | #59094 | closed | Fleet-maintained apps: Whispering (macOS) isn't relaunched after an install over the open app, though the log says it was |
 | #59095 | open | Software: adding a macOS installer reuses a same-name title with a different bundle ID, so installs land on a second title |
+| #59096 | closed | Windows Program Files scan lists executables of installed programs, Windows components and uninstallers as software |
+| #59098 | merged | Skip executables of listed programs, Windows components and uninstallers in the Program Files scan |
 | #59149 | closed | Fleet-maintained apps: Rider (macOS) install over the open app quits it and doesn't relaunch it |
 | #59164 | merged | Update Fleet-maintained apps |
 | #59193 | closed | Fleet-maintained apps (macOS): relaunch_application should open by path, retry, and log open's error |
@@ -270,6 +272,7 @@
 | #60817 | closed | Fleet-maintained apps: XCreds (macOS) uninstall leaves the xcreds-overlay LaunchAgent behind |
 | #60848 | closed | Unfreeze Logi Options+ (darwin) |
 | #60889 | merged | SecureSafe (macOS): revert to 2.25.0 and freeze |
+| #60901 | merged | Cato Client (Windows): remove the CatoNetworksVPN driver on uninstall |
 | #60933 | closed | Fleet-maintained apps: Keeper Password Manager (macOS) installs 18.6.6 while the catalog lists 18.7.0, so its patch policy can't pass |
 | #60946 | merged | Bump Microsoft Defender FMA to 101.26102.0009 |
 | #60950 | closed | Fleet-maintained apps: Logi Options+ (Windows) can't be added since 2026-12-03 (SHA-256 mismatch; frozen at 2.8.981479) |
@@ -303,6 +306,9 @@
 | #61578 | closed | Fleet-maintained apps: Citrix Workspace (macOS) uninstall leaves the CitrixEpaAgent LaunchAgent behind |
 | #61579 | closed | Fleet-maintained apps: TreeSize Free (Windows) shows "Update available" forever after installing the current version |
 | #61580 | closed | Fleet-maintained apps: LibreOffice (Windows) uninstall leaves the LibreOfficeMaintenance service registered |
+| #61636 | merged | Another Redis Desktop Manager (Windows) FMA: close the app before installing |
+| #61689 | open | Fleet-maintained apps: Tenacity (Windows) install fails with exit code 5 while the app is open, and the app can't be uninstalled afterward |
+| #61690 | open | Fleet-maintained apps: Lightshot (Windows) uninstall leaves its "update-sys" scheduled task registered |
 
 **4. Build changes**
 
@@ -352,7 +358,7 @@
 | openvpn-connect/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.0.0-rc.2612071407 (150066a959) → 5.0.0-rc.2612080136 (640c9bed79)
-175 app runs seen on both builds; 31 changed.
+248 app runs seen on both builds; 40 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -363,30 +369,39 @@
 | antigravity-ide/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | aptakube/windows@861 (update_path) | pass | flaky | 🔴 regressed |
 | azure-cli/windows@861 (lifecycle) | pass | flaky | 🔴 regressed |
+| blender/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | brave-browser/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | brave-browser/windows@861 (lifecycle) | flaky | pass | ✅ fixed |
 | cloudflare-warp/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | docker/windows@859 (lifecycle) | findings | environment | changed |
 | dottrace/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| dropbox-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | elgato-camera-hub/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | endnote/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | glpi-agent/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | libreoffice-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
 | microsoft-defender/darwin@860 (update_path) | pass | findings | 🔴 regressed |
 | microsoft-defender/darwin@865 (update_path) | findings | pass | ✅ fixed |
+| microsoft-odbc-driver-18-arm64/windows@864 (lifecycle) | flaky | pass | ✅ fixed |
 | microsoft-teams/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | mongodb-database-tools/windows@861 (lifecycle) | pass | findings | 🔴 regressed |
 | mozilla-vpn/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | netlogo/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | new-relic-infrastructure-agent/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| power-bi/windows@859 (lifecycle) | flaky | pass | ✅ fixed |
 | preform/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| prisma-browser-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
 | pritunl/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | slack/darwin@865 (patch_when_closed) | findings | harness | changed |
+| sonicwall-netextender-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | sql-server-management-studio/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | sql-server-management-studio/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| tailscale-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | tailscale/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| updf/darwin@865 (lifecycle) | pass | flaky | 🔴 regressed |
 | visual-studio-code/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
+| zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 
 **5. Plan changes**
 
