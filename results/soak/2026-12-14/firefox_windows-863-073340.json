@@ -5,7 +5,12 @@
  "started": "2026-12-14T07:33:40",
  "catalog_version": "162.0",
  "catalog_id": "3b187431e1d4",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 2 items the install created, still there 33 min later: service:GoogleUpdaterInternalService160.0.8193.0, task:\\GoogleSystem\\GoogleUpdater\\GoogleUpdaterTaskSystem160.0.8193.0{585F31C0-D5CD-4116-A546-747DA6545F03}"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-14T11:33:36Z",
@@ -30,7 +35,16 @@
     "task:\\GoogleSystem\\GoogleUpdater\\GoogleUpdaterTaskSystem160.0.8193.0{585F31C0-D5CD-4116-A546-747DA6545F03}"
    ]
   },
-  "recheck": "2 finding-kind item(s) left; rechecked from 08:13 before reporting"
+  "recheck": {
+   "at": "2026-12-14T08:16:06",
+   "minutes": 33,
+   "result": "still there: 2",
+   "still": [
+    "service:GoogleUpdaterInternalService160.0.8193.0",
+    "task:\\GoogleSystem\\GoogleUpdater\\GoogleUpdaterTaskSystem160.0.8193.0{585F31C0-D5CD-4116-A546-747DA6545F03}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -174,7 +188,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-14T07:43:14",
  "host_at_end": {
   "status": "online",
