@@ -5780,6 +5780,41 @@
       "msg_contains": "1.0.0.0",
       "verdict": "already filed, two parts (live install on 859 2026-12-14, build 640c9bed79): (1) the real 'NetLogo 7.0.4' programs row (CCL, upgrade code {98295B62-...}) lands on its own title because the manifest has no upgrade_code (ignore_upgrade_code) = #57139; (2) the 1.0.0.0 on the FMA title comes from windows_program_files_scan rows (NetLogo.exe, NetLogo_Console.exe at exe file version) not deduped because the MSI row has an empty install_location = #59096, fixed on main by #59098 (8137a97f25), not in this RC. Recheck once the RC carries #59098",
       "added": "2026-12-14"
+    },
+    {
+      "app": "zoom-vdi-universal-plugin-arm64/windows",
+      "shape": "leftover",
+      "msg_contains": "ZoomVDIPluginManagement",
+      "verdict": "filed #61766: uninstall only removes RelatedProducts of the plugin's own upgrade code {E990B747-...}; the companion 'Zoom VDI Plugin Management(64bit)' 7.2.27220 ({1BD373A4-...}) stays in Add or Remove Programs with ZoomCptServiceForVDIPluginMgmt running. Live 863/864 2026-12-14, 6 days after uninstall. Later 'pass' runs read clean only because the items pre-existed",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "adobe-creative-cloud/windows@859",
+      "shape": "install",
+      "before": "2026-12-15T00:00:00",
+      "verdict": "environment: Adobe's stub installer exited 206 after 40 s on 859 only (2 runs, 2026-12-13); 861/862 installed the same version clean on the same build. Same shape as 862's 2026-11-25 entry",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "firefox@esr-arm64/windows@863",
+      "shape": "leftover",
+      "msg_contains": "Mozilla Maintenance Service",
+      "verdict": "not a bug: the Mozilla Maintenance Service dir cleared on its own; live 863 2026-12-14 has no dir, no MozillaMaintenance service and no Mozilla programs. 864's same-cycle run was clean. Self-clearing, like brave-browser's update tasks",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "gog-galaxy/windows",
+      "shape": "S2",
+      "msg_contains": "GalaxyClient.exe",
+      "verdict": "not a bug (greenshot precedent): the crashing GalaxyClient.exe processes are the installer/uninstaller's own SYSTEM-context launches, not a user's copy. Live event logs 859/861/862 2026-12-14: 84 event-1000 crashes in qwindows.dll, in bursts of 3 per install/uninstall step, each process created 0-15 s before its crash, all inside Fleet's install windows; the harness never opened the app (NO_TARGET). A user launch after a Fleet install was not verified",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "microsoft-odbc-driver-18-arm64/windows@864",
+      "shape": "S1",
+      "before": "2026-12-08T12:00:00",
+      "verdict": "flaky: one patched-query failure right after installing 18.7.1.1 on 864 (2026-12-07) that never recurred; 863's cycle and 864's own 2026-12-14 run passed. Bounded so a recurrence shows",
+      "added": "2026-12-14"
     }
   ]
 }
