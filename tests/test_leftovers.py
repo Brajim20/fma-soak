@@ -108,6 +108,30 @@ class Diff(unittest.TestCase):
         self.assertEqual(rec["leftovers"]["items"], {"task": [task]})
         self.assertEqual(len(found), 1)
 
+    def test_service_marked_for_deletion_is_not_a_leftover(self):
+        # #60778 Cato Client on 859/861: CatoClientDriver deleted while loaded, DeleteFlag=1 until the next restart
+        svc, prog = "service:CatoClientDriver", "dir:C:\\Program Files\\Cato Networks"
+        rec, found = run("windows", ["service:Spooler"], ["service:Spooler", svc, prog],
+                         ["service:Spooler", "service-pending:CatoClientDriver"], slug="cato-client/windows")
+        self.assertEqual(found, [])
+        self.assertEqual(rec["leftovers"]["left"], 0)
+        self.assertEqual(rec["leftovers"]["pending_reboot"], [svc])
+
+    def test_service_still_registered_is_still_a_leftover(self):
+        svc = "service:CatoNetworksVPN"
+        rec, found = run("windows", ["service:Spooler"], ["service:Spooler", svc], ["service:Spooler", svc],
+                         slug="cato-client/windows")
+        self.assertEqual(len(found), 1)
+        self.assertNotIn("pending_reboot", rec["leftovers"])
+
+    def test_carried_service_marked_for_deletion_is_noted(self):
+        svc = "service:FooDriver"
+        L.CARRY["foo/windows@1"] = [svc]
+        rec, found = run("windows", ["service:Spooler", svc], ["service:Spooler", svc],
+                         ["service:Spooler", "service-pending:FooDriver"], slug="foo/windows")
+        self.assertEqual(found, [])
+        self.assertEqual(rec["leftovers"]["pending_reboot"], [svc])
+
     def test_carry_only_counts_items_still_there(self):
         L.CARRY["foo/windows@1"] = ["service:Gone"]
         _, found = run("windows", ["service:Spooler"], ["service:Spooler"], ["service:Spooler"], slug="foo/windows")
@@ -251,6 +275,25 @@ class Recheck(unittest.TestCase):
         self.assertEqual(self.saved()["google-chrome/darwin"]["record"],
                          os.path.join("results", "soak", "2026-11-28", "google-chrome_darwin-865-115219.json"))
 
+    def test_service_marked_for_deletion_by_the_recheck_clears(self):
+        # the uninstall's DeleteService lands after snapshot 2: the recheck sees it marked for deletion
+        rec = {"slug": "cato-client/windows", "host": 861, "started": "2026-12-12T08:54:49", "findings": []}
+        svc = "service:CatoClientDriver"
+        snap = snaps(["service:Spooler"], ["service:Spooler", svc], ["service:Spooler", svc])
+        L.start(861, "windows", rec, snap)
+        L.after_install(861, "windows", rec, snap)
+        L.finish(861, "windows", rec, lambda shape, msg: rec["findings"].append(msg), True, snap)
+        rec["outcome"] = "pass"
+        p = L.R.record_path(rec); os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(rec, open(p, "w"))
+        left_at = L.load_pending(861)["cato-client/windows"]["left_at"]
+        L.recheck(861, snap=lambda h, p: {"service:Spooler", "service-pending:CatoClientDriver"},
+                  present=lambda h, s: False, now=left_at + 31 * 60)
+        r = json.load(open(p))
+        self.assertEqual(r["outcome"], "pass")
+        self.assertEqual(r["findings"], [])
+        self.assertEqual(r["leftovers"]["recheck"]["pending_reboot"], [svc])
+        self.assertIn("marked for deletion at the next restart", r["leftovers"]["recheck"]["result"])
+
     def test_data_only_leftovers_are_never_saved(self):
         self.cycle(["/Library/Application Support/Google/GoogleUpdater"])
         self.assertEqual(self.saved(), {})
@@ -282,6 +325,7 @@ class Kind(unittest.TestCase):
         self.assertEqual(k("key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Foo"),
                          "uninstall_key")
         self.assertEqual(k("task:\\FooUpdateTask"), "task")
+        self.assertEqual(k("service-pending:CatoClientDriver"), "pending_reboot")
         self.assertEqual(k("run:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\Foo"), "run_key")
 
 

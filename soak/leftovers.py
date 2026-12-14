@@ -36,6 +36,14 @@ recheck() looks again leftovers.recheck_minutes later (default 30), from runner.
 from pass.sh. Still there: the original cycle record gets the "leftover" finding (pass/flaky -> findings). Gone: the
 record notes it cleared. An app's own next cycle rechecks its items first, whatever the time, before it reinstalls.
 Pool runners (FMA_SOAK_POOL_SLOT) are gone by then, so they report right away, as before.
+
+Services marked for deletion. A driver the uninstall deleted while it was loaded (sc delete / DeleteService on a
+running filter driver) stays in the services list, stopped and disabled, with DeleteFlag=1 under its Services key,
+until the host restarts, and the soak hosts go days between restarts. That isn't a leftover: Windows removes it at the
+next boot. The snapshot spells those "service-pending:<name>", so a "service:<name>" the install created doesn't match
+it in snapshot 2 and isn't reported; finish() and recheck() list them on the record as pending_reboot instead.
+Cato Client's CatoClientDriver (#60778, 2026-12-04 to 12-12 on 859/861: DeleteFlag=1 each time, gone after 862's
+restart) was reported as "still reproduces" before this.
 """
 import argparse, json, os, re, sys, time
 
@@ -68,6 +76,8 @@ MAC_USER = ["Applications", "Library/LaunchAgents", "Library/Application Support
             "Library/Caches"]
 _UNI = r"\Microsoft\Windows\CurrentVersion\Uninstall"
 _RUN = r"\Microsoft\Windows\CurrentVersion\Run"
+_SVC = "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\"
+PENDING = "service-pending:"  # a service marked for deletion at the next restart (DeleteFlag=1)
 # osquery's file table expands % within one path segment: 'C:\Program Files%\%' lists both Program Files folders
 QUERY = {
     "darwin": " UNION ".join([
@@ -84,7 +94,10 @@ QUERY = {
         # the Uninstall keys' subkeys (path), not the keys of their values: a key with no values has none
         "SELECT 'key:' || path AS item FROM registry WHERE key IN (" + q("HKEY_LOCAL_MACHINE\\SOFTWARE" + _UNI)
         + ", " + q("HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node" + _UNI) + ") OR key LIKE " + q("HKEY_USERS\\%\\Software" + _UNI),
-        "SELECT 'service:' || name AS item FROM services",
+        # services whose key has DeleteFlag=1 (deleted while loaded, gone at the next restart) get their own spelling
+        "SELECT CASE WHEN lower(name) IN (SELECT lower(substr(key, %d)) FROM registry WHERE key LIKE %s"
+        " AND name = 'DeleteFlag' AND data = '1') THEN %s ELSE 'service:' END || name AS item FROM services"
+        % (len(_SVC) + 1, q(_SVC + "%"), q(PENDING)),
         "SELECT 'task:' || path AS item FROM scheduled_tasks",
         "SELECT 'run:' || key || '\\' || name AS item FROM registry WHERE key IN ("
         + q("HKEY_LOCAL_MACHINE\\SOFTWARE" + _RUN) + ", " + q("HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node" + _RUN) + ")",
@@ -94,7 +107,7 @@ QUERY = {
 
 def kind(plat, item):
     """What a snapshot item is: app, launchd, helper, extension, receipt, data (macOS); program_dir, data,
-    uninstall_key, service, task, run_key (Windows)."""
+    uninstall_key, service, pending_reboot, task, run_key (Windows)."""
     if plat == "darwin":
         if item.startswith("receipt:"):
             return "receipt"
@@ -110,6 +123,8 @@ def kind(plat, item):
             return "extension"
         return "data"  # Application Support, Preferences, Caches
     pre, _, rest = item.partition(":")
+    if pre + ":" == PENDING:
+        return "pending_reboot"
     if pre == "key":
         return "uninstall_key"
     if pre in ("service", "task"):
@@ -181,12 +196,16 @@ def finish(host, plat, rec, find, app_gone, snap=snapshot):
         return
     s = SNAPS.pop(key)
     created = s[1] - s[0]
-    left = sorted(it for it in (created | set(CARRY.pop(key, ()))) & s[2] if not any(p.search(it) for p in IGNORE))
+    carried = set(CARRY.pop(key, ()))
+    left = sorted(it for it in (created | carried) & s[2] if not any(p.search(it) for p in IGNORE))
     by_kind = {}
     for it in left:
         by_kind.setdefault(kind(plat, it), []).append(it)
     lo.update(created=len(created), left=len(left),
               items={k: R.scrub_all(v[:MAX_ITEMS]) for k, v in sorted(by_kind.items())})
+    pend = pending_reboot(created | carried, s[2])
+    if pend:
+        lo["pending_reboot"] = R.scrub_all(pend[:MAX_ITEMS])
     bad = [it for k, v in sorted(by_kind.items()) if k in FINDING_KINDS for it in v]
     RAW[key] = bad
     if not (bad and app_gone):
@@ -195,6 +214,11 @@ def finish(host, plat, rec, find, app_gone, snap=snapshot):
         defer(host, plat, rec, bad, s[2])
         return
     find("leftover", message(bad))
+
+
+def pending_reboot(items, snap):
+    """The "service:<name>" items that `snap` has as marked for deletion at the next restart."""
+    return sorted(it for it in items if it.startswith("service:") and PENDING + it[len("service:"):] in snap)
 
 
 def message(items, minutes=None):
@@ -315,9 +339,15 @@ def recheck(host, slug=None, snap=snapshot, present=app_present, now=None):
         else:
             still = [i for i in e["items"] if i in fresh]
             gone = [i for i in e["items"] if i not in fresh]
+            pend = pending_reboot(gone, fresh)
             res = (f"still there: {len(still)}" + (f", cleared: {len(gone)}" if gone else "")) if still else \
                 f"cleared: all {len(gone)} gone {minutes} min after the uninstall"
-            note(e, {**base, "result": res, "still": still[:MAX_ITEMS], "cleared": gone[:MAX_ITEMS]}, still)
+            if pend:
+                res += f" ({len(pend)} marked for deletion at the next restart)"
+            rc = {**base, "result": res, "still": still[:MAX_ITEMS], "cleared": gone[:MAX_ITEMS]}
+            if pend:
+                rc["pending_reboot"] = pend[:MAX_ITEMS]
+            note(e, rc, still)
         del d[k]
     save_pending(host, d)
 
