@@ -5745,6 +5745,41 @@
       "before": "2026-12-12T23:59:59",
       "verdict": "environment: same as the install entry (orphaned #61485 installer / host offline mid-cycle)",
       "added": "2026-12-14"
+    },
+    {
+      "app": "airparrot/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\AirParrot 3",
+      "verdict": "not a bug: Program Files-only leftover. The dir holds only 'Installer Resources' (~1.2 MB spacedesk display-driver installer payload: .inf/.cat/.dll/setup exe); no driver, service or Programs entry is installed (live 859/861/862 2026-12-14). 862 counted clean only because the dir pre-existed from 2026-11-17",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "microsoft-azure-storage-explorer/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\Microsoft Azure Storage Explorer",
+      "verdict": "not a bug: bare Program Files install dir after a clean exit-0 Inno uninstall (Program Files-only rule); already gone on 859/861/862 by 2026-12-14",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "hp-prime-virtual-calculator/windows",
+      "shape": "leftover",
+      "msg_contains": "{56DDDFB8-7F79-4480-89D5-25E1F52AB28F}",
+      "verdict": "not a bug: {56DDDFB8-...} is NOT HP Prime's key, it's Apple Bonjour 3.1.0.1 (DisplayName Bonjour, Apple Inc., upgrade code {46AE3251-...}), the bundled shared Apple runtime; HP Prime itself is removed. Shared Bonjour left out on purpose, same as elgato-camera-hub (#61301 reasoning). Live 859/861/862 2026-12-14",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "greenshot/windows",
+      "shape": "S2",
+      "msg_contains": "Greenshot.exe",
+      "verdict": "not a bug: the crashing Greenshot.exe is the installer's own post-install launch, not the user's copy: on 861 2026-12-12 each crash PID started ~2 s after one of the 3 installs (00:38:15, 00:40:27, 00:42:13Z), lived ~1.5 s and died in MainForm.Start -> Form.ShowDialog (SYSTEM, no desktop). The copies the soak opened as the user (11384, 12932) ran fine. Event-log noise only",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "netlogo/windows",
+      "shape": "S1",
+      "msg_contains": "1.0.0.0",
+      "verdict": "already filed, two parts (live install on 859 2026-12-14, build 640c9bed79): (1) the real 'NetLogo 7.0.4' programs row (CCL, upgrade code {98295B62-...}) lands on its own title because the manifest has no upgrade_code (ignore_upgrade_code) = #57139; (2) the 1.0.0.0 on the FMA title comes from windows_program_files_scan rows (NetLogo.exe, NetLogo_Console.exe at exe file version) not deduped because the MSI row has an empty install_location = #59096, fixed on main by #59098 (8137a97f25), not in this RC. Recheck once the RC carries #59098",
+      "added": "2026-12-14"
     }
   ]
 }
