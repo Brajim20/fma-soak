@@ -3,7 +3,7 @@
  "current_rev": "640c9bed79",
  "baseline": "5.0.0-rc.2612071407 (150066a959)",
  "baseline_rev": "150066a959",
- "current_runs": 1749,
+ "current_runs": 1908,
  "regressions": [
   {
    "app": "microsoft-dotnet-sdk-10/windows@862",
@@ -135,31 +135,6 @@
    "passes_elsewhere": [
     861,
     862
-   ]
-  },
-  {
-   "app": "visual-studio-code/windows@863",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-08/visual-studio-code_windows-863-113354.json",
-   "current_record": "soak/2026-12-13/visual-studio-code_windows-863-085115.json",
-   "findings": [
-    "install: first install ended as failed_install",
-    "install: second install ended as failed_install"
-   ],
-   "triaged": [
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": true,
-   "cause": "catalog: 1.149.0 -> 1.149.1",
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": [
-    864
    ]
   }
  ],
@@ -326,6 +301,16 @@
    "triaged": []
   },
   {
+   "app": "microsoft-defender/darwin@865",
+   "kind": "update_path",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-09/microsoft-defender_darwin-865-202321.json",
+   "current_record": "soak/2026-12-14/microsoft-defender_darwin-865-140009.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "mozilla-vpn/windows@862",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -446,6 +431,6 @@
    "triaged": []
   }
  ],
- "compared": 262,
+ "compared": 292,
  "canaries_not_yet_on_current": []
 }

@@ -1,5 +1,41 @@
 [
  {
+  "app": "cinc/windows@859",
+  "shape": "S1",
+  "msgs": [
+   "inventory never reported the app after install + refetch"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/cinc_windows-859-161155.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/cinc/windows.json), [cinc.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/cinc.json), [cinc_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/cinc_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-20 Exit nonzero when UpgradeCode uninstall scripts can't list installed products (#59454); 2026-06-06 Add Cinc Workstation as a Windows FMA (#47000) \u00b7 issues mentioning it: #47483 (open), #50077 (open), #28108 (closed), #37326 (closed)"
+ },
+ {
+  "app": "enpass/darwin@860",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows ['6.12.8'] after installing 6.12.8.2837; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/enpass_darwin-860-145945.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/enpass/darwin.json), [enpass.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/enpass.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-02 Fix and update Fleet-maintained apps (#57207); 2026-06-10 Add macOS Fleet-maintained apps (E) (#47373) \u00b7 issues mentioning it: none"
+ },
+ {
+  "app": "gotomeeting/darwin@2281",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows ['10.19.0.19950'] after installing 19950; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 2,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/gotomeeting_darwin-2281-153011.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/gotomeeting/darwin.json), [gotomeeting.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/gotomeeting.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software.go) \u00b7 last changes: 2026-05-27 Add GoToMeeting maintained-app support (#46264) \u00b7 issues mentioning it: none"
+ },
+ {
   "app": "sonos/darwin@2279",
   "shape": "S1",
   "msgs": [
@@ -7,9 +43,33 @@
   ],
   "retried": "reproduced on retry",
   "runs": 2,
-  "other_host": null,
+  "other_host": "reproduced on 860 [record](soak/2026-12-14/sonos_darwin-860-120619.json)",
   "record": "results/soak/2026-12-14/sonos_darwin-2279-090754.json",
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/sonos/darwin.json), [sonos.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/sonos.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-16 Add Sonos as a macOS & Windows FMA (#47671) \u00b7 issues mentioning it: #43592 (open), #57701 (closed), #57008 (closed), #57230 (closed), #55320 (closed)"
+ },
+ {
+  "app": "sonos/darwin@860",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows ['17.2.5'] after installing 90.0.82050; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/sonos_darwin-860-120619.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/sonos/darwin.json), [sonos.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/sonos.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-16 Add Sonos as a macOS & Windows FMA (#47671) \u00b7 issues mentioning it: #43592 (open), #57701 (closed), #57008 (closed), #57230 (closed), #55320 (closed)"
+ },
+ {
+  "app": "tableau-desktop/windows@862",
+  "shape": "S1",
+  "msgs": [
+   "inventory never reported the app after install + refetch"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/tableau-desktop_windows-862-145250.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/tableau-desktop/windows.json), [tableau-desktop.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/tableau-desktop.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/640c9bed79/server/datastore/mysql/software.go) \u00b7 last changes: 2026-12-01 Source Windows Tableau Desktop and Prep FMAs from tableau.com (#58973); 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2026-09-10 Fix Tableau Desktop (Windows) FMA exists/patched/open queries (#52689) \u00b7 issues mentioning it: #57161 (open), #58817 (closed), #50077 (open), #61093 (closed), #37326 (closed)"
  },
  {
   "app": "wechat/darwin@2277",
@@ -60,6 +120,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/blender/windows.json), [blender.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/blender.json) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/640c9bed79/ee/server/service/maintained_apps.go) \u00b7 last changes: 2025-12-09 Add Blender as a macOS and Windows FMA (#36992) \u00b7 issues mentioning it: #50096 (open), #37326 (closed)"
  },
  {
+  "app": "downie/darwin@860",
+  "shape": "add",
+  "msgs": [
+   "add failed 500: unexpected EOF"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/downie_darwin-860-143320.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/downie/darwin.json), [downie.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/downie.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/640c9bed79/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-10-31 Updating all macOS Fleet-maintained app scripts (#57031); 2026-06-11 Add macOS Fleet-maintained apps (D) (#47401) \u00b7 issues mentioning it: none"
+ },
+ {
   "app": "wechat/darwin@2277",
   "shape": "add",
   "msgs": [
@@ -96,6 +168,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/brave-browser/windows.json), [brave-browser.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/brave-browser.json) \u00b7 last changes: 2025-05-02 software categories: backend (#28479); 2025-03-27 more fixes for FMA windows ingestion (#27487) \u00b7 issues mentioning it: #56431 (closed), #48248 (open), #57412 (open), #51127 (closed), #56769 (open)"
  },
  {
+  "app": "crashplan/windows@859",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 1 item the install created, still there 37 min later: run:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\\CrashPlanTray"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/crashplan_windows-859-120941.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/crashplan/windows.json), [crashplan.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/crashplan.json) \u00b7 last changes: 2025-12-16 Add CrashPlan as a macOS and Windows FMA (#37348) \u00b7 issues mentioning it: #37326 (closed)"
+ },
+ {
   "app": "crashplan/windows@862",
   "shape": "leftover",
   "msgs": [
@@ -103,9 +187,21 @@
   ],
   "retried": "not retried",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 861 (pass) [record](soak/2026-12-14/crashplan_windows-861-121000.json)",
   "record": "results/soak/2026-12-14/crashplan_windows-862-090612.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/crashplan/windows.json), [crashplan.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/crashplan.json) \u00b7 last changes: 2025-12-16 Add CrashPlan as a macOS and Windows FMA (#37348) \u00b7 issues mentioning it: #37326 (closed)"
+ },
+ {
+  "app": "epic-games/windows@861",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 4 items the install created, still there 33 min later: dir:C:\\Program Files\\Microsoft GameInput, dir:C:\\Program Files\\Windows Kits, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ECB4BDD1-984C-9F25-299C-A9EF75C14197} and 1 more"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/epic-games_windows-861-115915.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/epic-games/windows.json), [epic-games.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/epic-games.json) \u00b7 last changes: 2026-06-13 Add 12 Windows FMAs (#47558) \u00b7 issues mentioning it: none"
  },
  {
   "app": "epic-games/windows@862",
@@ -115,7 +211,7 @@
   ],
   "retried": "not retried",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 859 (pass) [record](soak/2026-12-14/epic-games_windows-859-115928.json)",
   "record": "results/soak/2026-12-14/epic-games_windows-862-094337.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/epic-games/windows.json), [epic-games.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/epic-games.json) \u00b7 last changes: 2026-06-13 Add 12 Windows FMAs (#47558) \u00b7 issues mentioning it: none"
  },
@@ -156,5 +252,41 @@
   "other_host": "reproduced on 859 [record](soak/2026-12-14/microsoft-access-database-engine-2016_windows-859-074857.json)",
   "record": "results/soak/2026-12-14/microsoft-access-database-engine-2016_windows-862-051505.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-access-database-engine-2016/windows.json), [microsoft-access-database-engine-2016.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/microsoft-access-database-engine-2016.json) \u00b7 last changes: 2026-10-23 Resolve winget \"portable\" installer type from the URL; freeze Logi Options+ (#56384); 2026-08-03 Add Microsoft Access Database Engine 2016 Redistributable as a Windows Fleet-maintained ap \u00b7 issues mentioning it: #50325 (closed)"
+ },
+ {
+  "app": "rocket-chat/windows@859",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 1 item the install created, still there 30 min later: dir:C:\\Program Files\\Rocket.Chat"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/rocket-chat_windows-859-125256.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/rocket-chat/windows.json), [rocket-chat.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/rocket-chat.json) \u00b7 last changes: 2026-11-22 Add Rocket.Chat (Windows) and Zoom VDI Universal Plugin Fleet-maintained apps (#57590) \u00b7 issues mentioning it: none"
+ },
+ {
+  "app": "sonicwall-global-vpn-client/windows@861",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 2 items the install created, still there 34 min later: dir:C:\\Program Files\\SonicWall Inc, service:SWVNIC"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/sonicwall-global-vpn-client_windows-861-135019.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/sonicwall-global-vpn-client/windows.json), [sonicwall-global-vpn-client.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/sonicwall-global-vpn-client.json), [sonicwall-global-vpn-client_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/sonicwall-global-vpn-client_install.ps1), [sonicwall-global-vpn-client_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/sonicwall-global-vpn-client_uninstall.ps1) \u00b7 last changes: 2026-11-10 Add SonicWall Global VPN Client (Windows) as a Fleet-maintained app (#57168) \u00b7 issues mentioning it: #56787 (closed)"
+ },
+ {
+  "app": "sonicwall-netextender/windows@862",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 1 item the install created, still there 71 min later: dir:C:\\Program Files\\SonicWall"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-14/sonicwall-netextender_windows-862-140032.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/sonicwall-netextender/windows.json), [sonicwall-netextender.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/sonicwall-netextender.json) \u00b7 last changes: 2026-07-28 Add 6 Windows Fleet-maintained apps (#50016) \u00b7 issues mentioning it: none"
  }
 ]
