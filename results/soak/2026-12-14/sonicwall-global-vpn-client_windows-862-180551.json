@@ -5,7 +5,12 @@
  "started": "2026-12-14T18:05:51",
  "catalog_version": "5.0.0.2008",
  "catalog_id": "71999798d20c",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 2 items the install created, still there 34 min later: dir:C:\\Program Files\\SonicWall Inc, service:SWVNIC"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-14T22:05:51Z",
@@ -31,7 +36,16 @@
     "service:SWVNIC"
    ]
   },
-  "recheck": "2 finding-kind item(s) left; rechecked from 18:44 before reporting"
+  "recheck": {
+   "at": "2026-12-14T18:47:40",
+   "minutes": 34,
+   "result": "still there: 2",
+   "still": [
+    "dir:C:\\Program Files\\SonicWall Inc",
+    "service:SWVNIC"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -102,7 +116,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-14T18:14:05",
  "host_at_end": {
   "status": "online",
