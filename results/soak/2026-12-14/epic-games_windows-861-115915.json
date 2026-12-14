@@ -5,7 +5,12 @@
  "started": "2026-12-14T11:59:15",
  "catalog_version": "1.3.210.0",
  "catalog_id": "7ddd401a0427",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 4 items the install created, still there 33 min later: dir:C:\\Program Files\\Microsoft GameInput, dir:C:\\Program Files\\Windows Kits, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ECB4BDD1-984C-9F25-299C-A9EF75C14197} and 1 more"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-14T15:59:15Z",
@@ -37,7 +42,18 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ECB4BDD1-984C-9F25-299C-A9EF75C14197}"
    ]
   },
-  "recheck": "4 finding-kind item(s) left; rechecked from 12:39 before reporting"
+  "recheck": {
+   "at": "2026-12-14T12:43:00",
+   "minutes": 33,
+   "result": "still there: 4",
+   "still": [
+    "dir:C:\\Program Files\\Microsoft GameInput",
+    "dir:C:\\Program Files\\Windows Kits",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ECB4BDD1-984C-9F25-299C-A9EF75C14197}",
+    "service:GameInputRedistService"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -96,7 +112,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-14T12:09:57",
  "host_at_end": {
   "status": "online",
