@@ -5665,6 +5665,86 @@
       "msg_contains": "the install over the open app ended as failed_install",
       "verdict": "already-filed #60282: install over an existing 4.102.0 fails with exit 3 with the app CLOSED too (861, 2026-12-11, no Docker processes before the install; qa-reports/2026-12-11/docker_closed_reinstall.log), so it isn't the open app; same install-over-existing failure as #60282 at a newer version",
       "added": "2026-12-11"
+    },
+    {
+      "added": "2026-12-12",
+      "app": "balsamiq-wireframes/windows",
+      "shape": "S6",
+      "msg_contains": "install over the open app ended as failed_install",
+      "verdict": "#57149 class: install over the open app exits 5, the script doesn't close it first"
+    },
+    {
+      "app": "qgis/windows",
+      "shape": "install",
+      "msg_contains": "second install ended as failed_install",
+      "verdict": "already filed #57552 + #57148: first uninstall is killed at fleetd's 5-min host-script limit (exit -1 at 305-337 s on 862, 859, 861), leaving an orphaned msiexec that fails the reinstall with 1618 'Failed to grab execution mutex'. Same mechanism and pair as qgis@ltr/windows (triage.json 2026-12-09, 'Same pair as vagrant/qgis'). Reproduced on 862, 859 (retry) and 861 (retry) across builds 150066a959 and 640c9bed79. Does not cover this app's own S1 'inventory never reported' finding, which already has its own triage.json entry (shape S1, 2026-12-04, not settled) and was out of scope here (not in this session's untriaged list).",
+      "added": "2026-12-12"
+    },
+    {
+      "app": "cato-client/windows",
+      "shape": "leftover",
+      "verdict": "not a bug: #60778's own CatoNetworksVPN driver leftover is fixed (PR #60901, ref 429b15d2) and absent from both records. What remains — CatoClientDriver (861, 859) and wintun (859 only) — are expected: CatoClientDriver is an MSI-managed driver marked pending-delete until restart per #60778's own text, and neither record shows a restart in its 45-100 min recheck window; wintun is the shared third-party WireGuard TUN driver, already settled not-a-bug for tailscale/windows and cloudflare-warp/windows (DeleteFlag=1, Start=4, no RUNNING state) and precedented by NordVPN's #61301 closing NOT_PLANNED as expected vendor behavior (no vendor cleans up a shared driver other apps may still need). See project memory fma-soak-driver-service-leftover-tailscale-cloudflarewarp.md.",
+      "added": "2026-12-12"
+    },
+    {
+      "app": "3dxware-10/windows",
+      "shape": "leftover",
+      "msg_contains": "service:KMJHidMini",
+      "verdict": "not a bug: KMJHidMini and KMJShim are driver services marked for deletion on reboot (DeleteFlag=1, DriverDelete=1, Start=4; live on 859 and 862 2026-12-02/03, 861 rebooted and both were gone). Recurred 2026-12-11/12 on 859, 861 and 862 (33-168 min rechecks) with no restart on any host (host_at_start.restarted == host_at_end.restarted); the soak only captures service presence, never status, so 'still registered' is expected until the next boot. Slug-scoped to replace the 2026-12-03 @861 entry. Not covered: the three Uninstall GUID keys left on 859 only (created 43 there vs 40 on 861/862) - identify the products behind them with a programs lookup before treating them as 3DxWare's leftovers",
+      "added": "2026-12-12"
+    },
+    {
+      "app": "ditto/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\Ditto",
+      "verdict": "not a bug: only the bare C:\\Program Files\\Ditto install dir is left after a clean exit-0 uninstall (Program Files-only rule, same as tera-term/glpi-agent/minikube)",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "lightshot/windows",
+      "shape": "leftover",
+      "msg_contains": "task:\\update-sys",
+      "verdict": "filed #61690: the \\update-sys task stays enabled and keeps running the leftover C:\\Program Files (x86)\\Skillbrains\\Updater\\Updater.exe -runmode=checkupdate (live 861 2026-12-14; Updater has no Programs entry)",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "lightshot/windows",
+      "shape": "S1",
+      "verdict": "already filed #50077: registers as 'Lightshot-5.5.0.7' (custom fuzzy_match_name 'Lightshot-%' never reaches the server); commented there",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "tenacity/windows",
+      "shape": "S6",
+      "verdict": "filed #61689: install/uninstall scripts stop processes under ${env:ProgramFiles(x86)}\\Tenacity\\ but the x64 app runs from C:\\Program Files\\Tenacity\\, so the open app is never closed (exit 5)",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "tenacity/windows",
+      "shape": "uninstall",
+      "msg_contains": "failed_uninstall",
+      "verdict": "filed #61689: follows the failed install over the open app (unins000.exe is gone afterwards)",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "mongodb-database-tools/windows",
+      "shape": "S1",
+      "verdict": "already filed #58861: the host reports 'MongoDB Tools 100' with an empty upgrade_code, so inventory lands on a second same-named 'MongoDB Database Tools' title (live install on 859 2026-12-12); comment drafted",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "another-redis-desktop-manager/windows",
+      "shape": "install",
+      "before": "2026-12-12T23:59:59",
+      "verdict": "environment: 12-08 runs are residue of #61485 (fixed, PR #61636); 862's exit 2 = orphaned 1.7.4 installer from that hang (PID 13636, killed 2026-12-14); 861/862 12-12 09:02 400s = a concurrent soak run deleted the shared title (deleted_software 13:05:42Z)",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "another-redis-desktop-manager/windows",
+      "shape": "S3",
+      "before": "2026-12-12T23:59:59",
+      "verdict": "environment: same as the install entry (orphaned #61485 installer / host offline mid-cycle)",
+      "added": "2026-12-14"
     }
   ]
 }
