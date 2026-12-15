@@ -5831,6 +5831,20 @@
       "msg_contains": "service:SWVNIC",
       "verdict": "filed #61833: uninstall (ref 397f7e8b) leaves the app's own SWVNIC kernel driver service (DEMAND_START, no DeleteFlag), SWVNIC.sys and its oem*.inf driver package. Live 2026-12-14 on 861 and 859 (859's since 2026-11-17, so its 2026-12-10 'pass' was the pre-existing-item artifact); 862 clean. The bare 'Program Files\\SonicWall Inc' dir in the same finding is the settled not-a-bug parent-dir shape",
       "added": "2026-12-14"
+    },
+    {
+      "app": "lenovo-system-update/windows",
+      "shape": "install",
+      "msg_contains": "failed_install",
+      "verdict": "filed #61880: install starts UACSdk.exe/Tvsukernel.exe; the uninstall (TVSU_is1 /VERYSILENT) never stops them, they keep files in Program Files (x86)\\Lenovo\\System Update locked, and the next install exits 5 ('did not register in Add/Remove Programs') until a reboot. 862 since 2026-12-09 (all 4 installs 2026-12-15 failed), 859 fail 12-09 cleared by 12-11 reboot; processes running again on 859/861 after 2026-12-15 runs",
+      "added": "2026-12-15"
+    },
+    {
+      "app": "visual-studio-code@insiders-arm64/windows@863",
+      "shape": "install",
+      "before": "2026-12-16T00:00:00",
+      "verdict": "environment: the 07:03Z install's own setup step (PowerShell Get-CimInstance Win32_Process to stop dllhost.exe) hung in WMI on 863; Fleet's 1 h timeout failed it at 08:03 but the setup survived and held Inno's mutex, so every later install exited 1 in ~35 s. Install/uninstall at 07:00 were clean; 864 ran the same build clean. Orphan setup killed 2026-12-15",
+      "added": "2026-12-15"
     }
   ]
 }
