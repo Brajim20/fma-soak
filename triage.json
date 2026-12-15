@@ -5817,6 +5817,20 @@
       "before": "2026-12-08T12:00:00",
       "verdict": "flaky: one patched-query failure right after installing 18.7.1.1 on 864 (2026-12-07) that never recurred; 863's cycle and 864's own 2026-12-14 run passed. Bounded so a recurrence shows",
       "added": "2026-12-14"
+    },
+    {
+      "app": "crashplan/windows",
+      "shape": "leftover",
+      "msg_contains": "CrashPlanTray",
+      "verdict": "filed #61832: uninstall (stock RelatedProducts + msiexec /x, ref f51714b9) leaves HKLM Run\\CrashPlanTray pointing at the deleted CrashPlanDesktop.exe. Live 2026-12-14: on 859, 861 and 862 (861's 'pass' was the pre-existing-item artifact)",
+      "added": "2026-12-14"
+    },
+    {
+      "app": "sonicwall-global-vpn-client/windows",
+      "shape": "leftover",
+      "msg_contains": "service:SWVNIC",
+      "verdict": "filed #61833: uninstall (ref 397f7e8b) leaves the app's own SWVNIC kernel driver service (DEMAND_START, no DeleteFlag), SWVNIC.sys and its oem*.inf driver package. Live 2026-12-14 on 861 and 859 (859's since 2026-11-17, so its 2026-12-10 'pass' was the pre-existing-item artifact); 862 clean. The bare 'Program Files\\SonicWall Inc' dir in the same finding is the settled not-a-bug parent-dir shape",
+      "added": "2026-12-14"
     }
   ]
 }
