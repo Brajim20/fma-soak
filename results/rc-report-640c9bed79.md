@@ -1,6 +1,6 @@
 # RC regression report: 5.0.0-rc.2612080136 (640c9bed79)
 
-Baseline: **5.0.0-rc.2612071407 (150066a959)** · app runs on the current build: 2338 · compared on both builds: 397
+Baseline: **5.0.0-rc.2612071407 (150066a959)** · app runs on the current build: 2544 · compared on both builds: 438
 
 **1 regression suspect** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -19,10 +19,11 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | netlogo/windows@862 | lifecycle | same version, manifest changed (scripts, hash or queries) | S1: inventory shows ['1.0.0.0'] after installing 7.0.4; the patch query passes, so only the version Fleet displays is behind | already filed, two parts (live install on 859 2026-12-14, build 640c9bed79): (1) the real 'NetLogo 7.0.4' programs row (CCL, upgrade code {98295B62-...}) lands on its own title because the manifest ha |
 | sql-server-management-studio/windows@859 | lifecycle | 22.12.1 -> 22.13.0 | leftover: the uninstall left 3 items the install created, still there 34 min later: key:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{24486C0E-319F-4DF7-A234-5F6B153E4846}, key:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{B3040AC3-4248-4745-83E9-D | **new** |
 
-**Already on the baseline on another host (1)**: the baseline showed the same failure for this app on another host with the same CPU; the baseline run on this host stopped earlier or got lucky. Not new in this build; they still go through triage.
+**Already on the baseline on another host (2)**: the baseline showed the same failure for this app on another host with the same CPU; the baseline run on this host stopped earlier or got lucky. Not new in this build; they still go through triage.
 
 | App | Path | Baseline showed it on | Findings now | Triaged as |
 |---|---|---|---|---|
+| lenovo-system-update/windows@862 | lifecycle | 859 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
 | microsoft-defender/darwin@860 | update_path | 865 | S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape) | **new** |
 
 **This host only (1)**: the same app, path and catalog passes on other hosts with the same CPU on this build, so the host is the first suspect. A regression that only shows on some hosts lands here too: triage each before calling it the host.

@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79)
 
-**1. Runs** — 6431 cycles: pass 4827, findings 932, flaky 44, environment 445, harness 8, skipped 175
+**1. Runs** — 6637 cycles: pass 4993, findings 961, flaky 45, environment 452, harness 8, skipped 178
 
-**2. Coverage** — darwin 987/975 (101.2%), quarter 1/1 this week 545/925, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/703 (99.7%), quarter 1/1 this week 288/653, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 990/975 (101.5%), quarter 1/1 this week 666/925, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 704/703 (100.1%), quarter 1/1 this week 318/653, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -310,6 +310,8 @@
 | #61689 | closed | Fleet-maintained apps: Tenacity (Windows) install fails with exit code 5 while the app is open, and the app can't be uninstalled afterward |
 | #61690 | closed | Fleet-maintained apps: Lightshot (Windows) uninstall leaves its "update-sys" scheduled task registered |
 | #61766 | closed | Fleet-maintained apps: Zoom VDI Universal Plugin (ARM64) (Windows) uninstall leaves the Zoom VDI Plugin Management companion installed |
+| #61832 | closed | Fleet-maintained apps: CrashPlan (Windows) uninstall leaves its CrashPlanTray startup entry registered |
+| #61833 | closed | Fleet-maintained apps: Global VPN Client (Windows) uninstall leaves its SWVNIC virtual adapter driver service registered |
 
 **4. Build changes**
 
@@ -359,7 +361,7 @@
 | openvpn-connect/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.0.0-rc.2612071407 (150066a959) → 5.0.0-rc.2612080136 (640c9bed79)
-416 app runs seen on both builds; 45 changed.
+461 app runs seen on both builds; 47 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -383,6 +385,7 @@
 | endnote/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | glpi-agent/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | headlamp/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| lenovo-system-update/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | libreoffice-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
 | microsoft-defender/darwin@860 (update_path) | pass | findings | 🔴 regressed |
 | microsoft-defender/darwin@865 (update_path) | findings | pass | ✅ fixed |
@@ -406,6 +409,7 @@
 | tailscale-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | tailscale/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | updf/darwin@865 (lifecycle) | pass | flaky | 🔴 regressed |
+| visual-paradigm/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | visual-studio-code/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 
@@ -416,7 +420,7 @@ TODO: what changed in the plan this month.
 **6. Close-out criteria**
 
 1. Every failure shape (S1–S6) has an automated check whose teeth were shown on a pre-fix build or script — see the coverage plan's escape matrix
-2. The whole catalog cycled at least once per platform — darwin: done, windows: in progress
+2. The whole catalog cycled at least once per platform — darwin: done, windows: done
 3. One real upstream transition followed end to end (L3) — yes
 4. The harness runs on GitHub Actions for a full week — not yet
 5. Every finding in the month's digests is adjudicated (filed, linked, or triaged) — check the digests

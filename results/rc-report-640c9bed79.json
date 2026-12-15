@@ -3,7 +3,7 @@
  "current_rev": "640c9bed79",
  "baseline": "5.0.0-rc.2612071407 (150066a959)",
  "baseline_rev": "150066a959",
- "current_runs": 2338,
+ "current_runs": 2544,
  "regressions": [
   {
    "app": "microsoft-dotnet-sdk-10/windows@862",
@@ -120,6 +120,28 @@
  "same_build": [],
  "new_check": [],
  "elsewhere": [
+  {
+   "app": "lenovo-system-update/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-09/lenovo-system-update_windows-862-161754.json",
+   "current_record": "soak/2026-12-15/lenovo-system-update_windows-862-054308.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [
+    859
+   ],
+   "passes_elsewhere": []
+  },
   {
    "app": "microsoft-defender/darwin@860",
    "kind": "update_path",
@@ -440,6 +462,6 @@
    "triaged": []
   }
  ],
- "compared": 397,
+ "compared": 438,
  "canaries_not_yet_on_current": []
 }
