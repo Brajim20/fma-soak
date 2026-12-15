@@ -1,10 +1,10 @@
 ## FMA soak — December 2026 update
 
-**Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79)
+**Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a)
 
-**1. Runs** — 6811 cycles: pass 5149, findings 970, flaky 46, environment 458, harness 8, skipped 180
+**1. Runs** — 7106 cycles: pass 5248, findings 982, flaky 47, environment 468, harness 8, skipped 353
 
-**2. Coverage** — darwin 990/976 (101.4%), quarter 1/1 this week 769/926, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 704/707 (99.6%), quarter 1/1 this week 346/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 991/977 (101.4%), quarter 1/1 this week 824/927, twice_daily 10/10 on time, daily 13/15 on time, twice_weekly 25/25 on time; windows 708/708 (100.0%), quarter 1/1 this week 372/658, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -312,6 +312,7 @@
 | #61766 | closed | Fleet-maintained apps: Zoom VDI Universal Plugin (ARM64) (Windows) uninstall leaves the Zoom VDI Plugin Management companion installed |
 | #61832 | closed | Fleet-maintained apps: CrashPlan (Windows) uninstall leaves its CrashPlanTray startup entry registered |
 | #61833 | closed | Fleet-maintained apps: Global VPN Client (Windows) uninstall leaves its SWVNIC virtual adapter driver service registered |
+| #61880 | open | Fleet-maintained apps: Lenovo System Update (Windows) uninstall leaves its processes running, so every later install fails with exit code 5 |
 
 **4. Build changes**
 
@@ -361,34 +362,50 @@
 | openvpn-connect/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.0.0-rc.2612071407 (150066a959) → 5.0.0-rc.2612080136 (640c9bed79)
-489 app runs seen on both builds; 51 changed.
+536 app runs seen on both builds; 87 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
+| allway-sync/windows@862 (lifecycle) | findings | skipped | changed |
 | amazon-workspaces/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | another-redis-desktop-manager/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | another-redis-desktop-manager/windows@861 (lifecycle) | findings | flaky | changed |
 | another-redis-desktop-manager/windows@862 (lifecycle) | environment | findings | changed |
 | antigravity-ide/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| antigravity-ide/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | aptakube/windows@861 (update_path) | pass | flaky | 🔴 regressed |
 | avast-secure-browser/darwin@860 (lifecycle) | flaky | pass | ✅ fixed |
+| avs-image-converter/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+| azul-zulu-25-jre/windows@862 (lifecycle) | findings | skipped | changed |
 | azure-cli/windows@861 (lifecycle) | pass | flaky | 🔴 regressed |
+| biscuit/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | blender/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | brave-browser/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | brave-browser/windows@861 (lifecycle) | flaky | pass | ✅ fixed |
+| chatbox/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | citrix-workspace/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| clipboardfusion/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | cloudflare-warp/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
+| delinea-connection-manager/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+| dell-command-update/windows@862 (lifecycle) | findings | skipped | changed |
 | directory-opus/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | docker/windows@859 (lifecycle) | findings | environment | changed |
 | dottrace/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | dropbox-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | elgato-camera-hub/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | endnote/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| glpi-agent/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | glpi-agent/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | headlamp/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| isobuster/windows@862 (lifecycle) | findings | skipped | changed |
+| ksnip/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+| langflow/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | lenovo-system-update/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | lenovo-system-update/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
+| level-screen-recorder/windows@862 (lifecycle) | findings | skipped | changed |
 | libreoffice-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
+| ltspice/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+| megasync/windows@862 (lifecycle) | findings | skipped | changed |
 | microsoft-defender/darwin@860 (update_path) | pass | findings | 🔴 regressed |
 | microsoft-defender/darwin@865 (update_path) | findings | pass | ✅ fixed |
 | microsoft-odbc-driver-18-arm64/windows@864 (lifecycle) | flaky | pass | ✅ fixed |
@@ -399,23 +416,45 @@
 | networkmanager/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | new-relic-infrastructure-agent/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | new-relic-infrastructure-agent/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| openssl-light/windows@862 (lifecycle) | findings | skipped | changed |
+| openvpn/windows@862 (lifecycle) | findings | skipped | changed |
+| parallels-client/windows@862 (lifecycle) | findings | skipped | changed |
+| pdf-arranger/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+| pdf-xchange-editor/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+| pdf24-creator/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | power-bi/windows@859 (lifecycle) | flaky | pass | ✅ fixed |
 | preform/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | prisma-browser-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
 | prisma-browser/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | pritunl/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | qgis@ltr/windows@862 (lifecycle) | findings | skipped | changed |
+| r/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | slack/darwin@865 (patch_when_closed) | findings | harness | changed |
+| sonic-pi/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | sonicwall-netextender-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | sql-server-management-studio/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | sql-server-management-studio/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| sqlcmd/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+| tableau-prep/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | tailscale-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | tailscale/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| talkdesk/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | updf/darwin@865 (lifecycle) | pass | flaky | 🔴 regressed |
+| veracrypt/windows@862 (lifecycle) | findings | skipped | changed |
+| viscosity/windows@862 (lifecycle) | findings | skipped | changed |
 | visual-paradigm/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | visual-studio-code/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
+| vnc-server/windows@862 (lifecycle) | findings | skipped | changed |
+| wacom-tablet/windows@862 (lifecycle) | findings | skipped | changed |
+| wazuh-agent/windows@862 (lifecycle) | findings | skipped | changed |
+| windows-app/windows@862 (lifecycle) | findings | skipped | changed |
+| xpipe/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| zerotier-one/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
+| zoom-vdi-workplace/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+### 5.0.0-rc.2612080136 (640c9bed79) → 5.1.0-rc.2612151645 (84763bd38a)
+5 app runs seen on both builds; 0 changed.
 
 **5. Plan changes**
 
@@ -424,7 +463,7 @@ TODO: what changed in the plan this month.
 **6. Close-out criteria**
 
 1. Every failure shape (S1–S6) has an automated check whose teeth were shown on a pre-fix build or script — see the coverage plan's escape matrix
-2. The whole catalog cycled at least once per platform — darwin: done, windows: in progress
+2. The whole catalog cycled at least once per platform — darwin: done, windows: done
 3. One real upstream transition followed end to end (L3) — yes
 4. The harness runs on GitHub Actions for a full week — not yet
 5. Every finding in the month's digests is adjudicated (filed, linked, or triaged) — check the digests
