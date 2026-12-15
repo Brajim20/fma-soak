@@ -5,7 +5,12 @@
  "started": "2026-12-15T17:05:13",
  "catalog_version": "5.9.1",
  "catalog_id": "36d5127c3ec4",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 33 min later: dir:C:\\Program Files\\Smart Projects"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-15T21:05:12Z",
@@ -28,7 +33,15 @@
     "dir:C:\\Program Files\\Smart Projects"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 17:43 before reporting"
+  "recheck": {
+   "at": "2026-12-15T17:45:42",
+   "minutes": 33,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\Smart Projects"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -101,7 +114,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-15T17:13:08",
  "host_at_end": {
   "status": "online",
