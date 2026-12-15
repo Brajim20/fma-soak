@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79)
 
-**1. Runs** — 6215 cycles: pass 4638, findings 916, flaky 44, environment 438, harness 7, skipped 172
+**1. Runs** — 6431 cycles: pass 4827, findings 932, flaky 44, environment 445, harness 8, skipped 175
 
-**2. Coverage** — darwin 987/972 (101.5%), quarter 1/1 this week 409/922, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/700 (100.1%), quarter 1/1 this week 262/650, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 987/975 (101.2%), quarter 1/1 this week 545/925, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 701/703 (99.7%), quarter 1/1 this week 288/653, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -307,9 +307,9 @@
 | #61579 | closed | Fleet-maintained apps: TreeSize Free (Windows) shows "Update available" forever after installing the current version |
 | #61580 | closed | Fleet-maintained apps: LibreOffice (Windows) uninstall leaves the LibreOfficeMaintenance service registered |
 | #61636 | merged | Another Redis Desktop Manager (Windows) FMA: close the app before installing |
-| #61689 | open | Fleet-maintained apps: Tenacity (Windows) install fails with exit code 5 while the app is open, and the app can't be uninstalled afterward |
-| #61690 | open | Fleet-maintained apps: Lightshot (Windows) uninstall leaves its "update-sys" scheduled task registered |
-| #61766 | open | Fleet-maintained apps: Zoom VDI Universal Plugin (ARM64) (Windows) uninstall leaves the Zoom VDI Plugin Management companion installed |
+| #61689 | closed | Fleet-maintained apps: Tenacity (Windows) install fails with exit code 5 while the app is open, and the app can't be uninstalled afterward |
+| #61690 | closed | Fleet-maintained apps: Lightshot (Windows) uninstall leaves its "update-sys" scheduled task registered |
+| #61766 | closed | Fleet-maintained apps: Zoom VDI Universal Plugin (ARM64) (Windows) uninstall leaves the Zoom VDI Plugin Management companion installed |
 
 **4. Build changes**
 
@@ -359,7 +359,7 @@
 | openvpn-connect/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.0.0-rc.2612071407 (150066a959) → 5.0.0-rc.2612080136 (640c9bed79)
-362 app runs seen on both builds; 45 changed.
+416 app runs seen on both builds; 45 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -416,7 +416,7 @@ TODO: what changed in the plan this month.
 **6. Close-out criteria**
 
 1. Every failure shape (S1–S6) has an automated check whose teeth were shown on a pre-fix build or script — see the coverage plan's escape matrix
-2. The whole catalog cycled at least once per platform — darwin: done, windows: done
+2. The whole catalog cycled at least once per platform — darwin: done, windows: in progress
 3. One real upstream transition followed end to end (L3) — yes
 4. The harness runs on GitHub Actions for a full week — not yet
 5. Every finding in the month's digests is adjudicated (filed, linked, or triaged) — check the digests
