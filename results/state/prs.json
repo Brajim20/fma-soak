@@ -7307,19 +7307,16 @@
  },
  "61856": {
   "head": "2f62c3196830649737b9e152dccc4256669d2057",
-  "verdict": "pass",
+  "verdict": "fail",
   "checked": "2026-12-15T02:32:58",
   "title": "Fleet-maintained apps: add Coder Desktop (Windows x64 and ARM64)",
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
    "coder-desktop-arm64/windows": "pass",
-   "coder-desktop/windows": "pass"
+   "coder-desktop/windows": "fail"
   },
-  "host_pending": [
-   "coder-desktop-arm64/windows",
-   "coder-desktop/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61856,
@@ -7350,13 +7347,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/coder-desktop-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "coder-desktop/windows",
@@ -7381,16 +7378,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Coder Desktop' could not be restarted. (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/coder-desktop/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-15T06:56:44"
  },
  "61846": {
   "head": "5e310ae0d4c5716463a7634a01d5438a7b7cfe87",
@@ -7407,9 +7405,7 @@
   },
   "host_pending": [
    "orbstack/darwin",
-   "paseo-arm64/windows",
-   "paseo/darwin",
-   "paseo/windows"
+   "paseo/darwin"
   ],
   "detail": {
    "pr": {
@@ -7472,13 +7468,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/paseo-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "paseo/darwin",
@@ -7534,15 +7530,16 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/paseo/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-15T06:56:44"
  }
 }
