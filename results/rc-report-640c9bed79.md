@@ -1,13 +1,12 @@
 # RC regression report: 5.0.0-rc.2612080136 (640c9bed79)
 
-Baseline: **5.0.0-rc.2612071407 (150066a959)** · app runs on the current build: 1908 · compared on both builds: 292
+Baseline: **5.0.0-rc.2612071407 (150066a959)** · app runs on the current build: 2122 · compared on both builds: 343
 
-**2 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
+**1 regression suspect** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
 | App | Path | Why | Retry | Findings now | Triaged as |
 |---|---|---|---|---|---|
 | microsoft-dotnet-sdk-10/windows@862 | lifecycle | new failure shape install | reproduced | install: second install ended as None | upgrade_code title link gap; covered by open #50077; upgrade_code title link gap; covered by open #50077 |
-| mongodb-database-tools/windows@861 | lifecycle | passed on the baseline | reproduced | S1: inventory never reported the app after install + refetch | already filed #58861: the host reports 'MongoDB Tools 100' with an empty upgrade_code, so inventory lands on a second same-named 'MongoDB Database Tools' title (live install on 859 2026-12-12); commen |
 
 Next: check each against the baseline's code (is the failing step in Fleet's code or the app's manifest?). Catalog causes aren't release blockers: the catalog ships on its own.
 
@@ -32,4 +31,4 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 |---|---|---|---|---|
 | blender/windows@859 | lifecycle | 861, 862 | add: add failed 409: Conflict: Couldn't add software. Only one of Blender (ARM64) or Blender can be added to the same fleet. | **new** |
 
-Fixed on this build (24): amazon-workspaces/darwin@865 (lifecycle), another-redis-desktop-manager/windows@859 (lifecycle), another-redis-desktop-manager/windows@861 (lifecycle), antigravity-ide/windows@859 (lifecycle), dottrace/windows@861 (lifecycle), dropbox-arm64/windows@864 (lifecycle), elgato-camera-hub/windows@861 (lifecycle), endnote/windows@861 (lifecycle), glpi-agent/windows@862 (lifecycle), headlamp/windows@859 (lifecycle), libreoffice-arm64/windows@863 (lifecycle), microsoft-defender/darwin@865 (update_path), mozilla-vpn/windows@862 (lifecycle), new-relic-infrastructure-agent/windows@859 (lifecycle), new-relic-infrastructure-agent/windows@861 (lifecycle), preform/windows@859 (lifecycle), prisma-browser-arm64/windows@863 (lifecycle), pritunl/darwin@865 (lifecycle), sonicwall-netextender-arm64/windows@864 (lifecycle), sql-server-management-studio/windows@861 (lifecycle), sql-server-management-studio/windows@862 (lifecycle), tailscale-arm64/windows@864 (lifecycle), tailscale/windows@859 (lifecycle), zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle)
+Fixed on this build (27): amazon-workspaces/darwin@865 (lifecycle), another-redis-desktop-manager/windows@859 (lifecycle), another-redis-desktop-manager/windows@861 (lifecycle), antigravity-ide/windows@859 (lifecycle), citrix-workspace/windows@859 (lifecycle), directory-opus/windows@862 (lifecycle), dottrace/windows@861 (lifecycle), dropbox-arm64/windows@864 (lifecycle), elgato-camera-hub/windows@861 (lifecycle), endnote/windows@861 (lifecycle), glpi-agent/windows@862 (lifecycle), headlamp/windows@859 (lifecycle), libreoffice-arm64/windows@863 (lifecycle), microsoft-defender/darwin@865 (update_path), mozilla-vpn/windows@862 (lifecycle), networkmanager/windows@862 (lifecycle), new-relic-infrastructure-agent/windows@859 (lifecycle), new-relic-infrastructure-agent/windows@861 (lifecycle), preform/windows@859 (lifecycle), prisma-browser-arm64/windows@863 (lifecycle), pritunl/darwin@865 (lifecycle), sonicwall-netextender-arm64/windows@864 (lifecycle), sql-server-management-studio/windows@861 (lifecycle), sql-server-management-studio/windows@862 (lifecycle), tailscale-arm64/windows@864 (lifecycle), tailscale/windows@859 (lifecycle), zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle)

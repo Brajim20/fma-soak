@@ -3,7 +3,7 @@
  "current_rev": "640c9bed79",
  "baseline": "5.0.0-rc.2612071407 (150066a959)",
  "baseline_rev": "150066a959",
- "current_runs": 1908,
+ "current_runs": 2122,
  "regressions": [
   {
    "app": "microsoft-dotnet-sdk-10/windows@862",
@@ -20,27 +20,6 @@
     "upgrade_code title link gap; covered by open #50077"
    ],
    "why": "new failure shape install",
-   "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
-   "app": "mongodb-database-tools/windows@861",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-07/mongodb-database-tools_windows-861-175228.json",
-   "current_record": "soak/2026-12-12/mongodb-database-tools_windows-861-065132.json",
-   "findings": [
-    "S1: inventory never reported the app after install + refetch"
-   ],
-   "triaged": [
-    "already filed #58861: the host reports 'MongoDB Tools 100' with an empty upgrade_code, so inventory lands on a second same-named 'MongoDB Database Tools' title (live install on 859 2026-12-12); comment drafted"
-   ],
-   "why": "passed on the baseline",
    "reproduced": true,
    "cause": null,
    "check": null,
@@ -231,6 +210,26 @@
    "triaged": []
   },
   {
+   "app": "citrix-workspace/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-09/citrix-workspace_windows-859-165933.json",
+   "current_record": "soak/2026-12-14/citrix-workspace_windows-859-190229.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "directory-opus/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-07/directory-opus_windows-862-144453.json",
+   "current_record": "soak/2026-12-14/directory-opus_windows-862-184016.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "dottrace/windows@861",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -317,6 +316,16 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-09/mozilla-vpn_windows-862-011311.json",
    "current_record": "soak/2026-12-11/mozilla-vpn_windows-862-175408.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "networkmanager/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-07/networkmanager_windows-862-221056.json",
+   "current_record": "soak/2026-12-14/networkmanager_windows-862-192836.json",
    "findings": [],
    "triaged": []
   },
@@ -431,6 +440,6 @@
    "triaged": []
   }
  ],
- "compared": 292,
+ "compared": 343,
  "canaries_not_yet_on_current": []
 }
