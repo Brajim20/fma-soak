@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79)
 
-**1. Runs** — 6637 cycles: pass 4993, findings 961, flaky 45, environment 452, harness 8, skipped 178
+**1. Runs** — 6811 cycles: pass 5149, findings 970, flaky 46, environment 458, harness 8, skipped 180
 
-**2. Coverage** — darwin 990/975 (101.5%), quarter 1/1 this week 666/925, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 704/703 (100.1%), quarter 1/1 this week 318/653, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 990/976 (101.4%), quarter 1/1 this week 769/926, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 704/707 (99.6%), quarter 1/1 this week 346/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -361,7 +361,7 @@
 | openvpn-connect/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.0.0-rc.2612071407 (150066a959) → 5.0.0-rc.2612080136 (640c9bed79)
-461 app runs seen on both builds; 47 changed.
+489 app runs seen on both builds; 51 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -371,6 +371,7 @@
 | another-redis-desktop-manager/windows@862 (lifecycle) | environment | findings | changed |
 | antigravity-ide/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | aptakube/windows@861 (update_path) | pass | flaky | 🔴 regressed |
+| avast-secure-browser/darwin@860 (lifecycle) | flaky | pass | ✅ fixed |
 | azure-cli/windows@861 (lifecycle) | pass | flaky | 🔴 regressed |
 | blender/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | brave-browser/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
@@ -385,6 +386,7 @@
 | endnote/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | glpi-agent/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | headlamp/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| lenovo-system-update/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | lenovo-system-update/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | libreoffice-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
 | microsoft-defender/darwin@860 (update_path) | pass | findings | 🔴 regressed |
@@ -400,7 +402,9 @@
 | power-bi/windows@859 (lifecycle) | flaky | pass | ✅ fixed |
 | preform/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | prisma-browser-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
+| prisma-browser/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | pritunl/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
+| qgis@ltr/windows@862 (lifecycle) | findings | skipped | changed |
 | slack/darwin@865 (patch_when_closed) | findings | harness | changed |
 | sonicwall-netextender-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | spotify/windows@859 (lifecycle) | findings | pass | ✅ fixed |
@@ -420,7 +424,7 @@ TODO: what changed in the plan this month.
 **6. Close-out criteria**
 
 1. Every failure shape (S1–S6) has an automated check whose teeth were shown on a pre-fix build or script — see the coverage plan's escape matrix
-2. The whole catalog cycled at least once per platform — darwin: done, windows: done
+2. The whole catalog cycled at least once per platform — darwin: done, windows: in progress
 3. One real upstream transition followed end to end (L3) — yes
 4. The harness runs on GitHub Actions for a full week — not yet
 5. Every finding in the month's digests is adjudicated (filed, linked, or triaged) — check the digests

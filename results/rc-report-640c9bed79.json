@@ -3,7 +3,7 @@
  "current_rev": "640c9bed79",
  "baseline": "5.0.0-rc.2612071407 (150066a959)",
  "baseline_rev": "150066a959",
- "current_runs": 2544,
+ "current_runs": 2718,
  "regressions": [
   {
    "app": "microsoft-dotnet-sdk-10/windows@862",
@@ -93,28 +93,6 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
-  },
-  {
-   "app": "sql-server-management-studio/windows@859",
-   "kind": "lifecycle",
-   "baseline": "findings",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-09/sql-server-management-studio_windows-859-062048.json",
-   "current_record": "soak/2026-12-12/sql-server-management-studio_windows-859-072046.json",
-   "findings": [
-    "leftover: the uninstall left 3 items the install created, still there 34 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{24486C0E-319F-4DF7-A234-5F6B153E4846}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B3040AC3-4248-4745-83E9-DD2B95B3CF73}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{be2c4202-8de2-4274-95c7-ef71b2bfdcad}"
-   ],
-   "triaged": [],
-   "why": "new failure shape leftover",
-   "reproduced": false,
-   "cause": "catalog: 22.12.1 -> 22.13.0",
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": [
-    861,
-    862
-   ]
   }
  ],
  "same_build": [],
@@ -140,7 +118,10 @@
    "baseline_elsewhere": [
     859
    ],
-   "passes_elsewhere": []
+   "passes_elsewhere": [
+    859,
+    861
+   ]
   },
   {
    "app": "microsoft-defender/darwin@860",
@@ -312,6 +293,16 @@
    "triaged": []
   },
   {
+   "app": "lenovo-system-update/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-09/lenovo-system-update_windows-859-140621.json",
+   "current_record": "soak/2026-12-15/lenovo-system-update_windows-859-075638.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "libreoffice-arm64/windows@863",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -337,7 +328,7 @@
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-09/mozilla-vpn_windows-862-011311.json",
-   "current_record": "soak/2026-12-11/mozilla-vpn_windows-862-175408.json",
+   "current_record": "soak/2026-12-15/mozilla-vpn_windows-862-101046.json",
    "findings": [],
    "triaged": []
   },
@@ -392,6 +383,16 @@
    "triaged": []
   },
   {
+   "app": "prisma-browser/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-08/prisma-browser_windows-859-061039.json",
+   "current_record": "soak/2026-12-15/prisma-browser_windows-859-101624.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "pritunl/darwin@865",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -408,6 +409,16 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-07/sonicwall-netextender-arm64_windows-864-232312.json",
    "current_record": "soak/2026-12-14/sonicwall-netextender-arm64_windows-864-030730.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "sql-server-management-studio/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-09/sql-server-management-studio_windows-859-062048.json",
+   "current_record": "soak/2026-12-15/sql-server-management-studio_windows-859-103355.json",
    "findings": [],
    "triaged": []
   },
@@ -462,6 +473,6 @@
    "triaged": []
   }
  ],
- "compared": 438,
+ "compared": 464,
  "canaries_not_yet_on_current": []
 }
