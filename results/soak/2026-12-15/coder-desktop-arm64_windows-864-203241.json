@@ -5,7 +5,12 @@
  "started": "2026-12-15T20:32:41",
  "catalog_version": "0.9.0",
  "catalog_id": "1ea3bb7dbfd1",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 6 items the install created, still there 261 min later: dir:C:\\Program Files\\dotnet, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{3D7287B2-E2BE-4D07-A143-C1794EF5C166}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{5FE57BD4-D0D2-400C-A46D-B39155B37CA3} and 3 more"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-16T00:32:32Z",
@@ -34,7 +39,20 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{5AF3B386-B12E-4A19-BCD9-B65C7D7E5A54}"
    ]
   },
-  "recheck": "6 finding-kind item(s) left; rechecked from 21:08 before reporting"
+  "recheck": {
+   "at": "2026-12-16T00:59:58",
+   "minutes": 261,
+   "result": "still there: 6",
+   "still": [
+    "dir:C:\\Program Files\\dotnet",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{3D7287B2-E2BE-4D07-A143-C1794EF5C166}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{5FE57BD4-D0D2-400C-A46D-B39155B37CA3}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{CE545159-7558-4E64-A000-A12DB9EC7440}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{FF054203-DC9E-4373-BD29-6E0112FDF3E2}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{5AF3B386-B12E-4A19-BCD9-B65C7D7E5A54}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -72,7 +90,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-15T20:38:45",
  "host_at_end": {
   "status": "online",
