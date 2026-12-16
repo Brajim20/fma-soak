@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a)
 
-**1. Runs** — 7106 cycles: pass 5248, findings 982, flaky 47, environment 468, harness 8, skipped 353
+**1. Runs** — 7435 cycles: pass 5403, findings 997, flaky 47, environment 475, harness 8, skipped 505
 
-**2. Coverage** — darwin 991/977 (101.4%), quarter 1/1 this week 824/927, twice_daily 10/10 on time, daily 13/15 on time, twice_weekly 25/25 on time; windows 708/708 (100.0%), quarter 1/1 this week 372/658, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 992/977 (101.5%), quarter 1/1 this week 877/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/708 (100.1%), quarter 1/1 this week 409/658, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -454,7 +454,29 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom-vdi-workplace/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 ### 5.0.0-rc.2612080136 (640c9bed79) → 5.1.0-rc.2612151645 (84763bd38a)
-5 app runs seen on both builds; 0 changed.
+247 app runs seen on both builds; 19 changed.
+
+| App | Old build | New build | |
+|---|---|---|---|
+| git/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+| google-ads-editor/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| grok-bot/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| gsudo/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| ibm-semeru-jdk-17/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| ibm-semeru-jdk-21/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| intune-debug-toolkit/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| irfanview/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| ironpython/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| isobuster/windows@862 (lifecycle) | skipped | findings | changed |
+| marktext/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| megasync/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| microsoft-defender/darwin@865 (update_path) | pass | findings | 🔴 regressed |
+| mixxx/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| ultravnc/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| uvtools/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| viscosity/windows@862 (lifecycle) | skipped | findings | changed |
+| visual-studio-code/windows@863 (update_path) | findings | pass | ✅ fixed |
+| wiztree/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 
 **5. Plan changes**
 

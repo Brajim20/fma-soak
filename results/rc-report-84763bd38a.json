@@ -3,37 +3,47 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 35,
+ "current_runs": 364,
  "regressions": [],
  "catalog": [],
  "same_build": [],
  "new_check": [],
- "elsewhere": [],
+ "elsewhere": [
+  {
+   "app": "microsoft-defender/darwin@865",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/microsoft-defender_darwin-865-140009.json",
+   "current_record": "soak/2026-12-15/microsoft-defender_darwin-865-184141.json",
+   "findings": [
+    "S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [
+    860
+   ],
+   "passes_elsewhere": []
+  }
+ ],
  "host_only": [],
- "fixed": [],
- "compared": 5,
- "canaries_not_yet_on_current": [
-  "claude/darwin",
-  "claude/windows",
-  "docker-desktop/darwin",
-  "figma/darwin",
-  "figma/windows",
-  "firefox/darwin",
-  "firefox/windows",
-  "firefox@developer-edition/windows",
-  "firefox@nightly/windows",
-  "fleet-desktop/darwin",
-  "google-chrome/darwin",
-  "google-chrome/windows",
-  "microsoft-defender/darwin",
-  "onedrive/darwin",
-  "postman/darwin",
-  "postman/windows",
-  "santa/darwin",
-  "signal/darwin",
-  "signal/windows",
-  "teleport-suite/darwin",
-  "zoom/darwin",
-  "zoom/windows"
- ]
+ "fixed": [
+  {
+   "app": "visual-studio-code/windows@863",
+   "kind": "update_path",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-12/visual-studio-code_windows-863-172832.json",
+   "current_record": "soak/2026-12-15/visual-studio-code_windows-863-183212.json",
+   "findings": [],
+   "triaged": []
+  }
+ ],
+ "compared": 122,
+ "canaries_not_yet_on_current": []
 }

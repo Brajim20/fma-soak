@@ -182,6 +182,30 @@
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/logseq/darwin.json), [logseq.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/logseq.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 last changes: 2026-11-06 Full pass of macOS Fleet-maintained apps (#57894); 2026-06-12 Add macOS Fleet-maintained apps (L) (#47519) \u00b7 issues mentioning it: none"
  },
  {
+  "app": "microsoft-defender/darwin@865",
+  "shape": "S6",
+  "msgs": [
+   "upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-15/microsoft-defender_darwin-865-184141.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-defender/darwin.json), [microsoft-defender.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/microsoft-defender.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 last changes: 2026-10-31 Updating all macOS Fleet-maintained app scripts (#57031); 2026-08-31 Add Microsoft Defender (macOS) as a Fleet-maintained app via custom tap (#52195) \u00b7 issues mentioning it: #45633 (open), #58895 (open), #58629 (open), #56035 (open), #60074 (open)"
+ },
+ {
+  "app": "viscosity/windows@862",
+  "shape": "S6",
+  "msgs": [
+   "reinstall over the open app: the install over the open app ended as failed_install"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-15/viscosity_windows-862-172211.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/viscosity/windows.json), [viscosity.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/viscosity.json), [viscosity_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/viscosity_install.ps1), [viscosity_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/viscosity_uninstall.ps1) \u00b7 last changes: 2026-06-07 Add several Windows FMAs (#47037) \u00b7 issues mentioning it: #47323 (closed)"
+ },
+ {
   "app": "avast-secure-browser/darwin@2293",
   "shape": "add",
   "msgs": [
@@ -201,8 +225,32 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": null,
+  "other_host": "reproduced on 861 [record](soak/2026-12-15/crestron-airmedia-peripherals_windows-861-160147.json)",
   "record": "results/soak/2026-12-15/crestron-airmedia-peripherals_windows-859-134817.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/crestron-airmedia-peripherals/windows.json), [crestron-airmedia-peripherals.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/crestron-airmedia-peripherals.json) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/640c9bed79/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-11-20 Exit nonzero when UpgradeCode uninstall scripts can't list installed products (#59454); 2026-07-10 Re-add Crestron AirMedia (+Peripherals) Windows FMAs (#49127) \u00b7 issues mentioning it: none"
+ },
+ {
+  "app": "crestron-airmedia-peripherals/windows@861",
+  "shape": "add",
+  "msgs": [
+   "add failed 422: Validation Failed: Couldn't download maintained app installer. URL (\"https://www.crestron.com/software_files_public/am-100/airmediaperipherals64_1.11.1.164.msi\") received response status code 403."
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-15/crestron-airmedia-peripherals_windows-861-160147.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/crestron-airmedia-peripherals/windows.json), [crestron-airmedia-peripherals.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/crestron-airmedia-peripherals.json) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/640c9bed79/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-11-20 Exit nonzero when UpgradeCode uninstall scripts can't list installed products (#59454); 2026-07-10 Re-add Crestron AirMedia (+Peripherals) Windows FMAs (#49127) \u00b7 issues mentioning it: none"
+ },
+ {
+  "app": "crestron-airmedia-peripherals/windows@862",
+  "shape": "add",
+  "msgs": [
+   "add failed 422: Validation Failed: Couldn't download maintained app installer. URL (\"https://www.crestron.com/software_files_public/am-100/airmediaperipherals64_1.11.1.164.msi\") received response status code 403."
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-15/crestron-airmedia-peripherals_windows-862-160104.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/crestron-airmedia-peripherals/windows.json), [crestron-airmedia-peripherals.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/crestron-airmedia-peripherals.json) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/640c9bed79/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-11-20 Exit nonzero when UpgradeCode uninstall scripts can't list installed products (#59454); 2026-07-10 Re-add Crestron AirMedia (+Peripherals) Windows FMAs (#49127) \u00b7 issues mentioning it: none"
  },
  {
@@ -213,7 +261,7 @@
   ],
   "retried": "not retried",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 860 (pass) [record](soak/2026-12-15/latest_darwin-860-160257.json)",
   "record": "results/soak/2026-12-15/latest_darwin-2301-130452.json",
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/latest/darwin.json), [latest.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/latest.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/640c9bed79/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-06-12 Add macOS Fleet-maintained apps (L) (#47519) \u00b7 issues mentioning it: #60033 (open), #45511 (open), #53414 (open), #55755 (open), #32983 (open)"
  },
@@ -257,6 +305,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/brave-browser/windows.json), [brave-browser.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/brave-browser.json) \u00b7 last changes: 2025-05-02 software categories: backend (#28479); 2025-03-27 more fixes for FMA windows ingestion (#27487) \u00b7 issues mentioning it: #56431 (closed), #48248 (open), #57412 (open), #51127 (closed), #56769 (open)"
  },
  {
+  "app": "coder-desktop-arm64/windows@863",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 5 items the install created, still there 138 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{3D7287B2-E2BE-4D07-A143-C1794EF5C166}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{5FE57BD4-D0D2-400C-A46D-B39155B37CA3}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{CE545159-7558-4E64-A000-A12DB9EC7440} and 2 more"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-15/coder-desktop-arm64_windows-863-133836.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/coder-desktop-arm64/windows.json), [coder-desktop-arm64.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/coder-desktop-arm64.json) \u00b7 last changes: 2026-12-15 Fleet-maintained apps: add Coder Desktop (Windows x64 and ARM64) (#61856) \u00b7 issues mentioning it: none"
+ },
+ {
   "app": "dupeguru/windows@859",
   "shape": "leftover",
   "msgs": [
@@ -288,9 +348,21 @@
   ],
   "retried": "not retried",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 861 (pass) [record](soak/2026-12-15/gnupg_windows-861-160202.json)",
   "record": "results/soak/2026-12-15/gnupg_windows-859-123055.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/gnupg/windows.json), [gnupg.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/gnupg.json), [gnupg_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/gnupg_install.ps1), [gnupg_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/gnupg_uninstall.ps1) \u00b7 last changes: 2026-07-29 Add GNU Privacy Guard as a Windows FMA (#50025) \u00b7 issues mentioning it: #50020 (closed)"
+ },
+ {
+  "app": "isobuster/windows@862",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 1 item the install created, still there 33 min later: dir:C:\\Program Files\\Smart Projects"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-15/isobuster_windows-862-170513.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/isobuster/windows.json), [isobuster.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/isobuster.json), [isobuster_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/isobuster_install.ps1), [isobuster_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/isobuster_uninstall.ps1) \u00b7 last changes: 2026-12-13 Fix IsoBuster Windows FMA ingestion after winget dropped the x64 installer (#61699); 2026-11-03 Stop running apps before Inno Setup installs in Windows FMAs (#57347); 2026-07-25 Add Windows FMAs (letter I): 17 apps (#49923) \u00b7 issues mentioning it: #50077 (open)"
  },
  {
   "app": "karabiner-elements/darwin@2294",
@@ -317,10 +389,23 @@
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/karabiner-elements/darwin.json), [karabiner-elements.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/karabiner-elements.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 last changes: 2026-12-15 Add Karabiner-Elements as a Fleet-maintained app (macOS) (#61848) \u00b7 issues mentioning it: #61735 (closed), #61837 (open)"
  },
  {
+  "app": "karabiner-elements/darwin@860",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 1 item the install created, still there 260 min later: sysext:org.pqrs.Karabiner-DriverKit-VirtualHIDDevice"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-15/karabiner-elements_darwin-860-113548.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/karabiner-elements/darwin.json), [karabiner-elements.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/karabiner-elements.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 last changes: 2026-12-15 Add Karabiner-Elements as a Fleet-maintained app (macOS) (#61848) \u00b7 issues mentioning it: #61735 (closed), #61837 (open)"
+ },
+ {
   "app": "karabiner-elements/darwin@865",
   "shape": "leftover",
   "msgs": [
-   "the uninstall left 1 item the install created, still there 36 min later: sysext:org.pqrs.Karabiner-DriverKit-VirtualHIDDevice"
+   "the uninstall left 1 item the install created, still there 36 min later: sysext:org.pqrs.Karabiner-DriverKit-VirtualHIDDevice",
+   "the uninstall left 1 item the install created, still there 258 min later: sysext:org.pqrs.Karabiner-DriverKit-VirtualHIDDevice"
   ],
   "retried": "not retried",
   "runs": 1,
@@ -336,7 +421,7 @@
   ],
   "retried": "not retried",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 862 (pass) [record](soak/2026-12-15/sql-server-management-studio_windows-862-161105.json)",
   "record": "results/soak/2026-12-15/sql-server-management-studio_windows-859-103355.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/sql-server-management-studio/windows.json), [sql-server-management-studio.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/sql-server-management-studio.json) \u00b7 last changes: 2026-11-10 Fleet-maintained apps: detect SQL Server Management Studio (Windows) as running (#57848); 2026-06-08 Add SQL Server Management Studio as a Windows FMA (#47003) \u00b7 issues mentioning it: #61466 (closed), #59566 (closed), #57555 (closed)"
  }
