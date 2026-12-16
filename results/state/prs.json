@@ -3453,17 +3453,15 @@
  },
  "61982": {
   "head": "3a276380451e433cd7b127667125f24d30b30d64",
-  "verdict": "pass",
+  "verdict": "warn",
   "checked": "2026-12-16T01:02:48",
   "title": "Remove preinstalled Microsoft 365 Copilot before validating its FMA",
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
-   "microsoft-365-copilot/windows": "pass"
+   "microsoft-365-copilot/windows": "warn"
   },
-  "host_pending": [
-   "microsoft-365-copilot/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61982,
@@ -3501,15 +3499,16 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": "warn",
+       "detail": "flaky: findings on the first run, clean on the retry (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "warn",
      "path": "ee/maintained-apps/outputs/microsoft-365-copilot/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-16T01:49:53"
  }
 }
