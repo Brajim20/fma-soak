@@ -5852,6 +5852,39 @@
       "msg_contains": "Logseq.app.bkp",
       "verdict": "not a bug (harness timing): the 'survivor' is Logseq's own db-worker-node.js worker, a second process on the main binary that the app spawns. On a real Mac mini (main.brayan-qa.com host 50, macOS 27.0, same rev 640c9bed79, identical script ref 06f05440) 2/2 reinstalls over the open app were clean: a 1 s ps log shows the old app+worker gone within 1 s of the swap, new ones from /Applications, nothing from .bkp, no deleted files held (lsof +L1). The soak's single post-install snapshot on pool VM 2292 caught the worker's teardown",
       "added": "2026-12-15"
+    },
+    {
+      "app": "coder-desktop-arm64/windows",
+      "shape": "leftover",
+      "msg_contains": "3D7287B2-E2BE-4D07-A143-C1794EF5C166",
+      "verdict": "not a bug (shared third-party, #61301): the 5 Uninstall keys left on 863 are all Microsoft .NET 10.0.14 (arm64) runtime components (.NET Runtime, Host, Host FX Resolver, Windows Desktop Runtime x2, publisher Microsoft Corporation, installed 2026-12-15) that Coder's bundle installs as a prerequisite; Coder's own entries are gone. Live 863 2026-12-16. Scoped to this .NET build's GUID so a different leftover shows",
+      "added": "2026-12-16"
+    },
+    {
+      "app": "gnupg/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\GnuPG",
+      "verdict": "not a bug (bare install-dir rule): after a clean exit-0 uninstall with GnuPG gone from ARP, C:\\Program Files\\GnuPG keeps only gnupg-uninstall.exe (148 KB) and share\\gnupg\\pkgversioninfo.txt (1 KB). Live 2026-12-16 on 859, 861 and 862 (861/862 'pass' was the pre-existing-item artifact), so it is consistent, but nothing substantial",
+      "added": "2026-12-16"
+    },
+    {
+      "app": "sql-server-management-studio/windows",
+      "shape": "leftover",
+      "msg_contains": "CurrentVersion\\Uninstall\\{",
+      "verdict": "not a bug (self-clearing): the SSMS 22 Uninstall key left after the exit-0 uninstall clears later on its own. 859's {3BDB4B75-...} (last SSMS uninstall 14:51Z 2026-12-15, no SSMS activity since) was gone by 2026-12-16 04:40Z; 861/862's 12-09 keys gone too. Same GUID on 862 and 859",
+      "added": "2026-12-16"
+    },
+    {
+      "app": "qgis@ltr/windows",
+      "shape": "S1",
+      "verdict": "filed #50077: installs register as \"QGIS 3.44.15 'Solothurn'\", which the title 'QGIS LTR' never matches; QGIS LTR is listed by name in #50077's table",
+      "added": "2026-12-16"
+    },
+    {
+      "app": "visual-studio-code@insiders/darwin@2296",
+      "before": "2026-12-16T00:00:00",
+      "verdict": "harness (concurrent soak runs sharing a title, like another-redis-desktop-manager 2026-12-14): pool host 2294's run added title 75944 at 06:42Z and deleted it at 06:54:27Z, 4 s after 2296's first install was recorded, so 2296's later steps got 400 'not available for install'. 860/865 reruns with a fresh title passed",
+      "added": "2026-12-16"
     }
   ]
 }
