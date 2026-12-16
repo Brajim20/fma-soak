@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a)
 
-**1. Runs** — 8155 cycles: pass 5584, findings 1036, flaky 50, environment 501, harness 8, skipped 976
+**1. Runs** — 8178 cycles: pass 5597, findings 1040, flaky 50, environment 507, harness 8, skipped 976
 
-**2. Coverage** — darwin 992/977 (101.5%), quarter 1/1 this week 926/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/708 (100.1%), quarter 1/1 this week 480/658, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 992/977 (101.5%), quarter 1/1 this week 926/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/708 (100.1%), quarter 1/1 this week 481/658, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -313,6 +313,7 @@
 | #61832 | closed | Fleet-maintained apps: CrashPlan (Windows) uninstall leaves its CrashPlanTray startup entry registered |
 | #61833 | closed | Fleet-maintained apps: Global VPN Client (Windows) uninstall leaves its SWVNIC virtual adapter driver service registered |
 | #61880 | closed | Fleet-maintained apps: Lenovo System Update (Windows) uninstall leaves its processes running, so every later install fails with exit code 5 |
+| #62017 | closed | Fleet-maintained apps: ocenaudio (Windows) can't be added (SHA-256 mismatch; catalog pinned at 3.22.3) |
 
 **4. Build changes**
 
@@ -454,16 +455,20 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom-vdi-workplace/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 ### 5.0.0-rc.2612080136 (640c9bed79) → 5.1.0-rc.2612151645 (84763bd38a)
-324 app runs seen on both builds; 35 changed.
+333 app runs seen on both builds; 39 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
 | 1password/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | 1password/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | 1password/windows@864 (lifecycle) | findings | pass | ✅ fixed |
+| 3dxware-10/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| adobe-creative-cloud/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | advanced-ip-scanner/windows@862 (lifecycle) | findings | skipped | changed |
 | airparrot/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | azul-zulu-25-jdk/windows@862 (lifecycle) | findings | skipped | changed |
+| cursor/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
+| cursor/windows@861 (lifecycle) | pass | findings | 🔴 regressed |
 | cursor/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | docker/windows@862 (lifecycle) | findings | skipped | changed |
 | docker/windows@862 (update_path) | pass | findings | 🔴 regressed |

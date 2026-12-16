@@ -3,9 +3,47 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 1084,
+ "current_runs": 1107,
  "regressions": [],
  "catalog": [
+  {
+   "app": "cursor/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-13/cursor_windows-859-012640.json",
+   "current_record": "soak/2026-12-16/cursor_windows-859-142425.json",
+   "findings": [
+    "S1: inventory never reported the app after install + refetch"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: 3.33.34 -> 3.34.8",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "cursor/windows@861",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-15/cursor_windows-861-022842.json",
+   "current_record": "soak/2026-12-16/cursor_windows-861-142443.json",
+   "findings": [
+    "S1: inventory never reported the app after install + refetch"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: 3.33.38 -> 3.34.8",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
   {
    "app": "cursor/windows@862",
    "kind": "lifecycle",
@@ -83,7 +121,9 @@
    "findings": [
     "add: add failed 500: mismatch in maintained app SHA256 hash"
    ],
-   "triaged": [],
+   "triaged": [
+    "filed #62017: catalog pins 3.22.3 / 819d3092... to an unversioned URL that now redirects to v3.22.4 (sha256 dfcd0d46...), so every add fails 500 'mismatch in maintained app SHA256 hash' (same class as #61487, #60950)"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
@@ -140,29 +180,7 @@
    "passes_elsewhere": []
   }
  ],
- "host_only": [
-  {
-   "app": "1password/darwin@865",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-15/1password_darwin-865-081236.json",
-   "current_record": "soak/2026-12-15/1password_darwin-865-193137.json",
-   "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 54 min later: /Library/LaunchAgents/com.google.keystone.agent.plist"
-   ],
-   "triaged": [],
-   "why": "passed on the baseline",
-   "reproduced": false,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": [
-    860
-   ]
-  }
- ],
+ "host_only": [],
  "fixed": [
   {
    "app": "1password/windows@864",
@@ -171,6 +189,26 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-15/1password_windows-864-114012.json",
    "current_record": "soak/2026-12-16/1password_windows-864-093629.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "3dxware-10/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-12/3dxware-10_windows-862-063140.json",
+   "current_record": "soak/2026-12-16/3dxware-10_windows-862-141536.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "adobe-creative-cloud/windows@861",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-12/adobe-creative-cloud_windows-861-230648.json",
+   "current_record": "soak/2026-12-16/adobe-creative-cloud_windows-861-145050.json",
    "findings": [],
    "triaged": []
   },
@@ -215,6 +253,6 @@
    "triaged": []
   }
  ],
- "compared": 195,
+ "compared": 204,
  "canaries_not_yet_on_current": []
 }
