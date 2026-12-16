@@ -1,8 +1,15 @@
 # RC regression report: 5.1.0-rc.2612151645 (84763bd38a)
 
-Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build: 364 · compared on both builds: 122
+Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build: 598 · compared on both builds: 140
 
-**No regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
+**2 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
+
+| App | Path | Why | Retry | Findings now | Triaged as |
+|---|---|---|---|---|---|
+| 1password/darwin@865 | lifecycle | passed on the baseline | — | leftover: the uninstall left 1 item the install created, still there 54 min later: /Library/LaunchAgents/com.google.keystone.agent.plist | **new** |
+| docker/windows@862 | update_path | passed on the baseline | reproduced | S1: patched query passes with 4.101.0 installed: the patch policy can't see this host is outdated<br>install: install of 4.101.0 ended as failed_install; upgrade not tested | **new** |
+
+Next: check each against the baseline's code (is the failing step in Fleet's code or the app's manifest?). Catalog causes aren't release blockers: the catalog ships on its own.
 
 **Already on the baseline on another host (1)**: the baseline showed the same failure for this app on another host with the same CPU; the baseline run on this host stopped earlier or got lucky. Not new in this build; they still go through triage.
 
@@ -10,4 +17,4 @@ Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build:
 |---|---|---|---|---|
 | microsoft-defender/darwin@865 | update_path | 860 | S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape) | **new** |
 
-Fixed on this build (1): visual-studio-code/windows@863 (update_path)
+Fixed on this build (2): kicad/windows@859 (lifecycle), visual-studio-code/windows@863 (update_path)
