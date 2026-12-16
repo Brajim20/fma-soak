@@ -1,0 +1,66 @@
+{
+ "slug": "docker/windows",
+ "host": 862,
+ "build": "5.1.0-rc.2612151645 (84763bd38a)",
+ "kind": "update_path",
+ "catalog_id": "4ff1c0295e98",
+ "started": "2026-12-15T20:32:41",
+ "findings": [
+  {
+   "shape": "S1",
+   "msg": "patched query passes with 4.101.0 installed: the patch policy can't see this host is outdated"
+  },
+  {
+   "shape": "install",
+   "msg": "install of 4.101.0 ended as failed_install; upgrade not tested"
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-16T00:32:32Z",
+  "restarted": "2026-12-04T07:01:08.59754Z",
+  "software_updated": "2026-12-16T00:03:53Z"
+ },
+ "title_id": 22809,
+ "cached_versions": [
+  "4.101.0",
+  "4.102.0"
+ ],
+ "active_before": "4.102.0",
+ "self_service_before_pin": true,
+ "pin_older_status": 200,
+ "active_after_pin": "4.101.0",
+ "self_service_after_pin": true,
+ "old_install_request": 202,
+ "old_install_status": "failed_install",
+ "old_install_seconds": 169,
+ "old_install_output_tail": "Installing software...\nFailed\nInstall exit code: 8\n",
+ "old_install_error_markers": [],
+ "old_install_app_lines": [],
+ "old_patched_query_passes": true,
+ "context_old": null,
+ "pin_latest_status": 200,
+ "pin_latest_statuses": [
+  200
+ ],
+ "active_after_unpin": "4.102.0",
+ "self_service_after_unpin": true,
+ "cleanup_uninstall_request": 202,
+ "cleanup_uninstall_status": "failed_uninstall",
+ "cleanup_uninstall_seconds": 31,
+ "cleanup_uninstall_output_tail": "Error: Docker Desktop registry entry not found in HKCU or HKLM.\n\nscript execution error: exit status 1",
+ "cleanup_uninstall_exit_code": 1,
+ "outcome": "findings",
+ "finished": "2026-12-15T20:38:14",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-16T00:38:12Z",
+  "restarted": "2026-12-04T07:01:08.59754Z",
+  "software_updated": "2026-12-16T00:03:53Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-15/evidence/docker_windows-862-203241-library.png",
+  "inventory": "results/soak/2026-12-15/evidence/docker_windows-862-203241-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-15/docker_windows-862-203241.json"
+}
