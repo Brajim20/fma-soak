@@ -5885,6 +5885,25 @@
       "before": "2026-12-16T00:00:00",
       "verdict": "harness (concurrent soak runs sharing a title, like another-redis-desktop-manager 2026-12-14): pool host 2294's run added title 75944 at 06:42Z and deleted it at 06:54:27Z, 4 s after 2296's first install was recorded, so 2296's later steps got 400 'not available for install'. 860/865 reruns with a fresh title passed",
       "added": "2026-12-16"
+    },
+    {
+      "app": "ocenaudio/windows",
+      "msg_contains": "SHA256",
+      "verdict": "filed #62017: catalog pins 3.22.3 / 819d3092... to an unversioned URL that now redirects to v3.22.4 (sha256 dfcd0d46...), so every add fails 500 'mismatch in maintained app SHA256 hash' (same class as #61487, #60950)",
+      "added": "2026-12-16"
+    },
+    {
+      "app": "zappy/darwin",
+      "msg_contains": "response status code 403",
+      "verdict": "upstream: zappy.zapier.com returns 403 S3 AccessDenied (via CloudFront) to every User-Agent (Fleet, Go default, browser, none) from a home network too, and for the site root; Homebrew's cask points at the same dead URL. Not UA-specific, so not #57827",
+      "added": "2026-12-16"
+    },
+    {
+      "app": "1password/darwin",
+      "shape": "leftover",
+      "msg_contains": "com.google.keystone.agent.plist",
+      "verdict": "not a bug (misattributed): google-chrome/darwin was opened and uninstalled on host 865 at 18:31, ~1 h before the flagged 19:31 run; 1Password ran clean on 865 at 17:41 (before Chrome) and on 860 every run 12-14..12-16. 1Password's uninstall script and app never use Keystone; Google's updater wrote the plist late",
+      "added": "2026-12-16"
     }
   ]
 }
