@@ -5,7 +5,12 @@
  "started": "2026-12-15T23:42:35",
  "catalog_version": "5.1.2",
  "catalog_id": "34d4d9ed60c2",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 37 min later: dir:C:\\Program Files\\Gpg4win"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-16T03:42:33Z",
@@ -27,7 +32,15 @@
     "dir:C:\\Program Files\\Gpg4win"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 00:22 before reporting"
+  "recheck": {
+   "at": "2026-12-16T00:29:33",
+   "minutes": 37,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\Gpg4win"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -98,7 +111,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-15T23:52:30",
  "host_at_end": {
   "status": "online",
