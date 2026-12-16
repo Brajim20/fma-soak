@@ -5845,6 +5845,13 @@
       "before": "2026-12-16T00:00:00",
       "verdict": "environment: the 07:03Z install's own setup step (PowerShell Get-CimInstance Win32_Process to stop dllhost.exe) hung in WMI on 863; Fleet's 1 h timeout failed it at 08:03 but the setup survived and held Inno's mutex, so every later install exited 1 in ~35 s. Install/uninstall at 07:00 were clean; 864 ran the same build clean. Orphan setup killed 2026-12-15",
       "added": "2026-12-15"
+    },
+    {
+      "app": "logseq/darwin",
+      "shape": "S6",
+      "msg_contains": "Logseq.app.bkp",
+      "verdict": "not a bug (harness timing): the 'survivor' is Logseq's own db-worker-node.js worker, a second process on the main binary that the app spawns. On a real Mac mini (main.brayan-qa.com host 50, macOS 27.0, same rev 640c9bed79, identical script ref 06f05440) 2/2 reinstalls over the open app were clean: a 1 s ps log shows the old app+worker gone within 1 s of the swap, new ones from /Applications, nothing from .bkp, no deleted files held (lsof +L1). The soak's single post-install snapshot on pool VM 2292 caught the worker's teardown",
+      "added": "2026-12-15"
     }
   ]
 }
