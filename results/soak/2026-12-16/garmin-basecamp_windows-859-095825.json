@@ -5,7 +5,12 @@
  "started": "2026-12-16T09:58:25",
  "catalog_version": "4.7.5.0",
  "catalog_id": "7fec162521c7",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 3 items the install created, still there 43 min later: dir:C:\\Program Files (x86)\\Garmin, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\98157A226B40B173301B0F53C8E98C47805D5152, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{3D5D6CFC-3097-425A-8D8F-7EAF5D57641D}"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-16T13:58:24Z",
@@ -31,7 +36,17 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{3D5D6CFC-3097-425A-8D8F-7EAF5D57641D}"
    ]
   },
-  "recheck": "3 finding-kind item(s) left; rechecked from 10:36 before reporting"
+  "recheck": {
+   "at": "2026-12-16T10:49:18",
+   "minutes": 43,
+   "result": "still there: 3",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Garmin",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\98157A226B40B173301B0F53C8E98C47805D5152",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{3D5D6CFC-3097-425A-8D8F-7EAF5D57641D}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -109,7 +124,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-16T10:06:03",
  "host_at_end": {
   "status": "online",
