@@ -1,0 +1,115 @@
+{
+ "slug": "google-chrome/windows",
+ "host": 861,
+ "build": "5.1.0-rc.2612151645 (84763bd38a)",
+ "kind": "update_path",
+ "catalog_id": "ccd7742a7fff",
+ "started": "2026-12-16T01:59:22",
+ "findings": [
+  {
+   "shape": "S4",
+   "msg": "pinned 157.0.8103.79, but the host has ['159.0.8154.59'] after installing it (#56873 shape)"
+  },
+  {
+   "shape": "S1",
+   "msg": "patched query passes with 157.0.8103.79 installed: the patch policy can't see this host is outdated"
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-16T05:59:14Z",
+  "restarted": "2026-12-10T06:59:27.386778Z",
+  "software_updated": "2026-12-16T05:59:00Z"
+ },
+ "title_id": 20665,
+ "cached_versions": [
+  "157.0.8103.79",
+  "159.0.8154.59"
+ ],
+ "active_before": "159.0.8154.59",
+ "self_service_before_pin": true,
+ "pin_older_status": 200,
+ "active_after_pin": "157.0.8103.79",
+ "self_service_after_pin": true,
+ "old_install_request": 202,
+ "old_install_status": "installed",
+ "old_install_seconds": 31,
+ "old_install_output_tail": "ndows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (BC:6C) [06:00:01:607]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (BC:6C) [06:00:01:607]: Destroying RemoteAPI object.\r\nMSI (s) (BC:CC) [06:00:01:607]: Custom Action Manager thread ending.\r\nMSI (c) (68:70) [06:00:01:613]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (68:70) [06:00:01:615]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/16/2026  6:00:01 ===\r\n\r\n",
+ "old_install_error_markers": [],
+ "old_install_app_lines": [
+  "=== Logging stopped: 12/16/2026  6:00:01 ===",
+  "=== Verbose logging stopped: 12/16/2026  6:00:01 ==="
+ ],
+ "old_patched_query_passes": true,
+ "context_old": {
+  "install_locations": [
+   ""
+  ],
+  "names": [
+   "Google Chrome"
+  ],
+  "versions": [
+   "159.0.8154.59"
+  ]
+ },
+ "pin_latest_status": 200,
+ "pin_latest_statuses": [
+  200
+ ],
+ "active_after_unpin": "159.0.8154.59",
+ "self_service_after_unpin": true,
+ "upgrade_before_open": {
+  "exit": 4,
+  "pids": [],
+  "note": "NO_TARGET"
+ },
+ "app_during_upgrade": "open failed",
+ "upgrade_install_request": 202,
+ "upgrade_install_status": "installed",
+ "upgrade_install_seconds": 31,
+ "upgrade_install_output_tail": "6:125]: Note: 1: 2265 2:  3: -2147287035 \r\nMSI (s) (BC:78) [06:02:06:125]: Note: 1: 1402 2: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (BC:78) [06:02:06:125]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (CC:98) [06:02:06:129]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (CC:98) [06:02:06:129]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/16/2026  6:02:06 ===\r\n\r\n",
+ "upgrade_install_error_markers": [],
+ "upgrade_install_app_lines": [
+  "=== Logging stopped: 12/16/2026  6:02:06 ===",
+  "=== Verbose logging stopped: 12/16/2026  6:02:06 ==="
+ ],
+ "upgrade_patched_query_passes": true,
+ "context_upgraded": {
+  "install_locations": [
+   ""
+  ],
+  "names": [
+   "Google Chrome"
+  ],
+  "versions": [
+   "159.0.8154.59"
+  ]
+ },
+ "upgrade_after_open": {
+  "exit": 4,
+  "pids": [],
+  "note": "NO_TARGET"
+ },
+ "upgrade_after_starts": false,
+ "upgrade_after_running_note": "couldn't open the app; not judged",
+ "cleanup_uninstall_request": 202,
+ "cleanup_uninstall_status": null,
+ "cleanup_uninstall_seconds": 31,
+ "cleanup_uninstall_output_tail": "",
+ "cleanup_uninstall_exit_code": 0,
+ "outcome": "findings (reproduced on retry)",
+ "finished": "2026-12-16T02:04:43",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-16T06:04:34Z",
+  "restarted": "2026-12-10T06:59:27.386778Z",
+  "software_updated": "2026-12-16T06:04:32Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-16/evidence/google-chrome_windows-861-015922-library.png",
+  "inventory": "results/soak/2026-12-16/evidence/google-chrome_windows-861-015922-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-16/google-chrome_windows-861-015922.json",
+ "retry_of": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-16/google-chrome_windows-861-015329.json",
+ "crosshost_of": "soak/2026-12-15/google-chrome_windows-862-204851.json"
+}
