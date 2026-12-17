@@ -78,27 +78,43 @@ class Scripts(unittest.TestCase):
         self.assertEqual(out.returncode, 2)
         self.assertFalse(os.path.exists(os.path.dirname(dst)))
 
+    def remove(self, root, channel):
+        with mock.patch.object(aged, "SEED_ROOT", root):
+            return subprocess.run(["sh", "-c", aged.remove_script(channel)], capture_output=True, text=True)
+
     def test_remove_takes_only_marked_folders(self):
         root = os.path.join(self.dir, "EdgeUpdater", "apps")
         seeded = os.path.join(root, "mscopilot-stable", aged.SEED_VERSION)
         real = os.path.join(root, "mscopilot-stable", "158.0.4370.63", "Copilot.app")  # the updater's own copy
-        only_seed = os.path.join(root, "msedge-stable", aged.SEED_VERSION)
-        for d in (seeded, real, only_seed):
-            os.makedirs(d)
-        for d in (seeded, only_seed):
-            open(os.path.join(d, aged.MARKER), "w").close()
-        with mock.patch.object(aged, "SEED_ROOT", root):
-            out = subprocess.run(["sh", "-c", aged.remove_script()], capture_output=True, text=True)
+        os.makedirs(seeded); os.makedirs(real)
+        open(os.path.join(seeded, aged.MARKER), "w").close()
+        out = self.remove(root, "mscopilot-stable")
         self.assertIn("seed clean", out.stdout)
-        self.assertEqual(out.stdout.count("seed removed"), 2)
+        self.assertEqual(out.stdout.count("seed removed"), 1)
         self.assertFalse(os.path.exists(seeded))
         self.assertTrue(os.path.isdir(real))
-        self.assertFalse(os.path.exists(os.path.join(root, "msedge-stable")))  # emptied, so removed
+
+    def test_runs_on_one_host_keep_each_others_seed(self):  # Copilot and Edge side by side on one host
+        root = os.path.join(self.dir, "EdgeUpdater", "apps")
+        mine = os.path.join(root, "mscopilot-stable", aged.SEED_VERSION)
+        theirs = os.path.join(root, "msedge-stable", aged.SEED_VERSION)
+        for d in (mine, theirs):
+            os.makedirs(d)
+            open(os.path.join(d, aged.MARKER), "w").close()
+        self.remove(root, "mscopilot-stable")
+        self.assertFalse(os.path.exists(os.path.join(root, "mscopilot-stable")))  # emptied, so removed
+        self.assertTrue(os.path.exists(os.path.join(theirs, aged.MARKER)))
+        self.remove(root, "msedge-stable")
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "EdgeUpdater")))  # last one out removes the rest
 
     def test_remove_with_nothing_seeded(self):
-        with mock.patch.object(aged, "SEED_ROOT", os.path.join(self.dir, "missing", "apps")):
-            out = subprocess.run(["sh", "-c", aged.remove_script()], capture_output=True, text=True)
+        out = self.remove(os.path.join(self.dir, "missing", "apps"), "mscopilot-stable")
         self.assertEqual(out.stdout.strip(), "seed clean")
+
+    def test_channel_must_be_one_folder_name(self):
+        for bad in ("", "..", "a/b", "*", "x y"):
+            with self.assertRaises(ValueError):
+                aged.remove_script(bad)
 
 
 class Judge(unittest.TestCase):

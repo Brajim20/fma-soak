@@ -17,7 +17,8 @@ This plants that state instead of waiting for it, once a day on the macOS primar
   7. uninstall through Fleet; remove any seed left, whatever happened
 
 Seeds go only under the system-wide EdgeUpdater folder, in a version folder holding MARKER; cleanup removes only
-version folders holding it, then any folder it emptied.
+version folders holding it in the run's own channel folder, then any folder it emptied. Each app has its own
+channel, so runs of different apps on one host never remove each other's seed.
 
   python3 aged.py microsoft-365-copilot/darwin [--host H]   one run (with runner.run's retry)
   python3 aged.py daily --platform darwin                    what pass.sh runs: one app a day, rotating
@@ -76,19 +77,20 @@ echo "seeded $dst"
 """
 
 
-def remove_script():
-    """Remove only version folders holding MARKER under SEED_ROOT, then folders that left empty. Prints
+def remove_script(channel):
+    """Remove only version folders holding MARKER under SEED_ROOT/<channel>, then folders that left empty. Prints
     "seed removed <dir>" per folder and "seed clean" at the end."""
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", channel or "") or channel in (".", ".."):
+        raise ValueError(f"bad channel folder {channel!r}")
     q = shlex.quote
     return f"""#!/bin/sh
-root={q(SEED_ROOT)}
-for m in "$root"/*/*/{MARKER}; do
+root={q(SEED_ROOT)}; c="$root"/{q(channel)}
+for m in "$c"/*/{MARKER}; do
   [ -f "$m" ] || continue
-  d=$(dirname "$m"); c=$(dirname "$d")
+  d=$(dirname "$m")
   rm -rf "$d" && echo "seed removed $d"
-  rmdir "$c" 2>/dev/null
 done
-rmdir "$root" 2>/dev/null; rmdir "$(dirname "$root")" 2>/dev/null
+rmdir "$c" 2>/dev/null; rmdir "$root" 2>/dev/null; rmdir "$(dirname "$root")" 2>/dev/null
 echo "seed clean"
 """
 
@@ -194,7 +196,7 @@ def aged_host(slug, host):
     if not R.queue_idle(host):
         rec["outcome"] = f"skipped: the host's queue was still busy after {R.STEP_TIMEOUT // 60} min; nothing queued"
         return R.finish(rec)
-    rec["seed_preclean"] = re.findall(r"seed removed (\S.*)", R.run_script(host, remove_script(), timeout=300).get("output") or "")
+    rec["seed_preclean"] = re.findall(r"seed removed (\S.*)", R.run_script(host, remove_script(channel), timeout=300).get("output") or "")
     key = f"{slug}@{host}"
     state = R.load_state(host)
     state["harness_installed"][key] = True; R.save_state(state, host)
@@ -208,7 +210,7 @@ def aged_host(slug, host):
         elif not completed:
             find("harness", "the run stopped on an error before its checks finished")
         R.uninstall(host, tid, rec, "cleanup_uninstall")
-        res = R.run_script(host, remove_script(), timeout=300)
+        res = R.run_script(host, remove_script(channel), timeout=300)
         rec["seed_removed_by_harness"] = re.findall(r"seed removed (\S.*)", res.get("output") or "")
         if "seed clean" not in (res.get("output") or ""):
             find("harness", f"seed cleanup didn't finish; check {SEED_ROOT} on {host}")
