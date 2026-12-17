@@ -55,8 +55,32 @@
   ],
   "retried": "reproduced on retry",
   "runs": 2,
-  "other_host": null,
+  "other_host": "reproduced on 865 [record](soak/2026-12-17/wechat_darwin-865-113051.json)",
   "record": "results/soak/2026-12-17/wechat_darwin-2332-095927.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/wechat/darwin.json), [wechat.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/wechat.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-09 Add macOS Fleet-maintained apps (W) (#47182) \u00b7 issues mentioning it: #57338 (closed), #56270 (closed), #57919 (closed), #26515 (closed)"
+ },
+ {
+  "app": "wechat/darwin@860",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows ['4.2.1'] after installing 4.2.1.99; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/wechat_darwin-860-112915.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/wechat/darwin.json), [wechat.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/wechat.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-09 Add macOS Fleet-maintained apps (W) (#47182) \u00b7 issues mentioning it: #57338 (closed), #56270 (closed), #57919 (closed), #26515 (closed)"
+ },
+ {
+  "app": "wechat/darwin@865",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows ['4.2.1'] after installing 4.2.1.99; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/wechat_darwin-865-113051.json",
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/wechat/darwin.json), [wechat.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/wechat.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-09 Add macOS Fleet-maintained apps (W) (#47182) \u00b7 issues mentioning it: #57338 (closed), #56270 (closed), #57919 (closed), #26515 (closed)"
  },
  {
@@ -172,6 +196,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/resharper/windows.json), [resharper.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/resharper.json), [resharper_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/resharper_install.ps1), [resharper_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/resharper_uninstall.ps1) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/84763bd38a/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-08-07 Add JetBrains ReSharper as a Windows Fleet-maintained app (#50659) \u00b7 issues mentioning it: #56431 (closed), #50567 (closed)"
  },
  {
+  "app": "box-tools/windows@859",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 1 item the install created, still there 130 min later: dir:C:\\Program Files\\Box"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/box-tools_windows-859-090253.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/box-tools/windows.json), [box-tools.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/box-tools.json) \u00b7 last changes: 2026-07-22 Add Box Tools Fleet-maintained app for Windows and macOS (#49779) \u00b7 issues mentioning it: #49738 (closed), #55338 (closed)"
+ },
+ {
   "app": "cube-browser/windows@859",
   "shape": "leftover",
   "msgs": [
@@ -179,7 +215,7 @@
   ],
   "retried": "not retried",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 861 (pass) [record](soak/2026-12-17/cube-browser_windows-861-111946.json)",
   "record": "results/soak/2026-12-17/cube-browser_windows-859-083308.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/cube-browser/windows.json), [cube-browser.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/cube-browser.json), [cube-browser_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/cube-browser_install.ps1), [cube-browser_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/cube-browser_uninstall.ps1) \u00b7 last changes: 2026-07-08 Add Windows FMAs (letter C): 13 apps (#48969) \u00b7 issues mentioning it: none"
  }
