@@ -19,7 +19,7 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": "reproduced on 859 [record](soak/2026-12-17/virtualbox_windows-859-063839.json)",
+  "other_host": "not on 862 (skipped) [record](soak/2026-12-17/virtualbox_windows-862-091555.json)",
   "record": "results/soak/2026-12-17/virtualbox_windows-861-031112.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/virtualbox/windows.json), [virtualbox.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/virtualbox.json), [virtualbox_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/virtualbox_install.ps1), [virtualbox_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/virtualbox_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2026-05-29 Windows FMA - VirtualBox (#46400) \u00b7 issues mentioning it: #49304 (open), #43002 (open), #37326 (closed), #20846 (closed), #8252 (closed)"
  },
@@ -48,6 +48,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/vnc-viewer/windows.json), [vnc-viewer.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/vnc-viewer.json), [vnc-viewer_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/vnc-viewer_install.ps1), [vnc-viewer_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/vnc-viewer_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2026-10-30 RealVNC Connect Viewer (Windows): move to winget ID RealVNC.VNCConnect.Viewer (#57020); 2026-10-26 RealVNC Connect Viewer (Windows): follow winget's switch to a bare MSI (#56489) \u00b7 issues mentioning it: #37326 (closed), #35942 (closed), #30802 (closed), #32111 (closed), #30739 (closed)"
  },
  {
+  "app": "wechat/darwin@2332",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows ['4.2.1'] after installing 4.2.1.99; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 2,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/wechat_darwin-2332-095927.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/wechat/darwin.json), [wechat.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/wechat.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-09 Add macOS Fleet-maintained apps (W) (#47182) \u00b7 issues mentioning it: #57338 (closed), #56270 (closed), #57919 (closed), #26515 (closed)"
+ },
+ {
   "app": "crystaldiskmark/windows@859",
   "shape": "S6",
   "msgs": [
@@ -55,8 +67,20 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": null,
+  "other_host": "reproduced on 861 [record](soak/2026-12-17/crystaldiskmark_windows-861-091610.json)",
   "record": "results/soak/2026-12-17/crystaldiskmark_windows-859-085423.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/crystaldiskmark/windows.json), [crystaldiskmark.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/crystaldiskmark.json), [crystaldiskmark_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/crystaldiskmark_install.ps1), [crystaldiskmark_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/crystaldiskmark_uninstall.ps1) \u00b7 last changes: 2026-08-03 Add CrystalDiskMark as a Windows FMA (#50415) \u00b7 issues mentioning it: #50322 (closed)"
+ },
+ {
+  "app": "crystaldiskmark/windows@861",
+  "shape": "S6",
+  "msgs": [
+   "reinstall over the open app: the install over the open app ended as failed_install"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/crystaldiskmark_windows-861-091610.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/crystaldiskmark/windows.json), [crystaldiskmark.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/crystaldiskmark.json), [crystaldiskmark_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/crystaldiskmark_install.ps1), [crystaldiskmark_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/crystaldiskmark_uninstall.ps1) \u00b7 last changes: 2026-08-03 Add CrystalDiskMark as a Windows FMA (#50415) \u00b7 issues mentioning it: #50322 (closed)"
  },
  {
@@ -117,7 +141,7 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 859 (pass) [record](soak/2026-12-17/onedrive_windows-859-091635.json)",
   "record": "results/soak/2026-12-17/onedrive_windows-861-075355.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/onedrive/windows.json), [onedrive.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/onedrive.json), [onedrive_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/onedrive_install.ps1), [onedrive_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/onedrive_uninstall.ps1) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/84763bd38a/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2026-08-08 Validate all Fleet-maintained apps (#50811); 2026-06-07 Add several Windows FMAs (#47037) \u00b7 issues mentioning it: #58947 (closed), #48248 (open), #22713 (closed), #57008 (closed), #56468 (open)"
  },
@@ -146,5 +170,17 @@
   "other_host": null,
   "record": "results/soak/2026-12-17/resharper_windows-861-065830.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/resharper/windows.json), [resharper.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/resharper.json), [resharper_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/resharper_install.ps1), [resharper_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/resharper_uninstall.ps1) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/84763bd38a/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-08-07 Add JetBrains ReSharper as a Windows Fleet-maintained app (#50659) \u00b7 issues mentioning it: #56431 (closed), #50567 (closed)"
+ },
+ {
+  "app": "cube-browser/windows@859",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 1 item the install created, still there 36 min later: dir:C:\\Program Files\\Rystad Energy"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/cube-browser_windows-859-083308.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/cube-browser/windows.json), [cube-browser.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/cube-browser.json), [cube-browser_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/cube-browser_install.ps1), [cube-browser_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/cube-browser_uninstall.ps1) \u00b7 last changes: 2026-07-08 Add Windows FMAs (letter C): 13 apps (#48969) \u00b7 issues mentioning it: none"
  }
 ]
