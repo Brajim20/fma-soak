@@ -8,7 +8,8 @@ the copies never exist. Copilot passed 16 cycles while customers' hosts looped o
 This plants that state instead of waiting for it, once a day on the macOS primary, for one EdgeUpdater app:
 
   1. install the app through Fleet
-  2. seed: clone the installed bundle into the updater's folder as version SEED_VERSION (marker file beside it)
+  2. seed: clone the installed bundle into the updater's folder as version SEED_VERSION (marker file beside it) and
+     register it with LaunchServices; osquery must then list it, or the run stops (harness finding)
   3. patched query with the seed present must pass (the catalog excludes the updater's folder)
   4. Fleet's inventory must list the seed after a refetch, or the scenario proves nothing (harness finding)
   5. update through Fleet over it (what the customer does when Fleet offers the update)
@@ -38,6 +39,9 @@ MARKER = ".fma-soak-seed"
 # as skipped by `daily`, so it gets added rather than silently untested.
 CHANNELS = {"com.microsoft.m365copilot": "mscopilot-stable", "com.microsoft.edgemac": "msedge-stable"}
 INVENTORY_TIMEOUT = 900
+# osquery's apps table reads Spotlight and LaunchServices, not the disk, and the soak hosts have Spotlight indexing off
+# (860, 2026-12-17): an unregistered copy is invisible to osquery and Fleet. EdgeUpdater's own copies are registered.
+LSREGISTER = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 
 
 def eligible(manifest):
@@ -72,22 +76,26 @@ rm -rf "$dst"
 /bin/cp -Rc "$src" "$dst" 2>/dev/null || /usr/bin/ditto "$src" "$dst" || exit 4
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString {SEED_VERSION}" -c "Set :CFBundleVersion {SEED_VERSION}" \\
   "$dst/Contents/Info.plist" || exit 5
-/usr/bin/mdimport "$dst" >/dev/null 2>&1 || true
+{q(LSREGISTER)} -f "$dst" || {{ echo "seed: lsregister failed"; exit 6; }}
 echo "seeded $dst"
 """
 
 
-def remove_script(channel):
-    """Remove only version folders holding MARKER under SEED_ROOT/<channel>, then folders that left empty. Prints
-    "seed removed <dir>" per folder and "seed clean" at the end."""
+def remove_script(channel, seed=None):
+    """Unregister and remove only version folders holding MARKER under SEED_ROOT/<channel>, then folders that left
+    empty. seed: the run's seed path, unregistered even when the app's own install or uninstall script already
+    deleted it, so LaunchServices keeps no entry for it. Prints "seed removed <dir>" per folder and "seed clean"."""
     if not re.fullmatch(r"[A-Za-z0-9._-]+", channel or "") or channel in (".", ".."):
         raise ValueError(f"bad channel folder {channel!r}")
     q = shlex.quote
     return f"""#!/bin/sh
-root={q(SEED_ROOT)}; c="$root"/{q(channel)}
+root={q(SEED_ROOT)}; c="$root"/{q(channel)}; ls={q(LSREGISTER)}
+unreg() {{ [ -x "$ls" ] && "$ls" -u "$1" >/dev/null 2>&1; return 0; }}
+{"unreg " + q(seed) if seed else ":"}
 for m in "$c"/*/{MARKER}; do
   [ -f "$m" ] || continue
   d=$(dirname "$m")
+  for a in "$d"/*.app; do [ -d "$a" ] && unreg "$a"; done
   rm -rf "$d" && echo "seed removed $d"
 done
 rmdir "$c" 2>/dev/null; rmdir "$root" 2>/dev/null; rmdir "$(dirname "$root")" 2>/dev/null
@@ -152,6 +160,11 @@ def steps(host, tid, rec, find, v, exists_q, patched_q, bundle, channel):
     if "seeded " not in (res.get("output") or ""):
         find("harness", f"seeding failed: {rec['seed_output']}")
         return
+    rec["seed_seen_by_osquery"] = R.present(host, f"SELECT 1 FROM apps WHERE path = {R.sql_str(rec['seed_path'])};")
+    if not rec["seed_seen_by_osquery"]:
+        find("harness", f"osquery's apps table doesn't list the seeded copy at {rec['seed_path']} after registering it: "
+                        f"the aged-host checks would prove nothing")
+        return
     rec["package_version"] = pkg_ver  # from here on judge() has something to judge
     rec["patched_with_seed"] = R.present(host, patched_q) if patched_q else None
     seen, vs, paths = inventory_wait(host, tid, lambda vs: SEED_VERSION in vs)
@@ -210,7 +223,7 @@ def aged_host(slug, host):
         elif not completed:
             find("harness", "the run stopped on an error before its checks finished")
         R.uninstall(host, tid, rec, "cleanup_uninstall")
-        res = R.run_script(host, remove_script(channel), timeout=300)
+        res = R.run_script(host, remove_script(channel, rec.get("seed_path")), timeout=300)
         rec["seed_removed_by_harness"] = re.findall(r"seed removed (\S.*)", res.get("output") or "")
         if "seed clean" not in (res.get("output") or ""):
             find("harness", f"seed cleanup didn't finish; check {SEED_ROOT} on {host}")

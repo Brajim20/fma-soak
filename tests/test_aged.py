@@ -49,6 +49,21 @@ class Scripts(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.dir)
+        # a stub lsregister that logs its calls: the real one would register a fake Copilot on this machine
+        self.ls_log = os.path.join(self.dir, "lsregister.log")
+        stub = os.path.join(self.dir, "lsregister")
+        with open(stub, "w") as f:
+            f.write(f'#!/bin/sh\necho "$@" >> "{self.ls_log}"\n')
+        os.chmod(stub, 0o755)
+        p = mock.patch.object(aged, "LSREGISTER", stub)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def ls_calls(self):
+        if not os.path.exists(self.ls_log):
+            return []
+        with open(self.ls_log) as f:
+            return f.read().splitlines()
 
     @unittest.skipUnless(sys.platform == "darwin", "PlistBuddy is macOS only")
     def test_seed_clones_and_relabels(self):
@@ -60,6 +75,7 @@ class Scripts(unittest.TestCase):
         dst = os.path.join(self.dir, "apps", "mscopilot-stable", aged.SEED_VERSION, "Copilot.app")
         out = subprocess.run(["sh", "-c", aged.seed_script(src, dst, COPILOT)], capture_output=True, text=True)
         self.assertIn(f"seeded {dst}", out.stdout)
+        self.assertEqual(self.ls_calls(), [f"-f {dst}"])  # osquery only sees a registered copy
         with open(os.path.join(dst, "Contents", "Info.plist"), "rb") as f:
             info = plistlib.load(f)
         self.assertEqual(info["CFBundleShortVersionString"], aged.SEED_VERSION)
@@ -78,9 +94,25 @@ class Scripts(unittest.TestCase):
         self.assertEqual(out.returncode, 2)
         self.assertFalse(os.path.exists(os.path.dirname(dst)))
 
-    def remove(self, root, channel):
+    def remove(self, root, channel, seed=None):
         with mock.patch.object(aged, "SEED_ROOT", root):
-            return subprocess.run(["sh", "-c", aged.remove_script(channel)], capture_output=True, text=True)
+            return subprocess.run(["sh", "-c", aged.remove_script(channel, seed)], capture_output=True, text=True)
+
+    def test_remove_unregisters_before_deleting(self):
+        root = os.path.join(self.dir, "EdgeUpdater", "apps")
+        app = os.path.join(root, "mscopilot-stable", aged.SEED_VERSION, "Copilot.app")
+        os.makedirs(app)
+        open(os.path.join(os.path.dirname(app), aged.MARKER), "w").close()
+        self.remove(root, "mscopilot-stable")
+        self.assertEqual(self.ls_calls(), [f"-u {app}"])
+        self.assertFalse(os.path.exists(app))
+
+    def test_remove_unregisters_a_seed_the_app_already_deleted(self):  # the install script removed it first
+        root = os.path.join(self.dir, "EdgeUpdater", "apps")
+        gone = os.path.join(root, "mscopilot-stable", aged.SEED_VERSION, "Copilot.app")
+        out = self.remove(root, "mscopilot-stable", seed=gone)
+        self.assertEqual(self.ls_calls(), [f"-u {gone}"])
+        self.assertEqual(out.stdout.strip(), "seed clean")
 
     def test_remove_takes_only_marked_folders(self):
         root = os.path.join(self.dir, "EdgeUpdater", "apps")
@@ -170,7 +202,7 @@ class InventoryWait(unittest.TestCase):
 class Flow(unittest.TestCase):
     """aged_host against a fake host: Fleet's install script removes the seed (the fixed catalog)."""
 
-    def run_flow(self, fail_at=None, install_cleans=True):
+    def run_flow(self, fail_at=None, install_cleans=True, osquery_sees_seed=True):
         host = self.host = {"seeded": False, "installed": False, "scripts": []}
 
         def install(h, tid, rec, label, via="admin"):
@@ -198,6 +230,8 @@ class Flow(unittest.TestCase):
                 return host["installed"]
             if "path LIKE" in q:
                 return host["seeded"]
+            if "WHERE path = " in q:
+                return host["seeded"] and osquery_sees_seed
             return True  # patched query: the fixed catalog excludes the folder
 
         def host_sw(h, tid):
@@ -232,6 +266,19 @@ class Flow(unittest.TestCase):
             rec, host, _ = self.run_flow(install_cleans=False)
         self.assertIn("#61840 shape", " ".join(f["msg"] for f in rec["findings"]))
         self.assertFalse(host["seeded"])  # the harness removed its seed anyway
+
+    def test_seed_osquery_cant_see_stops_at_once(self):  # 865/860 2026-12-17: Spotlight off, copy unregistered
+        rec, host, _ = self.run_flow(osquery_sees_seed=False)
+        self.assertEqual([f["shape"] for f in rec["findings"]], ["harness"])
+        self.assertIn("doesn't list the seeded copy", rec["findings"][0]["msg"])
+        self.assertNotIn("inventory_with_seed_seen", rec)  # no 15 min wait on Fleet
+        self.assertNotIn("update_over_seed_status", rec)
+        self.assertFalse(host["seeded"])
+        self.assertFalse(host["installed"])
+
+    def test_cleanup_names_the_seed(self):
+        rec, host, _ = self.run_flow()
+        self.assertIn(aged.shlex.quote(rec["seed_path"]), host["scripts"][-1])
 
     def test_error_still_cleans_up(self):
         with self.assertRaises(RuntimeError):
