@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a)
 
-**1. Runs** — 8445 cycles: pass 5694, findings 1055, flaky 50, environment 514, harness 8, skipped 1124
+**1. Runs** — 8628 cycles: pass 5719, findings 1062, flaky 51, environment 520, harness 8, skipped 1268
 
-**2. Coverage** — darwin 992/977 (101.5%), quarter 1/1 this week 926/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/708 (100.1%), quarter 1/1 this week 492/658, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 992/977 (101.5%), quarter 1/1 this week 926/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/708 (100.1%), quarter 1/1 this week 507/658, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -455,7 +455,7 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom-vdi-workplace/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 ### 5.0.0-rc.2612080136 (640c9bed79) → 5.1.0-rc.2612151645 (84763bd38a)
-345 app runs seen on both builds; 40 changed.
+350 app runs seen on both builds; 41 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -488,6 +488,7 @@
 | lenovo-system-update/windows@862 (lifecycle) | findings | skipped | changed |
 | marktext/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | megasync/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| microsoft-365-copilot/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | microsoft-defender/darwin@865 (update_path) | pass | findings | 🔴 regressed |
 | microsoft-office/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | mixxx/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
