@@ -10,6 +10,7 @@
 #   watcher (4.3)      residents' upstream transitions, every pass (in CI, its own job every 2 h instead)
 #   patch closed (S6)  Fleet's patch-when-closed policy over several passes, one app a day per platform
 #   scenario (4.4)     Windows only: second explorer.exe, once a day
+#   aged host          macOS only: an EdgeUpdater app with an old copy planted in the updater's folder (aged.py), once a day
 #   closed-bug recheck reruns apps whose FMA catalog bug was closed (recheck.py), on the host that found it
 #   cross-host repro   reruns the other host's untriaged findings on this host (crosshost.py), both hosts
 #   digest (4.6)        results/digest-<date>.md, rebuilt every pass
@@ -85,6 +86,7 @@ if due update $(cfg update_every_hours 24) && fits $(cfg update_budget_minutes 9
 [[ $plat == windows ]] && step scenarios.py explorer2   # #51127 scenario, once a day (4.4)
 fits $(cfg false_success_budget_minutes 45) "false-success probes" && step falsesuccess.py --platform $plat   # #58221 #51123, once a day
 fits $(cfg teeth_budget_minutes 15) "seeded failures" && step teeth.py --platform $plat   # the cycle's host checks still see a planted app, once a day
+[[ $plat == darwin ]] && fits $(cfg aged_budget_minutes 50) "aged host" && step aged.py daily --platform darwin   # #61840: an EdgeUpdater app with an old copy kept, once a day
 fits $(cfg recheck_budget_minutes 60) "closed-bug recheck" && step recheck.py run --platform $plat
 fits $(cfg crosshost_budget_minutes 90) "cross-host repro" && step crosshost.py --platform $plat
 # python, not `date -r`: BSD date reads -r as epoch seconds, GNU date (CI runners) as a file to stat
