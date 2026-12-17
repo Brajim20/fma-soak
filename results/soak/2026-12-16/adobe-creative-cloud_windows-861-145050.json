@@ -5,7 +5,12 @@
  "started": "2026-12-16T14:50:50",
  "catalog_version": "6.11.1.1.9",
  "catalog_id": "8bb321bd2414",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 654 min later: dir:C:\\Program Files\\Adobe"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-16T18:50:49Z",
@@ -27,7 +32,15 @@
     "dir:C:\\Program Files\\Adobe"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 15:28 before reporting"
+  "recheck": {
+   "at": "2026-12-17T01:51:58",
+   "minutes": 654,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\Adobe"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -80,7 +93,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-16T14:58:02",
  "host_at_end": {
   "status": "online",
