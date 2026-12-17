@@ -14,6 +14,7 @@ This plants that state instead of waiting for it, once a day on the macOS primar
      The patched query must still pass (the catalog excludes the updater's folder)
   3. seed the per-user copy the same way in the console user's home, as version 1.0.0.1, owned by that user; the
      patched query must still pass with both copies, so a failure here is the per-user copy's
+     (RECORD_ONLY: for Copilot the per-user copy's results are recorded in rec["recorded"], not findings)
   4. Fleet's inventory must list both copies after a refetch, or the scenario proves nothing (harness finding)
   5. update through Fleet over them (what the customer does when Fleet offers the update)
   6. after a refetch, inventory must no longer list an older copy (runner.inventory_findings, the UI's rule; its
@@ -49,6 +50,11 @@ MARKER = ".fma-soak-seed"
 # script (mscopilot-*); Edge's install script removes msedge-* copies. An EdgeUpdater app missing here is reported
 # as skipped by `daily`, so it gets added rather than silently untested.
 CHANNELS = {"com.microsoft.m365copilot": "mscopilot-stable", "com.microsoft.edgemac": "msedge-stable"}
+# bundle id -> scope -> why that copy's results are recorded, not findings. #62064 keeps Copilot's per-user
+# EdgeUpdater copies in the patch policy on purpose: Copilot registers with EdgeUpdater --system, and only the
+# system-wide folder has been seen on real hosts. Open question on #61840, whose expected behavior names per-user too.
+RECORD_ONLY = {"com.microsoft.m365copilot": {
+    "user": "#62064 checks Copilot's per-user EdgeUpdater copies on purpose (registered --system); open on #61840"}}
 INVENTORY_TIMEOUT = 900
 # osquery's apps table reads Spotlight and LaunchServices, not the disk, and the soak hosts have Spotlight indexing off
 # (860, 2026-12-17): an unregistered copy is invisible to osquery and Fleet. EdgeUpdater's own copies are registered.
@@ -163,37 +169,57 @@ def listed(seed, paths):
     return seed["path"] in (paths.get(seed["version"]) or [])
 
 
-def judge(rec, pkg_ver, find):
-    """Findings from what the run observed (rec keys written by steps)."""
+def judge(rec, pkg_ver, find, record_only=None):
+    """Findings from what the run observed (rec keys written by steps). record_only: scope -> reason; a finding that
+    comes only from those scopes' copies goes to rec["recorded"] instead of the findings."""
+    record_only = record_only or {}
     seeds = rec.get("seeds") or {}
     sysd, user = seeds.get("system") or {}, seeds.get("user") or {}
+
+    def report(scopes, shape, msg):
+        if scopes and all(x in record_only for x in scopes):
+            rec.setdefault("recorded", []).append(
+                {"shape": shape, "msg": msg, "why": "; ".join(sorted({record_only[x] for x in scopes}))})
+        else:
+            find(shape, msg)
+
     if sysd.get("patched_with") is False:
-        find("S1", f"patched query fails with EdgeUpdater's old copy at {sysd['path']} beside {pkg_ver}: the patch "
-                   f"policy flags an up-to-date host (#61840 shape)")
+        report(["system"], "S1", f"patched query fails with EdgeUpdater's old copy at {sysd['path']} beside {pkg_ver}: "
+                                 f"the patch policy flags an up-to-date host (#61840 shape)")
     elif user.get("patched_with") is False:
-        find("S1", f"patched query fails with EdgeUpdater's per-user old copy at {user['path']} beside {pkg_ver} "
-                   f"(the system-wide copy alone passes): the patch policy flags an up-to-date host (#61840 shape)")
+        report(["user"], "S1", f"patched query fails with EdgeUpdater's per-user old copy at {user['path']} beside "
+                               f"{pkg_ver} (the system-wide copy alone passes): the patch policy flags an up-to-date "
+                               f"host (#61840 shape)")
     if "inventory_with_seed_seen" not in rec:  # stopped before the inventory step; its own finding says why
         return
-    if rec.get("inventory_with_seed_seen") is False:
-        missing = [s["path"] for s in seeds.values() if not listed(s, rec.get("inventory_paths_with_seed") or {})]
-        find("harness", f"Fleet's inventory never listed the seeded copies at {', '.join(missing)} after a refetch: "
-                        f"the aged-host checks after it prove nothing")
+    missing = [k for k, x in seeds.items()
+               if x.get("seen_by_osquery", True) and not listed(x, rec.get("inventory_paths_with_seed") or {})]
+    if missing:
+        report(missing, "harness", f"Fleet's inventory never listed the seeded copies at "
+                                   f"{', '.join(seeds[k]['path'] for k in missing)} after a refetch: the aged-host "
+                                   f"checks after it prove nothing")
+    if rec.get("inventory_with_seed_seen") is False:  # a judged copy is missing: nothing after it can be judged
         return
     if rec.get("update_over_seed_status") != "installed":
         find("install", f"update over the seeded copies ended as {rec.get('update_over_seed_status')}")
         return
+    after = rec.get("inventory_paths_after_update") or {}
+    left = [k for k, x in seeds.items() if listed(x, after)]
+    # an older copy in inventory is a seed's only while the installed version is there too; otherwise it's the app's
+    current = pkg_ver in (rec.get("inventory_after_update") or [])
     R.inventory_findings(rec.get("inventory_after_update") or [], pkg_ver, rec.get("patched_after_update"), False,
-                         rec, find, rec.get("inventory_paths_after_update"))
+                         rec, lambda shape, msg: report(left if current else None, shape, msg), after)
     if rec.get("patched_after_update") is False:
-        still = [s["path"] for s in seeds.values() if s.get("seen_after_update")]
-        find("S1", f"after Fleet updated over EdgeUpdater's old copies, the patched query still fails"
-                   + (f" ({', '.join(still)} still there)" if still else "") + ": the update never clears (#61840 shape)")
+        still = [k for k, x in seeds.items() if x.get("seen_after_update")]
+        report(still, "S1", f"after Fleet updated over EdgeUpdater's old copies, the patched query still fails"
+                            + (f" ({', '.join(seeds[k]['path'] for k in still)} still there)" if still else "")
+                            + ": the update never clears (#61840 shape)")
 
 
-def steps(host, tid, rec, find, v, exists_q, patched_q, bundle, channel):
+def steps(host, tid, rec, find, v, exists_q, patched_q, bundle, channel, record_only=None):
     """Install, seed, update over the seeds; writes what it sees into rec for judge(). Returns early when a step
-    leaves nothing to check (its own finding says why)."""
+    leaves nothing to check (its own finding says why). The inventory wait needs only the judged copies; a
+    record_only copy Fleet doesn't list is recorded and the run goes on."""
     R.install(host, tid, rec, "install")
     if rec.get("install_status") != "installed":
         find("install", f"install ended as {rec.get('install_status')}; nothing to age")
@@ -216,12 +242,18 @@ def steps(host, tid, rec, find, v, exists_q, patched_q, bundle, channel):
         s = seeds[scope] = {"path": m.group(1).strip(), "version": SEED_VERSIONS[scope]}
         s["seen_by_osquery"] = R.present(host, f"SELECT 1 FROM apps WHERE path = {R.sql_str(s['path'])};")
         if not s["seen_by_osquery"]:
-            find("harness", f"osquery's apps table doesn't list the {scope} seeded copy at {s['path']} after "
-                            f"registering it: the aged-host checks would prove nothing")
+            msg = (f"osquery's apps table doesn't list the {scope} seeded copy at {s['path']} after registering it: "
+                   f"the aged-host checks would prove nothing")
+            if scope in (record_only or {}):
+                rec.setdefault("recorded", []).append({"shape": "harness", "msg": msg, "why": record_only[scope]})
+                continue
+            find("harness", msg)
             return
         rec["package_version"] = pkg_ver  # from here on judge() has something to judge
         s["patched_with"] = R.present(host, patched_q) if patched_q else None  # this seed and the ones before it
-    seen, vs, paths = inventory_wait(host, tid, lambda vs, p: all(listed(s, p) for s in seeds.values()))
+    visible = {k: x for k, x in seeds.items() if x["seen_by_osquery"]}
+    judged = [x for k, x in visible.items() if k not in (record_only or {})] or list(visible.values())
+    seen, vs, paths = inventory_wait(host, tid, lambda vs, p: all(listed(x, p) for x in judged))
     rec.update(inventory_with_seed_seen=seen, inventory_with_seed=vs, inventory_paths_with_seed=paths)
     if not seen:
         return
@@ -231,7 +263,7 @@ def steps(host, tid, rec, find, v, exists_q, patched_q, bundle, channel):
     for s in seeds.values():
         s["seen_after_update"] = R.present(host, f"SELECT 1 FROM apps WHERE path = {R.sql_str(s['path'])};")
     rec["patched_after_update"] = R.present(host, patched_q) if patched_q else None
-    cleared, vs, paths = inventory_wait(host, tid, lambda vs, p: not any(listed(s, p) for s in seeds.values()))
+    cleared, vs, paths = inventory_wait(host, tid, lambda vs, p: not any(listed(x, p) for x in judged))
     rec.update(inventory_cleared=cleared, inventory_after_update=vs, inventory_paths_after_update=paths)
 
 
@@ -268,11 +300,11 @@ def aged_host(slug, host):
     state["harness_installed"][key] = True; R.save_state(state, host)
     completed = False
     try:
-        steps(host, tid, rec, find, v, exists_q, patched_q, bundle, channel)
+        steps(host, tid, rec, find, v, exists_q, patched_q, bundle, channel, RECORD_ONLY.get(bundle))
         completed = True
     finally:
         if completed and rec.get("package_version"):
-            judge(rec, rec["package_version"], find)
+            judge(rec, rec["package_version"], find, RECORD_ONLY.get(bundle))
         elif not completed:
             find("harness", "the run stopped on an error before its checks finished")
         R.uninstall(host, tid, rec, "cleanup_uninstall")

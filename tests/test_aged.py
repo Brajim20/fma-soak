@@ -181,15 +181,18 @@ class Scripts(unittest.TestCase):
 
 
 class Judge(unittest.TestCase):
-    def judge(self, system=None, user=None, **obs):
+    def judge(self, system=None, user=None, record_only=None, rec_out=None, **obs):
         seeds = {"system": {"path": SYS_SEED, "version": "1.0.0.0", "patched_with": True, **(system or {})},
                  "user": {"path": USER_SEED, "version": "1.0.0.1", "patched_with": True, **(user or {})}}
         rec = {"seeds": seeds, "inventory_with_seed_seen": True, "update_over_seed_status": "installed",
+               "inventory_paths_with_seed": {"1.0.0.0": [SYS_SEED], "1.0.0.1": [USER_SEED]},
                "inventory_after_update": ["159.0.4402.55"],
                "inventory_paths_after_update": {"159.0.4402.55": ["/Applications/Copilot.app"]},
                "patched_after_update": True, **obs}
         found = []
-        aged.judge(rec, "159.0.4402.55", lambda shape, msg: found.append((shape, msg)))
+        aged.judge(rec, "159.0.4402.55", lambda shape, msg: found.append((shape, msg)), record_only)
+        if rec_out is not None:
+            rec_out.update(rec)
         return found
 
     def test_clean(self):
@@ -227,6 +230,46 @@ class Judge(unittest.TestCase):
         found = self.judge(update_over_seed_status="failed_install")
         self.assertEqual(found, [("install", "update over the seeded copies ended as failed_install")])
 
+    LEFT = dict(user={"patched_with": False, "seen_after_update": True}, patched_after_update=False,
+                inventory_after_update=["159.0.4402.55", "1.0.0.1"],
+                inventory_paths_after_update={"159.0.4402.55": ["/Applications/Copilot.app"], "1.0.0.1": [USER_SEED]})
+
+    def test_record_only_per_user_copy_is_recorded_not_found(self):  # Copilot on main (#62064)
+        rec = {}
+        found = self.judge(record_only={"user": "on purpose"}, rec_out=rec, **self.LEFT)
+        self.assertEqual(found, [])
+        self.assertEqual(len(rec["recorded"]), 3)
+        self.assertTrue(all(r["why"] == "on purpose" and USER_SEED in r["msg"] for r in rec["recorded"]))
+
+    def test_record_only_doesnt_hide_the_system_copy(self):
+        rec = {}
+        found = self.judge(system={"patched_with": False}, user={"patched_with": False},
+                           record_only={"user": "on purpose"}, rec_out=rec)
+        self.assertEqual([s for s, _ in found], ["S1"])
+        self.assertIn(SYS_SEED, found[0][1])
+        self.assertNotIn("recorded", rec)
+
+    def test_record_only_doesnt_hide_both_left(self):  # one judged copy left makes it a finding
+        found = self.judge(record_only={"user": "on purpose"}, patched_after_update=False,
+                           system={"seen_after_update": True}, user={"seen_after_update": True},
+                           inventory_after_update=["159.0.4402.55", "1.0.0.0", "1.0.0.1"],
+                           inventory_paths_after_update={"159.0.4402.55": ["/Applications/Copilot.app"],
+                                                         "1.0.0.0": [SYS_SEED], "1.0.0.1": [USER_SEED]})
+        self.assertEqual(len([s for s, _ in found if s == "S1"]), 2)
+
+    def test_record_only_doesnt_hide_a_missing_current_version(self):  # an app problem, not a seed's
+        found = self.judge(record_only={"user": "on purpose"}, inventory_after_update=["1.0.0.1"],
+                           inventory_paths_after_update={"1.0.0.1": [USER_SEED]})
+        self.assertEqual(len(found), 1)
+
+    def test_record_only_copy_fleet_never_listed_is_recorded(self):
+        rec = {}
+        found = self.judge(record_only={"user": "on purpose"}, rec_out=rec,
+                           system={"seen_by_osquery": True}, user={"seen_by_osquery": True},
+                           inventory_paths_with_seed={"1.0.0.0": [SYS_SEED]})
+        self.assertEqual(found, [])
+        self.assertEqual(rec["recorded"][0]["shape"], "harness")
+
 
 class InventoryWait(unittest.TestCase):
     def test_reaches(self):
@@ -249,7 +292,7 @@ class Flow(unittest.TestCase):
     PATHS = {"system": SYS_SEED, "user": USER_SEED}
 
     def run_flow(self, fail_at=None, install_cleans=("system", "user"), excluded=("system", "user"),
-                 osquery_sees=("system", "user")):
+                 osquery_sees=("system", "user"), bundle=COPILOT):
         host = self.host = {"seeded": set(), "installed": False, "scripts": []}
 
         def install(h, tid, rec, label, via="admin"):
@@ -289,7 +332,7 @@ class Flow(unittest.TestCase):
 
         state = {"harness_installed": {}}
         patches = [mock.patch.object(aged.R, n, f) for n, f in {
-            "catalog_manifest": lambda s: manifest(), "build": lambda: "5.1.0-rc", "start_watch": lambda h: {},
+            "catalog_manifest": lambda s: manifest(bundle), "build": lambda: "5.1.0-rc", "start_watch": lambda h: {},
             "load_state": lambda h: state, "save_state": lambda s, h: None, "ensure_title": lambda s, st, h: (7, False),
             "queue_idle": lambda h: True, "present": present, "run_script": run_script, "install": install,
             "uninstall": uninstall, "host_sw": host_sw, "api": lambda *a, **k: (200, {}),
@@ -310,8 +353,22 @@ class Flow(unittest.TestCase):
         self.assertFalse(host["installed"])
         self.assertEqual(state["harness_installed"], {})
 
-    def test_copilot_on_main_flags_the_per_user_copy(self):  # #62064: /Library only, in the query and the cleanup
+    def test_copilot_on_main_records_the_per_user_copy(self):  # #62064: /Library only, on purpose
         rec, host, _ = self.run_flow(install_cleans=("system",), excluded=("system",))
+        self.assertEqual(rec["outcome"], "pass", rec["findings"])
+        self.assertTrue(rec["inventory_cleared"])  # the judged (system-wide) copy cleared; no wait on the other
+        msgs = " | ".join(r["msg"] for r in rec["recorded"])
+        self.assertIn(f"per-user old copy at {USER_SEED}", msgs)
+        self.assertIn(f"1.0.0.1 at {USER_SEED}", msgs)
+        self.assertIn("never clears", msgs)
+        self.assertEqual(host["seeded"], set())
+
+    def test_copilot_system_copy_is_still_judged(self):
+        rec, _, _ = self.run_flow(install_cleans=(), excluded=())
+        self.assertIn(f"old copy at {SYS_SEED}", " | ".join(f["msg"] for f in rec["findings"]))
+
+    def test_same_gap_on_another_app_is_a_finding(self):
+        rec, host, _ = self.run_flow(install_cleans=("system",), excluded=("system",), bundle="com.microsoft.edgemac")
         msgs = " | ".join(f["msg"] for f in rec["findings"])
         self.assertEqual({f["shape"] for f in rec["findings"]}, {"S1"}, msgs)
         self.assertIn(f"per-user old copy at {USER_SEED}", msgs)
@@ -319,8 +376,15 @@ class Flow(unittest.TestCase):
         self.assertIn("never clears", msgs)
         self.assertEqual(host["seeded"], set())  # the harness removed its seeds anyway
 
-    def test_osquery_cant_see_the_per_user_copy_stops_at_once(self):
+    def test_copilot_per_user_copy_osquery_cant_see_is_recorded(self):
         rec, host, _ = self.run_flow(osquery_sees=("system",))
+        self.assertEqual(rec["outcome"], "pass", rec["findings"])
+        self.assertEqual(rec["recorded"][0]["shape"], "harness")
+        self.assertTrue(rec["inventory_cleared"])  # the system-wide checks still ran
+        self.assertEqual(host["seeded"], set())
+
+    def test_osquery_cant_see_the_per_user_copy_stops_at_once(self):
+        rec, host, _ = self.run_flow(osquery_sees=("system",), bundle="com.microsoft.edgemac")
         self.assertEqual([f["shape"] for f in rec["findings"]], ["harness"])
         self.assertIn("user seeded copy", rec["findings"][0]["msg"])
         self.assertNotIn("inventory_with_seed_seen", rec)  # no 15 min wait on Fleet
