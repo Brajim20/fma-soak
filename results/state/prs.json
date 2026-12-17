@@ -6975,15 +6975,11 @@
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
-   "claude-code/darwin": "pass",
+   "claude-code/darwin": "fail",
    "github-cli/darwin": "fail",
-   "microsoft-dotnet-sdk/darwin": "pass"
+   "microsoft-dotnet-sdk/darwin": "fail"
   },
-  "host_pending": [
-   "claude-code/darwin",
-   "github-cli/darwin",
-   "microsoft-dotnet-sdk/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62099,
@@ -7014,13 +7010,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S3] first install: Fleet says installed but the app isn't on the host; [S1] inventory never reported the app after install + refetch; [S3] second install: Fleet says installed but the app isn't on the host (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/claude-code/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "github-cli/darwin",
@@ -7045,13 +7041,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [add] add failed 422: Validation Failed: Couldn't download maintained app installer. URL (\"https://ghcr.io/v2/homebrew/core/gh/blobs/sha256:ed8b2fab5b94c52c191cad13df7ac941137b2cf58e69e0184692fc7a2acf3c35\") received response status code 401. (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "fail",
      "path": "ee/maintained-apps/outputs/github-cli/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "microsoft-dotnet-sdk/darwin",
@@ -7076,16 +7072,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S3] first install: Fleet says installed but the app isn't on the host; [S1] inventory never reported the app after install + refetch; [S3] second install: Fleet says installed but the app isn't on the host (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/microsoft-dotnet-sdk/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T00:51:47"
  },
  "62092": {
   "head": "9b3dea7240bef789f20b018d129ccdb3ff2f0d46",
@@ -7097,9 +7094,7 @@
   "apps": {
    "1password-cli/windows": "pass"
   },
-  "host_pending": [
-   "1password-cli/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62092,
@@ -7131,14 +7126,15 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: zip installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/1password-cli/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T00:51:47"
  }
 }
