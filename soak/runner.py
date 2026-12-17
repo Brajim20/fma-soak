@@ -15,6 +15,7 @@ Every step is recorded; the cycle JSON goes to results/soak/<date>/.
   python3 runner.py --canaries [darwin|windows]
 """
 import argparse, shlex, datetime, glob, json, os, re, socket, subprocess, sys, time, urllib.error, urllib.request
+from functools import cmp_to_key
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WS = os.path.dirname(HERE)
@@ -506,8 +507,11 @@ def variant_sibling(slug):
 TITLE_OVERRIDE = {}
 
 
-def inventory_findings(inv, pkg_ver, patched_passes, custom, rec, find):
-    """What inventory says after the first install, against the version just installed.
+def inventory_findings(inv, pkg_ver, patched_passes, custom, rec, find, paths=None):
+    """What inventory says after the first install, against the version just installed. Uses the UI's rule: Fleet
+    offers an update when any installed version is below the installer's (getUiStatus), so one older copy beside the
+    current one is a finding (#61840: EdgeUpdater's kept Copilot copies made an up-to-date host loop on updates).
+    paths: version -> installed_paths, to name where the older copies are.
     custom (prhost's custom package): Fleet links a custom package to inventory by exact name, without the FMA's
     unique_identifier / fuzzy name match, so 'never reported' and blank versions say nothing about the FMA
     (phpstorm-arm64: programs lists "PhpStorm 2026.2.3"; the real phpstorm FMA reports inventory fine). Recorded,
@@ -526,6 +530,11 @@ def inventory_findings(inv, pkg_ver, patched_passes, custom, rec, find):
                        f"version Fleet displays is behind")
         else:
             find("S1", f"inventory {inv} is lower than the installed package {pkg_ver} (#51377 shape: the patch policy can't pass)")
+    elif pkg_ver and any(x and vcmp(x, pkg_ver) < 0 for x in inv):
+        older = sorted({x for x in inv if x and vcmp(x, pkg_ver) < 0}, key=cmp_to_key(vcmp))
+        where = "; ".join(f"{x} at {', '.join((paths or {}).get(x) or ['unknown path'])}" for x in older)
+        find("S1", f"inventory also lists {where} beside {pkg_ver}: Fleet offers an update on an up-to-date host "
+                   f"(#61840 shape)" + ("; the patched query fails too" if patched_passes is False else ""))
 
 
 def ensure_title(slug, state, host):
@@ -1023,12 +1032,17 @@ def cycle(slug, host):
             find("S3", f"{rnd} install: Fleet says installed but the output shows errors: {rec[f'{rnd}_install_error_markers']}")
         if rnd == "first" and status == "installed":
             api("POST", f"/hosts/{host}/refetch")
-            inv, t0 = None, time.time()
+            inv, rows, t0 = None, [], time.time()
             while time.time() - t0 < 900 and not inv:
                 time.sleep(30)
                 sw = host_sw(host, tid) or {}
-                inv = [iv.get("version") for iv in sw.get("installed_versions") or []]
+                rows = sw.get("installed_versions") or []
+                inv = [iv.get("version") for iv in rows]
             rec["inventory_versions"] = inv
+            inv_paths = {}
+            for iv in rows:
+                inv_paths.setdefault(iv.get("version") or "", []).extend(iv.get("installed_paths") or [])
+            rec["inventory_paths"] = inv_paths
             pkg_ver = ((host_sw(host, tid) or {}).get("software_package") or {}).get("version")
             rec["package_version"] = pkg_ver
             custom = slug in TITLE_OVERRIDE
@@ -1053,7 +1067,7 @@ def cycle(slug, host):
                 if rec["patched_query_passes"] is False:
                     find("S1", f"patched query fails right after installing {pkg_ver}: the patch policy would flag an up-to-date host"
                                + (" (an older per-user copy is also on the host, #48248 shape)" if per_user_q else ""))
-            inventory_findings(inv, pkg_ver, rec.get("patched_query_passes"), custom, rec, find)
+            inventory_findings(inv, pkg_ver, rec.get("patched_query_passes"), custom, rec, find, inv_paths)
         import running  # S6: install again while the app is open
         if rnd == "second" and status == "installed" and p and running.in_cycle(slug):
             running.reinstall_open(host, tid, rec, find, slug.split("/")[1],

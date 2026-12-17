@@ -10,7 +10,7 @@ Status: proof of concept. It runs here, on GitHub Actions, before moving into fl
 
 | Layer | What | Runs |
 |---|---|---|
-| L0 | Audit of every manifest in `ee/maintained-apps/outputs` (dead URLs, hashes, versions behind upstream, Windows exists queries vs the name the installer registers), then a Fleet-side confirm of each suspect | daily |
+| L0 | Audit of every manifest in `ee/maintained-apps/outputs` (dead URLs, hashes, versions behind upstream, Windows exists queries vs the name the installer registers, macOS patched queries that don't exclude a vendor updater's cache of old bundles), then a Fleet-side confirm of each suspect | daily |
 | L1 | Update-pipeline suite against a throwaway Fleet server (`pipeline/`): the revision the soak instance runs, and fleetdm/fleet main (`.github/workflows/l1-pipeline.yml`) | nightly |
 | L2 | Lifecycle on the soak hosts: add → install → inventory and patch policy → uninstall → reinstall, plus upgrading from a pinned previous version. With the app open: a reinstall over the open app (every cycle), and the upgrade on alternate days. Which apps run when: see below | every 6 h pass |
 | L2 | Patch when closed: Fleet's own patch policy with "patch when closed" on one app a day per platform, over several passes: every attempt while the app is open must be a skip reported as one; after it's closed the patch must land without reopening it | daily |

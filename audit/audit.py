@@ -19,6 +19,7 @@ Checks (tracker task -> escapes):
   1.11 successor pkg    #58816 #51801   (--network; winget_health.py)
   1.12 dormant source   #58817          (--network)
   1.13 publisher drift  #58817          (--network)
+  1.14 updater caches   #52609 #61840
 """
 import argparse, datetime, hashlib, json, os, re, subprocess, sys, urllib.request, urllib.error
 from collections import defaultdict
@@ -138,6 +139,53 @@ def check_bundle_collisions(manifests):
         for b in re.findall(r"bundle_identifier\s*=\s*'([^']+)'", q, re.I):
             by_bundle[b.lower()].add(slug)
     return [{"bundle_identifier": b, "slugs": sorted(s)} for b, s in sorted(by_bundle.items()) if len(s) > 1]
+
+
+# Vendor updaters that keep older copies of the app bundle where osquery's apps table finds them. Fleet offers an
+# update when any inventoried copy is older than the installer, and an apps-based patched query fails on it, so every
+# app one of these updaters serves needs its cache excluded. Edge got the exclusion (#52652); Copilot, served by the
+# same EdgeUpdater, didn't, and the soak's short cycles never let the updater run (#61840). `marker`: text an app's
+# install or uninstall script contains when the app uses the updater; `cache`: the path its patched query must exclude.
+# App-specific exclusions (Docker's .back, Syncovery's nested apps, Teleport's ~/.tsh/bin) aren't shared, so they
+# aren't listed.
+UPDATER_CACHES = [
+    {"updater": "Microsoft EdgeUpdater", "marker": "EdgeUpdater",
+     "cache": "/Library/Application Support/Microsoft/EdgeUpdater/", "escapes": "#52609 #61840"},
+    {"updater": "Webex upgrades", "marker": "Webexteams_upgrades",
+     "cache": "/Library/Application Support/Cisco Spark/Webexteams_upgrades_", "escapes": "#47440"},
+    {"updater": "FluidVoice rollback backups", "marker": "RollbackBackups",
+     "cache": "/Library/Application Support/Fluid/RollbackBackups/", "escapes": "—"},
+]
+
+
+def excludes(literal, cache):
+    """True when `path NOT LIKE literal` keeps rows under `cache` out: the literal names the cache or a part of it
+    ('%EdgeUpdater%'), or something narrower inside it."""
+    core = literal.replace("\\", "")
+    pieces = [x for x in core.split("%") if x]
+    return bool(pieces) and (all(x in cache for x in pieces) or core.strip("%").startswith(cache))
+
+
+def check_updater_exclusions(manifests):
+    """1.14: macOS apps whose scripts show they use a vendor updater from UPDATER_CACHES, with a patched query that
+    reads the apps table without excluding that updater's cache: the patch policy fails, and Fleet keeps offering an
+    update, on hosts where the updater has kept an older copy."""
+    out = []
+    for slug, m in sorted(manifests.items()):
+        if not slug.endswith("/darwin") or not m.get("versions"):
+            continue
+        v = m["versions"][0]
+        patched = v.get("queries", {}).get("patched", "")
+        if not re.search(r"\bFROM\s+apps\b", patched, re.I):
+            continue
+        refs = m.get("refs", {})
+        scripts = "\n".join(refs.get(v.get(k, ""), "") for k in ("install_script_ref", "uninstall_script_ref"))
+        literals = re.findall(r"\bNOT\s+LIKE\s+'([^']*)'", patched, re.I)
+        for u in UPDATER_CACHES:
+            if u["marker"] in scripts and not any(excludes(lit, u["cache"]) for lit in literals):
+                out.append({"slug": slug, "kind": "updater_cache_not_excluded", "updater": u["updater"],
+                            "cache": u["cache"], "escapes": u["escapes"]})
+    return out
 
 
 def check_shared_installers(manifests):
@@ -567,7 +615,8 @@ def write_report(rep):
                             ("version_went_down", "1.6 Version went down", "#50968 #55546"),
                             ("windows_user_scope", "1.7 Windows user-scope installers", "#50857 #51138"),
                             ("bundle_collisions", "1.8 macOS apps detecting the same bundle ID", "#51299 #57051"),
-                            ("shared_installers", "1.10 FMAs sharing one installer (breaks GitOps for fleets with both)", "#42446")]:
+                            ("shared_installers", "1.10 FMAs sharing one installer (breaks GitOps for fleets with both)", "#42446"),
+                            ("updater_cache_not_excluded", "1.14 Vendor updater keeps old copies the patched query doesn't exclude", "#52609 #61840")]:
         v = rep["checks"].get(key)
         L.append(f"| {label} | {'—' if v is None else len(v)} | {esc} |")
     L += ["", f"Hashless (`no_check`) apps: {len(rep['hashless'])} · "
@@ -615,6 +664,7 @@ def main():
     c["windows_user_scope"] = check_windows_scope(inputs)
     c["bundle_collisions"] = check_bundle_collisions(manifests)
     c["shared_installers"] = check_shared_installers(manifests)
+    c["updater_cache_not_excluded"] = check_updater_exclusions(manifests)
     c["frozen_inputs"] = check_frozen(a.ref, inputs)
     c["missing_manifest"] = [{"slug": x["slug"]} for x in apps if x["slug"] not in manifests]
     if a.network:

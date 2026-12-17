@@ -216,6 +216,11 @@ def audit_section(date):
             known = next((t["verdict"] for t in TRIAGE if t["app"] in x["slugs"]), None)
             out.append(f"- macOS bundle ID `{x['bundle_identifier']}` is detected by {', '.join(x['slugs'])}"
                        + (f" — triaged: {known}" if known else " — **new, needs a look**"))
+        for x in json.load(open(a))["checks"].get("updater_cache_not_excluded") or []:
+            known = next((t["verdict"] for t in TRIAGE if t["app"] == x["slug"]), None)
+            out.append(f"- **{x['slug']}** uses {x['updater']}, but its patched query doesn't exclude `{x['cache']}`"
+                       f" ({x['escapes']} shape)"
+                       + (f" — triaged: {known}" if known else " — **new, needs a look**"))
     return out or ["No audit ran this day."]
 
 

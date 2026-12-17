@@ -53,6 +53,29 @@ class InventoryFindings(unittest.TestCase):
     def test_fma_current_is_clean(self):
         self.assertEqual(self.run_(["3.13.15"])[0], [])
 
+    def test_fma_older_copy_beside_current(self):  # #61840: EdgeUpdater kept 158 beside the installed 159
+        found, _ = self.run_(["158.0.4370.63", "159.0.4402.55"], pkg_ver="159.0.4402.55")
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0][0], "S1")
+        self.assertIn("#61840 shape", found[0][1])
+        self.assertNotIn("patched query fails", found[0][1])
+
+    def test_fma_older_copy_names_its_path(self):
+        cache = "/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/158.0.4370.63/Copilot.app"
+        found, rec = [], {}
+        runner.inventory_findings(["159.0.4402.55", "158.0.4370.63"], "159.0.4402.55", False, False, rec,
+                                  lambda shape, msg: found.append((shape, msg)),
+                                  {"158.0.4370.63": [cache], "159.0.4402.55": ["/Applications/Copilot.app"]})
+        self.assertIn(f"158.0.4370.63 at {cache}", found[0][1])
+        self.assertNotIn("/Applications/Copilot.app", found[0][1])
+        self.assertIn("the patched query fails too", found[0][1])
+
+    def test_fma_newer_copy_beside_current_is_clean(self):
+        self.assertEqual(self.run_(["3.13.15", "3.13.16"])[0], [])
+
+    def test_fma_blank_beside_current_is_clean(self):
+        self.assertEqual(self.run_(["", "3.13.15"])[0], [])
+
     def test_custom_unlinked_is_recorded_not_flagged(self):  # phpstorm-arm64 on 629, 2026-12-03
         found, rec = self.run_([], custom=True)
         self.assertEqual(found, [])
