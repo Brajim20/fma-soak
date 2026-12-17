@@ -1,5 +1,5 @@
 """soak/aged.py: the aged-host scenario (#61840). Run: python3 -m unittest discover tests"""
-import datetime, os, plistlib, shutil, subprocess, sys, tempfile, unittest
+import datetime, os, plistlib, shlex, shutil, subprocess, sys, tempfile, unittest
 from unittest import mock
 
 os.environ.setdefault("FMA_SOAK_TOKEN", "test")  # runner reads a token at import; nothing here calls the API
@@ -10,6 +10,8 @@ COPILOT = "com.microsoft.m365copilot"
 PATCHED = (f"SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM apps WHERE bundle_identifier = '{COPILOT}' "
            "AND path NOT LIKE '/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-%' "
            "AND version_compare(bundle_short_version, '159.0.4402.55') < 0);")
+SYS_SEED = "/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.0/Copilot.app"
+USER_SEED = "/Users/u/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.1/Copilot.app"
 
 
 def manifest(bundle=COPILOT, script="remove_launchctl_service 'com.microsoft.EdgeUpdater.wake.system'"):
@@ -31,9 +33,8 @@ class Eligible(unittest.TestCase):
         self.assertIn("com.microsoft.newapp", why)
         self.assertIn("aged.CHANNELS", why)
 
-    def test_seed_path(self):
-        self.assertEqual(aged.seed_path("mscopilot-stable", "/Applications/Copilot.app"),
-                         "/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.0/Copilot.app")
+    def test_seed_versions_differ(self):  # inventory rows tell the two copies apart
+        self.assertNotEqual(aged.SEED_VERSIONS["system"], aged.SEED_VERSIONS["user"])
 
 
 class Pick(unittest.TestCase):
@@ -46,18 +47,26 @@ class Pick(unittest.TestCase):
 
 
 class Scripts(unittest.TestCase):
+    """The seed and cleanup scripts run for real, against a temp system root and a temp home."""
+
     def setUp(self):
         self.dir = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.dir)
+        self.sys_root = os.path.join(self.dir, "sys", aged.UPDATER_APPS)
+        self.home = os.path.join(self.dir, "home")
+        self.user_root = os.path.join(self.home, aged.UPDATER_APPS)
+        os.makedirs(self.home)
         # a stub lsregister that logs its calls: the real one would register a fake Copilot on this machine
         self.ls_log = os.path.join(self.dir, "lsregister.log")
         stub = os.path.join(self.dir, "lsregister")
         with open(stub, "w") as f:
             f.write(f'#!/bin/sh\necho "$@" >> "{self.ls_log}"\n')
         os.chmod(stub, 0o755)
-        p = mock.patch.object(aged, "LSREGISTER", stub)
-        p.start()
-        self.addCleanup(p.stop)
+        for name, value in {"LSREGISTER": stub, "SEED_ROOT": self.sys_root,
+                            "CONSOLE_SH": f"u=$(id -un); h={shlex.quote(self.home)}"}.items():
+            p = mock.patch.object(aged, name, value)
+            p.start()
+            self.addCleanup(p.stop)
 
     def ls_calls(self):
         if not os.path.exists(self.ls_log):
@@ -65,123 +74,158 @@ class Scripts(unittest.TestCase):
         with open(self.ls_log) as f:
             return f.read().splitlines()
 
-    @unittest.skipUnless(sys.platform == "darwin", "PlistBuddy is macOS only")
-    def test_seed_clones_and_relabels(self):
-        src = os.path.join(self.dir, "Copilot.app")
+    def sh(self, body):
+        return subprocess.run(["sh", "-c", body], capture_output=True, text=True)
+
+    def app(self, bundle=COPILOT, name="Copilot.app"):
+        src = os.path.join(self.dir, name)
         os.makedirs(os.path.join(src, "Contents"))
         with open(os.path.join(src, "Contents", "Info.plist"), "wb") as f:
-            plistlib.dump({"CFBundleIdentifier": COPILOT, "CFBundleShortVersionString": "159.0.4402.55",
+            plistlib.dump({"CFBundleIdentifier": bundle, "CFBundleShortVersionString": "159.0.4402.55",
                            "CFBundleVersion": "159.0.4402.55"}, f)
-        dst = os.path.join(self.dir, "apps", "mscopilot-stable", aged.SEED_VERSION, "Copilot.app")
-        out = subprocess.run(["sh", "-c", aged.seed_script(src, dst, COPILOT)], capture_output=True, text=True)
-        self.assertIn(f"seeded {dst}", out.stdout)
-        self.assertEqual(self.ls_calls(), [f"-f {dst}"])  # osquery only sees a registered copy
-        with open(os.path.join(dst, "Contents", "Info.plist"), "rb") as f:
-            info = plistlib.load(f)
-        self.assertEqual(info["CFBundleShortVersionString"], aged.SEED_VERSION)
+        return src
+
+    def version(self, app):
+        with open(os.path.join(app, "Contents", "Info.plist"), "rb") as f:
+            return plistlib.load(f)["CFBundleShortVersionString"]
+
+    def plant(self, root, channel, version):
+        d = os.path.join(root, channel, version)
+        os.makedirs(os.path.join(d, "Copilot.app"))
+        open(os.path.join(d, aged.MARKER), "w").close()
+        return os.path.join(d, "Copilot.app")
+
+    @unittest.skipUnless(sys.platform == "darwin", "PlistBuddy is macOS only")
+    def test_system_seed(self):
+        src = self.app()
+        out = self.sh(aged.seed_script(src, COPILOT, "mscopilot-stable", "system"))
+        dst = os.path.join(self.sys_root, "mscopilot-stable", "1.0.0.0", "Copilot.app")
+        self.assertIn(f"seeded {dst}", out.stdout, out.stderr)
+        self.assertEqual(self.version(dst), "1.0.0.0")
+        self.assertEqual(self.version(src), "159.0.4402.55")  # source untouched
         self.assertTrue(os.path.exists(os.path.join(os.path.dirname(dst), aged.MARKER)))
-        with open(os.path.join(src, "Contents", "Info.plist"), "rb") as f:
-            self.assertEqual(plistlib.load(f)["CFBundleShortVersionString"], "159.0.4402.55")  # source untouched
+        self.assertEqual(self.ls_calls(), [f"-f {dst}"])  # osquery only sees a registered copy
+
+    @unittest.skipUnless(sys.platform == "darwin", "PlistBuddy is macOS only")
+    def test_user_seed_goes_in_the_console_users_home(self):
+        src = self.app()
+        out = self.sh(aged.seed_script(src, COPILOT, "mscopilot-stable", "user"))
+        dst = os.path.join(self.user_root, "mscopilot-stable", "1.0.0.1", "Copilot.app")
+        self.assertIn(f"seeded {dst}", out.stdout, out.stderr)
+        self.assertEqual(self.version(dst), "1.0.0.1")
+        self.assertEqual(os.stat(os.path.join(self.home, "Library")).st_uid, os.getuid())
+        self.assertEqual(self.ls_calls(), [f"-f {dst}"])
+
+    @unittest.skipUnless(sys.platform == "darwin", "PlistBuddy is macOS only")
+    def test_user_seed_needs_a_console_user(self):
+        with mock.patch.object(aged, "CONSOLE_SH", "u=root; h=/var/root"):
+            out = self.sh(aged.seed_script(self.app(), COPILOT, "mscopilot-stable", "user"))
+        self.assertEqual(out.returncode, 7)
+        self.assertIn("no console user", out.stdout)
+        self.assertEqual(self.ls_calls(), [])
 
     @unittest.skipUnless(sys.platform == "darwin", "PlistBuddy is macOS only")
     def test_seed_refuses_another_bundle(self):
-        src = os.path.join(self.dir, "Other.app")
-        os.makedirs(os.path.join(src, "Contents"))
-        with open(os.path.join(src, "Contents", "Info.plist"), "wb") as f:
-            plistlib.dump({"CFBundleIdentifier": "com.example.other"}, f)
-        dst = os.path.join(self.dir, "apps", "c", aged.SEED_VERSION, "Other.app")
-        out = subprocess.run(["sh", "-c", aged.seed_script(src, dst, COPILOT)], capture_output=True, text=True)
+        out = self.sh(aged.seed_script(self.app("com.example.other", "Other.app"), COPILOT, "c", "system"))
         self.assertEqual(out.returncode, 2)
-        self.assertFalse(os.path.exists(os.path.dirname(dst)))
+        self.assertFalse(os.path.exists(os.path.join(self.sys_root, "c")))
 
-    def remove(self, root, channel, seed=None):
-        with mock.patch.object(aged, "SEED_ROOT", root):
-            return subprocess.run(["sh", "-c", aged.remove_script(channel, seed)], capture_output=True, text=True)
+    def test_remove_cleans_both_folders_and_keeps_the_updaters_own(self):
+        sys_seed = self.plant(self.sys_root, "mscopilot-stable", "1.0.0.0")
+        user_seed = self.plant(self.user_root, "mscopilot-stable", "1.0.0.1")
+        real = os.path.join(self.user_root, "mscopilot-stable", "158.0.4370.63", "Copilot.app")  # EdgeUpdater's
+        os.makedirs(real)
+        out = self.sh(aged.remove_script("mscopilot-stable"))
+        self.assertIn("seed clean", out.stdout)
+        self.assertEqual(out.stdout.count("seed removed"), 2)
+        self.assertFalse(os.path.exists(sys_seed) or os.path.exists(user_seed))
+        self.assertTrue(os.path.isdir(real))
+        self.assertEqual(sorted(self.ls_calls()), sorted([f"-u {sys_seed}", f"-u {user_seed}"]))
 
-    def test_remove_unregisters_before_deleting(self):
-        root = os.path.join(self.dir, "EdgeUpdater", "apps")
-        app = os.path.join(root, "mscopilot-stable", aged.SEED_VERSION, "Copilot.app")
-        os.makedirs(app)
-        open(os.path.join(os.path.dirname(app), aged.MARKER), "w").close()
-        self.remove(root, "mscopilot-stable")
-        self.assertEqual(self.ls_calls(), [f"-u {app}"])
-        self.assertFalse(os.path.exists(app))
+    def test_remove_tidies_what_it_emptied_in_the_home(self):
+        self.plant(self.user_root, "mscopilot-stable", "1.0.0.1")
+        self.sh(aged.remove_script("mscopilot-stable"))
+        self.assertFalse(os.path.exists(os.path.join(self.home, "Library/Application Support/Microsoft")))
+        self.assertTrue(os.path.isdir(os.path.join(self.home, "Library/Application Support")))
 
-    def test_remove_unregisters_a_seed_the_app_already_deleted(self):  # the install script removed it first
-        root = os.path.join(self.dir, "EdgeUpdater", "apps")
-        gone = os.path.join(root, "mscopilot-stable", aged.SEED_VERSION, "Copilot.app")
-        out = self.remove(root, "mscopilot-stable", seed=gone)
-        self.assertEqual(self.ls_calls(), [f"-u {gone}"])
+    def test_runs_on_one_host_keep_each_others_seeds(self):  # Copilot and Edge side by side on one host
+        for root in (self.sys_root, self.user_root):
+            self.plant(root, "mscopilot-stable", "1.0.0.0")
+            theirs = self.plant(root, "msedge-stable", "1.0.0.0")
+        self.sh(aged.remove_script("mscopilot-stable"))
+        for root in (self.sys_root, self.user_root):
+            self.assertFalse(os.path.exists(os.path.join(root, "mscopilot-stable")))
+            self.assertTrue(os.path.exists(os.path.join(root, "msedge-stable", "1.0.0.0", aged.MARKER)))
+
+    def test_remove_unregisters_seeds_the_app_already_deleted(self):  # the install script removed them first
+        out = self.sh(aged.remove_script("mscopilot-stable", [SYS_SEED, USER_SEED]))
+        self.assertEqual(self.ls_calls(), [f"-u {SYS_SEED}", f"-u {USER_SEED}"])
         self.assertEqual(out.stdout.strip(), "seed clean")
 
-    def test_remove_takes_only_marked_folders(self):
-        root = os.path.join(self.dir, "EdgeUpdater", "apps")
-        seeded = os.path.join(root, "mscopilot-stable", aged.SEED_VERSION)
-        real = os.path.join(root, "mscopilot-stable", "158.0.4370.63", "Copilot.app")  # the updater's own copy
-        os.makedirs(seeded); os.makedirs(real)
-        open(os.path.join(seeded, aged.MARKER), "w").close()
-        out = self.remove(root, "mscopilot-stable")
-        self.assertIn("seed clean", out.stdout)
-        self.assertEqual(out.stdout.count("seed removed"), 1)
-        self.assertFalse(os.path.exists(seeded))
-        self.assertTrue(os.path.isdir(real))
-
-    def test_runs_on_one_host_keep_each_others_seed(self):  # Copilot and Edge side by side on one host
-        root = os.path.join(self.dir, "EdgeUpdater", "apps")
-        mine = os.path.join(root, "mscopilot-stable", aged.SEED_VERSION)
-        theirs = os.path.join(root, "msedge-stable", aged.SEED_VERSION)
-        for d in (mine, theirs):
-            os.makedirs(d)
-            open(os.path.join(d, aged.MARKER), "w").close()
-        self.remove(root, "mscopilot-stable")
-        self.assertFalse(os.path.exists(os.path.join(root, "mscopilot-stable")))  # emptied, so removed
-        self.assertTrue(os.path.exists(os.path.join(theirs, aged.MARKER)))
-        self.remove(root, "msedge-stable")
-        self.assertFalse(os.path.exists(os.path.join(self.dir, "EdgeUpdater")))  # last one out removes the rest
+    def test_remove_without_a_console_user_still_cleans_system(self):
+        sys_seed = self.plant(self.sys_root, "mscopilot-stable", "1.0.0.0")
+        with mock.patch.object(aged, "CONSOLE_SH", "u=; h="):
+            out = self.sh(aged.remove_script("mscopilot-stable"))
+        self.assertFalse(os.path.exists(sys_seed))
+        self.assertEqual(out.stdout.strip().splitlines()[-1], "seed clean")
 
     def test_remove_with_nothing_seeded(self):
-        out = self.remove(os.path.join(self.dir, "missing", "apps"), "mscopilot-stable")
-        self.assertEqual(out.stdout.strip(), "seed clean")
+        self.assertEqual(self.sh(aged.remove_script("mscopilot-stable")).stdout.strip(), "seed clean")
 
     def test_channel_must_be_one_folder_name(self):
         for bad in ("", "..", "a/b", "*", "x y"):
             with self.assertRaises(ValueError):
                 aged.remove_script(bad)
+            with self.assertRaises(ValueError):
+                aged.seed_script("/A.app", COPILOT, bad, "system")
 
 
 class Judge(unittest.TestCase):
-    SEED = "/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.0/Copilot.app"
-
-    def judge(self, **obs):
-        rec = {"seed_path": self.SEED, "patched_with_seed": True, "inventory_with_seed_seen": True,
-               "update_over_seed_status": "installed", "inventory_after_update": ["159.0.4402.55"],
+    def judge(self, system=None, user=None, **obs):
+        seeds = {"system": {"path": SYS_SEED, "version": "1.0.0.0", "patched_with": True, **(system or {})},
+                 "user": {"path": USER_SEED, "version": "1.0.0.1", "patched_with": True, **(user or {})}}
+        rec = {"seeds": seeds, "inventory_with_seed_seen": True, "update_over_seed_status": "installed",
+               "inventory_after_update": ["159.0.4402.55"],
                "inventory_paths_after_update": {"159.0.4402.55": ["/Applications/Copilot.app"]},
                "patched_after_update": True, **obs}
         found = []
         aged.judge(rec, "159.0.4402.55", lambda shape, msg: found.append((shape, msg)))
         return found
 
-    def test_fixed_catalog_is_clean(self):
+    def test_clean(self):
         self.assertEqual(self.judge(), [])
 
-    def test_pre_fix_copilot(self):  # #61840 as reported: the copy stays and the patched query fails
-        found = self.judge(patched_with_seed=False, patched_after_update=False,
-                           inventory_after_update=["1.0.0.0", "159.0.4402.55"],
-                           inventory_paths_after_update={"1.0.0.0": [self.SEED],
-                                                         "159.0.4402.55": ["/Applications/Copilot.app"]})
+    def test_system_copy_fails_the_patched_query(self):  # #61840 before #62064
+        found = self.judge(system={"patched_with": False}, user={"patched_with": False})
+        self.assertEqual(len(found), 1)
+        self.assertIn(f"old copy at {SYS_SEED}", found[0][1])
+
+    def test_only_the_per_user_copy_fails_the_patched_query(self):  # #62064's query is anchored at /Library
+        found = self.judge(user={"patched_with": False})
+        self.assertEqual(len(found), 1)
+        self.assertIn(f"per-user old copy at {USER_SEED}", found[0][1])
+        self.assertIn("system-wide copy alone passes", found[0][1])
+
+    def test_per_user_copy_left_after_the_update(self):  # Copilot's install cleans only the system-wide folder
+        found = self.judge(user={"patched_with": False, "seen_after_update": True}, patched_after_update=False,
+                           inventory_after_update=["159.0.4402.55", "1.0.0.1"],
+                           inventory_paths_after_update={"159.0.4402.55": ["/Applications/Copilot.app"],
+                                                         "1.0.0.1": [USER_SEED]})
         msgs = [m for s, m in found if s == "S1"]
         self.assertEqual(len(msgs), 3)
-        self.assertTrue(any("patched query fails with EdgeUpdater's old copy" in m for m in msgs))
-        self.assertTrue(any(f"1.0.0.0 at {self.SEED}" in m for m in msgs))
-        self.assertTrue(any("update never clears" in m for m in msgs))
+        self.assertTrue(any(f"1.0.0.1 at {USER_SEED}" in m for m in msgs))
+        self.assertTrue(any(f"({USER_SEED} still there)" in m and "never clears" in m for m in msgs))
 
-    def test_seed_never_inventoried_is_harness_only(self):
-        found = self.judge(inventory_with_seed_seen=False)
+    def test_seeds_never_inventoried_is_harness_only(self):
+        found = self.judge(inventory_with_seed_seen=False,
+                           inventory_paths_with_seed={"1.0.0.0": [SYS_SEED]})
         self.assertEqual([s for s, _ in found], ["harness"])
+        self.assertIn(USER_SEED, found[0][1])
+        self.assertNotIn(SYS_SEED, found[0][1])
 
     def test_update_failed(self):
         found = self.judge(update_over_seed_status="failed_install")
-        self.assertEqual(found, [("install", "update over the seeded copy ended as failed_install")])
+        self.assertEqual(found, [("install", "update over the seeded copies ended as failed_install")])
 
 
 class InventoryWait(unittest.TestCase):
@@ -189,28 +233,31 @@ class InventoryWait(unittest.TestCase):
         rows = iter([[], [{"version": "1.0.0.0", "installed_paths": ["/x"]}, {"version": "2.0"}]])
         with mock.patch.object(aged.R, "api"), \
              mock.patch.object(aged.R, "host_sw", lambda h, t: {"installed_versions": next(rows)}):
-            got = aged.inventory_wait(1, 2, lambda vs: "1.0.0.0" in vs, sleep=lambda s: None)
+            got = aged.inventory_wait(1, 2, lambda vs, p: "/x" in p.get("1.0.0.0", []), sleep=lambda s: None)
         self.assertEqual(got, (True, ["1.0.0.0", "2.0"], {"1.0.0.0": ["/x"], "2.0": []}))
 
     def test_times_out(self):
         with mock.patch.object(aged.R, "api"), \
              mock.patch.object(aged.R, "host_sw", lambda h, t: {"installed_versions": [{"version": "2.0"}]}):
-            reached, vs, _ = aged.inventory_wait(1, 2, lambda vs: False, timeout=0.01, sleep=lambda s: None)
+            reached, vs, _ = aged.inventory_wait(1, 2, lambda vs, p: False, timeout=0.01, sleep=lambda s: None)
         self.assertEqual((reached, vs), (False, ["2.0"]))  # the last versions seen, for the record
 
 
 class Flow(unittest.TestCase):
-    """aged_host against a fake host: Fleet's install script removes the seed (the fixed catalog)."""
+    """aged_host against a fake host. Defaults model Edge on main: the patched query excludes both folders and the
+    install script removes both copies."""
+    PATHS = {"system": SYS_SEED, "user": USER_SEED}
 
-    def run_flow(self, fail_at=None, install_cleans=True, osquery_sees_seed=True):
-        host = self.host = {"seeded": False, "installed": False, "scripts": []}
+    def run_flow(self, fail_at=None, install_cleans=("system", "user"), excluded=("system", "user"),
+                 osquery_sees=("system", "user")):
+        host = self.host = {"seeded": set(), "installed": False, "scripts": []}
 
         def install(h, tid, rec, label, via="admin"):
             if label == fail_at:
                 raise RuntimeError("boom")
             host["installed"] = True
-            if label == "update_over_seed" and install_cleans:
-                host["seeded"] = False
+            if label == "update_over_seed":
+                host["seeded"] -= set(install_cleans)
             rec[f"{label}_status"] = "installed"
 
         def uninstall(h, tid, rec, label):
@@ -219,25 +266,25 @@ class Flow(unittest.TestCase):
 
         def run_script(h, body, timeout=900, raw=False):
             host["scripts"].append(body)
-            if "seeded $dst" in body:
-                host["seeded"] = True
-                return {"exit_code": 0, "output": "seeded /x"}
-            host["seeded"] = False
+            for scope in aged.SCOPES:
+                if f"# scope: {scope}" in body:
+                    host["seeded"].add(scope)
+                    out = f"seeded {self.PATHS[scope]}\n"
+                    return {"exit_code": 0, "output": out.replace("/Users/u/", "/Users/<user>/"), "raw_output": out}
+            host["seeded"].clear()
             return {"exit_code": 0, "output": "seed clean"}
 
         def present(h, q, tries=4):
-            if q.startswith("SELECT 1 FROM apps WHERE bundle_identifier") and "path LIKE" not in q:
-                return host["installed"]
-            if "path LIKE" in q:
-                return host["seeded"]
             if "WHERE path = " in q:
-                return host["seeded"] and osquery_sees_seed
-            return True  # patched query: the fixed catalog excludes the folder
+                scope = next(s for s, p in self.PATHS.items() if p in q)
+                return scope in host["seeded"] and scope in osquery_sees
+            if q.startswith("SELECT 1 FROM apps WHERE bundle_identifier"):
+                return host["installed"]
+            return not any(s in host["seeded"] and s not in excluded for s in aged.SCOPES)  # patched query
 
         def host_sw(h, tid):
             iv = [{"version": "159.0.4402.55", "installed_paths": ["/Applications/Copilot.app"]}] if host["installed"] else []
-            if host["seeded"]:
-                iv.append({"version": aged.SEED_VERSION, "installed_paths": ["/seed"]})
+            iv += [{"version": aged.SEED_VERSIONS[s], "installed_paths": [self.PATHS[s]]} for s in sorted(host["seeded"])]
             return {"software_package": {"version": "159.0.4402.55"}, "installed_versions": iv}
 
         state = {"harness_installed": {}}
@@ -248,43 +295,49 @@ class Flow(unittest.TestCase):
             "uninstall": uninstall, "host_sw": host_sw, "api": lambda *a, **k: (200, {}),
             "context": lambda h, q: {"path": "/Applications/Copilot.app"}, "finish": lambda rec: rec}.items()]
         patches.append(mock.patch.object(aged.time, "sleep", lambda s: None))
+        patches.append(mock.patch.object(aged, "INVENTORY_TIMEOUT", 0.05))
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
         return aged.aged_host("microsoft-365-copilot/darwin", 865), host, state
 
-    def test_fixed_catalog_passes(self):
+    def test_both_folders_handled_passes(self):
         rec, host, state = self.run_flow()
         self.assertEqual(rec["outcome"], "pass", rec["findings"])
+        self.assertEqual(rec["seeds"]["user"]["path"], USER_SEED)  # the raw path, not the scrubbed one
         self.assertTrue(rec["inventory_with_seed_seen"])
         self.assertTrue(rec["inventory_cleared"])
         self.assertFalse(host["installed"])
         self.assertEqual(state["harness_installed"], {})
 
-    def test_install_that_keeps_the_seed_is_a_finding(self):
-        with mock.patch.object(aged, "INVENTORY_TIMEOUT", 0.01):
-            rec, host, _ = self.run_flow(install_cleans=False)
-        self.assertIn("#61840 shape", " ".join(f["msg"] for f in rec["findings"]))
-        self.assertFalse(host["seeded"])  # the harness removed its seed anyway
+    def test_copilot_on_main_flags_the_per_user_copy(self):  # #62064: /Library only, in the query and the cleanup
+        rec, host, _ = self.run_flow(install_cleans=("system",), excluded=("system",))
+        msgs = " | ".join(f["msg"] for f in rec["findings"])
+        self.assertEqual({f["shape"] for f in rec["findings"]}, {"S1"}, msgs)
+        self.assertIn(f"per-user old copy at {USER_SEED}", msgs)
+        self.assertIn(f"1.0.0.1 at {USER_SEED}", msgs)
+        self.assertIn("never clears", msgs)
+        self.assertEqual(host["seeded"], set())  # the harness removed its seeds anyway
 
-    def test_seed_osquery_cant_see_stops_at_once(self):  # 865/860 2026-12-17: Spotlight off, copy unregistered
-        rec, host, _ = self.run_flow(osquery_sees_seed=False)
+    def test_osquery_cant_see_the_per_user_copy_stops_at_once(self):
+        rec, host, _ = self.run_flow(osquery_sees=("system",))
         self.assertEqual([f["shape"] for f in rec["findings"]], ["harness"])
-        self.assertIn("doesn't list the seeded copy", rec["findings"][0]["msg"])
+        self.assertIn("user seeded copy", rec["findings"][0]["msg"])
         self.assertNotIn("inventory_with_seed_seen", rec)  # no 15 min wait on Fleet
-        self.assertNotIn("update_over_seed_status", rec)
-        self.assertFalse(host["seeded"])
+        self.assertEqual(host["seeded"], set())
         self.assertFalse(host["installed"])
 
-    def test_cleanup_names_the_seed(self):
-        rec, host, _ = self.run_flow()
-        self.assertIn(aged.shlex.quote(rec["seed_path"]), host["scripts"][-1])
+    def test_cleanup_names_both_seeds(self):
+        self.run_flow()
+        last = self.host["scripts"][-1]
+        self.assertIn(shlex.quote(SYS_SEED), last)
+        self.assertIn(shlex.quote(USER_SEED), last)
 
     def test_error_still_cleans_up(self):
         with self.assertRaises(RuntimeError):
             self.run_flow(fail_at="update_over_seed")
         self.assertFalse(self.host["installed"])
-        self.assertFalse(self.host["seeded"])
+        self.assertEqual(self.host["seeded"], set())
 
 
 if __name__ == "__main__":
