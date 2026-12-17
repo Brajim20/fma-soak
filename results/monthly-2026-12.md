@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a)
 
-**1. Runs** — 8178 cycles: pass 5597, findings 1040, flaky 50, environment 507, harness 8, skipped 976
+**1. Runs** — 8445 cycles: pass 5694, findings 1055, flaky 50, environment 514, harness 8, skipped 1124
 
-**2. Coverage** — darwin 992/977 (101.5%), quarter 1/1 this week 926/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/708 (100.1%), quarter 1/1 this week 481/658, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 992/977 (101.5%), quarter 1/1 this week 926/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/708 (100.1%), quarter 1/1 this week 492/658, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -455,15 +455,15 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom-vdi-workplace/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 ### 5.0.0-rc.2612080136 (640c9bed79) → 5.1.0-rc.2612151645 (84763bd38a)
-333 app runs seen on both builds; 39 changed.
+345 app runs seen on both builds; 40 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
 | 1password/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | 1password/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | 1password/windows@864 (lifecycle) | findings | pass | ✅ fixed |
+| 3dxware-10/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | 3dxware-10/windows@862 (lifecycle) | findings | pass | ✅ fixed |
-| adobe-creative-cloud/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | advanced-ip-scanner/windows@862 (lifecycle) | findings | skipped | changed |
 | airparrot/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | azul-zulu-25-jdk/windows@862 (lifecycle) | findings | skipped | changed |
@@ -497,6 +497,7 @@
 | viscosity/windows@862 (lifecycle) | skipped | findings | changed |
 | visual-studio-code/windows@859 (lifecycle) | pass | flaky | 🔴 regressed |
 | visual-studio-code/windows@863 (update_path) | findings | pass | ✅ fixed |
+| winlogbeat/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | wiztree/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 
 **5. Plan changes**

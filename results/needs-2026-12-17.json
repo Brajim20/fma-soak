@@ -1,0 +1,76 @@
+[
+ {
+  "app": "virtualbox/windows@861",
+  "shape": "S1",
+  "msgs": [
+   "inventory never reported the app after install + refetch"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/virtualbox_windows-861-031112.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/virtualbox/windows.json), [virtualbox.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/virtualbox.json), [virtualbox_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/virtualbox_install.ps1), [virtualbox_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/virtualbox_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2026-05-29 Windows FMA - VirtualBox (#46400) \u00b7 issues mentioning it: #49304 (open), #43002 (open), #37326 (closed), #20846 (closed), #8252 (closed)"
+ },
+ {
+  "app": "vnc-viewer/windows@859",
+  "shape": "S1",
+  "msgs": [
+   "inventory never reported the app after install + refetch"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/vnc-viewer_windows-859-054441.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/vnc-viewer/windows.json), [vnc-viewer.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/vnc-viewer.json), [vnc-viewer_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/vnc-viewer_install.ps1), [vnc-viewer_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/vnc-viewer_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/84763bd38a/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2026-10-30 RealVNC Connect Viewer (Windows): move to winget ID RealVNC.VNCConnect.Viewer (#57020); 2026-10-26 RealVNC Connect Viewer (Windows): follow winget's switch to a bare MSI (#56489) \u00b7 issues mentioning it: #37326 (closed), #35942 (closed), #30802 (closed), #32111 (closed), #30739 (closed)"
+ },
+ {
+  "app": "microsoft-defender/darwin@865",
+  "shape": "S6",
+  "msgs": [
+   "upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/microsoft-defender_darwin-865-043150.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-defender/darwin.json), [microsoft-defender.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/microsoft-defender.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 last changes: 2026-10-31 Updating all macOS Fleet-maintained app scripts (#57031); 2026-08-31 Add Microsoft Defender (macOS) as a Fleet-maintained app via custom tap (#52195) \u00b7 issues mentioning it: #45633 (open), #58895 (open), #58629 (open), #56035 (open), #60074 (open)"
+ },
+ {
+  "app": "cmux/darwin@2326",
+  "shape": "add",
+  "msgs": [
+   "add failed 422: Validation Failed: Couldn't download maintained app installer. URL (\"https://github.com/manaflow-ai/cmux/releases/download/v2.0.0/cmux-macos.dmg\") doesn't exist. Please make sure that URLs are publicy accessible to the internet."
+  ],
+  "retried": "reproduced on retry",
+  "runs": 2,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/cmux_darwin-2326-020507.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/cmux/darwin.json), [cmux.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/cmux.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/84763bd38a/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-12-17 Freeze cmux (macOS) FMA and revert to 0.65.2 (#62142); 2026-06-09 Add macOS Fleet-maintained apps (C) (#47208) \u00b7 issues mentioning it: #62144 (open), #57153 (closed), #57338 (closed), #57225 (closed)"
+ },
+ {
+  "app": "microsoft-365-copilot/windows@859",
+  "shape": "install",
+  "msgs": [
+   "first install ended as failed_install",
+   "second install ended as failed_install"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/microsoft-365-copilot_windows-859-041238.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-365-copilot/windows.json), [microsoft-365-copilot.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/microsoft-365-copilot.json) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/84763bd38a/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-12-02 Add Microsoft 365 Copilot (Windows) as a Fleet-maintained app (#60476) \u00b7 issues mentioning it: #61840 (open), #61034 (closed), #60440 (closed), #60651 (closed), #46756 (closed)"
+ },
+ {
+  "app": "resharper/windows@859",
+  "shape": "install",
+  "msgs": [
+   "first install ended as failed_install",
+   "second install ended as failed_install"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-17/resharper_windows-859-043422.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/resharper/windows.json), [resharper.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/resharper.json), [resharper_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/resharper_install.ps1), [resharper_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/resharper_uninstall.ps1) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/84763bd38a/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-08-07 Add JetBrains ReSharper as a Windows Fleet-maintained app (#50659) \u00b7 issues mentioning it: #56431 (closed), #50567 (closed)"
+ }
+]

@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 1107,
+ "current_runs": 1374,
  "regressions": [],
  "catalog": [
   {
@@ -89,6 +89,27 @@
    ]
   },
   {
+   "app": "google-chrome/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-15/google-chrome_darwin-865-023447.json",
+   "current_record": "soak/2026-12-17/google-chrome_darwin-865-020347.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 30 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+   ],
+   "triaged": [
+    "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": "catalog: 159.0.8154.59 -> 159.0.8154.108",
+   "check": null,
+   "passed_on_current": "2026-12-15T16:08:03",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "google-chrome/windows@861",
    "kind": "update_path",
    "baseline": "pass",
@@ -133,29 +154,7 @@
    "passes_elsewhere": []
   }
  ],
- "same_build": [
-  {
-   "app": "google-chrome/darwin@865",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-15/google-chrome_darwin-865-023447.json",
-   "current_record": "soak/2026-12-16/google-chrome_darwin-865-094240.json",
-   "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 31 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
-   ],
-   "triaged": [
-    "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": false,
-   "cause": null,
-   "check": null,
-   "passed_on_current": "2026-12-15T16:08:03",
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  }
- ],
+ "same_build": [],
  "new_check": [],
  "elsewhere": [
   {
@@ -164,7 +163,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-14/microsoft-defender_darwin-865-140009.json",
-   "current_record": "soak/2026-12-15/microsoft-defender_darwin-865-184141.json",
+   "current_record": "soak/2026-12-17/microsoft-defender_darwin-865-043150.json",
    "findings": [
     "S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
    ],
@@ -193,6 +192,16 @@
    "triaged": []
   },
   {
+   "app": "3dxware-10/windows@861",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-12/3dxware-10_windows-861-033118.json",
+   "current_record": "soak/2026-12-17/3dxware-10_windows-861-020730.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "3dxware-10/windows@862",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -203,22 +212,22 @@
    "triaged": []
   },
   {
-   "app": "adobe-creative-cloud/windows@861",
-   "kind": "lifecycle",
-   "baseline": "findings",
-   "current": "pass",
-   "baseline_record": "soak/2026-12-12/adobe-creative-cloud_windows-861-230648.json",
-   "current_record": "soak/2026-12-16/adobe-creative-cloud_windows-861-145050.json",
-   "findings": [],
-   "triaged": []
-  },
-  {
    "app": "airparrot/windows@859",
    "kind": "lifecycle",
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-11/airparrot_windows-859-095528.json",
    "current_record": "soak/2026-12-16/airparrot_windows-859-015915.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "google-chrome/windows@862",
+   "kind": "update_path",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-15/google-chrome_windows-862-071102.json",
+   "current_record": "soak/2026-12-17/google-chrome_windows-862-015216.json",
    "findings": [],
    "triaged": []
   },
@@ -248,11 +257,21 @@
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-12/visual-studio-code_windows-863-172832.json",
-   "current_record": "soak/2026-12-15/visual-studio-code_windows-863-183212.json",
+   "current_record": "soak/2026-12-17/visual-studio-code_windows-863-040720.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "winlogbeat/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-11/winlogbeat_windows-859-082052.json",
+   "current_record": "soak/2026-12-17/winlogbeat_windows-859-051208.json",
    "findings": [],
    "triaged": []
   }
  ],
- "compared": 204,
+ "compared": 216,
  "canaries_not_yet_on_current": []
 }
