@@ -150,7 +150,7 @@
    "chatbox/windows": "pass",
    "cherry-keys/windows": "pass",
    "connect-fonts/windows": "pass",
-   "dell-command-update/windows": "pass",
+   "dell-command-update/windows": "warn",
    "devolutions-launcher/windows": "pass",
    "dymo-id/windows": "pass",
    "elgato-stream-deck/windows": "pass",
@@ -183,11 +183,6 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "dell-command-update/windows",
-   "devolutions-launcher/windows",
-   "dymo-id/windows",
-   "elgato-stream-deck/windows",
-   "genesys-cloud/windows",
    "git-extensions/windows",
    "goldendict-ng/windows",
    "handbrake/windows",
@@ -431,13 +426,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": "warn",
+       "detail": "flaky: findings on the first run, clean on the retry (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "warn",
      "path": "ee/maintained-apps/outputs/dell-command-update/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "devolutions-launcher/windows",
@@ -462,13 +457,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/devolutions-launcher/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "dymo-id/windows",
@@ -493,13 +488,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/dymo-id/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "elgato-stream-deck/windows",
@@ -524,13 +519,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/elgato-stream-deck/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "genesys-cloud/windows",
@@ -555,13 +550,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/genesys-cloud/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "git-extensions/windows",
@@ -1370,7 +1365,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T00:11:08"
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -1432,7 +1428,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T00:11:08"
  },
  "58980": {
   "head": "ac49d7d0a100817bd0f9fa65ad894a821cb7292a",
@@ -2613,7 +2610,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T00:11:08"
  },
  "62108": {
   "head": "ca70189ad2cdcbc7acacecb19e1e9a9589ce9383",
@@ -2785,7 +2783,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T00:11:09"
  },
  "62202": {
   "head": "13519fcf7687cbecb9a757d5bb2d251113b6200d",
@@ -2847,7 +2846,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T00:11:09"
  },
  "62199": {
   "head": "e2d515e241b80148fddac1ead3e484ae3a9193cc",
@@ -2907,7 +2907,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T00:11:09"
  },
  "62249": {
   "head": "7ce688ba77cf61dff2cfe8f4fabc952f746b23fb",
@@ -5431,17 +5432,15 @@
  },
  "62225": {
   "head": "1c13ee3fdfb8d638dab073fb7b9d261159417d96",
-  "verdict": "pass",
+  "verdict": "fail",
   "checked": "2026-12-17T21:16:51",
   "title": "Add Dell Optimizer as a Windows Fleet-maintained app",
   "author": "harrisonravazzolo",
   "association": "MEMBER",
   "apps": {
-   "dell-optimizer/windows": "pass"
+   "dell-optimizer/windows": "fail"
   },
-  "host_pending": [
-   "dell-optimizer/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62225,
@@ -5472,16 +5471,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/dell-optimizer/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T00:11:09"
  },
  "62221": {
   "head": "a2a7e598cf70c88c9670bb24b780f1204519044d",
@@ -5535,7 +5535,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T00:11:09"
  },
  "62220": {
   "head": "2a35dfc0dafff9a60c88beedfb8bdd80442485c4",
@@ -5589,7 +5590,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T00:11:09"
  },
  "62218": {
   "head": "f0b211fa51c35183eae5c2478a0eb85db70f0c92",
@@ -5643,6 +5645,7 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T00:11:09"
  }
 }
