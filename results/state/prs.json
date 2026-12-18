@@ -146,7 +146,7 @@
   "apps": {
    "alacritty/windows": "pass",
    "allway-sync/windows": "fail",
-   "camtasia/windows": "pass",
+   "camtasia/windows": "fail",
    "chatbox/windows": "pass",
    "cherry-keys/windows": "pass",
    "connect-fonts/windows": "pass",
@@ -183,12 +183,6 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "alacritty/windows",
-   "allway-sync/windows",
-   "camtasia/windows",
-   "chatbox/windows",
-   "cherry-keys/windows",
-   "connect-fonts/windows",
    "dell-command-update/windows",
    "devolutions-launcher/windows",
    "dymo-id/windows",
@@ -251,13 +245,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/alacritty/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "allway-sync/windows",
@@ -283,12 +277,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: Fleet couldn't add it: performing request for URL \"https://allwaysync.com/content/download/allwaysync-x64-22-0-1.msi\": Get \"https://allwaysync.com/content/download/allwaysync-x64-22-0-1.msi\": tls: failed to verify certifica (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "fail",
      "path": "ee/maintained-apps/outputs/allway-sync/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "camtasia/windows",
@@ -313,13 +307,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Camtasia Connector' could not be restarted. (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/camtasia/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "chatbox/windows",
@@ -344,13 +338,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/chatbox/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "cherry-keys/windows",
@@ -375,13 +369,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/cherry-keys/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "connect-fonts/windows",
@@ -407,12 +401,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: zip installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/connect-fonts/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "dell-command-update/windows",
@@ -1376,7 +1370,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:08"
  },
  "59457": {
   "head": "5296f0a7c60f1f8020a347c1c74921c68cff7031",
@@ -2618,7 +2613,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:08"
  },
  "62108": {
   "head": "ca70189ad2cdcbc7acacecb19e1e9a9589ce9383",
@@ -5580,7 +5576,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:08"
  },
  "62182": {
   "head": "cf4d79a7a44416c216f3158358cec3471add6bfb",
@@ -8314,7 +8311,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:08"
  },
  "62181": {
   "head": "bab374dbff2d02a159dce5a106a0328c931cc047",
@@ -11180,7 +11178,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:09"
  },
  "62180": {
   "head": "9b8976040777fb02bd562fa2f599db927dd4eb51",
@@ -13973,7 +13972,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:09"
  },
  "62179": {
   "head": "457d93310930927d17591dd6718c7d8cf3d6cd7a",
@@ -16766,7 +16766,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:09"
  },
  "62178": {
   "head": "522241924f54412e5ca28ab1a033a75a6038e110",
@@ -19427,7 +19428,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:09"
  },
  "62177": {
   "head": "6b72badff34b001e93d00c95d20e83cd52e93e88",
@@ -22286,7 +22288,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:09"
  },
  "62176": {
   "head": "e57facd2981f9c9200795209ae699f1d61640690",
@@ -25053,7 +25056,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:09"
  },
  "62175": {
   "head": "fd58ac3c82574ce41c3b4dd7c70134806a5b40a2",
@@ -27912,7 +27916,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:09"
  },
  "62174": {
   "head": "7f8b60d8e6ef28144ea04040af3f9fb99e9cd975",
@@ -28010,16 +28015,6 @@
    "macs-fan-control/darwin": "pass"
   },
   "host_pending": [
-   "ibm-notifier/darwin",
-   "icon-composer/darwin",
-   "iconjar/darwin",
-   "idagio/darwin",
-   "iexplorer/darwin",
-   "iina/darwin",
-   "imazing-converter/darwin",
-   "imazing-profile-editor/darwin",
-   "imazing/darwin",
-   "inkscape/darwin",
    "input-source-pro/darwin",
    "insomnia/darwin",
    "intellidock/darwin",
@@ -28127,13 +28122,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/ibm-notifier/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "icon-composer/darwin",
@@ -28158,13 +28153,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [add] add failed 422: Validation Failed: Couldn't download maintained app installer. URL (\"https://devimages-cdn.apple.com/design/resources/download/Icon-Composer-1.2.dmg\") received response status code 403. (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "fail",
      "path": "ee/maintained-apps/outputs/icon-composer/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "iconjar/darwin",
@@ -28189,13 +28184,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/iconjar/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "idagio/darwin",
@@ -28220,13 +28215,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/idagio/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "iexplorer/darwin",
@@ -28251,13 +28246,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/iexplorer/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "iina/darwin",
@@ -28282,13 +28277,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/iina/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "imazing-converter/darwin",
@@ -28313,13 +28308,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/imazing-converter/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "imazing-profile-editor/darwin",
@@ -28344,13 +28339,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/imazing-profile-editor/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "imazing/darwin",
@@ -28375,13 +28370,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/imazing/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "inkscape/darwin",
@@ -28406,13 +28401,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/inkscape/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "input-source-pro/darwin",
@@ -30771,7 +30766,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:09"
  },
  "62202": {
   "head": "96f2eec3dd20a9d7e02304ab5f556c291652a4bb",
@@ -30833,7 +30829,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:10"
  },
  "62199": {
   "head": "e2d515e241b80148fddac1ead3e484ae3a9193cc",
@@ -30893,7 +30890,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-17T20:38:10"
  },
  "62190": {
   "head": "0b13848f7ad6ddd05165d8846a9e329bad2800bd",
