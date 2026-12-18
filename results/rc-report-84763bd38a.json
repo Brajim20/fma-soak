@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 3596,
+ "current_runs": 3757,
  "regressions": [],
  "catalog": [
   {
@@ -111,29 +111,6 @@
    "passes_elsewhere": []
   },
   {
-   "app": "google-chrome/windows@861",
-   "kind": "update_path",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-10/google-chrome_windows-861-171248.json",
-   "current_record": "soak/2026-12-16/google-chrome_windows-861-015922.json",
-   "findings": [
-    "S4: pinned 157.0.8103.79, but the host has ['159.0.8154.59'] after installing it (#56873 shape)",
-    "S1: patched query passes with 157.0.8103.79 installed: the patch policy can't see this host is outdated"
-   ],
-   "triaged": [],
-   "why": "passed on the baseline",
-   "reproduced": true,
-   "cause": "catalog: same version, manifest changed (scripts, hash or queries)",
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [
-    859,
-    862
-   ],
-   "passes_elsewhere": []
-  },
-  {
    "app": "google-chrome/windows@862",
    "kind": "update_path",
    "baseline": "findings",
@@ -150,7 +127,10 @@
    "check": null,
    "passed_on_current": "2026-12-17T01:52:16",
    "baseline_elsewhere": [],
-   "passes_elsewhere": []
+   "passes_elsewhere": [
+    859,
+    861
+   ]
   },
   {
    "app": "logi-options+/windows@859",
@@ -261,6 +241,16 @@
    "triaged": []
   },
   {
+   "app": "google-chrome/windows@859",
+   "kind": "update_path",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-15/google-chrome_windows-859-115043.json",
+   "current_record": "soak/2026-12-18/google-chrome_windows-859-035524.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "kicad/windows@859",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -301,6 +291,6 @@
    "triaged": []
   }
  ],
- "compared": 248,
+ "compared": 249,
  "canaries_not_yet_on_current": []
 }
