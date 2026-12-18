@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a)
 
-**1. Runs** — 10499 cycles: pass 5873, findings 1092, flaky 52, environment 588, harness 8, skipped 2886
+**1. Runs** — 10667 cycles: pass 5876, findings 1099, flaky 52, environment 594, harness 8, skipped 3038
 
-**2. Coverage** — darwin 992/977 (101.5%), quarter 1/1 this week 925/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/709 (100.0%), quarter 1/1 this week 508/659, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 22/25 on time
+**2. Coverage** — darwin 993/977 (101.6%), quarter 1/1 this week 926/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/709 (100.0%), quarter 1/1 this week 508/659, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 22/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -455,7 +455,7 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom-vdi-workplace/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 ### 5.0.0-rc.2612080136 (640c9bed79) → 5.1.0-rc.2612151645 (84763bd38a)
-375 app runs seen on both builds; 50 changed.
+380 app runs seen on both builds; 55 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -481,6 +481,7 @@
 | granola/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | grok-bot/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | gsudo/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| ibm-semeru-jdk-11/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | ibm-semeru-jdk-17/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | ibm-semeru-jdk-21/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | intune-debug-toolkit/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
@@ -490,6 +491,7 @@
 | kicad/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | lenovo-system-update/windows@862 (lifecycle) | findings | skipped | changed |
 | logi-options+/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
+| logi-options+/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | marktext/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | mediainfo/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | megasync/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
@@ -501,11 +503,14 @@
 | mpc-hc/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | ocenaudio/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | onedrive/windows@862 (lifecycle) | findings | skipped | changed |
+| slack/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | ultravnc/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | uvtools/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | viscosity/windows@862 (lifecycle) | skipped | findings | changed |
 | visual-studio-code/windows@859 (lifecycle) | pass | flaky | 🔴 regressed |
+| visual-studio-code/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | visual-studio-code/windows@863 (update_path) | findings | pass | ✅ fixed |
+| vlc/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | winlogbeat/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | winscp/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | wiztree/windows@859 (lifecycle) | findings | pass | ✅ fixed |

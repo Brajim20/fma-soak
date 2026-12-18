@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 3428,
+ "current_runs": 3596,
  "regressions": [],
  "catalog": [
   {
@@ -134,6 +134,25 @@
    "passes_elsewhere": []
   },
   {
+   "app": "google-chrome/windows@862",
+   "kind": "update_path",
+   "baseline": "findings",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-15/google-chrome_windows-862-071102.json",
+   "current_record": "soak/2026-12-18/google-chrome_windows-862-024018.json",
+   "findings": [
+    "install: install of 159.0.8154.108 ended as failed_install; upgrade not tested"
+   ],
+   "triaged": [],
+   "why": "new failure shape install",
+   "reproduced": false,
+   "cause": "catalog: same version, manifest changed (scripts, hash or queries)",
+   "check": null,
+   "passed_on_current": "2026-12-17T01:52:16",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "logi-options+/windows@859",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -242,26 +261,6 @@
    "triaged": []
   },
   {
-   "app": "brave-browser/windows@859",
-   "kind": "lifecycle",
-   "baseline": "findings",
-   "current": "pass",
-   "baseline_record": "soak/2026-12-15/brave-browser_windows-859-113558.json",
-   "current_record": "soak/2026-12-18/brave-browser_windows-859-013648.json",
-   "findings": [],
-   "triaged": []
-  },
-  {
-   "app": "google-chrome/windows@862",
-   "kind": "update_path",
-   "baseline": "findings",
-   "current": "pass",
-   "baseline_record": "soak/2026-12-15/google-chrome_windows-862-071102.json",
-   "current_record": "soak/2026-12-17/google-chrome_windows-862-015216.json",
-   "findings": [],
-   "triaged": []
-  },
-  {
    "app": "kicad/windows@859",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -302,6 +301,6 @@
    "triaged": []
   }
  ],
- "compared": 243,
+ "compared": 248,
  "canaries_not_yet_on_current": []
 }
