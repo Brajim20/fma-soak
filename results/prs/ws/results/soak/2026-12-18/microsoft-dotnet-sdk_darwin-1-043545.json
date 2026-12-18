@@ -1,0 +1,96 @@
+{
+ "slug": "microsoft-dotnet-sdk/darwin",
+ "host": 1,
+ "build": "5.1.0-rc.2612151645 (84763bd38a)",
+ "started": "2026-12-18T04:35:45",
+ "catalog_version": "11.0.101",
+ "catalog_id": "b0299392830c",
+ "findings": [
+  {
+   "shape": "S3",
+   "msg": "first install: Fleet says installed but the app isn't on the host"
+  },
+  {
+   "shape": "S1",
+   "msg": "inventory never reported the app after install + refetch"
+  },
+  {
+   "shape": "S3",
+   "msg": "second install: Fleet says installed but the app isn't on the host"
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-18T08:35:07Z",
+  "restarted": "2026-12-18T07:52:12.625555Z",
+  "software_updated": "2026-12-18T08:33:02Z"
+ },
+ "title_id": 696,
+ "title_added_by_harness": true,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": null,
+ "leftovers": {
+  "ok": true,
+  "seconds": 95
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 30,
+ "first_install_output_tail": "Installing software...\nSuccess\ninstaller: Package name is Microsoft .NET SDK 11.0.101 (arm64)\ninstaller: Installing at base path /\ninstaller: The install was successful.\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [],
+ "first_present_needed_grace": false,
+ "first_present_after_install": false,
+ "inventory_versions": [],
+ "inventory_paths": {},
+ "package_version": "11.0.101",
+ "context_after_install": null,
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 15,
+ "first_uninstall_output_tail": "sx.arm64' on '/'.\nProcessing com.microsoft.dotnet.pack.targeting.11.0.1.component.osx.arm64\nForgot package 'com.microsoft.dotnet.pack.targeting.11.0.1.component.osx.arm64' on '/'.\nProcessing com.microsoft.dotnet.sharedframework.Microsoft.NETCore.App.11.0.1.component.osx.arm64\nForgot package 'com.microsoft.dotnet.sharedframework.Microsoft.NETCore.App.11.0.1.component.osx.arm64' on '/'.\nProcessing com.microsoft.dotnet.dev.11.0.101.component.osx.arm64\nForgot package 'com.microsoft.dotnet.dev.11.0.101.component.osx.arm64' on '/'.\nremoving /Users/<user>/.dotnet.\n/Users/<user>/.nuget doesn't exist.\n",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 45,
+ "second_install_output_tail": "Installing software...\nSuccess\ninstaller: Package name is Microsoft .NET SDK 11.0.101 (arm64)\ninstaller: Installing at base path /\ninstaller: The install was successful.\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [],
+ "second_present_needed_grace": false,
+ "second_present_after_install": false,
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 30,
+ "second_uninstall_output_tail": "m64' on '/'.\nProcessing com.microsoft.dotnet.pack.targeting.11.0.1.component.osx.arm64\nForgot package 'com.microsoft.dotnet.pack.targeting.11.0.1.component.osx.arm64' on '/'.\nProcessing com.microsoft.dotnet.sharedframework.Microsoft.NETCore.App.11.0.1.component.osx.arm64\nForgot package 'com.microsoft.dotnet.sharedframework.Microsoft.NETCore.App.11.0.1.component.osx.arm64' on '/'.\nProcessing com.microsoft.dotnet.dev.11.0.101.component.osx.arm64\nForgot package 'com.microsoft.dotnet.dev.11.0.101.component.osx.arm64' on '/'.\n/Users/<user>/.dotnet doesn't exist.\n/Users/<user>/.nuget doesn't exist.\n",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "presence_query_errors": [
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "answered by the osqueryd script fallback: False",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "answered by the osqueryd script fallback: False"
+ ],
+ "outcome": "findings",
+ "finished": "2026-12-18T05:10:50",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-18T09:10:17Z",
+  "restarted": "2026-12-18T07:52:12.625555Z",
+  "software_updated": "2026-12-18T08:33:02Z"
+ },
+ "record": "/Users/runner/work/fma-soak/fma-soak/harness/results/prs/ws/results/soak/2026-12-18/microsoft-dotnet-sdk_darwin-1-043545.json"
+}
