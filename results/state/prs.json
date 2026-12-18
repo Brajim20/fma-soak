@@ -139,7 +139,7 @@
  "59487": {
   "head": "d4950c20d729ce9a2a70467649c6f82c03a7254e",
   "verdict": "fail",
-  "checked": "2026-12-18T10:54:37",
+  "checked": "2026-12-18T12:12:53",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1358,8 +1358,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-18T12:06:23"
+  }
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -2549,7 +2548,7 @@
  "61982": {
   "head": "eb484e0366971c621e560868fce1643a46c42f82",
   "verdict": "pass",
-  "checked": "2026-12-18T10:51:50",
+  "checked": "2026-12-18T12:10:40",
   "title": "Remove preinstalled Microsoft 365 Copilot before validating its FMA",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -2601,8 +2600,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-18T12:06:24"
+  }
  },
  "62108": {
   "head": "ca70189ad2cdcbc7acacecb19e1e9a9589ce9383",
@@ -2947,20 +2945,22 @@
   "refreshed": "2026-12-18T00:11:09"
  },
  "62221": {
-  "head": "a2a7e598cf70c88c9670bb24b780f1204519044d",
+  "head": "a65a0d40c3543511d37fed122724fd1433016bf3",
   "verdict": "warn",
-  "checked": "2026-12-18T03:50:31",
+  "checked": "2026-12-18T12:10:37",
   "title": "Add Google Ads Editor as a macOS Fleet-maintained app",
   "author": "harrisonravazzolo",
   "association": "MEMBER",
   "apps": {
    "google-ads-editor/darwin": "warn"
   },
-  "host_pending": [],
+  "host_pending": [
+   "google-ads-editor/darwin"
+  ],
   "detail": {
    "pr": {
     "number": 62221,
-    "head": "a2a7e598cf70c88c9670bb24b780f1204519044d",
+    "head": "a65a0d40c3543511d37fed122724fd1433016bf3",
     "association": "MEMBER"
    },
    "apps": [
@@ -2987,33 +2987,34 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "warn",
      "path": "ee/maintained-apps/outputs/google-ads-editor/darwin.json",
-     "host_pending": false
+     "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-18T08:24:07"
+  }
  },
  "62220": {
-  "head": "2a35dfc0dafff9a60c88beedfb8bdd80442485c4",
+  "head": "fe931e63539b50c6549b4ba4e7576743d8efcfed",
   "verdict": "pass",
-  "checked": "2026-12-18T03:50:32",
+  "checked": "2026-12-18T12:10:39",
   "title": "Add Anki as a macOS Fleet-maintained app",
   "author": "harrisonravazzolo",
   "association": "MEMBER",
   "apps": {
    "anki/darwin": "pass"
   },
-  "host_pending": [],
+  "host_pending": [
+   "anki/darwin"
+  ],
   "detail": {
    "pr": {
     "number": 62220,
-    "head": "2a35dfc0dafff9a60c88beedfb8bdd80442485c4",
+    "head": "fe931e63539b50c6549b4ba4e7576743d8efcfed",
     "association": "MEMBER"
    },
    "apps": [
@@ -3040,16 +3041,513 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/anki/darwin.json",
+     "host_pending": true
+    }
+   ]
+  }
+ },
+ "62301": {
+  "head": "d341eb8ee0d1c9d7c07ce02248adde7dee039529",
+  "verdict": "pass",
+  "checked": "2026-12-18T12:10:34",
+  "title": "Update Fleet-maintained apps",
+  "author": "fleet-release",
+  "association": "CONTRIBUTOR",
+  "apps": {
+   "arc/darwin": "pass",
+   "badgeify/darwin": "pass",
+   "cursor/darwin": "pass",
+   "grok-bot/darwin": "pass",
+   "lens/darwin": "pass",
+   "macpilot/darwin": "pass",
+   "ollama/darwin": "pass",
+   "omnissa-horizon-client/darwin": "pass",
+   "session/darwin": "pass",
+   "setapp/darwin": "pass",
+   "spectra-app/darwin": "pass",
+   "wavebox/darwin": "pass"
+  },
+  "host_pending": [],
+  "detail": {
+   "pr": {
+    "number": 62301,
+    "head": "d341eb8ee0d1c9d7c07ce02248adde7dee039529",
+    "association": "CONTRIBUTOR"
+   },
+   "apps": [
+    {
+     "slug": "arc/darwin",
+     "changes": [
+      "version 1.178.1 \u2192 1.178.2",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.178.1 \u2192 1.178.2"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (450.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/arc/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "badgeify/darwin",
+     "changes": [
+      "version 1.15.0 \u2192 1.15.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.15.0 \u2192 1.15.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (36.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/badgeify/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "cursor/darwin",
+     "changes": [
+      "version 3.35.4 \u2192 3.35.11",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.35.4 \u2192 3.35.11"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (239.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/cursor/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "grok-bot/darwin",
+     "changes": [
+      "version 1.12.1 \u2192 1.13.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.12.1 \u2192 1.13.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (168.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/grok-bot/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "lens/darwin",
+     "changes": [
+      "version 2026.11.261430-latest \u2192 2026.12.180832-latest",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2026.11.261430-latest \u2192 2026.12.180832-latest"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (227.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/lens/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "macpilot/darwin",
+     "changes": [
+      "version 18.2.5 \u2192 18.2.6",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "18.2.5 \u2192 18.2.6"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads (67.5 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/macpilot/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "ollama/darwin",
+     "changes": [
+      "version 0.40.23 \u2192 0.40.24",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "0.40.23 \u2192 0.40.24"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (227.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/ollama/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "omnissa-horizon-client/darwin",
+     "changes": [
+      "version 8.20.0 \u2192 8.20.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "8.20.0 \u2192 8.20.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (502.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/omnissa-horizon-client/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "session/darwin",
+     "changes": [
+      "version 1.19.1 \u2192 1.19.2",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.19.1 \u2192 1.19.2"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (153.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/session/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "setapp/darwin",
+     "changes": [
+      "version 4.0.4 \u2192 4.0.5",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "4.0.4 \u2192 4.0.5"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (133.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/setapp/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "spectra-app/darwin",
+     "changes": [
+      "version 3.1.0 \u2192 3.1.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.1.0 \u2192 3.1.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (14.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/spectra-app/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "wavebox/darwin",
+     "changes": [
+      "version 159.3.54.2 \u2192 159.3.55.2",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "159.3.54.2 \u2192 159.3.55.2"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (272.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/wavebox/darwin.json",
      "host_pending": false
     }
    ]
-  },
-  "refreshed": "2026-12-18T08:24:07"
+  }
  }
 }
