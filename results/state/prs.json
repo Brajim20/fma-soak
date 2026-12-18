@@ -183,12 +183,6 @@
    "wacom-tablet/windows": "pass"
   },
   "host_pending": [
-   "dell-command-update/windows",
-   "devolutions-launcher/windows",
-   "dymo-id/windows",
-   "elgato-stream-deck/windows",
-   "genesys-cloud/windows",
-   "git-extensions/windows",
    "goldendict-ng/windows",
    "handbrake/windows",
    "keepassxc/windows",
@@ -431,13 +425,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/dell-command-update/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "devolutions-launcher/windows",
@@ -462,13 +456,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/devolutions-launcher/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "dymo-id/windows",
@@ -493,13 +487,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/dymo-id/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "elgato-stream-deck/windows",
@@ -524,13 +518,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/elgato-stream-deck/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "genesys-cloud/windows",
@@ -555,13 +549,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/genesys-cloud/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "git-extensions/windows",
@@ -586,13 +580,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/git-extensions/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "goldendict-ng/windows",
@@ -1370,7 +1364,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T08:24:06"
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -1382,9 +1377,7 @@
   "apps": {
    "jamovi/darwin": "fail"
   },
-  "host_pending": [
-   "jamovi/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 59457,
@@ -1423,16 +1416,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [add] add failed 500: mismatch in maintained app SHA256 hash (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "fail",
      "path": "ee/maintained-apps/outputs/jamovi/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T08:24:06"
  },
  "58980": {
   "head": "ac49d7d0a100817bd0f9fa65ad894a821cb7292a",
@@ -2613,7 +2607,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T08:24:06"
  },
  "62108": {
   "head": "ca70189ad2cdcbc7acacecb19e1e9a9589ce9383",
@@ -2675,15 +2670,11 @@
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
-   "claude-code/darwin": "pass",
+   "claude-code/darwin": "warn",
    "github-cli/darwin": "fail",
-   "microsoft-dotnet-sdk/darwin": "pass"
+   "microsoft-dotnet-sdk/darwin": "fail"
   },
-  "host_pending": [
-   "claude-code/darwin",
-   "github-cli/darwin",
-   "microsoft-dotnet-sdk/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62099,
@@ -2714,13 +2705,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": "warn",
+       "detail": "environment: host unreliable during the cycle (restarted at 2026-12-18T07:52:12.625555Z); [S1] inventory never reported the app after install + refetch (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "warn",
      "path": "ee/maintained-apps/outputs/claude-code/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "github-cli/darwin",
@@ -2745,13 +2736,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [add] add failed 422: Validation Failed: Couldn't download maintained app installer. URL (\"https://ghcr.io/v2/homebrew/core/gh/blobs/sha256:ed8b2fab5b94c52c191cad13df7ac941137b2cf58e69e0184692fc7a2acf3c35\") received response status code 401. (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "fail",
      "path": "ee/maintained-apps/outputs/github-cli/darwin.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "microsoft-dotnet-sdk/darwin",
@@ -2776,16 +2767,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S3] first install: Fleet says installed but the app isn't on the host; [S1] inventory never reported the app after install + refetch; [S3] second install: Fleet says installed but the app isn't on the host (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/microsoft-dotnet-sdk/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T08:24:06"
  },
  "62202": {
   "head": "13519fcf7687cbecb9a757d5bb2d251113b6200d",
@@ -2797,9 +2789,7 @@
   "apps": {
    "wins/darwin": "pass"
   },
-  "host_pending": [
-   "wins/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62202,
@@ -2838,16 +2828,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/wins/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T08:24:06"
  },
  "62199": {
   "head": "e2d515e241b80148fddac1ead3e484ae3a9193cc",
@@ -2859,9 +2850,7 @@
   "apps": {
    "box-tools/darwin": "pass"
   },
-  "host_pending": [
-   "box-tools/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62199,
@@ -2898,16 +2887,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/box-tools/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T08:24:06"
  },
  "62225": {
   "head": "1c13ee3fdfb8d638dab073fb7b9d261159417d96",
@@ -2972,9 +2962,7 @@
   "apps": {
    "google-ads-editor/darwin": "warn"
   },
-  "host_pending": [
-   "google-ads-editor/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62221,
@@ -3005,16 +2993,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "warn",
      "path": "ee/maintained-apps/outputs/google-ads-editor/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T08:24:07"
  },
  "62220": {
   "head": "2a35dfc0dafff9a60c88beedfb8bdd80442485c4",
@@ -3026,9 +3015,7 @@
   "apps": {
    "anki/darwin": "pass"
   },
-  "host_pending": [
-   "anki/darwin"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62220,
@@ -3059,16 +3046,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (GitHub macOS runner (throwaway Fleet 5.1.0-rc.2612151645 (84763bd38a)), not MDM-enrolled)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/anki/darwin.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-18T08:24:07"
  },
  "62280": {
   "head": "7b80f246e2b4de519124bf2e1bd77e443c28d3fb",
