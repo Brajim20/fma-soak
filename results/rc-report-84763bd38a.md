@@ -1,10 +1,10 @@
 # RC regression report: 5.1.0-rc.2612151645 (84763bd38a)
 
-Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build: 3757 · compared on both builds: 249
+Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build: 3930 · compared on both builds: 250
 
 **No regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
-**Catalog changes (8)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
+**Catalog changes (9)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
 
 | App | Path | What changed | Findings now | Triaged as |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build:
 | cursor/windows@861 | lifecycle | 3.33.38 -> 3.34.23 | S1: inventory never reported the app after install + refetch | **new** |
 | docker/windows@862 | lifecycle | 4.102.0 -> 4.103.0 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
 | docker/windows@862 | update_path | same version, manifest changed (scripts, hash or queries) | S6: upgrade to 4.103.0 with the app open: the install over the open app ended as failed_install<br>install: upgrade over 4.102.0 ended as failed_install | already-filed #60282: install over an existing 4.102.0 fails with exit 3 with the app CLOSED too (861, 2026-12-11, no Docker processes before the install; qa-reports/2026-12-11/docker_closed_reinstall |
+| figma/windows@863 | lifecycle | 126.13.5 -> 126.13.7 | S3: before it was installed, Fleet lists it as installed ['126.13.7']: another app's inventory matches this title (#51299 shape) | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host |
 | google-chrome/darwin@865 | lifecycle | 159.0.8154.59 -> 159.0.8154.108 | leftover: the uninstall left 1 item the install created, still there 32 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist | by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-2 |
 | google-chrome/windows@862 | update_path | same version, manifest changed (scripts, hash or queries) | install: install of 159.0.8154.108 ended as failed_install; upgrade not tested | **new** |
 | logi-options+/windows@859 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | **new** |
