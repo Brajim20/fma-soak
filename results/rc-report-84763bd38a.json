@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 4106,
+ "current_runs": 4289,
  "regressions": [],
  "catalog": [
   {
@@ -139,7 +139,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-15/google-chrome_darwin-865-023447.json",
-   "current_record": "soak/2026-12-17/google-chrome_darwin-865-171535.json",
+   "current_record": "soak/2026-12-18/google-chrome_darwin-865-074728.json",
    "findings": [
     "leftover: the uninstall left 1 item the install created, still there 32 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
    ],
@@ -148,7 +148,7 @@
    ],
    "why": "passed on the baseline",
    "reproduced": false,
-   "cause": "catalog: 159.0.8154.59 -> 159.0.8154.108",
+   "cause": "catalog: 159.0.8154.59 -> 159.0.8154.113",
    "check": null,
    "passed_on_current": "2026-12-15T16:08:03",
    "baseline_elsewhere": [],
@@ -219,29 +219,7 @@
  ],
  "same_build": [],
  "new_check": [],
- "elsewhere": [
-  {
-   "app": "microsoft-defender/darwin@865",
-   "kind": "update_path",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-14/microsoft-defender_darwin-865-140009.json",
-   "current_record": "soak/2026-12-17/microsoft-defender_darwin-865-043150.json",
-   "findings": [
-    "S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
-   ],
-   "triaged": [],
-   "why": "passed on the baseline",
-   "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [
-    860
-   ],
-   "passes_elsewhere": []
-  }
- ],
+ "elsewhere": [],
  "host_only": [],
  "fixed": [
   {
@@ -281,6 +259,16 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-11/airparrot_windows-859-095528.json",
    "current_record": "soak/2026-12-16/airparrot_windows-859-015915.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "chatgpt/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-14/chatgpt_darwin-865-103929.json",
+   "current_record": "soak/2026-12-18/chatgpt_darwin-865-101023.json",
    "findings": [],
    "triaged": []
   },
@@ -335,6 +323,6 @@
    "triaged": []
   }
  ],
- "compared": 251,
+ "compared": 255,
  "canaries_not_yet_on_current": []
 }
