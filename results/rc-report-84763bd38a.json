@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 3214,
+ "current_runs": 3428,
  "regressions": [],
  "catalog": [
   {
@@ -134,6 +134,25 @@
    "passes_elsewhere": []
   },
   {
+   "app": "logi-options+/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/logi-options+_windows-859-135104.json",
+   "current_record": "soak/2026-12-18/logi-options+_windows-859-010514.json",
+   "findings": [
+    "add: add failed 500: mismatch in maintained app SHA256 hash"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "ocenaudio/windows@859",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -223,6 +242,16 @@
    "triaged": []
   },
   {
+   "app": "brave-browser/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-15/brave-browser_windows-859-113558.json",
+   "current_record": "soak/2026-12-18/brave-browser_windows-859-013648.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "google-chrome/windows@862",
    "kind": "update_path",
    "baseline": "findings",
@@ -273,6 +302,6 @@
    "triaged": []
   }
  ],
- "compared": 234,
+ "compared": 243,
  "canaries_not_yet_on_current": []
 }
