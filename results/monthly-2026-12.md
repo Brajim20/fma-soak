@@ -2,7 +2,7 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a)
 
-**1. Runs** — 11529 cycles: pass 5949, findings 1107, flaky 52, environment 625, harness 8, skipped 3788
+**1. Runs** — 11689 cycles: pass 5955, findings 1107, flaky 52, environment 631, harness 8, skipped 3936
 
 **2. Coverage** — darwin 993/977 (101.6%), quarter 1/1 this week 926/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/709 (100.0%), quarter 1/1 this week 511/659, twice_daily 7/10 on time, daily 13/15 on time, twice_weekly 22/25 on time
 
@@ -455,7 +455,7 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom-vdi-workplace/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 ### 5.0.0-rc.2612080136 (640c9bed79) → 5.1.0-rc.2612151645 (84763bd38a)
-394 app runs seen on both builds; 58 changed.
+399 app runs seen on both builds; 59 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -473,6 +473,7 @@
 | cursor/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | cursor/windows@861 (lifecycle) | pass | findings | 🔴 regressed |
 | cursor/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+| discord/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | docker/windows@862 (lifecycle) | findings | skipped | changed |
 | docker/windows@862 (update_path) | pass | findings | 🔴 regressed |
 | endnote/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
