@@ -139,7 +139,7 @@
  "59487": {
   "head": "d4950c20d729ce9a2a70467649c6f82c03a7254e",
   "verdict": "fail",
-  "checked": "2026-12-18T03:52:57",
+  "checked": "2026-12-18T10:54:37",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1364,8 +1364,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-18T08:24:06"
+  }
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -2555,7 +2554,7 @@
  "61982": {
   "head": "eb484e0366971c621e560868fce1643a46c42f82",
   "verdict": "pass",
-  "checked": "2026-12-18T03:50:44",
+  "checked": "2026-12-18T10:51:50",
   "title": "Remove preinstalled Microsoft 365 Copilot before validating its FMA",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -2607,8 +2606,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-18T08:24:06"
+  }
  },
  "62108": {
   "head": "ca70189ad2cdcbc7acacecb19e1e9a9589ce9383",
@@ -3057,298 +3055,5 @@
    ]
   },
   "refreshed": "2026-12-18T08:24:07"
- },
- "62280": {
-  "head": "7b80f246e2b4de519124bf2e1bd77e443c28d3fb",
-  "verdict": "pass",
-  "checked": "2026-12-18T02:33:06",
-  "title": "Update Fleet-maintained apps",
-  "author": "fleet-release",
-  "association": "CONTRIBUTOR",
-  "apps": {
-   "anomaly-hex/darwin": "pass",
-   "figma/darwin": "pass",
-   "forecast/darwin": "pass",
-   "intellij-idea-arm64/windows": "pass",
-   "intellij-idea/windows": "pass",
-   "microsoft-edge/windows": "pass",
-   "rubymine/windows": "pass"
-  },
-  "host_pending": [],
-  "detail": {
-   "pr": {
-    "number": 62280,
-    "head": "7b80f246e2b4de519124bf2e1bd77e443c28d3fb",
-    "association": "CONTRIBUTOR"
-   },
-   "apps": [
-    {
-     "slug": "anomaly-hex/darwin",
-     "changes": [
-      "version 3.8.1 \u2192 3.9.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "3.8.1 \u2192 3.9.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (47.2 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/anomaly-hex/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "figma/darwin",
-     "changes": [
-      "version 126.12.8 \u2192 126.13.7",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "126.12.8 \u2192 126.13.7"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (124.4 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/figma/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "forecast/darwin",
-     "changes": [
-      "installer URL",
-      "SHA-256"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (4.0 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/forecast/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "intellij-idea-arm64/windows",
-     "changes": [
-      "version 2026.3.1 \u2192 2026.3.2",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2026.3.1 \u2192 2026.3.2"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (1247.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/intellij-idea-arm64/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "intellij-idea/windows",
-     "changes": [
-      "version 2026.3.1 \u2192 2026.3.2",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2026.3.1 \u2192 2026.3.2"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (1252.3 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/intellij-idea/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "microsoft-edge/windows",
-     "changes": [
-      "version 156.0.4314.58 \u2192 159.0.4402.70",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "156.0.4314.58 \u2192 159.0.4402.70"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (282.0 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/microsoft-edge/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "rubymine/windows",
-     "changes": [
-      "version 2026.3.1 \u2192 2026.3.2",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2026.3.1 \u2192 2026.3.2"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (922.4 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/rubymine/windows.json",
-     "host_pending": false
-    }
-   ]
-  }
  }
 }
