@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T19:31:17",
+ "built": "2026-12-17T20:24:17",
  "coverage": {
   "darwin": {
    "covered": 992,
@@ -58,20 +58,17 @@
      "apps": 10,
      "on_time": 9,
      "overdue": {
-      "google-drive/windows": 649
+      "google-drive/windows": 650
      }
     },
     {
      "name": "daily",
      "every_hours": 24,
      "apps": 15,
-     "on_time": 10,
+     "on_time": 13,
      "overdue": {
-      "docker/windows": 33,
-      "git/windows": 33,
-      "notepad++/windows": 31,
-      "notion/windows": 31,
-      "okta-verify/windows": 31
+      "notion/windows": 32,
+      "okta-verify/windows": 32
      }
     },
     {
@@ -80,8 +77,8 @@
      "apps": 25,
      "on_time": 23,
      "overdue": {
-      "winscp/windows": 96,
-      "wireshark/windows": 97
+      "winscp/windows": 97,
+      "wireshark/windows": 98
      }
     }
    ]
@@ -38602,14 +38599,14 @@
    }
   },
   "chatbox/windows@862": {
-   "lifecycle_runs": 18,
+   "lifecycle_runs": 19,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:06",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:21",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.25.0",
-    "record": "results/soak/2026-12-17/chatbox_windows-862-170906.json",
+    "record": "results/soak/2026-12-17/chatbox_windows-862-200621.json",
     "findings": []
    },
    "first_cycled": "2026-11-22T21:13:01",
@@ -39470,16 +39467,16 @@
    }
   },
   "git/windows@862": {
-   "lifecycle_runs": 23,
+   "lifecycle_runs": 24,
    "update_runs": 0,
    "first_cycled": "2026-11-15T18:47:48",
-   "last_cycled": "2026-12-16T10:21:03",
+   "last_cycled": "2026-12-17T19:35:17",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:10",
+    "outcome": "pass",
+    "date": "2026-12-17T19:35:17",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.56.1.2",
-    "record": "results/soak/2026-12-17/git_windows-862-170810.json",
+    "record": "results/soak/2026-12-17/git_windows-862-193517.json",
     "findings": []
    }
   },
@@ -39559,14 +39556,14 @@
    }
   },
   "google-credential-provider-for-windows/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:16",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:44",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "150.0.7871.100",
-    "record": "results/soak/2026-12-17/google-credential-provider-for-windows_windows-862-171316.json",
+    "record": "results/soak/2026-12-17/google-credential-provider-for-windows_windows-862-201044.json",
     "findings": []
    },
    "first_cycled": "2026-12-11T11:11:19",
@@ -40571,7 +40568,8 @@
     "catalog_version": "3.14.11",
     "record": "results/soak/2026-12-17/python-3.14_windows-861-163644.json",
     "findings": [
-     "inventory never reported the app after install + refetch"
+     "inventory never reported the app after install + refetch",
+     "the uninstall left 3 items the install created, still there 152 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{F738809A-5803-475F-8593-993AE3A69719}, key:HKEY_USERS\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{d1f21dba-55b1-4fea-9050-3934c955fe10}, key:HKEY_USERS\\S-1-5-18\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{d1f21dba-55b1-4fea-9050-3934c955fe10}"
     ]
    },
    "first_cycled": "2026-11-19T06:46:53",
@@ -41519,16 +41517,16 @@
    }
   },
   "wechat/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-15T18:59:57",
    "last_cycled": "2026-11-15T18:59:57",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:03",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:25",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "3.9.12.57",
-    "record": "results/soak/2026-12-17/wechat_windows-862-171203.json",
+    "record": "results/soak/2026-12-17/wechat_windows-862-200925.json",
     "findings": []
    }
   },
@@ -41805,14 +41803,14 @@
    }
   },
   "advanced-installer/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:35",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:06",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "24.2.1",
-    "record": "results/soak/2026-12-17/advanced-installer_windows-862-171335.json",
+    "record": "results/soak/2026-12-17/advanced-installer_windows-862-201106.json",
     "findings": []
    }
   },
@@ -42186,16 +42184,16 @@
    }
   },
   "biscuit/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-16T00:49:26",
    "last_cycled": "2026-12-08T16:24:15",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:35",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:55",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.2.15",
-    "record": "results/soak/2026-12-17/biscuit_windows-862-171135.json",
+    "record": "results/soak/2026-12-17/biscuit_windows-862-200855.json",
     "findings": []
    }
   },
@@ -42496,16 +42494,16 @@
    }
   },
   "claude-arm64/windows@863": {
-   "lifecycle_runs": 225,
+   "lifecycle_runs": 226,
    "update_runs": 0,
    "first_cycled": "2026-11-16T23:40:47",
    "last_cycled": "2026-11-16T23:40:59",
    "last_lifecycle": {
     "outcome": "environment: by design: claude/windows is already in the fleet and shares this title (add failed 409: Conflict: Couldn't add software. Only one of Claude or Claude (ARM64) can be added to the same fleet.)",
-    "date": "2026-12-17T17:31:43",
+    "date": "2026-12-17T19:36:37",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "19.9903.1",
-    "record": "results/soak/2026-12-17/claude-arm64_windows-863-173143.json",
+    "record": "results/soak/2026-12-17/claude-arm64_windows-863-193637.json",
     "findings": []
    }
   },
@@ -42864,16 +42862,16 @@
    }
   },
   "cyberduck-cli/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-16T03:21:40",
    "last_cycled": "2026-11-16T03:21:40",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:30",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:39",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "9.6.0.46406",
-    "record": "results/soak/2026-12-17/cyberduck-cli_windows-862-170830.json",
+    "record": "results/soak/2026-12-17/cyberduck-cli_windows-862-200539.json",
     "findings": []
    }
   },
@@ -43038,16 +43036,16 @@
    "last_cycled": "2026-11-30T19:26:17"
   },
   "dbvisualizer/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-16T00:05:21",
    "last_cycled": "2026-11-16T00:05:21",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:49",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:09",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "26.3.1",
-    "record": "results/soak/2026-12-17/dbvisualizer_windows-862-171149.json",
+    "record": "results/soak/2026-12-17/dbvisualizer_windows-862-200909.json",
     "findings": []
    }
   },
@@ -43110,16 +43108,16 @@
    }
   },
   "dell-command-update/windows@862": {
-   "lifecycle_runs": 22,
+   "lifecycle_runs": 23,
    "update_runs": 0,
    "first_cycled": "2026-11-16T00:12:59",
    "last_cycled": "2026-12-07T14:15:12",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:54",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:07",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "5.7.2",
-    "record": "results/soak/2026-12-17/dell-command-update_windows-862-170854.json",
+    "record": "results/soak/2026-12-17/dell-command-update_windows-862-200607.json",
     "findings": []
    }
   },
@@ -43320,18 +43318,21 @@
    }
   },
   "docker/windows@862": {
-   "lifecycle_runs": 54,
+   "lifecycle_runs": 56,
    "update_runs": 7,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:11",
+    "outcome": "findings (reproduced on retry)",
+    "date": "2026-12-17T19:49:05",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.103.0",
-    "record": "results/soak/2026-12-17/docker_windows-862-170811.json",
-    "findings": []
+    "record": "results/soak/2026-12-17/docker_windows-862-194905.json",
+    "findings": [
+     "first install ended as failed_install",
+     "second install ended as failed_install"
+    ]
    },
    "first_cycled": "2026-11-17T04:12:44",
-   "last_cycled": "2026-12-16T10:45:21",
+   "last_cycled": "2026-12-17T19:49:05",
    "last_update": {
     "outcome": "findings (reproduced on retry)",
     "date": "2026-12-16T09:42:48",
@@ -43573,16 +43574,16 @@
    }
   },
   "eclipse-temurin-jdk-11/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-16T09:33:42",
    "last_cycled": "2026-11-16T09:41:51",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:09",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:37",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "11.0.33.10001",
-    "record": "results/soak/2026-12-17/eclipse-temurin-jdk-11_windows-862-171309.json",
+    "record": "results/soak/2026-12-17/eclipse-temurin-jdk-11_windows-862-201037.json",
     "findings": []
    }
   },
@@ -43615,16 +43616,16 @@
    }
   },
   "eclipse-temurin-jre-17/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-16T03:59:06",
    "last_cycled": "2026-11-23T05:00:03",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:46",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:19",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "17.0.21.10002",
-    "record": "results/soak/2026-12-17/eclipse-temurin-jre-17_windows-862-171346.json",
+    "record": "results/soak/2026-12-17/eclipse-temurin-jre-17_windows-862-201119.json",
     "findings": []
    }
   },
@@ -44206,16 +44207,16 @@
    }
   },
   "google-chrome-arm64/windows@864": {
-   "lifecycle_runs": 177,
+   "lifecycle_runs": 178,
    "update_runs": 0,
    "first_cycled": "2026-11-16T00:20:57",
    "last_cycled": "2026-11-16T00:21:10",
    "last_lifecycle": {
     "outcome": "environment: by design: google-chrome/windows is already in the fleet and shares this title (add failed 409: Conflict: Couldn't add software. Only one of Google Chrome or Google Chrome (ARM64) can be added to the same fleet.)",
-    "date": "2026-12-17T17:08:49",
+    "date": "2026-12-17T19:35:55",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "159.0.8154.108",
-    "record": "results/soak/2026-12-17/google-chrome-arm64_windows-864-170849.json",
+    "record": "results/soak/2026-12-17/google-chrome-arm64_windows-864-193555.json",
     "findings": []
    }
   },
@@ -47036,16 +47037,16 @@
    }
   },
   "slack-arm64/windows@863": {
-   "lifecycle_runs": 177,
+   "lifecycle_runs": 178,
    "update_runs": 0,
    "first_cycled": "2026-11-16T18:17:18",
    "last_cycled": "2026-11-16T18:17:33",
    "last_lifecycle": {
     "outcome": "environment: by design: slack/windows is already in the fleet and shares this title (add failed 409: Conflict: Couldn't add software. Only one of Slack or Slack (ARM64) can be added to the same fleet.)",
-    "date": "2026-12-17T17:31:55",
+    "date": "2026-12-17T19:36:48",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.53.304",
-    "record": "results/soak/2026-12-17/slack-arm64_windows-863-173155.json",
+    "record": "results/soak/2026-12-17/slack-arm64_windows-863-193648.json",
     "findings": []
    }
   },
@@ -47094,16 +47095,16 @@
    }
   },
   "smartsheet/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-16T05:33:48",
    "last_cycled": "2026-11-16T05:33:48",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:25",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:43",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.0.54",
-    "record": "results/soak/2026-12-17/smartsheet_windows-862-171025.json",
+    "record": "results/soak/2026-12-17/smartsheet_windows-862-200743.json",
     "findings": []
    }
   },
@@ -47316,16 +47317,16 @@
    }
   },
   "steam/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-16T05:43:17",
    "last_cycled": "2026-11-16T05:43:17",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:20",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:43",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.10.91.91",
-    "record": "results/soak/2026-12-17/steam_windows-862-171220.json",
+    "record": "results/soak/2026-12-17/steam_windows-862-200943.json",
     "findings": []
    }
   },
@@ -47357,7 +47358,7 @@
    }
   },
   "sublime-text/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 11,
    "last_update": {
     "outcome": "skipped: title is pinned to an older version by someone else; not touching it",
@@ -47370,11 +47371,11 @@
    "first_cycled": "2026-11-18T23:14:45",
    "last_cycled": "2026-11-18T23:18:41",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:24",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:48",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.2.1.5",
-    "record": "results/soak/2026-12-17/sublime-text_windows-862-171224.json",
+    "record": "results/soak/2026-12-17/sublime-text_windows-862-200948.json",
     "findings": []
    }
   },
@@ -47510,16 +47511,16 @@
    }
   },
   "teamviewer-host/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-16T01:39:58",
    "last_cycled": "2026-12-11T14:54:56",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:58",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:19",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "15.85.3",
-    "record": "results/soak/2026-12-17/teamviewer-host_windows-862-171158.json",
+    "record": "results/soak/2026-12-17/teamviewer-host_windows-862-200919.json",
     "findings": []
    }
   },
@@ -48204,16 +48205,16 @@
    }
   },
   "weasis/windows@862": {
-   "lifecycle_runs": 17,
+   "lifecycle_runs": 18,
    "update_runs": 0,
    "first_cycled": "2026-11-16T03:36:49",
    "last_cycled": "2026-11-23T04:54:14",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:10",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:30",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.8.1",
-    "record": "results/soak/2026-12-17/weasis_windows-862-171110.json",
+    "record": "results/soak/2026-12-17/weasis_windows-862-200830.json",
     "findings": []
    }
   },
@@ -48631,16 +48632,16 @@
    "last_cycled": "2026-11-16T21:47:16"
   },
   "zoom-arm64/windows@863": {
-   "lifecycle_runs": 225,
+   "lifecycle_runs": 226,
    "update_runs": 0,
    "first_cycled": "2026-11-16T21:10:27",
    "last_cycled": "2026-11-16T21:10:42",
    "last_lifecycle": {
     "outcome": "environment: by design: zoom/windows is already in the fleet and shares this title (add failed 409: Conflict: Couldn't add software. Only one of Zoom or Zoom (ARM64) can be added to the same fleet.)",
-    "date": "2026-12-17T17:31:49",
+    "date": "2026-12-17T19:36:44",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "7.2.51704",
-    "record": "results/soak/2026-12-17/zoom-arm64_windows-863-173149.json",
+    "record": "results/soak/2026-12-17/zoom-arm64_windows-863-193644.json",
     "findings": []
    }
   },
@@ -50544,16 +50545,16 @@
    }
   },
   "docker-arm64/windows@863": {
-   "lifecycle_runs": 225,
+   "lifecycle_runs": 226,
    "update_runs": 0,
    "first_cycled": "2026-11-17T03:48:16",
    "last_cycled": "2026-11-17T03:48:37",
    "last_lifecycle": {
     "outcome": "environment: by design: docker/windows is already in the fleet and shares this title (add failed 409: Conflict: Couldn't add software. Only one of Docker Desktop or Docker Desktop (ARM64) can be added to the same fleet.)",
-    "date": "2026-12-17T17:32:01",
+    "date": "2026-12-17T19:36:50",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.103.0",
-    "record": "results/soak/2026-12-17/docker-arm64_windows-863-173201.json",
+    "record": "results/soak/2026-12-17/docker-arm64_windows-863-193650.json",
     "findings": []
    }
   },
@@ -53234,16 +53235,16 @@
    }
   },
   "r/windows@862": {
-   "lifecycle_runs": 18,
+   "lifecycle_runs": 19,
    "update_runs": 0,
    "first_cycled": "2026-11-17T15:34:44",
    "last_cycled": "2026-12-07T13:08:29",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:30",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:59",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.6.2",
-    "record": "results/soak/2026-12-17/r_windows-862-171330.json",
+    "record": "results/soak/2026-12-17/r_windows-862-201059.json",
     "findings": []
    }
   },
@@ -53488,16 +53489,16 @@
    }
   },
   "rubymine/windows@862": {
-   "lifecycle_runs": 17,
+   "lifecycle_runs": 18,
    "update_runs": 0,
    "first_cycled": "2026-11-17T13:48:24",
    "last_cycled": "2026-12-11T07:32:21",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:20",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:38",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2026.3.1",
-    "record": "results/soak/2026-12-17/rubymine_windows-862-171020.json",
+    "record": "results/soak/2026-12-17/rubymine_windows-862-200738.json",
     "findings": []
    }
   },
@@ -54169,30 +54170,30 @@
    }
   },
   "visual-studio-2022-professional/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-17T10:46:33",
    "last_cycled": "2026-11-17T10:46:33",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:53",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:09",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "17.14.47",
-    "record": "results/soak/2026-12-17/visual-studio-2022-professional_windows-862-170953.json",
+    "record": "results/soak/2026-12-17/visual-studio-2022-professional_windows-862-200709.json",
     "findings": []
    }
   },
   "visual-studio-code-arm64/windows@864": {
-   "lifecycle_runs": 225,
+   "lifecycle_runs": 226,
    "update_runs": 0,
    "first_cycled": "2026-11-17T00:08:12",
    "last_cycled": "2026-11-17T00:08:32",
    "last_lifecycle": {
     "outcome": "environment: by design: visual-studio-code/windows is already in the fleet and shares this title (add failed 409: Conflict: Couldn't add software. Only one of Microsoft Visual Studio Code or Microsoft Visual Studio Code (ARM64) can be added to the same fleet.)",
-    "date": "2026-12-17T17:08:53",
+    "date": "2026-12-17T19:36:02",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.151.0",
-    "record": "results/soak/2026-12-17/visual-studio-code-arm64_windows-864-170853.json",
+    "record": "results/soak/2026-12-17/visual-studio-code-arm64_windows-864-193602.json",
     "findings": []
    }
   },
@@ -54517,16 +54518,16 @@
    }
   },
   "wrike/windows@862": {
-   "lifecycle_runs": 21,
+   "lifecycle_runs": 22,
    "update_runs": 0,
    "first_cycled": "2026-11-17T18:55:37",
    "last_cycled": "2026-12-03T07:16:47",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:27",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:47",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.6.3",
-    "record": "results/soak/2026-12-17/wrike_windows-862-171127.json",
+    "record": "results/soak/2026-12-17/wrike_windows-862-200847.json",
     "findings": []
    }
   },
@@ -54785,16 +54786,16 @@
    }
   },
   "3df-zephyr-free/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-18T20:34:56",
    "last_cycled": "2026-11-18T20:34:56",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:51",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:24",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "9.505",
-    "record": "results/soak/2026-12-17/3df-zephyr-free_windows-862-171351.json",
+    "record": "results/soak/2026-12-17/3df-zephyr-free_windows-862-201124.json",
     "findings": []
    }
   },
@@ -55153,16 +55154,16 @@
    }
   },
   "azul-zulu-25-jre/windows@862": {
-   "lifecycle_runs": 22,
+   "lifecycle_runs": 23,
    "update_runs": 0,
    "first_cycled": "2026-11-18T06:28:07",
    "last_cycled": "2026-12-09T15:55:53",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:06",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:23",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "25.38.201",
-    "record": "results/soak/2026-12-17/azul-zulu-25-jre_windows-862-171006.json",
+    "record": "results/soak/2026-12-17/azul-zulu-25-jre_windows-862-200723.json",
     "findings": []
    }
   },
@@ -56010,16 +56011,16 @@
    }
   },
   "firefox@esr/windows@862": {
-   "lifecycle_runs": 17,
+   "lifecycle_runs": 18,
    "update_runs": 0,
    "first_cycled": "2026-11-18T00:42:47",
    "last_cycled": "2026-12-11T03:15:51",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:49",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:22",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "153.9.0",
-    "record": "results/soak/2026-12-17/firefox@esr_windows-862-171349.json",
+    "record": "results/soak/2026-12-17/firefox@esr_windows-862-201122.json",
     "findings": []
    }
   },
@@ -56998,16 +56999,16 @@
    }
   },
   "notepad++/windows@862": {
-   "lifecycle_runs": 19,
+   "lifecycle_runs": 20,
    "update_runs": 0,
    "first_cycled": "2026-11-18T02:42:44",
-   "last_cycled": "2026-12-16T12:23:03",
+   "last_cycled": "2026-12-17T19:56:10",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:12",
+    "outcome": "pass",
+    "date": "2026-12-17T19:56:10",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "8.9.9.1",
-    "record": "results/soak/2026-12-17/notepad++_windows-862-170812.json",
+    "record": "results/soak/2026-12-17/notepad++_windows-862-195610.json",
     "findings": []
    }
   },
@@ -57580,16 +57581,16 @@
    }
   },
   "safe-exam-browser/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-18T21:01:46",
    "last_cycled": "2026-11-18T21:01:46",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:50",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:02",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "3.10.3",
-    "record": "results/soak/2026-12-17/safe-exam-browser_windows-862-170850.json",
+    "record": "results/soak/2026-12-17/safe-exam-browser_windows-862-200602.json",
     "findings": []
    }
   },
@@ -57870,16 +57871,16 @@
    }
   },
   "transmission/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-18T13:13:49",
    "last_cycled": "2026-11-18T13:13:49",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:03",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:22",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.1.4",
-    "record": "results/soak/2026-12-17/transmission_windows-862-171103.json",
+    "record": "results/soak/2026-12-17/transmission_windows-862-200822.json",
     "findings": []
    }
   },
@@ -58193,16 +58194,16 @@
    }
   },
   "wireguard/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-18T23:10:48",
    "last_cycled": "2026-11-18T23:10:48",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:21",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:36",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.1.1",
-    "record": "results/soak/2026-12-17/wireguard_windows-862-170921.json",
+    "record": "results/soak/2026-12-17/wireguard_windows-862-200636.json",
     "findings": []
    }
   },
@@ -58249,16 +58250,16 @@
    }
   },
   "xnconvert/windows@862": {
-   "lifecycle_runs": 18,
+   "lifecycle_runs": 19,
    "update_runs": 0,
    "first_cycled": "2026-11-18T03:57:39",
    "last_cycled": "2026-11-26T22:07:31",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:15",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:35",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.115.0.0",
-    "record": "results/soak/2026-12-17/xnconvert_windows-862-171115.json",
+    "record": "results/soak/2026-12-17/xnconvert_windows-862-200835.json",
     "findings": []
    }
   },
@@ -58291,16 +58292,16 @@
    }
   },
   "4k-video-downloader-plus/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-19T15:11:32",
    "last_cycled": "2026-12-07T07:14:20",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:32",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:01",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "26.4.1.409",
-    "record": "results/soak/2026-12-17/4k-video-downloader-plus_windows-862-171332.json",
+    "record": "results/soak/2026-12-17/4k-video-downloader-plus_windows-862-201101.json",
     "findings": []
    }
   },
@@ -59003,16 +59004,16 @@
    }
   },
   "granola/windows@862": {
-   "lifecycle_runs": 6,
+   "lifecycle_runs": 7,
    "update_runs": 0,
    "first_cycled": "2026-11-19T09:32:16",
    "last_cycled": "2026-12-14T04:44:24",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:18",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:23",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "7.934.4",
-    "record": "results/soak/2026-12-17/granola_windows-862-170818.json",
+    "record": "results/soak/2026-12-17/granola_windows-862-200523.json",
     "findings": []
    }
   },
@@ -59813,16 +59814,16 @@
    }
   },
   "winrar/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-19T06:20:36",
    "last_cycled": "2026-11-19T06:59:52",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:53",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:14",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "7.30.0",
-    "record": "results/soak/2026-12-17/winrar_windows-862-171153.json",
+    "record": "results/soak/2026-12-17/winrar_windows-862-200914.json",
     "findings": []
    }
   },
@@ -59993,16 +59994,16 @@
    }
   },
   "agent-ransack/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-20T02:25:25",
    "last_cycled": "2026-11-27T04:41:21",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:07",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:34",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "9.3.3569.1",
-    "record": "results/soak/2026-12-17/agent-ransack_windows-862-171307.json",
+    "record": "results/soak/2026-12-17/agent-ransack_windows-862-201034.json",
     "findings": []
    }
   },
@@ -60147,16 +60148,16 @@
    }
   },
   "aws-sam-cli/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-20T10:56:43",
    "last_cycled": "2026-12-11T07:04:00",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:30",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:50",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.175.0",
-    "record": "results/soak/2026-12-17/aws-sam-cli_windows-862-171130.json",
+    "record": "results/soak/2026-12-17/aws-sam-cli_windows-862-200850.json",
     "findings": []
    }
   },
@@ -60175,16 +60176,16 @@
    }
   },
   "azure-functions-core-tools/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-20T09:16:23",
    "last_cycled": "2026-11-27T09:32:58",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:08",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:26",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.17.0",
-    "record": "results/soak/2026-12-17/azure-functions-core-tools_windows-862-171008.json",
+    "record": "results/soak/2026-12-17/azure-functions-core-tools_windows-862-200726.json",
     "findings": []
    }
   },
@@ -60245,16 +60246,16 @@
    }
   },
   "bdash/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-20T10:41:11",
    "last_cycled": "2026-12-12T03:55:46",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:11",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:28",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.36.0",
-    "record": "results/soak/2026-12-17/bdash_windows-862-171011.json",
+    "record": "results/soak/2026-12-17/bdash_windows-862-200728.json",
     "findings": []
    }
   },
@@ -61225,16 +61226,16 @@
    }
   },
   "ibm-semeru-jdk-8/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-20T06:18:35",
    "last_cycled": "2026-12-11T06:32:42",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:25",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:34",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "8.0.512.0",
-    "record": "results/soak/2026-12-17/ibm-semeru-jdk-8_windows-862-170825.json",
+    "record": "results/soak/2026-12-17/ibm-semeru-jdk-8_windows-862-200534.json",
     "findings": []
    }
   },
@@ -61587,16 +61588,16 @@
    }
   },
   "microsoft-ole-db-driver-18/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-20T12:44:17",
    "last_cycled": "2026-11-20T12:44:17",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:46",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:02",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "18.7.6.0",
-    "record": "results/soak/2026-12-17/microsoft-ole-db-driver-18_windows-862-170946.json",
+    "record": "results/soak/2026-12-17/microsoft-ole-db-driver-18_windows-862-200702.json",
     "findings": []
    }
   },
@@ -62805,16 +62806,16 @@
    }
   },
   "windscribe/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-20T18:43:49",
    "last_cycled": "2026-11-20T18:51:30",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:26",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:41",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.25.8",
-    "record": "results/soak/2026-12-17/windscribe_windows-862-170926.json",
+    "record": "results/soak/2026-12-17/windscribe_windows-862-200641.json",
     "findings": []
    }
   },
@@ -66649,16 +66650,16 @@
    }
   },
   "tableau-reader/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-22T03:13:51",
    "last_cycled": "2026-11-22T03:13:51",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:10",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:32",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "25.1.463",
-    "record": "results/soak/2026-12-17/tableau-reader_windows-862-171210.json",
+    "record": "results/soak/2026-12-17/tableau-reader_windows-862-200932.json",
     "findings": []
    }
   },
@@ -67057,16 +67058,16 @@
    }
   },
   "avs-image-converter/windows@862": {
-   "lifecycle_runs": 17,
+   "lifecycle_runs": 18,
    "update_runs": 0,
    "first_cycled": "2026-11-23T23:15:56",
    "last_cycled": "2026-12-09T00:35:29",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:39",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:11",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "26.0.3.6",
-    "record": "results/soak/2026-12-17/avs-image-converter_windows-862-171339.json",
+    "record": "results/soak/2026-12-17/avs-image-converter_windows-862-201111.json",
     "findings": []
    }
   },
@@ -68174,16 +68175,16 @@
    }
   },
   "endnote/windows@862": {
-   "lifecycle_runs": 3,
+   "lifecycle_runs": 4,
    "update_runs": 0,
    "first_cycled": "2026-11-23T09:19:23",
    "last_cycled": "2026-12-10T19:56:43",
    "last_lifecycle": {
-    "outcome": "pass",
-    "date": "2026-12-10T19:56:43",
-    "build": "5.0.0-rc.2612080136 (640c9bed79)",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:29",
+    "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "22.4.1.20759",
-    "record": "results/soak/2026-12-10/endnote_windows-862-195643.json",
+    "record": "results/soak/2026-12-17/endnote_windows-862-200529.json",
     "findings": []
    }
   },
@@ -68894,16 +68895,16 @@
    }
   },
   "jabra-direct/windows@862": {
-   "lifecycle_runs": 17,
+   "lifecycle_runs": 18,
    "update_runs": 0,
    "first_cycled": "2026-11-23T14:27:51",
    "last_cycled": "2026-11-30T15:15:57",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:55",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:21",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "8.5.32302",
-    "record": "results/soak/2026-12-17/jabra-direct_windows-862-171255.json",
+    "record": "results/soak/2026-12-17/jabra-direct_windows-862-201021.json",
     "findings": []
    }
   },
@@ -70951,16 +70952,16 @@
    }
   },
   "windows-app/windows@862": {
-   "lifecycle_runs": 17,
+   "lifecycle_runs": 18,
    "update_runs": 0,
    "first_cycled": "2026-11-23T08:11:49",
    "last_cycled": "2026-12-09T07:40:27",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:56",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:17",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.0.1750.0",
-    "record": "results/soak/2026-12-17/windows-app_windows-862-171156.json",
+    "record": "results/soak/2026-12-17/windows-app_windows-862-200917.json",
     "findings": []
    }
   },
@@ -71255,16 +71256,16 @@
    }
   },
   "cato-enterprise-browser/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-24T03:07:50",
    "last_cycled": "2026-12-03T18:32:50",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:47",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:07",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.4.2648.211",
-    "record": "results/soak/2026-12-17/cato-enterprise-browser_windows-862-171147.json",
+    "record": "results/soak/2026-12-17/cato-enterprise-browser_windows-862-200907.json",
     "findings": []
    }
   },
@@ -71341,16 +71342,16 @@
    }
   },
   "eclipse-temurin-jdk-8/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-24T07:44:42",
    "last_cycled": "2026-11-24T07:44:42",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:45",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:56",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "8.0.514.1",
-    "record": "results/soak/2026-12-17/eclipse-temurin-jdk-8_windows-862-170845.json",
+    "record": "results/soak/2026-12-17/eclipse-temurin-jdk-8_windows-862-200556.json",
     "findings": []
    }
   },
@@ -71621,16 +71622,16 @@
    }
   },
   "microsoft-remote-help/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-24T13:41:42",
    "last_cycled": "2026-11-30T14:05:46",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:03",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:20",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "5.2.1210.0",
-    "record": "results/soak/2026-12-17/microsoft-remote-help_windows-862-171003.json",
+    "record": "results/soak/2026-12-17/microsoft-remote-help_windows-862-200720.json",
     "findings": []
    }
   },
@@ -71949,16 +71950,16 @@
    }
   },
   "winscp/windows@862": {
-   "lifecycle_runs": 12,
+   "lifecycle_runs": 13,
    "update_runs": 0,
    "first_cycled": "2026-11-24T02:03:56",
    "last_cycled": "2026-12-13T19:33:17",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:16",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:20",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "6.7.2",
-    "record": "results/soak/2026-12-17/winscp_windows-862-170816.json",
+    "record": "results/soak/2026-12-17/winscp_windows-862-200520.json",
     "findings": []
    }
   },
@@ -72131,16 +72132,16 @@
    }
   },
   "krita/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-25T11:34:30",
    "last_cycled": "2026-11-25T11:34:30",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:31",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:46",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "5.3.5.0",
-    "record": "results/soak/2026-12-17/krita_windows-862-170931.json",
+    "record": "results/soak/2026-12-17/krita_windows-862-200646.json",
     "findings": []
    }
   },
@@ -72341,14 +72342,14 @@
    }
   },
   "audiveris/windows@862": {
-   "lifecycle_runs": 17,
+   "lifecycle_runs": 18,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:51",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:11",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "5.11.0",
-    "record": "results/soak/2026-12-17/audiveris_windows-862-171151.json",
+    "record": "results/soak/2026-12-17/audiveris_windows-862-200911.json",
     "findings": []
    },
    "first_cycled": "2026-11-26T12:46:54",
@@ -72871,16 +72872,16 @@
    }
   },
   "gog-galaxy/windows@862": {
-   "lifecycle_runs": 20,
+   "lifecycle_runs": 21,
    "update_runs": 0,
    "first_cycled": "2026-11-26T22:17:17",
    "last_cycled": "2026-12-11T09:01:43",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:56",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:29",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.1.10.56",
-    "record": "results/soak/2026-12-17/gog-galaxy_windows-862-171356.json",
+    "record": "results/soak/2026-12-17/gog-galaxy_windows-862-201129.json",
     "findings": []
    }
   },
@@ -73760,16 +73761,16 @@
    }
   },
   "wireshark/windows@862": {
-   "lifecycle_runs": 10,
+   "lifecycle_runs": 11,
    "update_runs": 0,
    "first_cycled": "2026-11-26T07:47:25",
    "last_cycled": "2026-11-29T19:03:09",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:15",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:18",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "5.0.1",
-    "record": "results/soak/2026-12-17/wireshark_windows-862-170815.json",
+    "record": "results/soak/2026-12-17/wireshark_windows-862-200518.json",
     "findings": []
    }
   },
@@ -74574,16 +74575,16 @@
    }
   },
   "eclipse-temurin-jre-8/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-11-30T07:17:26",
    "last_cycled": "2026-11-30T07:17:26",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:37",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:48",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "8.0.514.1",
-    "record": "results/soak/2026-12-17/eclipse-temurin-jre-8_windows-862-170837.json",
+    "record": "results/soak/2026-12-17/eclipse-temurin-jre-8_windows-862-200548.json",
     "findings": []
    }
   },
@@ -74960,16 +74961,16 @@
    }
   },
   "tableau-prep/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-11-30T12:21:48",
    "last_cycled": "2026-12-08T01:25:37",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:08",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:29",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "26.3.47160",
-    "record": "results/soak/2026-12-17/tableau-prep_windows-862-171208.json",
+    "record": "results/soak/2026-12-17/tableau-prep_windows-862-200929.json",
     "findings": []
    }
   },
@@ -75390,16 +75391,16 @@
    }
   },
   "level-screen-recorder/windows@862": {
-   "lifecycle_runs": 18,
+   "lifecycle_runs": 19,
    "update_runs": 0,
    "first_cycled": "2026-12-03T08:20:22",
    "last_cycled": "2026-12-09T11:56:13",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:41",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:05",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.6.1",
-    "record": "results/soak/2026-12-17/level-screen-recorder_windows-862-171241.json",
+    "record": "results/soak/2026-12-17/level-screen-recorder_windows-862-201005.json",
     "findings": []
    }
   },
@@ -75827,16 +75828,16 @@
    }
   },
   "wacom-tablet/windows@862": {
-   "lifecycle_runs": 17,
+   "lifecycle_runs": 18,
    "update_runs": 0,
    "first_cycled": "2026-12-03T17:31:57",
    "last_cycled": "2026-12-09T02:39:28",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:32",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:50",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "6.4.15-1",
-    "record": "results/soak/2026-12-17/wacom-tablet_windows-862-171032.json",
+    "record": "results/soak/2026-12-17/wacom-tablet_windows-862-200750.json",
     "findings": []
    }
   },
@@ -75899,16 +75900,16 @@
    }
   },
   "allway-sync/windows@862": {
-   "lifecycle_runs": 18,
+   "lifecycle_runs": 19,
    "update_runs": 0,
    "first_cycled": "2026-12-04T04:37:53",
    "last_cycled": "2026-12-08T11:52:25",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:31",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:55",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "22.0.1",
-    "record": "results/soak/2026-12-17/allway-sync_windows-862-171231.json",
+    "record": "results/soak/2026-12-17/allway-sync_windows-862-200955.json",
     "findings": []
    }
   },
@@ -76091,16 +76092,16 @@
    }
   },
   "mindmanager/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-12-04T07:45:40",
    "last_cycled": "2026-12-04T07:46:03",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:48",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:05",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "25.0.208.0",
-    "record": "results/soak/2026-12-17/mindmanager_windows-862-170948.json",
+    "record": "results/soak/2026-12-17/mindmanager_windows-862-200705.json",
     "findings": []
    }
   },
@@ -76323,16 +76324,16 @@
    }
   },
   "fork/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-05T01:46:54",
    "last_cycled": "2026-12-05T01:46:54",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:39",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:57",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.25.0",
-    "record": "results/soak/2026-12-17/fork_windows-862-171039.json",
+    "record": "results/soak/2026-12-17/fork_windows-862-200757.json",
     "findings": []
    }
   },
@@ -77206,16 +77207,16 @@
    }
   },
   "ltspice/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-07T23:42:34",
    "last_cycled": "2026-12-07T23:42:34",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:38",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:54",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "26.2.1.3",
-    "record": "results/soak/2026-12-17/ltspice_windows-862-170938.json",
+    "record": "results/soak/2026-12-17/ltspice_windows-862-200654.json",
     "findings": []
    }
   },
@@ -77592,30 +77593,30 @@
    }
   },
   "pdf-xchange-editor/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-07T15:19:24",
    "last_cycled": "2026-12-07T15:19:24",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:45",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:10",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "11.1.2.0",
-    "record": "results/soak/2026-12-17/pdf-xchange-editor_windows-862-171245.json",
+    "record": "results/soak/2026-12-17/pdf-xchange-editor_windows-862-201010.json",
     "findings": []
    }
   },
   "pdf24-creator/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-07T15:27:15",
    "last_cycled": "2026-12-07T15:27:15",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:17",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:38",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "11.36.1",
-    "record": "results/soak/2026-12-17/pdf24-creator_windows-862-171117.json",
+    "record": "results/soak/2026-12-17/pdf24-creator_windows-862-200838.json",
     "findings": []
    }
   },
@@ -78155,16 +78156,16 @@
    }
   },
   "antigravity-ide/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-08T16:33:56",
    "last_cycled": "2026-12-08T16:33:56",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:36",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:00",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.10.0",
-    "record": "results/soak/2026-12-17/antigravity-ide_windows-862-171236.json",
+    "record": "results/soak/2026-12-17/antigravity-ide_windows-862-201000.json",
     "findings": []
    }
   },
@@ -78439,16 +78440,16 @@
    }
   },
   "ksnip/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-08T00:11:42",
    "last_cycled": "2026-12-08T00:11:42",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:33",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:48",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.10.1",
-    "record": "results/soak/2026-12-17/ksnip_windows-862-170933.json",
+    "record": "results/soak/2026-12-17/ksnip_windows-862-200648.json",
     "findings": []
    }
   },
@@ -78467,16 +78468,16 @@
    }
   },
   "langflow/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-08T18:53:51",
    "last_cycled": "2026-12-08T18:53:51",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:36",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:52",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.13.1",
-    "record": "results/soak/2026-12-17/langflow_windows-862-170936.json",
+    "record": "results/soak/2026-12-17/langflow_windows-862-200652.json",
     "findings": []
    }
   },
@@ -78581,16 +78582,16 @@
    }
   },
   "openssl-light/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-08T19:33:32",
    "last_cycled": "2026-12-08T19:33:32",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:02",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:15",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.1.1",
-    "record": "results/soak/2026-12-17/openssl-light_windows-862-170902.json",
+    "record": "results/soak/2026-12-17/openssl-light_windows-862-200615.json",
     "findings": []
    }
   },
@@ -78611,16 +78612,16 @@
    }
   },
   "openvpn/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-08T00:05:22",
    "last_cycled": "2026-12-08T00:05:22",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:22",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:42",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.7.1001",
-    "record": "results/soak/2026-12-17/openvpn_windows-862-171122.json",
+    "record": "results/soak/2026-12-17/openvpn_windows-862-200842.json",
     "findings": []
    }
   },
@@ -78641,16 +78642,16 @@
    }
   },
   "parallels-client/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-12-08T04:01:30",
    "last_cycled": "2026-12-08T04:09:40",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:57",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:24",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "22.0.28160",
-    "record": "results/soak/2026-12-17/parallels-client_windows-862-171257.json",
+    "record": "results/soak/2026-12-17/parallels-client_windows-862-201024.json",
     "findings": []
    }
   },
@@ -78669,16 +78670,16 @@
    }
   },
   "pdf-arranger/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-08T04:32:20",
    "last_cycled": "2026-12-08T04:32:20",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:00",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:26",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.14.0",
-    "record": "results/soak/2026-12-17/pdf-arranger_windows-862-171300.json",
+    "record": "results/soak/2026-12-17/pdf-arranger_windows-862-201026.json",
     "findings": []
    }
   },
@@ -78999,16 +79000,16 @@
    }
   },
   "sonic-pi/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-08T05:38:17",
    "last_cycled": "2026-12-08T05:38:17",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:47",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:58",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "5.0.0",
-    "record": "results/soak/2026-12-17/sonic-pi_windows-862-170847.json",
+    "record": "results/soak/2026-12-17/sonic-pi_windows-862-200558.json",
     "findings": []
    }
   },
@@ -79057,16 +79058,16 @@
    }
   },
   "sqlcmd/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-08T05:52:51",
    "last_cycled": "2026-12-08T05:52:51",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:22",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:45",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.10.0",
-    "record": "results/soak/2026-12-17/sqlcmd_windows-862-171222.json",
+    "record": "results/soak/2026-12-17/sqlcmd_windows-862-200945.json",
     "findings": []
    }
   },
@@ -79289,16 +79290,16 @@
    }
   },
   "wazuh-agent/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-08T23:42:31",
    "last_cycled": "2026-12-08T23:42:31",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:00",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:22",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.14.11",
-    "record": "results/soak/2026-12-17/wazuh-agent_windows-862-171200.json",
+    "record": "results/soak/2026-12-17/wazuh-agent_windows-862-200922.json",
     "findings": []
    }
   },
@@ -79477,16 +79478,16 @@
    }
   },
   "zoom-vdi-workplace/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-08T23:48:45",
    "last_cycled": "2026-12-08T23:48:45",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:37",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:57",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "7.2.27220",
-    "record": "results/soak/2026-12-17/zoom-vdi-workplace_windows-862-171137.json",
+    "record": "results/soak/2026-12-17/zoom-vdi-workplace_windows-862-200857.json",
     "findings": []
    }
   },
@@ -79771,16 +79772,16 @@
    }
   },
   "vnc-server/windows@862": {
-   "lifecycle_runs": 16,
+   "lifecycle_runs": 17,
    "update_runs": 0,
    "first_cycled": "2026-12-09T06:20:50",
    "last_cycled": "2026-12-09T06:42:30",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:01",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:19",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "7.20.0.14",
-    "record": "results/soak/2026-12-17/vnc-server_windows-862-171101.json",
+    "record": "results/soak/2026-12-17/vnc-server_windows-862-200819.json",
     "findings": []
    }
   },
@@ -80320,16 +80321,16 @@
    }
   },
   "everything/windows@862": {
-   "lifecycle_runs": 18,
+   "lifecycle_runs": 19,
    "update_runs": 0,
    "first_cycled": "2026-12-10T20:54:06",
    "last_cycled": "2026-12-11T00:35:33",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:42",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:53",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.4.1.1032",
-    "record": "results/soak/2026-12-17/everything_windows-862-170842.json",
+    "record": "results/soak/2026-12-17/everything_windows-862-200553.json",
     "findings": []
    }
   },
@@ -80634,16 +80635,16 @@
    }
   },
   "lm-studio/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-10T22:12:57",
    "last_cycled": "2026-12-10T22:12:57",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:43",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:08",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "0.4.31+1",
-    "record": "results/soak/2026-12-17/lm-studio_windows-862-171243.json",
+    "record": "results/soak/2026-12-17/lm-studio_windows-862-201008.json",
     "findings": []
    }
   },
@@ -81243,16 +81244,16 @@
    }
   },
   "sigil/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-10T22:46:26",
    "last_cycled": "2026-12-10T22:46:26",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:23",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:40",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.8.6",
-    "record": "results/soak/2026-12-17/sigil_windows-862-171023.json",
+    "record": "results/soak/2026-12-17/sigil_windows-862-200740.json",
     "findings": []
    }
   },
@@ -81313,16 +81314,16 @@
    }
   },
   "subtitle-edit/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-10T15:22:05",
    "last_cycled": "2026-12-10T15:22:05",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:37",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:55",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "5.4.0.0",
-    "record": "results/soak/2026-12-17/subtitle-edit_windows-862-171037.json",
+    "record": "results/soak/2026-12-17/subtitle-edit_windows-862-200755.json",
     "findings": []
    }
   },
@@ -81692,16 +81693,16 @@
    }
   },
   "aegisub/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T20:18:12",
    "last_cycled": "2026-12-11T20:18:12",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:42",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:14",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "3.5.1",
-    "record": "results/soak/2026-12-17/aegisub_windows-862-171342.json",
+    "record": "results/soak/2026-12-17/aegisub_windows-862-201114.json",
     "findings": []
    }
   },
@@ -81736,30 +81737,30 @@
    }
   },
   "alfaview/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T06:39:28",
    "last_cycled": "2026-12-11T06:39:28",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:29",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:52",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "9.31.3",
-    "record": "results/soak/2026-12-17/alfaview_windows-862-171229.json",
+    "record": "results/soak/2026-12-17/alfaview_windows-862-200952.json",
     "findings": []
    }
   },
   "amazon-cloudwatch-agent/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T16:12:28",
    "last_cycled": "2026-12-11T16:12:28",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:34",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:58",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.4.37931",
-    "record": "results/soak/2026-12-17/amazon-cloudwatch-agent_windows-862-171234.json",
+    "record": "results/soak/2026-12-17/amazon-cloudwatch-agent_windows-862-200958.json",
     "findings": []
    }
   },
@@ -81792,16 +81793,16 @@
    }
   },
   "anydesk/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T06:53:57",
    "last_cycled": "2026-12-11T06:53:57",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:21",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:49",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "9.8.5",
-    "record": "results/soak/2026-12-17/anydesk_windows-862-171321.json",
+    "record": "results/soak/2026-12-17/anydesk_windows-862-201049.json",
     "findings": []
    }
   },
@@ -81962,30 +81963,30 @@
    }
   },
   "calibre/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T08:00:34",
    "last_cycled": "2026-12-11T08:00:34",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:44",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:04",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "9.20.0",
-    "record": "results/soak/2026-12-17/calibre_windows-862-171144.json",
+    "record": "results/soak/2026-12-17/calibre_windows-862-200904.json",
     "findings": []
    }
   },
   "certify-the-web/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T12:33:26",
    "last_cycled": "2026-12-11T12:33:26",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:04",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:18",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "7.5.1",
-    "record": "results/soak/2026-12-17/certify-the-web_windows-862-170904.json",
+    "record": "results/soak/2026-12-17/certify-the-web_windows-862-200618.json",
     "findings": []
    }
   },
@@ -82032,16 +82033,16 @@
    }
   },
   "citrix-workspace-ltsr/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T05:30:39",
    "last_cycled": "2026-12-11T05:30:39",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:09",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:23",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "26.7.1.4",
-    "record": "results/soak/2026-12-17/citrix-workspace-ltsr_windows-862-170909.json",
+    "record": "results/soak/2026-12-17/citrix-workspace-ltsr_windows-862-200623.json",
     "findings": []
    }
   },
@@ -82138,16 +82139,16 @@
    }
   },
   "crystaldiskinfo/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T20:45:01",
    "last_cycled": "2026-12-11T20:45:01",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:28",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:37",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "9.9.5",
-    "record": "results/soak/2026-12-17/crystaldiskinfo_windows-862-170828.json",
+    "record": "results/soak/2026-12-17/crystaldiskinfo_windows-862-200537.json",
     "findings": []
    }
   },
@@ -82194,30 +82195,30 @@
    }
   },
   "dbeaverultimate/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T10:36:18",
    "last_cycled": "2026-12-11T10:36:18",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:18",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:33",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "26.3.0",
-    "record": "results/soak/2026-12-17/dbeaverultimate_windows-862-170918.json",
+    "record": "results/soak/2026-12-17/dbeaverultimate_windows-862-200633.json",
     "findings": []
    }
   },
   "devolutions-workspace/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T08:31:29",
    "last_cycled": "2026-12-11T08:31:29",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:57",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:10",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2027.1.2",
-    "record": "results/soak/2026-12-17/devolutions-workspace_windows-862-170857.json",
+    "record": "results/soak/2026-12-17/devolutions-workspace_windows-862-200610.json",
     "findings": []
    }
   },
@@ -82364,16 +82365,16 @@
    }
   },
   "eclipse-temurin-jre-21/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T06:07:47",
    "last_cycled": "2026-12-11T06:07:47",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:35",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:45",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "21.0.13.10002",
-    "record": "results/soak/2026-12-17/eclipse-temurin-jre-21_windows-862-170835.json",
+    "record": "results/soak/2026-12-17/eclipse-temurin-jre-21_windows-862-200545.json",
     "findings": []
    }
   },
@@ -82754,16 +82755,16 @@
    }
   },
   "hubstaff/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T05:42:31",
    "last_cycled": "2026-12-11T05:42:31",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:23",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:31",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.9.10",
-    "record": "results/soak/2026-12-17/hubstaff_windows-862-170823.json",
+    "record": "results/soak/2026-12-17/hubstaff_windows-862-200531.json",
     "findings": []
    }
   },
@@ -82959,16 +82960,16 @@
    }
   },
   "logseq/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T08:08:21",
    "last_cycled": "2026-12-11T08:08:21",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:59",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:15",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.0.4",
-    "record": "results/soak/2026-12-17/logseq_windows-862-170959.json",
+    "record": "results/soak/2026-12-17/logseq_windows-862-200715.json",
     "findings": []
    }
   },
@@ -83001,16 +83002,16 @@
    }
   },
   "lunacy/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T19:00:36",
    "last_cycled": "2026-12-11T19:00:36",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:41",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:56",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "16.0.0.0",
-    "record": "results/soak/2026-12-17/lunacy_windows-862-170941.json",
+    "record": "results/soak/2026-12-17/lunacy_windows-862-200656.json",
     "findings": []
    }
   },
@@ -83089,14 +83090,14 @@
    }
   },
   "microsoft-dotnet-desktop-runtime-10/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:43",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:00",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "10.0.16",
-    "record": "results/soak/2026-12-17/microsoft-dotnet-desktop-runtime-10_windows-862-170943.json",
+    "record": "results/soak/2026-12-17/microsoft-dotnet-desktop-runtime-10_windows-862-200700.json",
     "findings": []
    }
   },
@@ -83131,16 +83132,16 @@
    }
   },
   "minikube/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T04:36:26",
    "last_cycled": "2026-12-11T04:36:26",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:51",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:07",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.39.0",
-    "record": "results/soak/2026-12-17/minikube_windows-862-170951.json",
+    "record": "results/soak/2026-12-17/minikube_windows-862-200707.json",
     "findings": []
    }
   },
@@ -83275,30 +83276,30 @@
    }
   },
   "openlens/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T19:50:31",
    "last_cycled": "2026-12-11T19:50:31",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:20",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:40",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "6.5.2-366",
-    "record": "results/soak/2026-12-17/openlens_windows-862-171120.json",
+    "record": "results/soak/2026-12-17/openlens_windows-862-200840.json",
     "findings": []
    }
   },
   "openshot/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T08:14:25",
    "last_cycled": "2026-12-11T08:14:25",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:59",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:12",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.3.0",
-    "record": "results/soak/2026-12-17/openshot_windows-862-170859.json",
+    "record": "results/soak/2026-12-17/openshot_windows-862-200612.json",
     "findings": []
    }
   },
@@ -83457,16 +83458,16 @@
    }
   },
   "postgresql-16/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T11:41:08",
    "last_cycled": "2026-12-11T11:41:08",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:02",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:29",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "16.16-4",
-    "record": "results/soak/2026-12-17/postgresql-16_windows-862-171302.json",
+    "record": "results/soak/2026-12-17/postgresql-16_windows-862-201029.json",
     "findings": []
    }
   },
@@ -83745,16 +83746,16 @@
    }
   },
   "screentogif/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T16:36:03",
    "last_cycled": "2026-12-11T16:36:03",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:52",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:04",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.43.2",
-    "record": "results/soak/2026-12-17/screentogif_windows-862-170852.json",
+    "record": "results/soak/2026-12-17/screentogif_windows-862-200604.json",
     "findings": []
    }
   },
@@ -83837,16 +83838,16 @@
    }
   },
   "splunk-universal-forwarder/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T15:44:04",
    "last_cycled": "2026-12-11T15:44:04",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:18",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:35",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "10.6.2.5",
-    "record": "results/soak/2026-12-17/splunk-universal-forwarder_windows-862-171018.json",
+    "record": "results/soak/2026-12-17/splunk-universal-forwarder_windows-862-200735.json",
     "findings": []
    }
   },
@@ -83907,16 +83908,16 @@
    }
   },
   "superputty/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T23:18:51",
    "last_cycled": "2026-12-11T23:18:51",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:16",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:33",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.5.0.1",
-    "record": "results/soak/2026-12-17/superputty_windows-862-171016.json",
+    "record": "results/soak/2026-12-17/superputty_windows-862-200733.json",
     "findings": []
    }
   },
@@ -84155,16 +84156,16 @@
    }
   },
   "typora/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T11:30:44",
    "last_cycled": "2026-12-11T11:30:44",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:46",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:05",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.14.18",
-    "record": "results/soak/2026-12-17/typora_windows-862-171046.json",
+    "record": "results/soak/2026-12-17/typora_windows-862-200805.json",
     "findings": []
    }
   },
@@ -84311,16 +84312,16 @@
    }
   },
   "wizfile/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T19:29:23",
    "last_cycled": "2026-12-11T19:29:23",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:12",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:35",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "3.15",
-    "record": "results/soak/2026-12-17/wizfile_windows-862-171212.json",
+    "record": "results/soak/2026-12-17/wizfile_windows-862-200935.json",
     "findings": []
    }
   },
@@ -84355,16 +84356,16 @@
    }
   },
   "workrave/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T19:35:06",
    "last_cycled": "2026-12-11T19:35:06",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:24",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:45",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.11.6",
-    "record": "results/soak/2026-12-17/workrave_windows-862-171124.json",
+    "record": "results/soak/2026-12-17/workrave_windows-862-200845.json",
     "findings": []
    }
   },
@@ -84383,16 +84384,16 @@
    }
   },
   "yubikey-manager-cli/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-11T21:21:40",
    "last_cycled": "2026-12-11T21:21:40",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:48",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:13",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "5.9.2",
-    "record": "results/soak/2026-12-17/yubikey-manager-cli_windows-862-171248.json",
+    "record": "results/soak/2026-12-17/yubikey-manager-cli_windows-862-201013.json",
     "findings": []
    }
   },
@@ -84477,16 +84478,16 @@
    }
   },
   "aircall-workspace/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-12T04:13:21",
    "last_cycled": "2026-12-12T04:13:21",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:37",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:09",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.19.14",
-    "record": "results/soak/2026-12-17/aircall-workspace_windows-862-171337.json",
+    "record": "results/soak/2026-12-17/aircall-workspace_windows-862-201109.json",
     "findings": []
    }
   },
@@ -84567,16 +84568,16 @@
    }
   },
   "dbeaverlite/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-12T03:47:05",
    "last_cycled": "2026-12-12T03:47:05",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:16",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:31",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "26.3.0",
-    "record": "results/soak/2026-12-17/dbeaverlite_windows-862-170916.json",
+    "record": "results/soak/2026-12-17/dbeaverlite_windows-862-200631.json",
     "findings": []
    }
   },
@@ -84739,16 +84740,16 @@
    }
   },
   "kdenlive/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-12T05:10:37",
    "last_cycled": "2026-12-12T05:10:37",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:28",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:44",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "26.12.0",
-    "record": "results/soak/2026-12-17/kdenlive_windows-862-170928.json",
+    "record": "results/soak/2026-12-17/kdenlive_windows-862-200644.json",
     "findings": []
    }
   },
@@ -84811,16 +84812,16 @@
    }
   },
   "localsend/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-12T18:07:54",
    "last_cycled": "2026-12-12T18:07:54",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:55",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:12",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.19.1",
-    "record": "results/soak/2026-12-17/localsend_windows-862-170955.json",
+    "record": "results/soak/2026-12-17/localsend_windows-862-200712.json",
     "findings": []
    }
   },
@@ -85011,16 +85012,16 @@
    }
   },
   "quarto/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-12T00:10:18",
    "last_cycled": "2026-12-12T00:10:18",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:08",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:27",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.11.9",
-    "record": "results/soak/2026-12-17/quarto_windows-862-171108.json",
+    "record": "results/soak/2026-12-17/quarto_windows-862-200827.json",
     "findings": []
    }
   },
@@ -85123,16 +85124,16 @@
    }
   },
   "stirling-pdf/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-12T00:51:06",
    "last_cycled": "2026-12-12T00:51:06",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:17",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:40",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "3.6.1",
-    "record": "results/soak/2026-12-17/stirling-pdf_windows-862-171217.json",
+    "record": "results/soak/2026-12-17/stirling-pdf_windows-862-200940.json",
     "findings": []
    }
   },
@@ -85235,16 +85236,16 @@
    }
   },
   "wsl/windows@862": {
-   "lifecycle_runs": 15,
+   "lifecycle_runs": 16,
    "update_runs": 0,
    "first_cycled": "2026-12-12T00:17:47",
    "last_cycled": "2026-12-12T00:17:47",
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:50",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:16",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "3.0.5",
-    "record": "results/soak/2026-12-17/wsl_windows-862-171250.json",
+    "record": "results/soak/2026-12-17/wsl_windows-862-201016.json",
     "findings": []
    }
   },
@@ -85857,16 +85858,16 @@
    }
   },
   "libreoffice/darwin@90004": {
-   "lifecycle_runs": 1,
+   "lifecycle_runs": 2,
    "update_runs": 0,
    "first_cycled": "2026-12-14T07:29:13",
-   "last_cycled": "2026-12-14T07:29:13",
+   "last_cycled": "2026-12-17T19:38:01",
    "last_lifecycle": {
     "outcome": "pass",
-    "date": "2026-12-14T07:29:13",
-    "build": "5.0.0-rc.2612080136 (640c9bed79)",
+    "date": "2026-12-17T19:38:01",
+    "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "26.8.3",
-    "record": "results/soak/2026-12-14/libreoffice_darwin-2279-072913.json",
+    "record": "results/soak/2026-12-17/libreoffice_darwin-2360-193801.json",
     "findings": []
    }
   },
@@ -86331,26 +86332,26 @@
    }
   },
   "aircall/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:18",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:47",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "3.1.66",
-    "record": "results/soak/2026-12-17/aircall_windows-862-171318.json",
+    "record": "results/soak/2026-12-17/aircall_windows-862-201047.json",
     "findings": []
    }
   },
   "airtame/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:26",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:50",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.16.1",
-    "record": "results/soak/2026-12-17/airtame_windows-862-171226.json",
+    "record": "results/soak/2026-12-17/airtame_windows-862-200950.json",
     "findings": []
    }
   },
@@ -86369,26 +86370,26 @@
    }
   },
   "aomei-backupper-standard/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:44",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:02",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "8.5.1",
-    "record": "results/soak/2026-12-17/aomei-backupper-standard_windows-862-171044.json",
+    "record": "results/soak/2026-12-17/aomei-backupper-standard_windows-862-200802.json",
     "findings": []
    }
   },
   "aws-session-manager-plugin/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:32",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:52",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.2.896.0",
-    "record": "results/soak/2026-12-17/aws-session-manager-plugin_windows-862-171132.json",
+    "record": "results/soak/2026-12-17/aws-session-manager-plugin_windows-862-200852.json",
     "findings": []
    }
   },
@@ -86407,26 +86408,26 @@
    }
   },
   "bluej/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:39",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:59",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "6.0.1",
-    "record": "results/soak/2026-12-17/bluej_windows-862-171139.json",
+    "record": "results/soak/2026-12-17/bluej_windows-862-200859.json",
     "findings": []
    }
   },
   "bulk-crap-uninstaller/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:42",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:02",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "6.3.0.0",
-    "record": "results/soak/2026-12-17/bulk-crap-uninstaller_windows-862-171142.json",
+    "record": "results/soak/2026-12-17/bulk-crap-uninstaller_windows-862-200902.json",
     "findings": []
    }
   },
@@ -86445,14 +86446,14 @@
    }
   },
   "canva/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:04",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:31",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.130.0",
-    "record": "results/soak/2026-12-17/canva_windows-862-171304.json",
+    "record": "results/soak/2026-12-17/canva_windows-862-201031.json",
     "findings": []
    }
   },
@@ -86557,38 +86558,38 @@
    }
   },
   "creative-force-triad/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:11",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:26",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.8.0",
-    "record": "results/soak/2026-12-17/creative-force-triad_windows-862-170911.json",
+    "record": "results/soak/2026-12-17/creative-force-triad_windows-862-200626.json",
     "findings": []
    }
   },
   "crisisgo/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:13",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:28",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "6.36.2.12515",
-    "record": "results/soak/2026-12-17/crisisgo_windows-862-170913.json",
+    "record": "results/soak/2026-12-17/crisisgo_windows-862-200628.json",
     "findings": []
    }
   },
   "dataspell/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:33",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:42",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2026.1.3.2",
-    "record": "results/soak/2026-12-17/dataspell_windows-862-170833.json",
+    "record": "results/soak/2026-12-17/dataspell_windows-862-200542.json",
     "findings": []
    }
   },
@@ -86625,74 +86626,74 @@
    }
   },
   "dymo-id/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:44",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:17",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.5.1.71",
-    "record": "results/soak/2026-12-17/dymo-id_windows-862-171344.json",
+    "record": "results/soak/2026-12-17/dymo-id_windows-862-201117.json",
     "findings": []
    }
   },
   "eclipse-temurin-jre-11/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:11",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:39",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "11.0.33.10001",
-    "record": "results/soak/2026-12-17/eclipse-temurin-jre-11_windows-862-171311.json",
+    "record": "results/soak/2026-12-17/eclipse-temurin-jre-11_windows-862-201039.json",
     "findings": []
    }
   },
   "emclient/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:40",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:50",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "11.0.1054",
-    "record": "results/soak/2026-12-17/emclient_windows-862-170840.json",
+    "record": "results/soak/2026-12-17/emclient_windows-862-200550.json",
     "findings": []
    }
   },
   "flexwhere/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:23",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:52",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "3.5",
-    "record": "results/soak/2026-12-17/flexwhere_windows-862-171323.json",
+    "record": "results/soak/2026-12-17/flexwhere_windows-862-201052.json",
     "findings": []
    }
   },
   "foxit-pdf-reader/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:42",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:00",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2026.2.2.39862",
-    "record": "results/soak/2026-12-17/foxit-pdf-reader_windows-862-171042.json",
+    "record": "results/soak/2026-12-17/foxit-pdf-reader_windows-862-200800.json",
     "findings": []
    }
   },
   "franz/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:25",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:54",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "5.11.0",
-    "record": "results/soak/2026-12-17/franz_windows-862-171325.json",
+    "record": "results/soak/2026-12-17/franz_windows-862-201054.json",
     "findings": []
    }
   },
@@ -86785,14 +86786,14 @@
    }
   },
   "goanywhere-openpgp-studio/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:53",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:11:26",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.2.3",
-    "record": "results/soak/2026-12-17/goanywhere-openpgp-studio_windows-862-171353.json",
+    "record": "results/soak/2026-12-17/goanywhere-openpgp-studio_windows-862-201126.json",
     "findings": []
    }
   },
@@ -86954,14 +86955,14 @@
    }
   },
   "ibm-semeru-jre-21/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:59",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:17",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "21.0.13.0",
-    "record": "results/soak/2026-12-17/ibm-semeru-jre-21_windows-862-171059.json",
+    "record": "results/soak/2026-12-17/ibm-semeru-jre-21_windows-862-200817.json",
     "findings": []
    }
   },
@@ -86980,50 +86981,50 @@
    }
   },
   "imazing-profile-editor/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:56",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:14",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.2.0.0",
-    "record": "results/soak/2026-12-17/imazing-profile-editor_windows-862-171056.json",
+    "record": "results/soak/2026-12-17/imazing-profile-editor_windows-862-200814.json",
     "findings": []
    }
   },
   "imhex/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:54",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:12",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.38.1",
-    "record": "results/soak/2026-12-17/imhex_windows-862-171054.json",
+    "record": "results/soak/2026-12-17/imhex_windows-862-200812.json",
     "findings": []
    }
   },
   "install4j/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:51",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:09",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "11.0.5",
-    "record": "results/soak/2026-12-17/install4j_windows-862-171051.json",
+    "record": "results/soak/2026-12-17/install4j_windows-862-200809.json",
     "findings": []
    }
   },
   "intellij-idea/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:28",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:56",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2026.3.1",
-    "record": "results/soak/2026-12-17/intellij-idea_windows-862-171328.json",
+    "record": "results/soak/2026-12-17/intellij-idea_windows-862-201056.json",
     "findings": []
    }
   },
@@ -87070,14 +87071,14 @@
    }
   },
   "jami/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:28",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:45",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.0.9197.28092",
-    "record": "results/soak/2026-12-17/jami_windows-862-171028.json",
+    "record": "results/soak/2026-12-17/jami_windows-862-200745.json",
     "findings": []
    }
   },
@@ -87329,14 +87330,14 @@
    }
   },
   "microsoft-ole-db-driver-19/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:01",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:17",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "19.4.3.0",
-    "record": "results/soak/2026-12-17/microsoft-ole-db-driver-19_windows-862-171001.json",
+    "record": "results/soak/2026-12-17/microsoft-ole-db-driver-19_windows-862-200717.json",
     "findings": []
    }
   },
@@ -87355,14 +87356,14 @@
    "last_cycled": "2026-12-15T18:24:01"
   },
   "mongodb-compass/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:38",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:02",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.54.1.0",
-    "record": "results/soak/2026-12-17/mongodb-compass_windows-862-171238.json",
+    "record": "results/soak/2026-12-17/mongodb-compass_windows-862-201002.json",
     "findings": []
    }
   },
@@ -87505,26 +87506,26 @@
    }
   },
   "plantronics-hub/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:53",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:19",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "3.25.54307.37251",
-    "record": "results/soak/2026-12-17/plantronics-hub_windows-862-171253.json",
+    "record": "results/soak/2026-12-17/plantronics-hub_windows-862-201019.json",
     "findings": []
    }
   },
   "rtools/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:13:14",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:10:42",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "4.5.6768",
-    "record": "results/soak/2026-12-17/rtools_windows-862-171314.json",
+    "record": "results/soak/2026-12-17/rtools_windows-862-201042.json",
     "findings": []
    }
   },
@@ -87571,14 +87572,14 @@
    }
   },
   "supercollider/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:13",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:30",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "3.14.1",
-    "record": "results/soak/2026-12-17/supercollider_windows-862-171013.json",
+    "record": "results/soak/2026-12-17/supercollider_windows-862-200730.json",
     "findings": []
    }
   },
@@ -87597,14 +87598,14 @@
    }
   },
   "twine-app/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:06",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:24",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.12.1",
-    "record": "results/soak/2026-12-17/twine-app_windows-862-171106.json",
+    "record": "results/soak/2026-12-17/twine-app_windows-862-200824.json",
     "findings": []
    }
   },
@@ -87623,14 +87624,14 @@
    "last_cycled": "2026-12-16T14:44:10"
   },
   "vim/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:49",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:07",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "9.2.1470",
-    "record": "results/soak/2026-12-17/vim_windows-862-171049.json",
+    "record": "results/soak/2026-12-17/vim_windows-862-200807.json",
     "findings": []
    }
   },
@@ -87754,38 +87755,38 @@
    }
   },
   "vscodium/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:30",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:47",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.143.17232",
-    "record": "results/soak/2026-12-17/vscodium_windows-862-171030.json",
+    "record": "results/soak/2026-12-17/vscodium_windows-862-200747.json",
     "findings": []
    }
   },
   "wave/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:10:35",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:07:52",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "0.14.5",
-    "record": "results/soak/2026-12-17/wave_windows-862-171035.json",
+    "record": "results/soak/2026-12-17/wave_windows-862-200752.json",
     "findings": []
    }
   },
   "windirstat/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:05",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:27",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.9.3",
-    "record": "results/soak/2026-12-17/windirstat_windows-862-171205.json",
+    "record": "results/soak/2026-12-17/windirstat_windows-862-200927.json",
     "findings": []
    }
   },
@@ -87818,38 +87819,38 @@
    }
   },
   "yarn/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:11:13",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:08:33",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.22.22",
-    "record": "results/soak/2026-12-17/yarn_windows-862-171113.json",
+    "record": "results/soak/2026-12-17/yarn_windows-862-200833.json",
     "findings": []
    }
   },
   "yubico-yubikey-manager/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:09:23",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:06:39",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "1.2.6",
-    "record": "results/soak/2026-12-17/yubico-yubikey-manager_windows-862-170923.json",
+    "record": "results/soak/2026-12-17/yubico-yubikey-manager_windows-862-200639.json",
     "findings": []
    }
   },
   "zoom-outlook-plugin/windows@862": {
-   "lifecycle_runs": 14,
+   "lifecycle_runs": 15,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:12:15",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:09:37",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "7.2.0",
-    "record": "results/soak/2026-12-17/zoom-outlook-plugin_windows-862-171215.json",
+    "record": "results/soak/2026-12-17/zoom-outlook-plugin_windows-862-200937.json",
     "findings": []
    }
   },
@@ -88001,14 +88002,14 @@
    }
   },
   "1password-cli/windows@862": {
-   "lifecycle_runs": 5,
+   "lifecycle_runs": 6,
    "update_runs": 0,
    "last_lifecycle": {
-    "outcome": "skipped: host low on disk (4 GB free of 129, below disk.min_gb 5)",
-    "date": "2026-12-17T17:08:20",
+    "outcome": "skipped: host low on disk (1 GB free of 129, below disk.min_gb 5)",
+    "date": "2026-12-17T20:05:26",
     "build": "5.1.0-rc.2612151645 (84763bd38a)",
     "catalog_version": "2.43.0",
-    "record": "results/soak/2026-12-17/1password-cli_windows-862-170820.json",
+    "record": "results/soak/2026-12-17/1password-cli_windows-862-200526.json",
     "findings": []
    }
   },

@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 2731,
+ "current_runs": 2886,
  "regressions": [],
  "catalog": [
   {
@@ -39,6 +39,26 @@
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: 3.33.38 -> 3.34.23",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "docker/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/docker_windows-862-233456.json",
+   "current_record": "soak/2026-12-17/docker_windows-862-194905.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [],
+   "why": "new failure shape install",
+   "reproduced": true,
+   "cause": "catalog: 4.102.0 -> 4.103.0",
    "check": null,
    "passed_on_current": null,
    "baseline_elsewhere": [],
@@ -253,6 +273,6 @@
    "triaged": []
   }
  ],
- "compared": 228,
+ "compared": 229,
  "canaries_not_yet_on_current": []
 }
