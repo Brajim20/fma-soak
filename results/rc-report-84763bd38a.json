@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 5650,
+ "current_runs": 5694,
  "regressions": [
   {
    "app": "openvpn-connect/windows@862",
@@ -13,9 +13,11 @@
    "baseline_record": "soak/2026-12-11/openvpn-connect_windows-862-153010.json",
    "current_record": "soak/2026-12-19/openvpn-connect_windows-862-010727.json",
    "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 37 min later: service:ovpn-dco"
+    "leftover: the uninstall left 1 item the install created, still there 37 min later: service:ovpn-dco",
+    "leftover: the uninstall left 1 item the install created, still there 171 min later: service:ovpn-dco"
    ],
    "triaged": [
+    "not a bug: ovpn-dco and tap_ovpnconnect are STOPPED, start DISABLED, DeleteFlag=1 on 859 (live 2026-12-04 ~23:45Z, no reboot since): removed at reboot, same as tailscale/cloudflare-warp/3dxware-10. Confirmed 2026-12-14: both are gone on 859 and 861, which rebooted after their last OpenVPN Connect run (859 booted 12-11, 861 booted 12-10), and still DeleteFlag=1 on 862 (no reboot since 12-04)",
     "not a bug: ovpn-dco and tap_ovpnconnect are STOPPED, start DISABLED, DeleteFlag=1 on 859 (live 2026-12-04 ~23:45Z, no reboot since): removed at reboot, same as tailscale/cloudflare-warp/3dxware-10. Confirmed 2026-12-14: both are gone on 859 and 861, which rebooted after their last OpenVPN Connect run (859 booted 12-11, 861 booted 12-10), and still DeleteFlag=1 on 862 (no reboot since 12-04)"
    ],
    "why": "passed on the baseline",
@@ -152,6 +154,44 @@
    "cause": "catalog: 126.13.5 -> 126.13.7",
    "check": null,
    "passed_on_current": "2026-12-17T16:06:52",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "foobar2000/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-10/foobar2000_windows-859-162831.json",
+   "current_record": "soak/2026-12-19/foobar2000_windows-859-041622.json",
+   "findings": [
+    "add: add failed 500: mismatch in maintained app SHA256 hash"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "foobar2000/windows@861",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/foobar2000_windows-861-083231.json",
+   "current_record": "soak/2026-12-19/foobar2000_windows-861-041554.json",
+   "findings": [
+    "add: add failed 500: mismatch in maintained app SHA256 hash"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
+   "check": null,
+   "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
   },
@@ -306,12 +346,32 @@
    "triaged": []
   },
   {
+   "app": "brave-browser/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-15/brave-browser_windows-859-113558.json",
+   "current_record": "soak/2026-12-19/brave-browser_windows-859-043723.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "chatgpt/darwin@865",
    "kind": "lifecycle",
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-14/chatgpt_darwin-865-103929.json",
    "current_record": "soak/2026-12-18/chatgpt_darwin-865-101023.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "dbeaverlite/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-12/dbeaverlite_windows-862-034705.json",
+   "current_record": "soak/2026-12-19/dbeaverlite_windows-862-064256.json",
    "findings": [],
    "triaged": []
   },
@@ -366,6 +426,6 @@
    "triaged": []
   }
  ],
- "compared": 287,
+ "compared": 292,
  "canaries_not_yet_on_current": []
 }
