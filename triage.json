@@ -5904,6 +5904,46 @@
       "msg_contains": "com.google.keystone.agent.plist",
       "verdict": "not a bug (misattributed): google-chrome/darwin was opened and uninstalled on host 865 at 18:31, ~1 h before the flagged 19:31 run; 1Password ran clean on 865 at 17:41 (before Chrome) and on 860 every run 12-14..12-16. 1Password's uninstall script and app never use Keystone; Google's updater wrote the plist late",
       "added": "2026-12-16"
+    },
+    {
+      "app": "crystaldiskmark/windows",
+      "shape": "S6",
+      "msg_contains": "install over the open app ended as failed_install",
+      "verdict": "filed #62397: the install over the open app exits 5 and DiskMark64.exe keeps running; 2/2 on 859 and 861 on 2026-12-17, same on 859/861/862 since 2026-12-04",
+      "added": "2026-12-18"
+    },
+    {
+      "app": "logi-options+/windows",
+      "msg_contains": "SHA256",
+      "verdict": "filed #62399: the add fails 500 'mismatch in maintained app SHA256 hash' again at 3.0.1033036 (the version #60950 was fixed to); 859 and 861 2/2 on 2026-12-18",
+      "added": "2026-12-18"
+    },
+    {
+      "app": "resharper/windows",
+      "shape": "install",
+      "msg_contains": "failed_install",
+      "verdict": "not a bug: the install script refuses on purpose ('ReSharper is a Visual Studio extension and cannot be installed without Visual Studio'; vswhere finds no instance). The soak hosts have no Visual Studio",
+      "added": "2026-12-18"
+    },
+    {
+      "app": "box-tools/windows",
+      "shape": "leftover",
+      "msg_contains": "Program Files\\Box",
+      "verdict": "not a bug: what's left in C:\\Program Files\\Box is only the installer's logs (Box Edit\\Logs\\BoxEditUpgrade_*.log, Box Local Com Server\\Logs\\*.log, an empty XML dir); no binaries and no uninstall entry. Live on 859 and 861 2026-12-18",
+      "added": "2026-12-18"
+    },
+    {
+      "app": "cube-browser/windows",
+      "shape": "leftover",
+      "msg_contains": "Program Files\\Rystad Energy",
+      "verdict": "not a bug: C:\\Program Files\\Rystad Energy is left empty (0 items) after the uninstall; no uninstall entry. Live on 859 and 861 2026-12-18",
+      "added": "2026-12-18"
+    },
+    {
+      "app": "microsoft-365-copilot/windows@859",
+      "shape": "install",
+      "verdict": "environment: 859 now fails the Store (xpdAgent) deployment with WinInet -2147012867 (can't connect) on every try, as 862 did on 2026-12-03; no other app on 859 uses that path",
+      "added": "2026-12-18"
     }
   ]
 }
