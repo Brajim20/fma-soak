@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a)
 
-**1. Runs** — 12679 cycles: pass 5997, findings 1114, flaky 53, environment 670, harness 8, skipped 4837
+**1. Runs** — 12721 cycles: pass 6031, findings 1116, flaky 53, environment 676, harness 8, skipped 4837
 
-**2. Coverage** — darwin 993/977 (101.6%), quarter 1/1 this week 926/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 709/709 (100.0%), quarter 1/1 this week 511/659, twice_daily 8/10 on time, daily 13/15 on time, twice_weekly 18/25 on time
+**2. Coverage** — darwin 993/977 (101.6%), quarter 1/1 this week 926/927, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 710/709 (100.1%), quarter 1/1 this week 522/659, twice_daily 9/10 on time, daily 14/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -314,6 +314,8 @@
 | #61833 | closed | Fleet-maintained apps: Global VPN Client (Windows) uninstall leaves its SWVNIC virtual adapter driver service registered |
 | #61880 | closed | Fleet-maintained apps: Lenovo System Update (Windows) uninstall leaves its processes running, so every later install fails with exit code 5 |
 | #62017 | closed | Fleet-maintained apps: ocenaudio (Windows) can't be added (SHA-256 mismatch; catalog pinned at 3.22.3) |
+| #62397 | open | Fleet-maintained apps: CrystalDiskMark (Windows) install fails with exit code 5 while the app is open |
+| #62399 | open | Fleet-maintained apps: Logi Options+ (Windows) can't be added again (SHA-256 mismatch at 3.0.1033036, the version #60950 was fixed to) |
 
 **4. Build changes**
 
@@ -455,7 +457,7 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom-vdi-workplace/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 ### 5.0.0-rc.2612080136 (640c9bed79) → 5.1.0-rc.2612151645 (84763bd38a)
-415 app runs seen on both builds; 65 changed.
+420 app runs seen on both builds; 66 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -479,6 +481,7 @@
 | docker/windows@862 (lifecycle) | findings | skipped | changed |
 | docker/windows@862 (update_path) | pass | findings | 🔴 regressed |
 | endnote/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
+| foobar2000/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | git/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | google-ads-editor/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | google-chrome/windows@861 (update_path) | skipped | findings | changed |

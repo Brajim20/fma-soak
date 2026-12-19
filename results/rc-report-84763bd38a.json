@@ -3,8 +3,30 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 5608,
- "regressions": [],
+ "current_runs": 5650,
+ "regressions": [
+  {
+   "app": "openvpn-connect/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-11/openvpn-connect_windows-862-153010.json",
+   "current_record": "soak/2026-12-19/openvpn-connect_windows-862-010727.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 37 min later: service:ovpn-dco"
+   ],
+   "triaged": [
+    "not a bug: ovpn-dco and tap_ovpnconnect are STOPPED, start DISABLED, DeleteFlag=1 on 859 (live 2026-12-04 ~23:45Z, no reboot since): removed at reboot, same as tailscale/cloudflare-warp/3dxware-10. Confirmed 2026-12-14: both are gone on 859 and 861, which rebooted after their last OpenVPN Connect run (859 booted 12-11, 861 booted 12-10), and still DeleteFlag=1 on 862 (no reboot since 12-04)"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  }
+ ],
  "catalog": [
   {
    "app": "cursor/windows@859",
@@ -134,6 +156,25 @@
    "passes_elsewhere": []
   },
   {
+   "app": "foobar2000/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-11/foobar2000_windows-862-233435.json",
+   "current_record": "soak/2026-12-19/foobar2000_windows-862-022603.json",
+   "findings": [
+    "add: add failed 500: mismatch in maintained app SHA256 hash"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "google-chrome/darwin@865",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -186,7 +227,9 @@
    "findings": [
     "add: add failed 500: mismatch in maintained app SHA256 hash"
    ],
-   "triaged": [],
+   "triaged": [
+    "filed #62399: the add fails 500 'mismatch in maintained app SHA256 hash' again at 3.0.1033036 (the version #60950 was fixed to); 859 and 861 2/2 on 2026-12-18"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
@@ -323,6 +366,6 @@
    "triaged": []
   }
  ],
- "compared": 282,
+ "compared": 287,
  "canaries_not_yet_on_current": []
 }
