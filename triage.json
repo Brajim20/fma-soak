@@ -5944,6 +5944,29 @@
       "shape": "install",
       "verdict": "environment: 859 now fails the Store (xpdAgent) deployment with WinInet -2147012867 (can't connect) on every try, as 862 did on 2026-12-03; no other app on 859 uses that path",
       "added": "2026-12-18"
+    },
+    {
+      "app": "cursor/windows",
+      "verdict": "filed #62398: catalog name and unique_identifier are 'Grok Build' (#60283) while the shipped build registers as 'Cursor', so installs never link to the FMA title; 859/861/862 on 2026-12-17",
+      "added": "2026-12-19"
+    },
+    {
+      "app": "forecast/darwin",
+      "before": "2026-12-18T15:00:00",
+      "verdict": "not a bug: transient vendor 404 on Forecast_0.9.7_140.zip 2026-12-18 00:41-02:33 (the URL answered 200 again by 14:05), and the catalog moved to _142.zip in #62290",
+      "added": "2026-12-19"
+    },
+    {
+      "app": "foobar2000/windows",
+      "before": "2026-12-21T00:00:00",
+      "verdict": "upstream: foobar2000 replaced foobar2000-x64_v2.26.4.exe on 2026-12-15 (live sha256 457347f6...), winget re-hashed on 2026-12-18 (winget-pkgs #510259); the catalog fix is in nightly PR #62383. Comes back if adds still fail after 2026-12-21",
+      "added": "2026-12-19"
+    },
+    {
+      "app": "thaw/darwin",
+      "shape": "frozen_input",
+      "verdict": "freeze holds: frozen in #61666 (2026-12-12) at 2.1.0; Thaw 3.x (brew 3.0.1) requires macOS 27+",
+      "added": "2026-12-19"
     }
   ]
 }
