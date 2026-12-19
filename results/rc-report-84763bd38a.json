@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 5744,
+ "current_runs": 5821,
  "regressions": [
   {
    "app": "openvpn-connect/windows@862",
@@ -119,7 +119,7 @@
    "baseline": "findings",
    "current": "findings",
    "baseline_record": "soak/2026-12-11/figma_windows-861-054506.json",
-   "current_record": "soak/2026-12-18/figma_windows-861-203955.json",
+   "current_record": "soak/2026-12-19/figma_windows-861-134148.json",
    "findings": [
     "S1: inventory also lists 126.11.9 at unknown path beside 126.13.7: Fleet offers an update on an up-to-date host (#61840 shape)"
    ],
@@ -133,7 +133,8 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": [
-    859
+    859,
+    862
    ]
   },
   {
@@ -220,9 +221,9 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-15/google-chrome_darwin-865-023447.json",
-   "current_record": "soak/2026-12-18/google-chrome_darwin-865-212921.json",
+   "current_record": "soak/2026-12-19/google-chrome_darwin-865-125210.json",
    "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 37 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+    "leftover: the uninstall left 1 item the install created, still there 31 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
    ],
    "triaged": [
     "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29"
@@ -300,7 +301,48 @@
    "passes_elsewhere": []
   }
  ],
- "same_build": [],
+ "same_build": [
+  {
+   "app": "microsoft-defender/darwin@865",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/microsoft-defender_darwin-865-140009.json",
+   "current_record": "soak/2026-12-19/microsoft-defender_darwin-865-145013.json",
+   "findings": [
+    "S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-18T09:44:11",
+   "baseline_elsewhere": [
+    860
+   ],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "teleport-suite/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-15/teleport-suite_darwin-865-033452.json",
+   "current_record": "soak/2026-12-19/teleport-suite_darwin-865-135141.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 32 min later: /Library/LaunchAgents/com.google.keystone.agent.plist"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-18T22:44:15",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  }
+ ],
  "new_check": [],
  "elsewhere": [],
  "host_only": [],
@@ -342,6 +384,16 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-11/airparrot_windows-859-095528.json",
    "current_record": "soak/2026-12-16/airparrot_windows-859-015915.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "aptakube/windows@629",
+   "kind": "transition",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-11/aptakube_windows-629-transition-1.23.2.json",
+   "current_record": "soak/2026-12-19/aptakube_windows-629-transition-1.23.1.json",
    "findings": [],
    "triaged": []
   },
@@ -426,6 +478,6 @@
    "triaged": []
   }
  ],
- "compared": 298,
+ "compared": 304,
  "canaries_not_yet_on_current": []
 }
