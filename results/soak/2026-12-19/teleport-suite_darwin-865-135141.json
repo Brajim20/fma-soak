@@ -5,7 +5,12 @@
  "started": "2026-12-19T13:51:41",
  "catalog_version": "19.0.3",
  "catalog_id": "ed772597f4cf",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 32 min later: /Library/LaunchAgents/com.google.keystone.agent.plist"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-19T17:51:33Z",
@@ -27,7 +32,15 @@
     "/Library/LaunchAgents/com.google.keystone.agent.plist"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 14:27 before reporting"
+  "recheck": {
+   "at": "2026-12-19T14:29:18",
+   "minutes": 32,
+   "result": "still there: 1",
+   "still": [
+    "/Library/LaunchAgents/com.google.keystone.agent.plist"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -87,7 +100,7 @@
  "second_uninstall_exit_code": 0,
  "second_present_after_uninstall": false,
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-19T13:57:34",
  "host_at_end": {
   "status": "online",
