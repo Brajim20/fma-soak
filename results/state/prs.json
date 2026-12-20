@@ -139,7 +139,7 @@
  "59487": {
   "head": "e775b7f91363558154f2040a208fc5dcd1591b4a",
   "verdict": "fail",
-  "checked": "2026-12-20T03:11:07",
+  "checked": "2026-12-20T09:21:39",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1364,8 +1364,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-20T04:06:50"
+  }
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -3055,24 +3054,27 @@
   },
   "refreshed": "2026-12-18T13:45:26"
  },
- "62437": {
-  "head": "9b58d0e89142d7689234786267b1bb5f407fb6e2",
+ "62438": {
+  "head": "14cc28cc0b36cabc83e4234dc9cb045ff5f13014",
   "verdict": "pass",
-  "checked": "2026-12-20T02:07:42",
+  "checked": "2026-12-20T09:19:14",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
    "clion/windows": "pass",
    "firefox@nightly/darwin": "pass",
+   "grok-bot/windows": "pass",
    "lm-studio/darwin": "pass",
-   "lm-studio/windows": "pass"
+   "lm-studio/windows": "pass",
+   "rider/windows": "pass",
+   "tex-live-utility/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62437,
-    "head": "9b58d0e89142d7689234786267b1bb5f407fb6e2",
+    "number": 62438,
+    "head": "14cc28cc0b36cabc83e4234dc9cb045ff5f13014",
     "association": "CONTRIBUTOR"
    },
    "apps": [
@@ -3145,6 +3147,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/firefox@nightly/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "grok-bot/windows",
+     "changes": [
+      "version 1.13.1 \u2192 1.14.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.13.1 \u2192 1.14.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (128.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/grok-bot/windows.json",
      "host_pending": false
     },
     {
@@ -3223,6 +3264,84 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/lm-studio/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "rider/windows",
+     "changes": [
+      "version 2026.2.4.1 \u2192 2026.3.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2026.2.4.1 \u2192 2026.3.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (1962.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/rider/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "tex-live-utility/darwin",
+     "changes": [
+      "version 1.58 \u2192 1.61",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.58 \u2192 1.61"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (39.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/tex-live-utility/darwin.json",
      "host_pending": false
     }
    ]
