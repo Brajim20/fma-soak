@@ -5,7 +5,12 @@
  "started": "2026-12-20T02:26:43",
  "catalog_version": "4.16.1",
  "catalog_id": "8fdbfe754c42",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 235 min later: dir:C:\\Program Files (x86)\\Airtame"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-20T06:26:42Z",
@@ -27,7 +32,15 @@
     "dir:C:\\Program Files (x86)\\Airtame"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 03:05 before reporting"
+  "recheck": {
+   "at": "2026-12-20T06:30:43",
+   "minutes": 235,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Airtame"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -105,7 +118,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-20T02:35:49",
  "host_at_end": {
   "status": "online",
