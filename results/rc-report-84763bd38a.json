@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 5821,
+ "current_runs": 5860,
  "regressions": [
   {
    "app": "openvpn-connect/windows@862",
@@ -40,7 +40,9 @@
    "findings": [
     "S1: inventory never reported the app after install + refetch"
    ],
-   "triaged": [],
+   "triaged": [
+    "filed #62398: catalog name and unique_identifier are 'Grok Build' (#60283) while the shipped build registers as 'Cursor', so installs never link to the FMA title; 859/861/862 on 2026-12-17"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: 3.33.34 -> 3.35.4",
@@ -59,10 +61,33 @@
    "findings": [
     "S1: inventory never reported the app after install + refetch"
    ],
-   "triaged": [],
+   "triaged": [
+    "filed #62398: catalog name and unique_identifier are 'Grok Build' (#60283) while the shipped build registers as 'Cursor', so installs never link to the FMA title; 859/861/862 on 2026-12-17"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: 3.33.38 -> 3.35.4",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "cursor/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/cursor_windows-862-025835.json",
+   "current_record": "soak/2026-12-19/cursor_windows-862-175346.json",
+   "findings": [
+    "S1: inventory never reported the app after install + refetch"
+   ],
+   "triaged": [
+    "filed #62398: catalog name and unique_identifier are 'Grok Build' (#60283) while the shipped build registers as 'Cursor', so installs never link to the FMA title; 859/861/862 on 2026-12-17"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: 3.33.34 -> 3.35.4",
    "check": null,
    "passed_on_current": null,
    "baseline_elsewhere": [],
@@ -168,7 +193,9 @@
    "findings": [
     "add: add failed 500: mismatch in maintained app SHA256 hash"
    ],
-   "triaged": [],
+   "triaged": [
+    "upstream: foobar2000 replaced foobar2000-x64_v2.26.4.exe on 2026-12-15 (live sha256 457347f6...), winget re-hashed on 2026-12-18 (winget-pkgs #510259); the catalog fix is in nightly PR #62383. Comes back if adds still fail after 2026-12-21"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
@@ -187,7 +214,9 @@
    "findings": [
     "add: add failed 500: mismatch in maintained app SHA256 hash"
    ],
-   "triaged": [],
+   "triaged": [
+    "upstream: foobar2000 replaced foobar2000-x64_v2.26.4.exe on 2026-12-15 (live sha256 457347f6...), winget re-hashed on 2026-12-18 (winget-pkgs #510259); the catalog fix is in nightly PR #62383. Comes back if adds still fail after 2026-12-21"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
@@ -206,7 +235,9 @@
    "findings": [
     "add: add failed 500: mismatch in maintained app SHA256 hash"
    ],
-   "triaged": [],
+   "triaged": [
+    "upstream: foobar2000 replaced foobar2000-x64_v2.26.4.exe on 2026-12-15 (live sha256 457347f6...), winget re-hashed on 2026-12-18 (winget-pkgs #510259); the catalog fix is in nightly PR #62383. Comes back if adds still fail after 2026-12-21"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
@@ -331,7 +362,8 @@
    "baseline_record": "soak/2026-12-15/teleport-suite_darwin-865-033452.json",
    "current_record": "soak/2026-12-19/teleport-suite_darwin-865-135141.json",
    "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 32 min later: /Library/LaunchAgents/com.google.keystone.agent.plist"
+    "leftover: the uninstall left 1 item the install created, still there 32 min later: /Library/LaunchAgents/com.google.keystone.agent.plist",
+    "leftover: the uninstall left 1 item the install created, still there 211 min later: /Library/LaunchAgents/com.google.keystone.agent.plist"
    ],
    "triaged": [],
    "why": "passed on the baseline",
@@ -340,7 +372,9 @@
    "check": null,
    "passed_on_current": "2026-12-18T22:44:15",
    "baseline_elsewhere": [],
-   "passes_elsewhere": []
+   "passes_elsewhere": [
+    860
+   ]
   }
  ],
  "new_check": [],
@@ -428,6 +462,16 @@
    "triaged": []
   },
   {
+   "app": "dbeaverultimate/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-11/dbeaverultimate_windows-862-103618.json",
+   "current_record": "soak/2026-12-19/dbeaverultimate_windows-862-195020.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "google-chrome/windows@859",
    "kind": "update_path",
    "baseline": "findings",
@@ -478,6 +522,6 @@
    "triaged": []
   }
  ],
- "compared": 304,
+ "compared": 307,
  "canaries_not_yet_on_current": []
 }
