@@ -420,9 +420,10 @@
   "max_restarts_per_day": 2
  },
  "disk": {
-  "_doc": "disk.py: a soak host below min_gb free alerts once (\"Soak host low on disk\" issue); it clears once back above min_gb + hysteresis_gb.",
+  "_doc": "disk.py: a soak host below min_gb free alerts once (\"Soak host low on disk\" issue); it clears once back above min_gb + hysteresis_gb. While still low it alerts again every remind_hours, with how many cycles were skipped for low disk.",
   "min_gb": 5,
-  "hysteresis_gb": 2
+  "hysteresis_gb": 2,
+  "remind_hours": 24
  },
  "held": {
   "_doc": "held.py: once a day, quarantine entries and harness leftovers held this many days go to the \"Soak items held over 3 days\" issue.",
