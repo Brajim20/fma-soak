@@ -5967,6 +5967,13 @@
       "shape": "frozen_input",
       "verdict": "freeze holds: frozen in #61666 (2026-12-12) at 2.1.0; Thaw 3.x (brew 3.0.1) requires macOS 27+",
       "added": "2026-12-19"
+    },
+    {
+      "app": "openssl-light/windows",
+      "shape": "S1",
+      "msg_contains": "inventory never reported",
+      "verdict": "harness timing, not a bug: inventory reported 4.1.1 in 4 of 6 runs; both misses (861 2026-12-10, 862 2026-12-19) passed on a same-host rerun within 20 min. Inventory was read too soon after the refetch",
+      "added": "2026-12-20"
     }
   ]
 }
