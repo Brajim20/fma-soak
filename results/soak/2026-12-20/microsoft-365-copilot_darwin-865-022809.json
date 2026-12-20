@@ -1,0 +1,116 @@
+{
+ "slug": "microsoft-365-copilot/darwin",
+ "host": 865,
+ "build": "5.1.0-rc.2612151645 (84763bd38a)",
+ "kind": "aged_host",
+ "catalog_id": "24fdb1a0cbb1",
+ "catalog_version": "159.0.4402.55",
+ "seed_versions": {
+  "system": "1.0.0.0",
+  "user": "1.0.0.1"
+ },
+ "started": "2026-12-20T02:28:09",
+ "findings": [],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-20T06:28:00Z",
+  "restarted": "2026-11-14T23:20:43.476736Z",
+  "software_updated": "2026-12-20T02:12:05Z"
+ },
+ "title_id": 81346,
+ "seed_preclean": [],
+ "install_request": 202,
+ "install_status": "installed",
+ "install_seconds": 76,
+ "install_output_tail": "Installing software...\nSuccess\ninstaller: Package name is Copilot\ninstaller: Installing at base path /\ninstaller: The install was successful.\n",
+ "install_error_markers": [],
+ "install_app_lines": [],
+ "seeds": {
+  "system": {
+   "path": "/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.0/Copilot.app",
+   "version": "1.0.0.0",
+   "seen_by_osquery": true,
+   "patched_with": true,
+   "seen_after_update": false
+  },
+  "user": {
+   "path": "/Users/<user>/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.1/Copilot.app",
+   "version": "1.0.0.1",
+   "seen_by_osquery": true,
+   "patched_with": false,
+   "seen_after_update": true
+  }
+ },
+ "package_version": "159.0.4402.55",
+ "inventory_with_seed_seen": true,
+ "inventory_with_seed": [
+  "159.0.4402.55",
+  "1.0.0.0",
+  "1.0.0.1"
+ ],
+ "inventory_paths_with_seed": {
+  "159.0.4402.55": [
+   "/Applications/Copilot.app"
+  ],
+  "1.0.0.0": [
+   "/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.0/Copilot.app"
+  ],
+  "1.0.0.1": [
+   "/Users/<user>/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.1/Copilot.app"
+  ]
+ },
+ "update_over_seed_request": 202,
+ "update_over_seed_status": "installed",
+ "update_over_seed_seconds": 46,
+ "update_over_seed_output_tail": "Installing software...\nSuccess\ninstaller: Package name is Copilot\ninstaller: Upgrading at base path /\ninstaller: The upgrade was successful.\nRemoving /Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.0.\n",
+ "update_over_seed_error_markers": [],
+ "update_over_seed_app_lines": [],
+ "patched_after_update": false,
+ "inventory_cleared": true,
+ "inventory_after_update": [
+  "159.0.4402.55",
+  "1.0.0.1"
+ ],
+ "inventory_paths_after_update": {
+  "159.0.4402.55": [
+   "/Applications/Copilot.app"
+  ],
+  "1.0.0.1": [
+   "/Users/<user>/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.1/Copilot.app"
+  ]
+ },
+ "recorded": [
+  {
+   "shape": "S1",
+   "msg": "patched query fails with EdgeUpdater's per-user old copy at /Users/<user>/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.1/Copilot.app beside 159.0.4402.55 (the system-wide copy alone passes): the patch policy flags an up-to-date host (#61840 shape)",
+   "why": "#62064 checks Copilot's per-user EdgeUpdater copies on purpose (registered --system); open on #61840"
+  },
+  {
+   "shape": "S1",
+   "msg": "inventory also lists 1.0.0.1 at /Users/<user>/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.1/Copilot.app beside 159.0.4402.55: Fleet offers an update on an up-to-date host (#61840 shape); the patched query fails too",
+   "why": "#62064 checks Copilot's per-user EdgeUpdater copies on purpose (registered --system); open on #61840"
+  },
+  {
+   "shape": "S1",
+   "msg": "after Fleet updated over EdgeUpdater's old copies, the patched query still fails (/Users/<user>/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.1/Copilot.app still there): the update never clears (#61840 shape)",
+   "why": "#62064 checks Copilot's per-user EdgeUpdater copies on purpose (registered --system); open on #61840"
+  }
+ ],
+ "cleanup_uninstall_request": 202,
+ "cleanup_uninstall_status": null,
+ "cleanup_uninstall_seconds": 31,
+ "cleanup_uninstall_output_tail": "/copilotinstall.log.\n/Users/<user>/Library/Application Scripts/com.microsoft.m365copilot doesn't exist.\n/Users/<user>/Library/Containers/com.microsoft.m365copilot doesn't exist.\n/Users/<user>/Library/Group Containers/UBF8T346G9.com.microsoft.copilot.shared doesn't exist.\nremoving /Users/<user>/Library/Preferences/com.microsoft.copilot.dockmigration.plist.\n/Users/<user>/Library/Preferences/com.microsoft.copilot.installmarker.plist doesn't exist.\n/Users/<user>/Library/Preferences/com.microsoft.m365copilot.plist doesn't exist.\n/Users/<user>/Library/WebKit/com.microsoft.m365copilot doesn't exist.\n",
+ "cleanup_uninstall_exit_code": 0,
+ "seed_removed_by_harness": [
+  "/Users/<user>/Library/Application Support/Microsoft/EdgeUpdater/apps/mscopilot-stable/1.0.0.1"
+ ],
+ "outcome": "pass",
+ "finished": "2026-12-20T02:35:59",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-20T06:35:59Z",
+  "restarted": "2026-11-14T23:20:43.476736Z",
+  "software_updated": "2026-12-20T06:35:28Z"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-20/microsoft-365-copilot_darwin-865-022809.json"
+}
