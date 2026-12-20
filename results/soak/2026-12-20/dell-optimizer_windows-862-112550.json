@@ -5,7 +5,12 @@
  "started": "2026-12-20T11:25:50",
  "catalog_version": "6.3.7.0",
  "catalog_id": "f4a590931927",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 4 items the install created, still there 49 min later: dir:C:\\Program Files (x86)\\InstallShield Installation Information, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{61F75254-6002-4488-A23F-43B805745E6B}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{9F9AFF00-F166-4D3C-94AA-E57B64055B61} and 1 more"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-20T15:25:45Z",
@@ -36,7 +41,18 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{F8FC1968-A8D8-4363-95CE-7AF2EFCF4A40}"
    ]
   },
-  "recheck": "4 finding-kind item(s) left; rechecked from 12:19 before reporting"
+  "recheck": {
+   "at": "2026-12-20T12:37:53",
+   "minutes": 49,
+   "result": "still there: 4",
+   "still": [
+    "dir:C:\\Program Files (x86)\\InstallShield Installation Information",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{61F75254-6002-4488-A23F-43B805745E6B}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{9F9AFF00-F166-4D3C-94AA-E57B64055B61}",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{F8FC1968-A8D8-4363-95CE-7AF2EFCF4A40}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -97,7 +113,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-20T11:49:06",
  "host_at_end": {
   "status": "online",
