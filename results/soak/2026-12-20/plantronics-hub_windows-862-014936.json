@@ -5,7 +5,12 @@
  "started": "2026-12-20T01:49:36",
  "catalog_version": "3.25.54307.37251",
  "catalog_id": "33086c4241a0",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 37 min later: dir:C:\\Program Files (x86)\\Plantronics"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-20T05:49:34Z",
@@ -28,7 +33,15 @@
     "dir:C:\\Program Files (x86)\\Plantronics"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 02:29 before reporting"
+  "recheck": {
+   "at": "2026-12-20T02:36:25",
+   "minutes": 37,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Plantronics"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -107,7 +120,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-20T01:59:49",
  "host_at_end": {
   "status": "online",
