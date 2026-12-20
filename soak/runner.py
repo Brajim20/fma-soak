@@ -352,21 +352,77 @@ def remove_staged_copies(host, exists_query):
 
 
 def empty_fma_trash(host):
-    """Sweep the FMA uninstall leftovers out of a macOS soak host's Trash (trash_sweep_script); refetch the host when
-    anything went, so the disk gate (low_disk) reads the new free space. Returns (items, MB) or None."""
+    """Sweep the FMA uninstall leftovers out of a macOS soak host's Trash (trash_sweep_script). (items, MB) or None."""
     conf = CFG.get("trash", {})
     if not conf.get("sweep", True):
         return None
-    res = run_script(host, trash_sweep_script(conf.get("min_age_minutes", 60)), timeout=600)
-    m = re.search(r"swept (\d+) (\d+)", res.get("output") or "")
+    return _sweep(host, trash_sweep_script(conf.get("min_age_minutes", 60)), "trash sweep")
+
+
+# Windows Installer keeps a copy of every MSI/MSP it installs in C:\Windows\Installer, and WiX bundles keep theirs in
+# C:\ProgramData\Package Cache. An uninstall is supposed to drop them; the soak's uninstalls left 217 orphans (25 GB)
+# and 67 cache folders (7 GB, 15 copies of CodeMeter Runtime) on 862, which fell below disk.min_gb and skipped every
+# cycle on 2026-12-17/18. Orphaned = no installed product or patch, for any user (s-1-1-0), names the file as its
+# LocalPackage, or no product code / uninstall entry names the cache folder.
+def installer_sweep_script(min_age_minutes):
+    """Windows: remove orphaned C:\\Windows\\Installer *.msi/*.msp and unreferenced Package Cache folders, untouched
+    for at least min_age_minutes (an install in progress caches its package first). Prints "swept <n> <MB>", or
+    "sweep refused: ..." when Windows Installer lists no products (a failed enumeration would orphan everything)."""
+    return r"""$ErrorActionPreference = 'Stop'
+try {
+  $wi = New-Object -ComObject WindowsInstaller.Installer
+  # Product objects have no type info, so PowerShell reads their plain properties as $null
+  $code = { param($o) [string][System.__ComObject].InvokeMember('ProductCode', [System.Reflection.BindingFlags]::GetProperty, $null, $o, $null) }
+  $keep = @{}; $codes = @{}
+  foreach ($p in $wi.ProductsEx('', 's-1-1-0', 7)) {
+    $codes[(& $code $p).ToUpper()] = 1
+    $lp = $p.InstallProperty('LocalPackage'); if ($lp) { $keep[$lp.ToLower()] = 1 }
+  }
+  foreach ($p in $wi.PatchesEx('', 's-1-1-0', 7, 15)) { $lp = $p.PatchProperty('LocalPackage'); if ($lp) { $keep[$lp.ToLower()] = 1 } }
+} catch { "sweep refused: Windows Installer enumeration failed: $($_.Exception.Message)"; exit 0 }
+if ($codes.Count -eq 0 -or $codes.ContainsKey('')) { 'sweep refused: Windows Installer lists no products, or one without a product code'; exit 0 }
+$ErrorActionPreference = 'SilentlyContinue'
+$cut = (Get-Date).AddMinutes(-%d)
+$old = { param($i) $i.LastWriteTime -lt $cut -and $i.CreationTime -lt $cut }
+$refs = ((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*', 'Registry::HKEY_USERS\*\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' |
+  ForEach-Object { "$($_.BundleCachePath) $($_.UninstallString) $($_.QuietUninstallString) $($_.BundleProviderKey)" }) -join "`n").ToLower()
+$items = @(Get-ChildItem C:\Windows\Installer -File -Force | Where-Object { $_.Extension -in '.msi', '.msp' -and -not $keep.ContainsKey($_.FullName.ToLower()) -and (& $old $_) })
+$items += @(Get-ChildItem 'C:\ProgramData\Package Cache' -Directory -Force | Where-Object {
+  $g = if ($_.Name -match '^\{[0-9A-Fa-f-]{36}\}') { $Matches[0].ToUpper() } else { '' }
+  -not ($g -and $codes.ContainsKey($g)) -and -not $refs.Contains($_.Name.ToLower()) -and (& $old $_)
+})
+$n = 0; $bytes = 0
+foreach ($i in $items) {
+  $b = if ($i.PSIsContainer) { (Get-ChildItem -LiteralPath $i.FullName -Recurse -Force -File | Measure-Object Length -Sum).Sum } else { $i.Length }
+  Remove-Item -LiteralPath $i.FullName -Recurse -Force
+  if (-not (Test-Path -LiteralPath $i.FullName)) { $n++; $bytes += [int64]$b }
+}
+"swept $n $([int64]($bytes / 1MB))"
+""" % int(min_age_minutes)
+
+
+def _sweep(host, body, label):
+    """Run a sweep script that prints "swept <n> <MB>"; refetch the host when anything went, so the disk gate
+    (low_disk) reads the new free space. Returns (items, MB) or None."""
+    res = run_script(host, body, timeout=900)
+    out = res.get("output") or ""
+    m = re.search(r"swept (\d+) (\d+)", out)
     if not m:
-        print(f"trash sweep on {host}: no result ({res.get('error') or res.get('output', '')[:200]})")
+        print(f"{label} on {host}: no result ({res.get('error') or out[:200]})")
         return None
     n, mb = int(m.group(1)), int(m.group(2))
-    print(f"trash sweep on {host}: {n} FMA uninstall item(s), {mb} MB")
+    print(f"{label} on {host}: {n} item(s), {mb} MB")
     if n:
         api("POST", f"/hosts/{host}/refetch")
     return n, mb
+
+
+def sweep_installer_cache(host):
+    """Remove orphaned Windows Installer and Package Cache files from a Windows soak host (installer_sweep_script)."""
+    conf = CFG.get("installer_sweep", {})
+    if not conf.get("sweep", True):
+        return None
+    return _sweep(host, installer_sweep_script(conf.get("min_age_minutes", 60)), "installer cache sweep")
 
 
 def patch_closed_path(plat):
@@ -1833,6 +1889,7 @@ def main():
     ap.add_argument("--update-all", choices=["darwin", "windows"], help="update path for the FMA titles in the soak fleet with 2+ cached versions that are due (update_due); --host for another soak host's share")
     ap.add_argument("--cleanup", choices=["darwin", "windows"], help="uninstall apps an interrupted cycle left on the host")
     ap.add_argument("--empty-trash", choices=["darwin"], help="remove the FMA uninstall scripts' items from the host's Trash (empty_fma_trash)")
+    ap.add_argument("--sweep-installers", choices=["windows"], help="remove orphaned Windows Installer and Package Cache files from the host (sweep_installer_cache)")
     ap.add_argument("--online", choices=["darwin", "windows"], help="exit 0 once the platform's host is online, 3 if it stays offline")
     ap.add_argument("--until", type=datetime.datetime.fromisoformat,
                     help="--canaries / --update-all: start no app after this minus loop.cycle_budget_minutes")
@@ -1852,6 +1909,9 @@ def main():
         return
     if a.empty_trash:
         empty_fma_trash(a.host or CFG["hosts"][a.empty_trash][0])
+        return
+    if a.sweep_installers:
+        sweep_installer_cache(a.host or CFG["hosts"][a.sweep_installers][0])
         return
     if a.update_all:
         st, d = api("GET", f"/software/fleet_maintained_apps?fleet_id={FID}&per_page=2000")

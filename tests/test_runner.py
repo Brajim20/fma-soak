@@ -293,3 +293,44 @@ class FmaTrash(unittest.TestCase):
         with mock.patch.dict(runner.CFG, {"trash": {"sweep": False}}), mock.patch.object(runner, "run_script") as rs:
             self.assertIsNone(runner.empty_fma_trash(865))
         rs.assert_not_called()
+
+
+class InstallerSweep(unittest.TestCase):
+    """Orphaned Windows Installer / Package Cache files filled 862 (2026-12-18)."""
+
+    def test_script_guards(self):
+        s = runner.installer_sweep_script(90)
+        self.assertIn("AddMinutes(-90)", s)
+        # every user's products, not just SYSTEM's and the machine's
+        self.assertIn("ProductsEx('', 's-1-1-0', 7)", s)
+        self.assertIn("PatchesEx('', 's-1-1-0', 7, 15)", s)
+        # a failed or empty enumeration must not orphan every cached package
+        self.assertIn("sweep refused", s)
+        self.assertIn("$codes.Count -eq 0 -or $codes.ContainsKey('')", s)
+        # $p.ProductCode reads as $null on these COM objects (862, 2026-12-19)
+        self.assertIn("InvokeMember('ProductCode'", s)
+        self.assertNotIn("$p.ProductCode", s)
+        self.assertIn("-not $keep.ContainsKey", s)
+        self.assertIn("C:\\ProgramData\\Package Cache", s)
+        self.assertNotIn("%d", s)
+
+    def test_refetch_only_when_something_went(self):
+        with mock.patch.object(runner, "run_script", return_value={"output": "swept 217 25590\n"}), \
+             mock.patch.object(runner, "api", return_value=(200, {})) as api:
+            self.assertEqual(runner.sweep_installer_cache(862), (217, 25590))
+        api.assert_called_once_with("POST", "/hosts/862/refetch")
+        with mock.patch.object(runner, "run_script", return_value={"output": "swept 0 0\n"}), \
+             mock.patch.object(runner, "api") as api:
+            self.assertEqual(runner.sweep_installer_cache(862), (0, 0))
+        api.assert_not_called()
+
+    def test_refused_is_no_result(self):
+        with mock.patch.object(runner, "run_script", return_value={"output": "sweep refused: Windows Installer lists no products\n"}), \
+             mock.patch.object(runner, "api") as api:
+            self.assertIsNone(runner.sweep_installer_cache(862))
+        api.assert_not_called()
+
+    def test_off_switch(self):
+        with mock.patch.dict(runner.CFG, {"installer_sweep": {"sweep": False}}), mock.patch.object(runner, "run_script") as rs:
+            self.assertIsNone(runner.sweep_installer_cache(862))
+        rs.assert_not_called()
