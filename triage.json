@@ -5974,6 +5974,12 @@
       "msg_contains": "inventory never reported",
       "verdict": "harness timing, not a bug: inventory reported 4.1.1 in 4 of 6 runs; both misses (861 2026-12-10, 862 2026-12-19) passed on a same-host rerun within 20 min. Inventory was read too soon after the refetch",
       "added": "2026-12-20"
+    },
+    {
+      "app": "nvidia-geforce-now/darwin",
+      "shape": "frozen_input",
+      "verdict": "freeze holds: the rolling GeForceNOW-release.dmg (no_check) still serves 2.0.91.121, the catalog's version (downloaded 2026-12-21, last-modified 2026-11-24); brew's 2.0.91.130 isn't on NVIDIA's URL yet, so unfreezing would re-freeze on validation, as #61350 -> #61666 did",
+      "added": "2026-12-21"
     }
   ]
 }
