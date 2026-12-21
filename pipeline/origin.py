@@ -8,12 +8,22 @@ version between cron passes and count every installer download.
                                            <state_dir>/installers (/installers/<file>); log installer hits
 In Python (used by suite.py):
   Origin(state_dir, port).publish(slug, name, version, installer, sha="auto"|"no_check"|"<hex>",
-                                  install_script=..., uninstall_script=..., url=None)
-  Origin.hits(), Origin.reset_hits()
+                                  install_script=..., uninstall_script=..., url=None,
+                                  status=None, fail_first=0, truncate=None, hang=None, corrupt=False)
+  Origin.hits(), Origin.reset_hits(), Origin.set_fault(file, ...), Origin.clear_fault(file)
+
+Faults make the installer download fail the way vendors' servers do, for the auto-update tests:
+  status=<code>   answer every GET with that code
+  fail_first=<n>  answer the first n GETs with 500, then serve normally
+  truncate=<n>    send the full Content-Length but only n bytes, then close
+  hang=<seconds>  wait that long before answering (past FLEET_DEV_MAINTAINED_APPS_INSTALLER_TIMEOUT)
+  corrupt=True    serve a broken archive whose sha256 in the manifest is its real hash
+publish() replaces the file's faults with the ones it's given, so publishing without any clears them.
 
 Manifests follow ee/maintained-apps/outputs/<slug>.json (versions[0] + refs).
 """
-import hashlib, json, os, shutil, sys, time
+import fcntl, hashlib, json, os, shutil, sys, time
+from contextlib import contextmanager
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 
@@ -25,6 +35,39 @@ class Origin:
         os.makedirs(self.catalog, exist_ok=True)
         os.makedirs(self.installers, exist_ok=True)
         self.hits_path = os.path.join(self.dir, "hits.jsonl")
+        self.faults_path = os.path.join(self.dir, "faults.json")
+
+    @contextmanager
+    def _faults(self):
+        """faults.json, locked: the server process decrements fail_first while the suite may be rewriting it."""
+        with open(self.faults_path + ".lock", "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            f = json.load(open(self.faults_path)) if os.path.exists(self.faults_path) else {}
+            yield f
+            json.dump(f, open(self.faults_path, "w"), indent=1)
+
+    def set_fault(self, fname, status=None, fail_first=0, truncate=None, hang=None):
+        fault = {k: v for k, v in {"status": status, "fail_first": fail_first, "truncate": truncate, "hang": hang}.items() if v}
+        with self._faults() as f:
+            f.pop(fname, None)
+            if fault:
+                f[fname] = fault
+
+    def clear_fault(self, fname):
+        self.set_fault(fname)
+
+    def take_fault(self, fname):
+        """The fault for this GET, counting it against fail_first."""
+        with self._faults() as f:
+            fault = dict(f.get(fname) or {})
+            if fault.get("fail_first"):
+                f[fname]["fail_first"] -= 1
+                if not f[fname]["fail_first"]:
+                    del f[fname]["fail_first"]
+                fault["status"] = fault.get("status") or 500
+            elif "fail_first" in fault:
+                del fault["fail_first"]
+            return fault
 
     @property
     def base_url(self):
@@ -35,13 +78,20 @@ class Origin:
         return json.load(open(p)) if os.path.exists(p) else {"version": 2, "apps": []}
 
     def publish(self, slug, name, version, installer, sha="auto", install_script="#!/bin/sh\necho install\n",
-                uninstall_script="#!/bin/sh\necho uninstall\n", url=None, unique_identifier=None, patched=False):
+                uninstall_script="#!/bin/sh\necho uninstall\n", url=None, unique_identifier=None, patched=False,
+                status=None, fail_first=0, truncate=None, hang=None, corrupt=False):
         """Write (or replace) one app's manifest. `installer` is a local file copied under /installers/.
-        sha: "auto" = real SHA-256 of the file, "no_check" = hashless, or an explicit (possibly wrong) hex."""
+        sha: "auto" = real SHA-256 of the file, "no_check" = hashless, or an explicit (possibly wrong) hex.
+        status/fail_first/truncate/hang/corrupt: see the module doc."""
         base, platform = slug.split("/")
         fname = os.path.basename(installer)
-        if os.path.abspath(installer) != os.path.join(self.installers, fname):
+        if corrupt:  # the first half of the archive: a zip without its central directory
+            fname = "corrupt-" + fname
+            data = open(installer, "rb").read()
+            open(os.path.join(self.installers, fname), "wb").write(data[:len(data) // 2])
+        elif os.path.abspath(installer) != os.path.join(self.installers, fname):
             shutil.copyfile(installer, os.path.join(self.installers, fname))
+        self.set_fault(fname, status=status, fail_first=fail_first, truncate=truncate, hang=hang)
         if sha == "auto":
             sha = hashlib.sha256(open(os.path.join(self.installers, fname), "rb").read()).hexdigest()
         iref = hashlib.sha256(install_script.encode()).hexdigest()[:8]
@@ -86,7 +136,7 @@ def serve(state_dir, port):
         def log_message(self, *a):
             pass
 
-        def _file(self, path, ctype, head):
+        def _file(self, path, ctype, head, truncate=None):
             size = os.path.getsize(path)
             self.send_response(200)
             self.send_header("Content-Type", ctype)
@@ -95,6 +145,11 @@ def serve(state_dir, port):
             if head:
                 return 0
             with open(path, "rb") as f:
+                if truncate is not None:
+                    self.wfile.write(f.read(truncate))
+                    self.wfile.flush()
+                    self.close_connection = True
+                    return truncate
                 shutil.copyfileobj(f, self.wfile)
             return size
 
@@ -110,8 +165,16 @@ def serve(state_dir, port):
                 f = self._inside(o.installers, os.path.basename(p))
                 rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "method": self.command, "file": os.path.basename(p),
                        "if_none_match": self.headers.get("If-None-Match"), "status": 404, "bytes": 0}
-                if f and os.path.isfile(f):
-                    rec["status"], rec["bytes"] = 200, self._file(f, "application/octet-stream", head)
+                fault = {} if head else o.take_fault(os.path.basename(p))
+                if fault:
+                    rec["fault"] = fault
+                if fault.get("hang"):
+                    time.sleep(fault["hang"])
+                if fault.get("status"):
+                    rec["status"] = fault["status"]
+                    self.send_response(fault["status"]); self.send_header("Content-Length", "0"); self.end_headers()
+                elif f and os.path.isfile(f):
+                    rec["status"], rec["bytes"] = 200, self._file(f, "application/octet-stream", head, fault.get("truncate"))
                 else:
                     self.send_response(404); self.end_headers()
                 with open(o.hits_path, "a") as h:

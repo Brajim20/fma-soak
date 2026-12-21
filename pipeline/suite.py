@@ -31,6 +31,13 @@ GitOps path (fleetctl gitops, each test in its own fleet):
   test_generate_gitops_roundtrip     #50694 #41390 #43770 exported fleet file applies back unchanged
   test_gitops_labels_reach_cached_versions  #59131 a label change reaches cached versions; old label deletable (fails today)
   test_gitops_variant_swap_keeps_install_automation  #57052 swapping to an @variant keeps the policy's install automation
+Failed auto-updates (the cron fails on an app already in use; each test in its own qa-au-* fleets):
+  test_autoupdate_download_fails_keeps_app   404 / 500 / hang / cut-off download: 1.0.0 stays intact, then recovers
+  test_autoupdate_hash_mismatch_keeps_app    a vendor re-hash: same, and the error is logged per fleet
+  test_autoupdate_corrupt_installer_keeps_app  a broken archive with a matching hash: fleets stay consistent
+  test_autoupdate_partial_failure_across_fleets  one fleet's download fails, another's works; the next pass catches up
+  test_autoupdate_promote_vs_gitops_race     #62334 the cron and a 4-fleet GitOps run on the same app, 20 rounds
+  test_autoupdate_then_delete_and_readd      #62334 after a failed update the app can be deleted and added back
 """
 import datetime, json, os, re, subprocess, sys, time, urllib.error, urllib.request, uuid
 
@@ -690,6 +697,281 @@ def test_gitops_variant_swap_keeps_install_automation(fid):
     return ok1 and ok2, {"same_apply": d1, "base_removed_first": d2}
 
 
+# ---------- failed auto-updates (PLAN-gitops-autoupdate.md, Part A): the cron fails on an app that's in use ----------
+
+def db(sql):
+    """Rows from the throwaway's database, or None when the query fails (a schema without these columns)."""
+    name = open(os.path.join(ST, "db")).read().strip()
+    r = subprocess.run(["docker", "exec", "fleet-mysql-1", "mysql", "-uroot", "-ptoor", "-N", "-B", name, "-e", sql],
+                       capture_output=True, text=True)
+    return None if r.returncode else [l.split("\t") for l in r.stdout.splitlines() if l]
+
+
+def ensure_fleet(name):
+    fid = fleet_by_name(name)
+    if fid:
+        return fid
+    d = api("POST", "/fleets" if FP == "fleet_id" else "/teams", {"name": name})[1]
+    return (d.get("fleet") or d.get("team") or {}).get("id")
+
+
+def listed(fid, tid):
+    rows = api("GET", f"/software/titles?{FP}={fid}&available_for_install=true&per_page=500")[1].get("software_titles") or []
+    return any(r.get("id") == tid for r in rows)
+
+
+def fma_invariants(slug, expect):
+    """What has to hold for an FMA after any cron pass or GitOps run, failed or not (#62334). expect maps a fleet id
+    to its active version, "*" for any version, or None when the app was removed from that fleet. Returns problems."""
+    problems, tids = [], set()
+    for fid, want in expect.items():
+        tid = title_in(fid, slug)
+        if want is None:
+            if tid:
+                problems.append(f"fleet {fid}: removed, but the catalog still shows it as added (title {tid})")
+            continue
+        if not tid:
+            problems.append(f"fleet {fid}: the catalog doesn't show it as added")
+            continue
+        tids.add(tid)
+        if not listed(fid, tid):
+            problems.append(f"fleet {fid}: title {tid} is missing from the fleet's software list")
+        try:
+            ver = package(tid, fid)["version"]
+        except Exception as e:
+            problems.append(f"fleet {fid}: title {tid} has no installer ({type(e).__name__}: {e})")
+            continue
+        if want != "*" and ver != want:
+            problems.append(f"fleet {fid}: active version {ver}, expected {want}")
+        for pol in list_policies(fid):
+            for key in ("patch_software", "install_software"):
+                t = (pol.get(key) or {}).get("software_title_id")
+                if t and t != tid and pol["name"].startswith("qa-au-"):
+                    problems.append(f"fleet {fid}: policy {pol['id']} {key} points at title {t}, not {tid}")
+            if want != "*" and (pol.get("patch_software") or {}).get("software_title_id") == tid and f"'{want}'" not in pol.get("query", ""):
+                problems.append(f"fleet {fid}: patch policy {pol['id']}'s query isn't for {want}")
+    fleets = ",".join(str(f) for f in expect)
+    for tid in tids:
+        rows = db(f"""SELECT global_or_team_id, SUM(is_active) FROM software_installers
+                      WHERE title_id = {tid} AND fleet_maintained_app_id IS NOT NULL AND global_or_team_id IN ({fleets})
+                      GROUP BY global_or_team_id HAVING SUM(is_active) <> 1""")
+        problems += [f"fleet {g}: {n} active installers for title {tid}, expected 1" for g, n in rows or []]
+    rows = db(f"""SELECT p.id, p.team_id, p.software_installer_id, COALESCE(si.is_active, 'missing') FROM policies p
+                  LEFT JOIN software_installers si ON si.id = p.software_installer_id
+                  WHERE p.team_id IN ({fleets}) AND p.software_installer_id IS NOT NULL
+                    AND (si.id IS NULL OR si.is_active = 0 OR si.global_or_team_id <> p.team_id)""")
+    problems += [f"fleet {t}: policy {pid} automation points at installer {i} (active: {a})" for pid, t, i, a in rows or []]
+    return problems
+
+
+def installer_rows(tid, version):
+    rows = db(f"SELECT COUNT(*) FROM software_installers WHERE title_id = {tid} AND version = '{version}'")
+    return int(rows[0][0]) if rows else None
+
+
+def cron_errors(log, slug):
+    """{fleet id: the error} for each fleet the auto-update pass logged an error for on this slug."""
+    out = {}
+    for l in log.splitlines():
+        if f"slug={slug}" in l and "err=" in l:
+            m = re.search(r"fleet_id=(\d+)", l)
+            out.setdefault(int(m.group(1)) if m else 0, re.sub(r'.*err="?', "", l)[:160])
+    return out
+
+
+def au_setup(tag, n=3, pin_first=True):
+    """An FMA at 1.0.0 in n new fleets (qa-au-<tag>-1..n), each with a patch policy that installs it, the first one
+    pinned to 1.0.0. Returns (slug, name, title id, fleet ids)."""
+    slug, name = f"qa-au-{tag}/darwin", f"QA AU {tag}"
+    publish_and_sync(slug, name, "1.0.0", unique_fixture(f"qa-au-{tag}-1"), patched=True)
+    fleets, tid = [], None
+    for i in range(1, n + 1):
+        fid = ensure_fleet(f"qa-au-{tag}-{i}")
+        s, d = add(slug, fid)
+        tid = d.get("software_title_id") or title_in(fid, slug)
+        if not tid:
+            raise RuntimeError(f"add to fleet {fid}: {s} {d.get('message')}")
+        s, d = create_patch_policy(fid, tid, f"qa-au-{tag} patch")
+        if s >= 300:
+            raise RuntimeError(f"patch policy in fleet {fid}: {s} {d.get('message')}")
+        fleets.append(fid)
+    if pin_first and pin(tid, fleets[0], "1.0.0")[0] >= 300:
+        raise RuntimeError("pin 1.0.0 failed")
+    return slug, name, tid, fleets
+
+
+def release(slug, name, version, fixture, **fault):
+    """Publish a version (with any origin fault), sync the catalog, run one auto-update pass; returns its log."""
+    ORIGIN.publish(slug, name, version, fixture, patched=True, **fault)
+    run_cron("maintained_apps")
+    return run_cron("maintained_apps_auto_update")
+
+
+def failed_release(tag, **fault):
+    """Shared body of the single-failure tests: 1.1.0 fails to arrive in the two unpinned fleets, every fleet keeps
+    1.0.0 intact, then the vendor recovers and the next pass promotes 1.1.0 where the pin allows."""
+    slug, name, tid, fleets = au_setup(tag)
+    pinned, f2, f3 = fleets
+    fx = unique_fixture(f"qa-au-{tag}-2")
+    log = release(slug, name, "1.1.0", fx, **fault)
+    det = {"fleets": fleets, "title": tid, "failed_pass": {
+        "problems": fma_invariants(slug, {f: "1.0.0" for f in fleets}),
+        "installer_rows_1.1.0": installer_rows(tid, "1.1.0"), "errors_logged": cron_errors(log, slug)}}
+    release(slug, name, "1.1.0", fx)
+    det["after_recovery"] = fma_invariants(slug, {pinned: "1.0.0", f2: "1.1.0", f3: "1.1.0"})
+    ok = (not det["failed_pass"]["problems"] and det["failed_pass"]["installer_rows_1.1.0"] in (0, None)
+          and not det["after_recovery"])
+    return ok, det
+
+
+def test_autoupdate_download_fails_keeps_app(fid):
+    """The vendor's server fails the download in each way it does in the soak (404, 500, a hang past the timeout, a
+    cut-off body). Every fleet keeps 1.0.0, visible and patchable, with no row for 1.1.0; once the server recovers,
+    1.1.0 is promoted in the unpinned fleets and the pinned one stays."""
+    results = {}
+    for label, fault in (("404", {"status": 404}), ("500", {"status": 500}), ("hang", {"hang": 30}),
+                         ("truncated", {"truncate": 100})):
+        results[label] = failed_release(f"dl{label}", **fault)
+    return all(ok for ok, _ in results.values()), {k: d for k, (_, d) in results.items()}
+
+
+def test_autoupdate_hash_mismatch_keeps_app(fid):
+    """The vendor re-hashed the file under the same version (Logi Options+, foobar2000, ocenaudio): the same checks,
+    and the mismatch is logged for each unpinned fleet, not as one failure for the whole pass."""
+    ok, det = failed_release("sha", sha="0" * 64)
+    logged = set(det["failed_pass"]["errors_logged"])
+    det["logged_per_fleet"] = set(det["fleets"][1:]) <= logged
+    return ok and det["logged_per_fleet"], det
+
+
+def test_autoupdate_corrupt_installer_keeps_app(fid):
+    """The vendor serves a broken archive whose hash matches the manifest. Fleet can't tell from the hash, and doesn't
+    read a .zip's metadata, so it may promote it; whichever it does, every fleet has to agree and stay consistent."""
+    slug, name, tid, fleets = au_setup("corrupt")
+    pinned, f2, f3 = fleets
+    log = release(slug, name, "1.1.0", unique_fixture("qa-au-corrupt-2"), corrupt=True)
+    v2, v3 = package(tid, f2)["version"], package(tid, f3)["version"]
+    problems = fma_invariants(slug, {pinned: "1.0.0", f2: v2, f3: v3})
+    det = {"fleets": fleets, "active_unpinned": [v2, v3], "problems": problems, "errors_logged": cron_errors(log, slug)}
+    return not problems and v2 == v3 and v2 in ("1.0.0", "1.1.0"), det
+
+
+def test_autoupdate_partial_failure_across_fleets(fid):
+    """The download fails for the first fleet the pass reaches and works for the next: one fleet is promoted and the
+    other isn't, both stay consistent, and the next pass catches the other up from the stored bytes."""
+    slug, name, tid, fleets = au_setup("partial")
+    pinned, f2, f3 = fleets
+    fx = unique_fixture("qa-au-partial-2")
+    ORIGIN.reset_hits()
+    log = release(slug, name, "1.1.0", fx, fail_first=1)
+    vers = {f: package(tid, f)["version"] for f in (f2, f3)}
+    first = fma_invariants(slug, {pinned: "1.0.0", **vers})
+    gets1 = installer_gets(os.path.basename(fx))
+    ORIGIN.reset_hits()
+    run_cron("maintained_apps_auto_update")
+    second = fma_invariants(slug, {pinned: "1.0.0", f2: "1.1.0", f3: "1.1.0"})
+    det = {"fleets": fleets, "after_first_pass": vers, "first_problems": first, "installer_GETs_first": gets1,
+           "errors_logged": cron_errors(log, slug), "second_problems": second,
+           "installer_GETs_second": installer_gets(os.path.basename(fx))}
+    ok = (sorted(vers.values()) == ["1.0.0", "1.1.0"] and not first and not second and det["installer_GETs_second"] == 0)
+    return ok, det
+
+
+def gitops_files(bodies):
+    """Start one fleetctl gitops run over several fleet files ({fleet name: body}), the way customers apply a repo."""
+    os.makedirs(GITOPS_DIR, exist_ok=True)
+    args = []
+    for fleet, body in bodies.items():
+        p = os.path.join(GITOPS_DIR, f"{fleet}.yml")
+        open(p, "w").write(f"name: {fleet}\n" + body)
+        args += ["-f", p]
+    return subprocess.Popen([CTL, "gitops", "--config", CTL_CFG, *args], stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True)
+
+
+def test_autoupdate_promote_vs_gitops_race(fid):
+    """#62334's setup: one FMA with a patch policy in 4 GitOps-managed fleets. Each round releases a new version, then
+    runs the auto-update pass while a GitOps run applies all 4 fleets: two unchanged, one removing or re-adding the
+    app, one pinning the previous version or going back to latest. After every round, each fleet has to be intact
+    and a quiet pass has to settle it where its file says. Records how many rounds broke."""
+    slug, name = "qa-au-race/darwin", "QA AU Race"
+    n_rounds, cap = int(os.environ.get("PIPE_RACE_ROUNDS", "20")), 15 * 60
+    publish_and_sync(slug, name, "1.0.0", unique_fixture("qa-au-race-0"), patched=True)
+    names = [f"qa-au-race-{i}" for i in range(1, 5)]
+    pol = (f"policies:\n  - name: qa-au-race patch\n    type: patch\n    fleet_maintained_app_slug: {slug}\n"
+           "    install_software: true\n")
+
+    def body(present=True, version=None):
+        if not present:
+            return "software:\n  fleet_maintained_apps: []\npolicies: []\n"
+        return fma_yaml((slug, {"version": f'"{version}"'} if version else {})) + pol
+
+    g = gitops_files({n: body() for n in names})
+    out0 = g.communicate(timeout=900)[0]
+    if g.returncode:
+        return False, {"error": "precondition: the first apply failed", "last": last_line(out0)}
+    fleets = [fleet_by_name(n) for n in names]
+    broken, rounds, t0 = [], 0, time.time()
+    for r in range(1, n_rounds + 1):
+        if time.time() - t0 > cap:
+            break
+        v, prev = f"1.{r}.0", f"1.{r - 1}.0"
+        ORIGIN.publish(slug, name, v, unique_fixture(f"qa-au-race-{r}"), patched=True)
+        run_cron("maintained_apps")
+        f3_present, f4_pin = r % 2 == 0, (prev if r % 2 else None)
+        log = os.path.join(ST, "server.log")
+        off = os.path.getsize(log)
+        subprocess.run([CTL, "trigger", "--config", CTL_CFG, "--name", "maintained_apps_auto_update"], check=True,
+                       capture_output=True)
+        g = gitops_files({names[0]: body(), names[1]: body(), names[2]: body(f3_present), names[3]: body(True, f4_pin)})
+        out = g.communicate(timeout=900)[0]
+        deadline = time.time() + 900
+        while time.time() < deadline:
+            with open(log, "rb") as f:
+                f.seek(off)
+                new = f.read().decode(errors="replace")
+            if re.search(r'msg="run finished".*cron=maintained_apps_auto_update( |$)|cron=maintained_apps_auto_update .*msg="run finished"', new):
+                break
+            time.sleep(1)
+        during = fma_invariants(slug, {fleets[0]: "*", fleets[1]: "*", fleets[2]: "*" if f3_present else None, fleets[3]: "*"})
+        run_cron("maintained_apps_auto_update")
+        settled = fma_invariants(slug, {fleets[0]: v, fleets[1]: v, fleets[2]: v if f3_present else None,
+                                        fleets[3]: f4_pin or v})
+        rounds = r
+        if g.returncode or during or settled:
+            broken.append({"round": r, "gitops_rc": g.returncode, "gitops_last": last_line(out) if g.returncode else "",
+                           "during": during, "settled": settled, "cron_errors": cron_errors(new, slug)})
+    det = {"fleets": fleets, "rounds": rounds, "broken_rounds": len(broken), "broken": broken[:5],
+           "minutes": round((time.time() - t0) / 60, 1)}
+    return rounds > 0 and not broken, det
+
+
+def test_autoupdate_then_delete_and_readd(fid):
+    """#62334's 404/409: after a failed auto-update, the admin can still remove the app (once its patch policy is
+    gone, which Fleet requires) and add it back, and the next pass leaves both fleets on the new version."""
+    slug, name, tid, fleets = au_setup("del", n=2, pin_first=False)
+    a, b = fleets
+    fx = unique_fixture("qa-au-del-2")
+    release(slug, name, "1.1.0", fx, sha="0" * 64)
+    failed = fma_invariants(slug, {a: "1.0.0", b: "1.0.0"})
+    ORIGIN.publish(slug, name, "1.1.0", fx, patched=True)  # the catalog catches up with the vendor's new hash
+    run_cron("maintained_apps")
+    pids = [p["id"] for p in list_policies(a) if (p.get("patch_software") or {}).get("software_title_id") == tid]
+    s_pol = api("POST", policies_path(a) + "/delete", {"ids": pids})[0] if pids else None
+    s_del, d_del = api("DELETE", f"/software/titles/{tid}/available_for_install?{FP}={a}")
+    s_add, d_add = add(slug, a)
+    tid2 = d_add.get("software_title_id") or title_in(a, slug)
+    s_p2 = create_patch_policy(a, tid2, "qa-au-del patch")[0] if tid2 else None
+    run_cron("maintained_apps_auto_update")
+    after = fma_invariants(slug, {a: "1.1.0", b: "1.1.0"})
+    msg = lambda d: ((d or {}).get("message", "") + " " + " ".join(e.get("reason", "") for e in (d or {}).get("errors") or [])).strip()[:200]
+    det = {"fleets": fleets, "after_failure": failed, "delete_patch_policy": s_pol, "delete_status": s_del,
+           "delete_message": msg(d_del) if s_del >= 300 else "", "readd_status": s_add,
+           "readd_message": msg(d_add) if s_add >= 300 else "", "patch_policy_again": s_p2, "after": after}
+    return (not failed and s_pol is not None and s_pol < 300 and s_del < 300 and s_add < 300 and s_p2 is not None
+            and s_p2 < 300 and not after), det
+
+
 # Tests that fail by design until an open bug is fixed. On an RC run they read "known open bug", so a new failure
 # stands out; when one starts passing, retest that issue (fleet-bug-retest) and remove it from here.
 KNOWN_OPEN = {"test_hash_mismatch_error": "#55360", "test_download_failure_error": "#56891",
@@ -705,7 +987,10 @@ TESTS = [test_newest_version_active, test_script_only_refresh, test_admin_script
          test_gitops_duplicate_fma_rejected, test_gitops_caret_unsatisfiable_rejected,
          test_gitops_version_error_names_versions, test_gitops_patch_and_install_policy_same_slug,
          test_gitops_swap_same_bundle_id, test_generate_gitops_roundtrip,
-         test_gitops_labels_reach_cached_versions, test_gitops_variant_swap_keeps_install_automation]
+         test_gitops_labels_reach_cached_versions, test_gitops_variant_swap_keeps_install_automation,
+         test_autoupdate_download_fails_keeps_app, test_autoupdate_hash_mismatch_keeps_app,
+         test_autoupdate_corrupt_installer_keeps_app, test_autoupdate_partial_failure_across_fleets,
+         test_autoupdate_promote_vs_gitops_race, test_autoupdate_then_delete_and_readd]
 
 
 def main():

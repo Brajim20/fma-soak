@@ -7,6 +7,7 @@
 # Databases are never dropped: each `up` creates a new one (fleet_qa_pipe_<timestamp>), named in state/db and by `down`.
 #
 # build = suffix of bin/fleet-<build> and bin/fleetctl-<build> (default 937e874, qa.fleetdm.com's build).
+# The installer download timeout is 20 s (15 min in production) so the origin's hang fault times out quickly.
 # Isolation: own MySQL DB, own Redis DB, own S3 prefix, own ports — never touches qa.fleetdm.com or the dev servers.
 set -e
 HERE=${0:A:h}
@@ -34,6 +35,7 @@ up)
   FLEET_SERVER_PRIVATE_KEY=$(cat $ST/privkey) \
   FLEET_DEV_MAINTAINED_APPS_BASE_URL=http://127.0.0.1:$ORIGIN_PORT \
   FLEET_DEV_MAINTAINED_APPS_FALLBACK_BASE_URL=http://127.0.0.1:$ORIGIN_PORT \
+  FLEET_DEV_MAINTAINED_APPS_INSTALLER_TIMEOUT=${PIPE_INSTALLER_TIMEOUT:-20s} \
   FLEET_VULNERABILITIES_DISABLE_DATA_SYNC=true FLEET_VULNERABILITIES_DATABASES_PATH=$ST/vulndb \
   FLEET_OSQUERY_STATUS_LOG_FILE=$ST/osq-status.log FLEET_OSQUERY_RESULT_LOG_FILE=$ST/osq-result.log \
   nohup $FLEET serve --dev --dev_license --logging_debug --server_address localhost:$PORT --server_tls=false \
