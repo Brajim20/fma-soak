@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612151645 (84763bd38a)
 
-Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build: 6233 · compared on both builds: 327
+Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build: 6542 · compared on both builds: 474
 
 **1 regression suspect** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -10,10 +10,12 @@ Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build:
 
 Next: check each against the baseline's code (is the failing step in Fleet's code or the app's manifest?). Catalog causes aren't release blockers: the catalog ships on its own.
 
-**Catalog changes (13)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
+**Catalog changes (16)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
 
 | App | Path | What changed | Findings now | Triaged as |
 |---|---|---|---|---|
+| brave-browser/windows@863 | lifecycle | 159.1.101.63 -> 159.1.101.67 | leftover: the uninstall left 2 items the install created, still there 32 min later: task:\BraveSoftwareUpdateTaskUserS-1-5-21-435439751-3956123487-3143522660-1000Core{35B94B7C-28BB-4E80-A452-ACAA76B7EDF3}, task:\BraveSoftwareUpdateTaskUserS-1-5-21-435439751-3956123487-3143522660-1000UA{4682BECB-F91C | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host |
+| cursor-arm64/windows@863 | lifecycle | 3.33.34 -> 3.35.11 | S1: inventory never reported the app after install + refetch | **new** |
 | cursor/windows@859 | lifecycle | 3.33.34 -> 3.35.11 | S1: inventory never reported the app after install + refetch | filed #62398: catalog name and unique_identifier are 'Grok Build' (#60283) while the shipped build registers as 'Cursor', so installs never link to the FMA title; 859/861/862 on 2026-12-17 |
 | cursor/windows@861 | lifecycle | 3.33.38 -> 3.35.4 | S1: inventory never reported the app after install + refetch | filed #62398: catalog name and unique_identifier are 'Grok Build' (#60283) while the shipped build registers as 'Cursor', so installs never link to the FMA title; 859/861/862 on 2026-12-17 |
 | cursor/windows@862 | lifecycle | 3.33.34 -> 3.35.4 | S1: inventory never reported the app after install + refetch | filed #62398: catalog name and unique_identifier are 'Grok Build' (#60283) while the shipped build registers as 'Cursor', so installs never link to the FMA title; 859/861/862 on 2026-12-17 |
@@ -27,5 +29,6 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | google-chrome/windows@862 | update_path | same version, manifest changed (scripts, hash or queries) | install: install of 159.0.8154.108 ended as failed_install; upgrade not tested | **new** |
 | logi-options+/windows@859 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | filed #62399: the add fails 500 'mismatch in maintained app SHA256 hash' again at 3.0.1033036 (the version #60950 was fixed to); 859 and 861 2/2 on 2026-12-18 |
 | ocenaudio/windows@859 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | filed #62017: catalog pins 3.22.3 / 819d3092... to an unversioned URL that now redirects to v3.22.4 (sha256 dfcd0d46...), so every add fails 500 'mismatch in maintained app SHA256 hash' (same class as |
+| prisma-browser-arm64/windows@863 | lifecycle | 159.21.6.59 -> 159.21.8.108 | leftover: the uninstall left 3 items the install created, still there 58 min later: service:PrismaAccessBrowserUpdaterInternalService159.33.0.7, service:PrismaAccessBrowserUpdaterService159.33.0.7, task:\Palo Alto NetworksSystem\PrismaAccessBrowserUpdater\PrismaAccessBrowserUpdaterTaskSystem159.33.0 | **new** |
 
-Fixed on this build (17): 1password/windows@864 (lifecycle), 3dxware-10/windows@861 (lifecycle), 3dxware-10/windows@862 (lifecycle), adobe-creative-cloud/windows@861 (lifecycle), aegisub/windows@862 (lifecycle), airparrot/windows@859 (lifecycle), anydesk/windows@862 (lifecycle), brave-browser/windows@859 (lifecycle), chatgpt/darwin@865 (lifecycle), dbeaverlite/windows@862 (lifecycle), dbeaverultimate/windows@862 (lifecycle), google-chrome/windows@859 (update_path), kicad/windows@859 (lifecycle), lenovo-system-update/windows@862 (lifecycle), minikube/windows@862 (lifecycle), visual-studio-code/windows@863 (update_path), winlogbeat/windows@859 (lifecycle)
+Fixed on this build (22): 1password/windows@864 (lifecycle), 3dxware-10/windows@861 (lifecycle), 3dxware-10/windows@862 (lifecycle), adobe-creative-cloud/windows@861 (lifecycle), aegisub/windows@862 (lifecycle), airparrot/windows@859 (lifecycle), anydesk/windows@862 (lifecycle), brave-browser/windows@859 (lifecycle), chatgpt/darwin@865 (lifecycle), commander-one/darwin@860 (lifecycle), dbeaverlite/windows@862 (lifecycle), dbeaverultimate/windows@862 (lifecycle), dell-display-and-peripheral-manager/windows@861 (lifecycle), firefox@esr-arm64/windows@863 (lifecycle), google-chrome/windows@859 (update_path), kicad/windows@859 (lifecycle), lenovo-system-update/windows@862 (lifecycle), microsoft-access-database-engine-2016/windows@862 (lifecycle), minikube/windows@862 (lifecycle), visual-studio-code/windows@863 (update_path), windows-app-arm64/windows@864 (lifecycle), winlogbeat/windows@859 (lifecycle)

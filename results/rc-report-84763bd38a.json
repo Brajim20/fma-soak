@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 6233,
+ "current_runs": 6542,
  "regressions": [
   {
    "app": "openvpn-connect/windows@862",
@@ -30,6 +30,46 @@
   }
  ],
  "catalog": [
+  {
+   "app": "brave-browser/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-13/brave-browser_windows-863-012657.json",
+   "current_record": "soak/2026-12-21/brave-browser_windows-863-000745.json",
+   "findings": [
+    "leftover: the uninstall left 2 items the install created, still there 32 min later: task:\\BraveSoftwareUpdateTaskUserS-1-5-21-435439751-3956123487-3143522660-1000Core{35B94B7C-28BB-4E80-A452-ACAA76B7EDF3}, task:\\BraveSoftwareUpdateTaskUserS-1-5-21-435439751-3956123487-3143522660-1000UA{4682BECB-F91C-4B70-897B-36EA457685F6}"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": "catalog: 159.1.101.63 -> 159.1.101.67",
+   "check": null,
+   "passed_on_current": "2026-12-18T00:22:13",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "cursor-arm64/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/cursor-arm64_windows-863-050329.json",
+   "current_record": "soak/2026-12-21/cursor-arm64_windows-863-013119.json",
+   "findings": [
+    "S1: inventory never reported the app after install + refetch"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: 3.33.34 -> 3.35.11",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
   {
    "app": "cursor/windows@859",
    "kind": "lifecycle",
@@ -309,6 +349,25 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
+  },
+  {
+   "app": "prisma-browser-arm64/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/prisma-browser-arm64_windows-863-051904.json",
+   "current_record": "soak/2026-12-21/prisma-browser-arm64_windows-863-021901.json",
+   "findings": [
+    "leftover: the uninstall left 3 items the install created, still there 58 min later: service:PrismaAccessBrowserUpdaterInternalService159.33.0.7, service:PrismaAccessBrowserUpdaterService159.33.0.7, task:\\Palo Alto NetworksSystem\\PrismaAccessBrowserUpdater\\PrismaAccessBrowserUpdaterTaskSystem159.33.0.7{90DFFDFC-4083-4B65-B5E2-F44E8FE83AD0}"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": "catalog: 159.21.6.59 -> 159.21.8.108",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
   }
  ],
  "same_build": [],
@@ -407,6 +466,16 @@
    "triaged": []
   },
   {
+   "app": "commander-one/darwin@860",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-14/commander-one_darwin-860-031401.json",
+   "current_record": "soak/2026-12-21/commander-one_darwin-860-021047.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "dbeaverlite/windows@862",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -427,6 +496,26 @@
    "triaged": []
   },
   {
+   "app": "dell-display-and-peripheral-manager/windows@861",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-14/dell-display-and-peripheral-manager_windows-861-143344.json",
+   "current_record": "soak/2026-12-21/dell-display-and-peripheral-manager_windows-861-024922.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "firefox@esr-arm64/windows@863",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-14/firefox@esr-arm64_windows-863-045629.json",
+   "current_record": "soak/2026-12-21/firefox@esr-arm64_windows-863-020207.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "google-chrome/windows@859",
    "kind": "update_path",
    "baseline": "findings",
@@ -442,7 +531,7 @@
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-11/kicad_windows-859-010815.json",
-   "current_record": "soak/2026-12-16/kicad_windows-859-002955.json",
+   "current_record": "soak/2026-12-21/kicad_windows-859-040724.json",
    "findings": [],
    "triaged": []
   },
@@ -457,12 +546,22 @@
    "triaged": []
   },
   {
+   "app": "microsoft-access-database-engine-2016/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-14/microsoft-access-database-engine-2016_windows-862-051505.json",
+   "current_record": "soak/2026-12-21/microsoft-access-database-engine-2016_windows-862-000132.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "minikube/windows@862",
    "kind": "lifecycle",
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-11/minikube_windows-862-043626.json",
-   "current_record": "soak/2026-12-20/minikube_windows-862-011621.json",
+   "current_record": "soak/2026-12-21/minikube_windows-862-032003.json",
    "findings": [],
    "triaged": []
   },
@@ -477,16 +576,26 @@
    "triaged": []
   },
   {
+   "app": "windows-app-arm64/windows@864",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-14/windows-app-arm64_windows-864-051244.json",
+   "current_record": "soak/2026-12-21/windows-app-arm64_windows-864-022120.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "winlogbeat/windows@859",
    "kind": "lifecycle",
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-11/winlogbeat_windows-859-082052.json",
-   "current_record": "soak/2026-12-17/winlogbeat_windows-859-051208.json",
+   "current_record": "soak/2026-12-21/winlogbeat_windows-859-014741.json",
    "findings": [],
    "triaged": []
   }
  ],
- "compared": 327,
+ "compared": 474,
  "canaries_not_yet_on_current": []
 }
