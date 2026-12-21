@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612151645 (84763bd38a)
 
-Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build: 6177 · compared on both builds: 326
+Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build: 6207 · compared on both builds: 326
 
 **1 regression suspect** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -10,7 +10,7 @@ Baseline: **5.0.0-rc.2612080136 (640c9bed79)** · app runs on the current build:
 
 Next: check each against the baseline's code (is the failing step in Fleet's code or the app's manifest?). Catalog causes aren't release blockers: the catalog ships on its own.
 
-**Catalog changes (14)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
+**Catalog changes (13)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
 
 | App | Path | What changed | Findings now | Triaged as |
 |---|---|---|---|---|
@@ -24,7 +24,6 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | foobar2000/windows@859 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | upstream: foobar2000 replaced foobar2000-x64_v2.26.4.exe on 2026-12-15 (live sha256 457347f6...), winget re-hashed on 2026-12-18 (winget-pkgs #510259); the catalog fix is in nightly PR #62383. Comes b |
 | foobar2000/windows@861 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | upstream: foobar2000 replaced foobar2000-x64_v2.26.4.exe on 2026-12-15 (live sha256 457347f6...), winget re-hashed on 2026-12-18 (winget-pkgs #510259); the catalog fix is in nightly PR #62383. Comes b |
 | foobar2000/windows@862 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | upstream: foobar2000 replaced foobar2000-x64_v2.26.4.exe on 2026-12-15 (live sha256 457347f6...), winget re-hashed on 2026-12-18 (winget-pkgs #510259); the catalog fix is in nightly PR #62383. Comes b |
-| google-chrome/darwin@865 | lifecycle | 159.0.8154.59 -> 159.0.8154.113 | leftover: the uninstall left 1 item the install created, still there 31 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist | by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-2 |
 | google-chrome/windows@862 | update_path | same version, manifest changed (scripts, hash or queries) | install: install of 159.0.8154.108 ended as failed_install; upgrade not tested | **new** |
 | logi-options+/windows@859 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | filed #62399: the add fails 500 'mismatch in maintained app SHA256 hash' again at 3.0.1033036 (the version #60950 was fixed to); 859 and 861 2/2 on 2026-12-18 |
 | ocenaudio/windows@859 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | filed #62017: catalog pins 3.22.3 / 819d3092... to an unversioned URL that now redirects to v3.22.4 (sha256 dfcd0d46...), so every add fails 500 'mismatch in maintained app SHA256 hash' (same class as |

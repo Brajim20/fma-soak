@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 6177,
+ "current_runs": 6207,
  "regressions": [
   {
    "app": "openvpn-connect/windows@862",
@@ -243,27 +243,6 @@
    "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
    "check": null,
    "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
-   "app": "google-chrome/darwin@865",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-15/google-chrome_darwin-865-023447.json",
-   "current_record": "soak/2026-12-20/google-chrome_darwin-865-064035.json",
-   "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 31 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
-   ],
-   "triaged": [
-    "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": false,
-   "cause": "catalog: 159.0.8154.59 -> 159.0.8154.113",
-   "check": null,
-   "passed_on_current": "2026-12-15T16:08:03",
    "baseline_elsewhere": [],
    "passes_elsewhere": []
   },
