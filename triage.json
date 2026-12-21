@@ -5980,6 +5980,34 @@
       "shape": "frozen_input",
       "verdict": "freeze holds: the rolling GeForceNOW-release.dmg (no_check) still serves 2.0.91.121, the catalog's version (downloaded 2026-12-21, last-modified 2026-11-24); brew's 2.0.91.130 isn't on NVIDIA's URL yet, so unfreezing would re-freeze on validation, as #61350 -> #61666 did",
       "added": "2026-12-21"
+    },
+    {
+      "app": "airtame/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files (x86)\\Airtame",
+      "verdict": "not a bug: the leftover C:\\Program Files (x86)\\Airtame is an empty folder (0 entries, live 2026-12-21 on 859/861/862, all with Airtame uninstalled); the Program-Files-only empty-dir shape (tableau-prep, gnupg)",
+      "added": "2026-12-21"
+    },
+    {
+      "app": "dell-optimizer/windows",
+      "shape": "leftover",
+      "msg_contains": "{61F75254-6002-4488-A23F-43B805745E6B}",
+      "verdict": "not a bug: the 3 leftover Uninstall keys are shared components the script leaves on purpose, not Dell Optimizer: {61F75254} Dell Core Services 1.16.67.0, {9F9AFF00} and WOW6432Node {F8FC1968} Microsoft ASP.NET Core Runtime 10.0.13 (x64) (live 2026-12-21, same on 859/861/862); same call as dell-command-update 2026-12-04",
+      "added": "2026-12-21"
+    },
+    {
+      "app": "figma/windows",
+      "shape": "S1",
+      "msg_contains": "inventory also lists 126.11.9",
+      "verdict": "known #58659: the 126.11.9 row on 861 is Figma Agent (per-user HKU\\...\\Uninstall\\FigmaAgent, Figma, Inc., no install path), merged onto the Figma title by the name-prefix match (live 2026-12-21); commented on #58659 2026-12-20",
+      "added": "2026-12-21"
+    },
+    {
+      "app": "figma/windows",
+      "shape": "S3",
+      "msg_contains": "['126.11.9']: another app's inventory matches",
+      "verdict": "known #58659: Figma Agent 126.11.9 on 861 is counted as Figma before Figma is installed (live 2026-12-21)",
+      "added": "2026-12-21"
     }
   ]
 }
