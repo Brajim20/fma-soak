@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 6542,
+ "current_runs": 6774,
  "regressions": [
   {
    "app": "openvpn-connect/windows@862",
@@ -19,6 +19,27 @@
    "triaged": [
     "not a bug: ovpn-dco and tap_ovpnconnect are STOPPED, start DISABLED, DeleteFlag=1 on 859 (live 2026-12-04 ~23:45Z, no reboot since): removed at reboot, same as tailscale/cloudflare-warp/3dxware-10. Confirmed 2026-12-14: both are gone on 859 and 861, which rebooted after their last OpenVPN Connect run (859 booted 12-11, 861 booted 12-10), and still DeleteFlag=1 on 862 (no reboot since 12-04)",
     "not a bug: ovpn-dco and tap_ovpnconnect are STOPPED, start DISABLED, DeleteFlag=1 on 859 (live 2026-12-04 ~23:45Z, no reboot since): removed at reboot, same as tailscale/cloudflare-warp/3dxware-10. Confirmed 2026-12-14: both are gone on 859 and 861, which rebooted after their last OpenVPN Connect run (859 booted 12-11, 861 booted 12-10), and still DeleteFlag=1 on 862 (no reboot since 12-04)"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "zoom-vdi-universal-plugin-arm64/windows@864",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/zoom-vdi-universal-plugin-arm64_windows-864-025406.json",
+   "current_record": "soak/2026-12-21/zoom-vdi-universal-plugin-arm64_windows-864-022707.json",
+   "findings": [
+    "leftover: the uninstall left 4 items the install created, still there 140 min later: dir:C:\\Program Files\\ZoomVDIPluginManagement, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{1BD373A4-890E-454F-838F-9B9AFA9D47B7}, service:ZoomCptServiceForVDIPluginMgmt and 1 more"
+   ],
+   "triaged": [
+    "filed #61766: uninstall only removes RelatedProducts of the plugin's own upgrade code {E990B747-...}; the companion 'Zoom VDI Plugin Management(64bit)' 7.2.27220 ({1BD373A4-...}) stays in Add or Remove Programs with ZoomCptServiceForVDIPluginMgmt running. Live 863/864 2026-12-14, 6 days after uninstall. Later 'pass' runs read clean only because the items pre-existed"
    ],
    "why": "passed on the baseline",
    "reproduced": false,
@@ -368,6 +389,28 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
+  },
+  {
+   "app": "python-3.14/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/python-3.14_windows-862-041748.json",
+   "current_record": "soak/2026-12-21/python-3.14_windows-862-040836.json",
+   "findings": [
+    "leftover: the uninstall left 3 items the install created, still there 40 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{F738809A-5803-475F-8593-993AE3A69719}, key:HKEY_USERS\\.DEFAULT\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{d1f21dba-55b1-4fea-9050-3934c955fe10}, key:HKEY_USERS\\S-1-5-18\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{d1f21dba-55b1-4fea-9050-3934c955fe10}"
+   ],
+   "triaged": [
+    "already filed #50077 (listed in its table 2026-10-30): unique_identifier is one exact patch 'Python 3.14.5 (64-bit)'; on 635 3.14.10 lands on 9 component titles, FMA title gets nothing",
+    "already filed #50077 (listed in its table 2026-10-30): unique_identifier is one exact patch 'Python 3.14.5 (64-bit)'; on 635 3.14.10 lands on 9 component titles, FMA title gets nothing"
+   ],
+   "why": "new failure shape leftover",
+   "reproduced": true,
+   "cause": "catalog: 3.14.10 -> 3.14.11",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
   }
  ],
  "same_build": [],
@@ -446,12 +489,12 @@
    "triaged": []
   },
   {
-   "app": "brave-browser/windows@859",
+   "app": "brave-browser/windows@862",
    "kind": "lifecycle",
    "baseline": "findings",
    "current": "pass",
-   "baseline_record": "soak/2026-12-15/brave-browser_windows-859-113558.json",
-   "current_record": "soak/2026-12-20/brave-browser_windows-859-072055.json",
+   "baseline_record": "soak/2026-12-15/brave-browser_windows-862-073139.json",
+   "current_record": "soak/2026-12-21/brave-browser_windows-862-051423.json",
    "findings": [],
    "triaged": []
   },
@@ -502,6 +545,16 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-14/dell-display-and-peripheral-manager_windows-861-143344.json",
    "current_record": "soak/2026-12-21/dell-display-and-peripheral-manager_windows-861-024922.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "epic-games/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-14/epic-games_windows-862-094337.json",
+   "current_record": "soak/2026-12-21/epic-games_windows-862-074720.json",
    "findings": [],
    "triaged": []
   },
@@ -566,6 +619,16 @@
    "triaged": []
   },
   {
+   "app": "sonicwall-netextender/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-14/sonicwall-netextender_windows-862-140032.json",
+   "current_record": "soak/2026-12-21/sonicwall-netextender_windows-862-072121.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "visual-studio-code/windows@863",
    "kind": "update_path",
    "baseline": "findings",
@@ -596,6 +659,6 @@
    "triaged": []
   }
  ],
- "compared": 474,
+ "compared": 547,
  "canaries_not_yet_on_current": []
 }
