@@ -1,0 +1,115 @@
+{
+ "slug": "microsoft-defender/darwin",
+ "host": 865,
+ "build": "5.1.0-rc.2612151645 (84763bd38a)",
+ "kind": "update_path",
+ "catalog_id": "a80d5d962dbf",
+ "started": "2026-12-20T23:00:28",
+ "findings": [],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-21T03:00:28Z",
+  "restarted": "2026-11-14T23:20:43.476736Z",
+  "software_updated": "2026-12-21T03:00:27Z"
+ },
+ "title_id": 40456,
+ "cached_versions": [
+  "101.26092.0012",
+  "101.26102.0009"
+ ],
+ "active_before": "101.26102.0009",
+ "self_service_before_pin": true,
+ "pin_older_status": 200,
+ "active_after_pin": "101.26092.0012",
+ "self_service_after_pin": true,
+ "old_install_request": 202,
+ "old_install_status": "installed",
+ "old_install_seconds": 62,
+ "old_install_output_tail": "Installing software...\nSuccess\ninstaller: Package name is Microsoft Defender\ninstaller: choices changes file '/tmp/choice_xml_bd8' applied\ninstaller: Installing at base path /\ninstaller: The install was successful.\n",
+ "old_install_error_markers": [],
+ "old_install_app_lines": [],
+ "old_patched_query_passes": false,
+ "context_old": {
+  "path": "/Applications/Microsoft Defender.app",
+  "bundle": "0:0 0755",
+  "executable": "0:0 0755",
+  "exe": "/Applications/Microsoft Defender.app/Contents/MacOS/wdavdaemon",
+  "bundle_id": "com.microsoft.wdav",
+  "versions": [
+   "101.26092.0012"
+  ]
+ },
+ "pin_latest_status": 200,
+ "pin_latest_statuses": [
+  200
+ ],
+ "active_after_unpin": "101.26102.0009",
+ "self_service_after_unpin": true,
+ "upgrade_before_open": {
+  "exit": 0,
+  "pids": [
+   "95657",
+   "95700",
+   "95827",
+   "96049",
+   "97065"
+  ],
+  "note": null
+ },
+ "app_during_upgrade": "open",
+ "upgrade_install_request": 202,
+ "upgrade_install_status": "installed",
+ "upgrade_install_seconds": 47,
+ "upgrade_install_output_tail": "Installing software...\nSuccess\ninstaller: Package name is Microsoft Defender\ninstaller: choices changes file '/tmp/choice_xml_7hA' applied\ninstaller: Upgrading at base path /\ninstaller: The upgrade was successful.\n",
+ "upgrade_install_error_markers": [],
+ "upgrade_install_app_lines": [],
+ "upgrade_processes_after": [
+  {
+   "pid": "98232",
+   "path": "/Applications/Microsoft Defender.app/Contents/MacOS/wdavdaemon",
+   "on_disk": "1"
+  },
+  {
+   "pid": "98275",
+   "path": "/Applications/Microsoft Defender.app/Contents/MacOS/Microsoft Defender Helper.app/Contents/MacOS/Microsoft Defender Helper",
+   "on_disk": "1"
+  },
+  {
+   "pid": "98326",
+   "path": "/Applications/Microsoft Defender.app/Contents/MacOS/wdavdaemon_enterprise.app/Contents/MacOS/wdavdaemon_enterprise",
+   "on_disk": "1"
+  },
+  {
+   "pid": "98371",
+   "path": "/Applications/Microsoft Defender.app/Contents/MacOS/wdavdaemon_unprivileged.app/Contents/MacOS/wdavdaemon_unprivileged",
+   "on_disk": "1"
+  }
+ ],
+ "upgrade_patched_query_passes": true,
+ "context_upgraded": {
+  "path": "/Applications/Microsoft Defender.app",
+  "bundle": "0:0 0755",
+  "executable": "0:0 0755",
+  "exe": "/Applications/Microsoft Defender.app/Contents/MacOS/wdavdaemon",
+  "bundle_id": "com.microsoft.wdav",
+  "versions": [
+   "101.26102.0009"
+  ]
+ },
+ "upgrade_after_starts": true,
+ "upgrade_after_close": "",
+ "cleanup_uninstall_request": 202,
+ "cleanup_uninstall_status": null,
+ "cleanup_uninstall_seconds": 32,
+ "cleanup_uninstall_output_tail": "s|^|/Library/Application Support/Microsoft/DLP/|\" | tr '\\\\n' '\\\\0' | /usr/bin/xargs -0 -- /bin/rm -rf\npkgutil --only-dirs --files \"com.microsoft.dlp.ux\" | sed \"s|^|/Library/Application Support/Microsoft/DLP/|\" | grep '\\.app$' | tr '\\\\n' '\\\\0' | /usr/bin/xargs -0 -- /bin/rm -rf\nForgot package 'com.microsoft.dlp.ux' on '/'.\n/Library/Application Support/Microsoft/Defender doesn't exist.\n/Users/<user>/Library/Application Support/Microsoft/Defender doesn't exist.\n/Users/<user>/Library/Caches/com.microsoft.wdav doesn't exist.\n/Users/<user>/Library/Preferences/com.microsoft.wdav.plist doesn't exist.\n",
+ "cleanup_uninstall_exit_code": 0,
+ "outcome": "pass",
+ "finished": "2026-12-20T23:07:09",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-21T03:07:01Z",
+  "restarted": "2026-11-14T23:20:43.476736Z",
+  "software_updated": "2026-12-21T03:07:09Z"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-20/microsoft-defender_darwin-865-230028.json"
+}
