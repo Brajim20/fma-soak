@@ -38,6 +38,11 @@ Failed auto-updates (the cron fails on an app already in use; each test in its o
   test_autoupdate_partial_failure_across_fleets  one fleet's download fails, another's works; the next pass catches up
   test_autoupdate_promote_vs_gitops_race     #62334 the cron and a 4-fleet GitOps run on the same app, 20 rounds
   test_autoupdate_then_delete_and_readd      #62334 after a failed update the app can be deleted and added back
+GitOps additions (each test in its own qa-g-* fleets):
+  test_gitops_pinned_version_from_other_fleet  #61820 pin a version another fleet has cached (fails today)
+  test_gitops_multi_fleet_apply              one run, three fleet files, same FMA: all apply, one download
+  test_gitops_after_failed_autoupdate        #62334 reapplying after a failed auto-update, then after the fix
+  test_gitops_remove_while_cached_versions   removing a pinned FMA with cached versions, then adding it back
 """
 import datetime, json, os, re, subprocess, sys, time, urllib.error, urllib.request, uuid
 
@@ -1022,12 +1027,131 @@ def test_autoupdate_then_delete_and_readd(fid):
             and s_p2 < 300 and not after), det
 
 
+# ---------- GitOps additions (PLAN-gitops-autoupdate.md, Part B): how customers run GitOps against FMAs ----------
+
+def patch_yaml(fleet, slug):
+    return f"policies:\n  - name: {fleet} patch\n    type: patch\n    fleet_maintained_app_slug: {slug}\n"
+
+
+def team_installers(tid, fid):
+    """(version, is_active) of every installer row this fleet has for the title, cached versions included."""
+    return [(v, a) for v, a in db(f"SELECT version, is_active FROM software_installers WHERE title_id = {tid} "
+                                  f"AND global_or_team_id = {fid} ORDER BY uploaded_at") or []]
+
+
+def test_gitops_pinned_version_from_other_fleet(fid):
+    """#61820 (customer escape): fleet A has 1.0.0 cached and pinned after 1.1.0 came out. A GitOps file adding the same
+    app to fleet B pinned to 1.0.0 should reuse those bytes and apply, not fail with "version is not available"."""
+    slug = "qa-g-pinx/darwin"
+    fx1 = unique_fixture("qa-g-pinx-1")
+    publish_and_sync(slug, "QA G PinX", "1.0.0", fx1, patched=True)
+    rc1, _ = gitops("qa-g-pinx-a", fma_yaml((slug, {})))
+    publish_and_sync(slug, "QA G PinX", "1.1.0", unique_fixture("qa-g-pinx-2"), patched=True)
+    run_cron("maintained_apps_auto_update")
+    rc2, _ = gitops("qa-g-pinx-a", fma_yaml((slug, {"version": '"1.0.0"'})))
+    a = fleet_by_name("qa-g-pinx-a")
+    tid = a and title_in(a, slug)
+    det = {"rc_a": [rc1, rc2], "a_active": tid and package(tid, a)["version"], "a_cached": tid and cached_versions(tid, a)}
+    if det["a_active"] != "1.0.0":
+        det["error"] = "precondition: fleet A isn't on a pinned 1.0.0 with 1.1.0 published"
+        return False, det
+    ORIGIN.reset_hits()
+    rc3, out3 = gitops("qa-g-pinx-b", fma_yaml((slug, {"version": '"1.0.0"'})))
+    b = fleet_by_name("qa-g-pinx-b")
+    tb = b and title_in(b, slug)
+    det.update({"rc_b": rc3, "b_active": tb and package(tb, b)["version"],
+                "installer_GETs_1.0.0": installer_gets(os.path.basename(fx1)), "last": last_line(out3)})
+    return rc3 == 0 and det["b_active"] == "1.0.0", det
+
+
+def test_gitops_multi_fleet_apply(fid):
+    """One fleetctl gitops run over three fleet files with the same FMA, the way customers apply a repo: plain, pinned
+    to the current version, and limited to a label. All three apply, each fleet is intact, and the installer is
+    downloaded once for all of them."""
+    slug = "qa-g-multi/darwin"
+    fx = unique_fixture("qa-g-multi")
+    publish_and_sync(slug, "QA G Multi", "1.0.0", fx, patched=True)
+    lbl = "qa-g-multi-lbl"
+    if not ensure_label(lbl):
+        return False, {"error": "precondition: couldn't create the label"}
+    names = ["qa-g-multi-1", "qa-g-multi-2", "qa-g-multi-3"]
+    bodies = {names[0]: fma_yaml((slug, {})) + patch_yaml(names[0], slug),
+              names[1]: fma_yaml((slug, {"version": '"1.0.0"'})) + patch_yaml(names[1], slug),
+              names[2]: fma_yaml((slug, {"labels_include_any": f"[{lbl}]"})) + patch_yaml(names[2], slug)}
+    ORIGIN.reset_hits()
+    g = gitops_files(bodies)
+    out = g.communicate(timeout=900)[0]
+    fleets = [fleet_by_name(n) for n in names]
+    det = {"rc": g.returncode, "fleets": fleets, "installer_GETs": installer_gets(os.path.basename(fx)),
+           "last": last_line(out)}
+    if g.returncode or not all(fleets):
+        return False, det
+    det["problems"] = fma_invariants(slug, {f: "1.0.0" for f in fleets})
+    t3 = title_in(fleets[2], slug)
+    det["labeled_fleet_labels"] = [l.get("name") for l in package(t3, fleets[2]).get("labels_include_any") or []] if t3 else None
+    det["pinned_fleet_pin"] = package(title_in(fleets[1], slug), fleets[1]).get("pinned_version")
+    return (not det["problems"] and det["labeled_fleet_labels"] == [lbl] and det["pinned_fleet_pin"] == "1.0.0"
+            and det["installer_GETs"] == 1), det
+
+
+def test_gitops_after_failed_autoupdate(fid):
+    """#62334's GitOps symptom: after the auto-update cron fails on an app (here a vendor re-hash), reapplying the
+    fleet's unchanged file must work, or fail only with a message naming the hash, and leave the fleet intact; once
+    the catalog catches up, the same file applies and the fleet moves to the new version."""
+    slug, fleet = "qa-g-afail/darwin", "qa-g-afail"
+    publish_and_sync(slug, "QA G AFail", "1.0.0", unique_fixture("qa-g-afail-1"), patched=True)
+    body = fma_yaml((slug, {})) + patch_yaml(fleet, slug)
+    rc1, _ = gitops(fleet, body)
+    gf = fleet_by_name(fleet)
+    fx2 = unique_fixture("qa-g-afail-2")
+    log = release(slug, "QA G AFail", "1.1.0", fx2, sha="0" * 64)
+    after_cron = fma_invariants(slug, {gf: "1.0.0"})
+    rc2, out2 = gitops(fleet, body)
+    while_broken = fma_invariants(slug, {gf: "1.0.0"})
+    ORIGIN.publish(slug, "QA G AFail", "1.1.0", fx2, patched=True)
+    run_cron("maintained_apps")
+    rc3, out3 = gitops(fleet, body)
+    recovered = fma_invariants(slug, {gf: "1.1.0"})
+    det = {"fleet": gf, "rc_first": rc1, "cron_errors": cron_errors(log, slug), "after_cron": after_cron,
+           "reapply_while_broken_rc": rc2, "reapply_while_broken_last": last_line(out2), "while_broken": while_broken,
+           "reapply_after_fix_rc": rc3, "reapply_after_fix_last": last_line(out3), "recovered": recovered}
+    broken_ok = rc2 == 0 or re.search(r"hash|sha", out2, re.I)
+    return (rc1 == 0 and not after_cron and bool(broken_ok) and not while_broken and rc3 == 0 and not recovered), det
+
+
+def test_gitops_remove_while_cached_versions(fid):
+    """Removing an FMA from a fleet that has a pin and an older cached version takes all of it away (no installer rows
+    left, nothing listed, the catalog doesn't show it as added), and adding it back starts clean on the newest
+    version."""
+    slug, fleet = "qa-g-rmc/darwin", "qa-g-rmc"
+    publish_and_sync(slug, "QA G RmC", "1.0.0", unique_fixture("qa-g-rmc-1"), patched=True)
+    rc1, _ = gitops(fleet, fma_yaml((slug, {})) + patch_yaml(fleet, slug))
+    gf = fleet_by_name(fleet)
+    release(slug, "QA G RmC", "1.1.0", unique_fixture("qa-g-rmc-2"))
+    rc2, _ = gitops(fleet, fma_yaml((slug, {"version": '"1.0.0"'})) + patch_yaml(fleet, slug))
+    tid = title_in(gf, slug)
+    det = {"fleet": gf, "rc_setup": [rc1, rc2], "before": tid and team_installers(tid, gf)}
+    if not tid or package(tid, gf)["version"] != "1.0.0" or len(det["before"] or []) < 2:
+        det["error"] = "precondition: not pinned to 1.0.0 with two cached versions"
+        return False, det
+    rc3, out3 = gitops(fleet, "software:\n  fleet_maintained_apps: []\npolicies: []\n")
+    det.update({"rc_remove": rc3, "remove_last": last_line(out3), "rows_after_remove": team_installers(tid, gf),
+                "removed": fma_invariants(slug, {gf: None}), "listed_after_remove": listed(gf, tid)})
+    rc4, out4 = gitops(fleet, fma_yaml((slug, {})) + patch_yaml(fleet, slug))
+    det.update({"rc_readd": rc4, "readd_last": last_line(out4), "readded": fma_invariants(slug, {gf: "1.1.0"})})
+    t2 = title_in(gf, slug)
+    det["pin_after_readd"] = t2 and package(t2, gf).get("pinned_version")
+    return (rc3 == 0 and not det["rows_after_remove"] and not det["removed"] and not det["listed_after_remove"]
+            and rc4 == 0 and not det["readded"] and not det["pin_after_readd"]), det
+
+
 # Tests that fail by design until an open bug is fixed. On an RC run they read "known open bug", so a new failure
 # stands out; when one starts passing, retest that issue (fleet-bug-retest) and remove it from here.
 KNOWN_OPEN = {"test_hash_mismatch_error": "#55360", "test_download_failure_error": "#56891",
               "test_pinned_script_refresh": "#53009", "test_unsatisfiable_caret_rejected": "#53008",
               "test_gitops_duplicate_fma_rejected": "#56507", "test_gitops_version_error_names_versions": "#56508",
-              "test_gitops_labels_reach_cached_versions": "#59131"}
+              "test_gitops_labels_reach_cached_versions": "#59131",
+              "test_gitops_pinned_version_from_other_fleet": "#61820"}
 
 TESTS = [test_newest_version_active, test_script_only_refresh, test_admin_script_edit_kept,
          test_no_redownload_hashless, test_hash_mismatch_error, test_download_failure_error,
@@ -1040,7 +1164,9 @@ TESTS = [test_newest_version_active, test_script_only_refresh, test_admin_script
          test_gitops_labels_reach_cached_versions, test_gitops_variant_swap_keeps_install_automation,
          test_autoupdate_download_fails_keeps_app, test_autoupdate_hash_mismatch_keeps_app,
          test_autoupdate_corrupt_installer_keeps_app, test_autoupdate_partial_failure_across_fleets,
-         test_autoupdate_promote_vs_gitops_race, test_autoupdate_then_delete_and_readd]
+         test_autoupdate_promote_vs_gitops_race, test_autoupdate_then_delete_and_readd,
+         test_gitops_pinned_version_from_other_fleet, test_gitops_multi_fleet_apply,
+         test_gitops_after_failed_autoupdate, test_gitops_remove_while_cached_versions]
 
 
 def main():
