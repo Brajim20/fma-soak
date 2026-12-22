@@ -5942,7 +5942,7 @@
     {
       "app": "microsoft-365-copilot/windows@859",
       "shape": "install",
-      "verdict": "environment: 859 now fails the Store (xpdAgent) deployment with WinInet -2147012867 (can't connect) on every try, as 862 did on 2026-12-03; no other app on 859 uses that path",
+      "verdict": "environment (revised 2026-12-22): 859's signed-in user has a dead proxy (127.0.0.1:9090, nothing listening), so the Store (xpdAgent) deployment fails with WinInet -2147012867 (0x80072EFD, can't connect) on every try; Fleet's own Microsoft Store app installs fail the same way there (fleetdm/fleet#62347, 2026-12-22). Not the removed Store app: hosts without it install fine",
       "added": "2026-12-18"
     },
     {
