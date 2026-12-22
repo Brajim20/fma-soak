@@ -5,7 +5,12 @@
  "started": "2026-12-22T15:51:50",
  "catalog_version": "159.21.9.113",
  "catalog_id": "89eb1a2ec89e",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 3 items the install created, still there 47 min later: service:PrismaAccessBrowserUpdaterInternalService159.33.0.7, service:PrismaAccessBrowserUpdaterService159.33.0.7, task:\\Palo Alto NetworksSystem\\PrismaAccessBrowserUpdater\\PrismaAccessBrowserUpdaterTaskSystem159.33.0.7{88C8CB0E-6082-4F84-9B42-1C1D8DE87309}"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-22T19:51:46Z",
@@ -31,7 +36,17 @@
     "task:\\Palo Alto NetworksSystem\\PrismaAccessBrowserUpdater\\PrismaAccessBrowserUpdaterTaskSystem159.33.0.7{88C8CB0E-6082-4F84-9B42-1C1D8DE87309}"
    ]
   },
-  "recheck": "3 finding-kind item(s) left; rechecked from 16:30 before reporting"
+  "recheck": {
+   "at": "2026-12-22T16:47:36",
+   "minutes": 47,
+   "result": "still there: 3",
+   "still": [
+    "service:PrismaAccessBrowserUpdaterInternalService159.33.0.7",
+    "service:PrismaAccessBrowserUpdaterService159.33.0.7",
+    "task:\\Palo Alto NetworksSystem\\PrismaAccessBrowserUpdater\\PrismaAccessBrowserUpdaterTaskSystem159.33.0.7{88C8CB0E-6082-4F84-9B42-1C1D8DE87309}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -98,7 +113,7 @@
   "200 timeout waiting for results",
   "200 timeout waiting for results"
  ],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-22T16:00:46",
  "host_at_end": {
   "status": "online",
