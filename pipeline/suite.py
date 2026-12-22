@@ -889,11 +889,42 @@ def gitops_files(bodies):
                             stderr=subprocess.STDOUT, text=True)
 
 
+# (GitOps starts first, seconds before the other starts), cycled across race rounds. A pass takes under a second and
+# a GitOps run about 5 s; starts further apart than ~1 s either miss each other or find GitOps already promoted the app.
+RACE_SCHEDULE = [(False, 0), (True, 0), (True, 0.5), (True, 1.0)]
+
+
+def _log_epoch(line):
+    m = re.match(r"ts=(\S+?)Z? ", line)
+    return datetime.datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M:%S").replace(
+        tzinfo=datetime.timezone.utc).timestamp() if m else None
+
+
+def race_timing(log, slug, g0, g1):
+    """How one race round's auto-update pass and GitOps run lined up. The server logs whole seconds, so the cron's
+    window is widened to [start, finish + 1 s) and overlap_s is an upper bound; app_lines_during_gitops (the pass's
+    log lines for this app inside the GitOps window) is the stronger sign that both worked on it at once."""
+    cron = [l for l in log.splitlines() if "cron=maintained_apps_auto_update" in l]
+    start = next((_log_epoch(l) for l in cron if "msg=starting" in l), None)
+    end = next((_log_epoch(l) for l in cron if 'msg="run finished"' in l), None)
+    t = {"gitops_s": round(g1 - g0, 1), "cron_start_vs_gitops_s": None, "cron_s": None, "overlap_s": 0,
+         "app_lines_during_gitops": 0}
+    if start is None or end is None:
+        return t
+    t["cron_start_vs_gitops_s"], t["cron_s"] = round(start - g0, 1), round(end + 1 - start, 1)
+    t["overlap_s"] = round(max(0.0, min(g1, end + 1) - max(g0, start)), 1)
+    t["app_lines_during_gitops"] = sum(1 for l in cron if f"slug={slug}" in l
+                                       and (e := _log_epoch(l)) is not None and int(g0) <= e <= g1)
+    return t
+
+
 def test_autoupdate_promote_vs_gitops_race(fid):
     """#62334's setup: one FMA with a patch policy in 4 GitOps-managed fleets. Each round releases a new version, then
     runs the auto-update pass while a GitOps run applies all 4 fleets: two unchanged, one removing or re-adding the
     app, one pinning the previous version or going back to latest. After every round, each fleet has to be intact
-    and a quiet pass has to settle it where its file says. Records how many rounds broke."""
+    and a quiet pass has to settle it where its file says. Records how many rounds broke, and each round's timing:
+    a run where the cron never worked on the app during a GitOps run didn't test the race, so it fails as
+    inconclusive instead of passing."""
     slug, name = "qa-au-race/darwin", "QA AU Race"
     n_rounds, cap = int(os.environ.get("PIPE_RACE_ROUNDS", "20")), 15 * 60
     publish_and_sync(slug, name, "1.0.0", unique_fixture("qa-au-race-0"), patched=True)
@@ -911,7 +942,7 @@ def test_autoupdate_promote_vs_gitops_race(fid):
     if g.returncode:
         return False, {"error": "precondition: the first apply failed", "last": last_line(out0)}
     fleets = [fleet_by_name(n) for n in names]
-    broken, rounds, t0 = [], 0, time.time()
+    broken, timing, rounds, t0 = [], [], 0, time.time()
     for r in range(1, n_rounds + 1):
         if time.time() - t0 > cap:
             break
@@ -921,10 +952,21 @@ def test_autoupdate_promote_vs_gitops_race(fid):
         f3_present, f4_pin = r % 2 == 0, (prev if r % 2 else None)
         log = os.path.join(ST, "server.log")
         off = os.path.getsize(log)
-        subprocess.run([CTL, "trigger", "--config", CTL_CFG, "--name", "maintained_apps_auto_update"], check=True,
-                       capture_output=True)
-        g = gitops_files({names[0]: body(), names[1]: body(), names[2]: body(f3_present), names[3]: body(True, f4_pin)})
+        files = {names[0]: body(), names[1]: body(), names[2]: body(f3_present), names[3]: body(True, f4_pin)}
+        # vary who starts first and by how much, so the rounds sample different interleavings
+        gitops_first, delay = RACE_SCHEDULE[(r - 1) % len(RACE_SCHEDULE)]
+        trigger = lambda: subprocess.run([CTL, "trigger", "--config", CTL_CFG, "--name", "maintained_apps_auto_update"],
+                                         check=True, capture_output=True)
+        if gitops_first:
+            g0, g = time.time(), gitops_files(files)
+            time.sleep(delay)
+            trigger()
+        else:
+            trigger()
+            time.sleep(delay)
+            g0, g = time.time(), gitops_files(files)
         out = g.communicate(timeout=900)[0]
+        g1 = time.time()
         deadline = time.time() + 900
         while time.time() < deadline:
             with open(log, "rb") as f:
@@ -938,12 +980,20 @@ def test_autoupdate_promote_vs_gitops_race(fid):
         settled = fma_invariants(slug, {fleets[0]: v, fleets[1]: v, fleets[2]: v if f3_present else None,
                                         fleets[3]: f4_pin or v})
         rounds = r
+        t = race_timing(new, slug, g0, g1)
+        t.update(round=r, order="gitops first" if gitops_first else "cron first", delay=delay)
+        timing.append(t)
         if g.returncode or during or settled:
             broken.append({"round": r, "gitops_rc": g.returncode, "gitops_last": last_line(out) if g.returncode else "",
-                           "during": during, "settled": settled, "cron_errors": cron_errors(new, slug)})
+                           "during": during, "settled": settled, "cron_errors": cron_errors(new, slug), "timing": t})
+    raced = sum(1 for t in timing if t["app_lines_during_gitops"])
     det = {"fleets": fleets, "rounds": rounds, "broken_rounds": len(broken), "broken": broken[:5],
-           "minutes": round((time.time() - t0) / 60, 1)}
-    return rounds > 0 and not broken, det
+           "overlapped_rounds": sum(1 for t in timing if t["overlap_s"] > 0),
+           "rounds_with_cron_work_on_the_app_during_gitops": raced,
+           "timing": timing, "minutes": round((time.time() - t0) / 60, 1)}
+    if rounds and not raced:
+        det["error"] = "inconclusive: the cron never worked on the app during a GitOps run, so the race wasn't exercised"
+    return rounds > 0 and raced > 0 and not broken, det
 
 
 def test_autoupdate_then_delete_and_readd(fid):
