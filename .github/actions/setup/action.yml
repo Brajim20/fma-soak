@@ -21,7 +21,16 @@ runs:
       run: |
         git clone -q --filter=blob:none --sparse --shallow-since="10 days ago" https://github.com/fleetdm/fleet "$FMA_CATALOG_REPO"
         git -C "$FMA_CATALOG_REPO" sparse-checkout set ee/maintained-apps
-        git -C "$FMA_CATALOG_REPO" checkout -q "$(git -C "$FMA_CATALOG_REPO" rev-list -1 --before=8.days HEAD)"
+        # --shallow-since stops at a merge whose other parent is older than the cutoff (a long-lived feature branch),
+        # which can leave no commit older than 8 days: deepen until there is one.
+        old=$(git -C "$FMA_CATALOG_REPO" rev-list -1 --before=8.days HEAD)
+        for i in 1 2 3 4 5; do
+          [ -n "$old" ] && break
+          echo "no commit older than 8 days in the shallow clone; deepening (try $i)"
+          git -C "$FMA_CATALOG_REPO" fetch -q --deepen=200 origin
+          old=$(git -C "$FMA_CATALOG_REPO" rev-list -1 --before=8.days HEAD)
+        done
+        git -C "$FMA_CATALOG_REPO" checkout -q "${old:?no commit older than 8 days after deepening}"
         git -C "$FMA_CATALOG_REPO" checkout -q -
     - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       if: inputs.browser == 'true'
