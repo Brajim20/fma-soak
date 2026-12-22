@@ -3,7 +3,7 @@
  "current_rev": "84763bd38a",
  "baseline": "5.0.0-rc.2612080136 (640c9bed79)",
  "baseline_rev": "640c9bed79",
- "current_runs": 6774,
+ "current_runs": 6999,
  "regressions": [
   {
    "app": "openvpn-connect/windows@862",
@@ -52,6 +52,29 @@
  ],
  "catalog": [
   {
+   "app": "airdroid/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-15/airdroid_darwin-865-124905.json",
+   "current_record": "soak/2026-12-21/airdroid_darwin-865-132341.json",
+   "findings": [
+    "S6: reinstall over the open app: the install closed the open app and didn't reopen it; the script didn't try to (#56809 shape)",
+    "S6: after reinstalling over the open app: the app doesn't stay open after the install, though it opened before (#32227 shape)"
+   ],
+   "triaged": [
+    "is-running check missed the running app; added as a case on open #59242",
+    "is-running check missed the running app; added as a case on open #59242"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: same version, manifest changed (scripts, hash or queries)",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "brave-browser/windows@863",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -69,6 +92,25 @@
    "cause": "catalog: 159.1.101.63 -> 159.1.101.67",
    "check": null,
    "passed_on_current": "2026-12-18T00:22:13",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "citrix-workspace/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-14/citrix-workspace_windows-859-190229.json",
+   "current_record": "soak/2026-12-21/citrix-workspace_windows-859-074331.json",
+   "findings": [
+    "leftover: the uninstall left 3 items the install created, still there 92 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{5937353B-6E8B-4A29-806F-366A8748E276}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{7AB1994C-7537-46A5-84BE-A3E090AE982C}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{c157798c-9519-4e56-98d9-f696f78f4a61}"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": "catalog: 26.10.0.31 -> 27.1.0.183",
+   "check": null,
+   "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
   },
@@ -210,7 +252,8 @@
     "S1: inventory also lists 126.11.9 at unknown path beside 126.13.7: Fleet offers an update on an up-to-date host (#61840 shape)"
    ],
    "triaged": [
-    "already-filed #58659: host 861 has 'Figma Agent' 126.11.9 (publisher Figma, Inc.), which the 'Figma ' name-prefix match moves onto the Figma title, so Fleet lists Figma as installed before the harness installs it (4/4 runs 2026-11-27..28)"
+    "already-filed #58659: host 861 has 'Figma Agent' 126.11.9 (publisher Figma, Inc.), which the 'Figma ' name-prefix match moves onto the Figma title, so Fleet lists Figma as installed before the harness installs it (4/4 runs 2026-11-27..28)",
+    "known #58659: the 126.11.9 row on 861 is Figma Agent (per-user HKU\\...\\Uninstall\\FigmaAgent, Figma, Inc., no install path), merged onto the Figma title by the name-prefix match (live 2026-12-21); commented on #58659 2026-12-20"
    ],
    "why": "new failure shape S1",
    "reproduced": true,
@@ -229,7 +272,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-15/figma_windows-863-122032.json",
-   "current_record": "soak/2026-12-20/figma_windows-863-170325.json",
+   "current_record": "soak/2026-12-21/figma_windows-863-102503.json",
    "findings": [
     "S3: before it was installed, Fleet lists it as installed ['126.13.7']: another app's inventory matches this title (#51299 shape)"
    ],
@@ -251,27 +294,6 @@
    "current": "findings",
    "baseline_record": "soak/2026-12-10/foobar2000_windows-859-162831.json",
    "current_record": "soak/2026-12-19/foobar2000_windows-859-041622.json",
-   "findings": [
-    "add: add failed 500: mismatch in maintained app SHA256 hash"
-   ],
-   "triaged": [
-    "upstream: foobar2000 replaced foobar2000-x64_v2.26.4.exe on 2026-12-15 (live sha256 457347f6...), winget re-hashed on 2026-12-18 (winget-pkgs #510259); the catalog fix is in nightly PR #62383. Comes back if adds still fail after 2026-12-21"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": true,
-   "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
-   "app": "foobar2000/windows@861",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-14/foobar2000_windows-861-083231.json",
-   "current_record": "soak/2026-12-19/foobar2000_windows-861-041554.json",
    "findings": [
     "add: add failed 500: mismatch in maintained app SHA256 hash"
    ],
@@ -411,6 +433,28 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
+  },
+  {
+   "app": "qgis/windows@861",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-12/qgis_windows-861-113654.json",
+   "current_record": "soak/2026-12-21/qgis_windows-861-105018.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 36 min later: dir:C:\\Program Files\\QGIS 4.4.0"
+   ],
+   "triaged": [
+    "needs a check (not settled): inventory never reported 4.2.3 after a clean install while the uninstall script found the same registry entry; needs a live programs query right after a fresh install. Its uninstall timeout + 1618 is #57552 (862: uninstall exec e0885dce and b2d0ab86, both exit -1 at 300 s)",
+    "already filed #57552 + #57148: first uninstall is killed at fleetd's 5-min host-script limit (exit -1 at 305-337 s on 862, 859, 861), leaving an orphaned msiexec that fails the reinstall with 1618 'Failed to grab execution mutex'. Same mechanism and pair as qgis@ltr/windows (triage.json 2026-12-09, 'Same pair as vagrant/qgis'). Reproduced on 862, 859 (retry) and 861 (retry) across builds 150066a959 and 640c9bed79. Does not cover this app's own S1 'inventory never reported' finding, which already has its own triage.json entry (shape S1, 2026-12-04, not settled) and was out of scope here (not in this session's untriaged list)."
+   ],
+   "why": "new failure shape leftover",
+   "reproduced": true,
+   "cause": "catalog: 4.2.3 -> 4.4.0",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
   }
  ],
  "same_build": [],
@@ -504,7 +548,7 @@
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-14/chatgpt_darwin-865-103929.json",
-   "current_record": "soak/2026-12-18/chatgpt_darwin-865-101023.json",
+   "current_record": "soak/2026-12-21/chatgpt_darwin-865-114233.json",
    "findings": [],
    "triaged": []
   },
@@ -575,6 +619,16 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-15/google-chrome_windows-859-115043.json",
    "current_record": "soak/2026-12-18/google-chrome_windows-859-035524.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "karabiner-elements/darwin@860",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-15/karabiner-elements_darwin-860-113548.json",
+   "current_record": "soak/2026-12-21/karabiner-elements_darwin-860-092758.json",
    "findings": [],
    "triaged": []
   },
@@ -659,6 +713,6 @@
    "triaged": []
   }
  ],
- "compared": 547,
+ "compared": 629,
  "canaries_not_yet_on_current": []
 }

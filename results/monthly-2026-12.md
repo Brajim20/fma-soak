@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a)
 
-**1. Runs** — 13845 cycles: pass 6875, findings 1225, flaky 58, environment 835, harness 9, skipped 4843
+**1. Runs** — 14070 cycles: pass 7069, findings 1248, flaky 59, environment 842, harness 9, skipped 4843
 
-**2. Coverage** — darwin 994/978 (101.6%), quarter 1/1 this week 306/928, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/710 (100.1%), quarter 1/1 this week 171/660, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 994/980 (101.4%), quarter 1/1 this week 456/930, twice_daily 0/10 on time, daily 7/15 on time, twice_weekly 18/25 on time; windows 711/710 (100.1%), quarter 1/1 this week 200/660, twice_daily 0/10 on time, daily 2/15 on time, twice_weekly 20/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -291,6 +291,7 @@
 | #61261 | merged | Full macOS Fleet-maintained apps validation |
 | #61300 | closed | Fleet-maintained apps: Headlamp (Windows) uninstall doesn't stop the running app, which keeps running and leaves its folder behind |
 | #61301 | closed | Fleet-maintained apps: NordVPN (Windows) uninstall leaves the WireGuard driver service behind |
+| #61350 | merged | Unfreeze NVIDIA GeForce NOW (darwin) |
 | #61430 | merged | Update Fleet-maintained apps |
 | #61466 | closed | Fleet-maintained apps: SQL Server Management Studio 22 (Windows) reinstall over an existing copy fails with exit 1, even with the app closed |
 | #61477 | closed | Fleet-maintained apps: PreForm (Windows) uninstall leaves the Formlabs updater's services and scheduled tasks behind |
@@ -319,9 +320,9 @@
 | #62017 | closed | Fleet-maintained apps: ocenaudio (Windows) can't be added (SHA-256 mismatch; catalog pinned at 3.22.3) |
 | #62290 | merged | Update Fleet-maintained apps |
 | #62383 | closed | Update Fleet-maintained apps |
-| #62397 | open | Fleet-maintained apps: CrystalDiskMark (Windows) install fails with exit code 5 while the app is open |
-| #62398 | open | Fleet-maintained apps: Cursor (Windows) installs never land on the app's software title |
-| #62399 | open | Fleet-maintained apps: Logi Options+ (Windows) can't be added again (SHA-256 mismatch at 3.0.1033036, the version #60950 was fixed to) |
+| #62397 | closed | Fleet-maintained apps: CrystalDiskMark (Windows) install fails with exit code 5 while the app is open |
+| #62398 | closed | Fleet-maintained apps: Cursor (Windows) installs never land on the app's software title |
+| #62399 | closed | Fleet-maintained apps: Logi Options+ (Windows) can't be added again (SHA-256 mismatch at 3.0.1033036, the version #60950 was fixed to) |
 
 **4. Build changes**
 
@@ -463,7 +464,7 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom-vdi-workplace/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 ### 5.0.0-rc.2612080136 (640c9bed79) → 5.1.0-rc.2612151645 (84763bd38a)
-688 app runs seen on both builds; 83 changed.
+770 app runs seen on both builds; 87 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -474,10 +475,12 @@
 | 3dxware-10/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | 3dxware-10/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | advanced-ip-scanner/windows@862 (lifecycle) | findings | skipped | changed |
+| airdroid/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | airparrot/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | aptakube/windows@629 (transition) | findings | pass | ✅ fixed |
 | azul-zulu-25-jdk/windows@862 (lifecycle) | findings | skipped | changed |
 | chatgpt/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
+| citrix-workspace/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | clockassist/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
 | commander-one/darwin@860 (lifecycle) | findings | pass | ✅ fixed |
 | creative-force-kelvin/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
@@ -511,6 +514,8 @@
 | irfanview/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | ironpython/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | isobuster/windows@862 (lifecycle) | skipped | findings | changed |
+| karabiner-elements/darwin@860 (lifecycle) | findings | pass | ✅ fixed |
+| karabiner-elements/darwin@865 (lifecycle) | findings | flaky | changed |
 | kicad/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | lenovo-system-update/windows@862 (lifecycle) | findings | skipped | changed |
 | libreoffice/windows@862 (lifecycle) | pass | skipped | 🔴 regressed |
