@@ -26,7 +26,7 @@ def main():
     lines = [f"**{target}** build {res['build']}:", ""] + [f"- {x}" for x in need or ["all clear again (nothing failing, nothing to retest)"]]
     lines += ["", "FAIL = new failure: check it isn't the harness, then triage like a soak finding. "
               "PASS (was failing …) = that bug looks fixed on this build: retest the issue, then drop the test "
-              "from KNOWN_OPEN in pipeline/suite.py.", "", f"Run: {run}"]
+              "from KNOWN_OPEN in pipeline/suite.py, or give its entry the release that ships the fix.", "", f"Run: {run}"]
     body = "\n".join(lines)
     num = subprocess.run(["gh", "issue", "list", "--state", "open", "--search", f'"{TITLE}" in:title', "--json", "number",
                           "--jq", ".[0].number // empty"], capture_output=True, text=True).stdout.strip()

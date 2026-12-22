@@ -17,15 +17,15 @@ Escapes covered:
   test_patch_policy_follows_promotion  4.3  promotion rewrites the patch policy query + resets its results
   test_pin_holds_on_new_release  pin    a literal pin holds through a new release; Latest then advances
   test_pin_moves_patch_policy    #49474 pinning an older version rewrites the patch policy for it
-  test_pinned_script_refresh     #53009 a pinned app still gets script fixes (fails today)
-  test_unsatisfiable_caret_rejected  #53008 a caret pin nothing satisfies is rejected (fails today)
+  test_pinned_script_refresh     #53009 a pinned app still gets script fixes (fixed in 5.1.0)
+  test_unsatisfiable_caret_rejected  #53008 a caret pin nothing satisfies is rejected (fixed in 5.1.0)
 GitOps path (fleetctl gitops, each test in its own fleet):
   test_gitops_adds_fma               #42260 an FMA in a fleet file is added at the catalog version
   test_gitops_reapply_no_redownload  #52773 an unchanged re-run downloads and deletes nothing
   test_gitops_dry_run_no_download    #54535 --dry-run downloads nothing and creates nothing
-  test_gitops_duplicate_fma_rejected #56507 the same FMA twice in one fleet is an error (fails today)
+  test_gitops_duplicate_fma_rejected #56507 the same FMA twice in one fleet is an error (fixed in 5.1.0)
   test_gitops_caret_unsatisfiable_rejected  #44542 an unsatisfiable caret fails the run cleanly, no panic
-  test_gitops_version_error_names_versions  #56508 that error points to Actions > Versions (fails today)
+  test_gitops_version_error_names_versions  #56508 that error points to Actions > Versions (fixed in 5.1.0)
   test_gitops_patch_and_install_policy_same_slug  #43623 #45987 both policies apply; re-run clean
   test_gitops_swap_same_bundle_id    #55140 swapping same-bundle-ID FMAs never leaks "sql: no rows"
   test_generate_gitops_roundtrip     #50694 #41390 #43770 exported fleet file applies back unchanged
@@ -779,7 +779,7 @@ def cron_errors(log, slug):
     out = {}
     for l in log.splitlines():
         if f"slug={slug}" in l and "err=" in l:
-            m = re.search(r"fleet_id=(\d+)", l)
+            m = re.search(r"\b(?:fleet|team)_id=(\d+)", l)  # team_id= before Fleet 5
             out.setdefault(int(m.group(1)) if m else 0, re.sub(r'.*err="?', "", l)[:160])
     return out
 
@@ -1146,12 +1146,39 @@ def test_gitops_remove_while_cached_versions(fid):
 
 
 # Tests that fail by design until an open bug is fixed. On an RC run they read "known open bug", so a new failure
-# stands out; when one starts passing, retest that issue (fleet-bug-retest) and remove it from here.
+# stands out; when one starts passing, retest that issue (fleet-bug-retest). Once the fix is in a build, give the
+# entry the release that ships it, ("#n", "X.Y.Z"): builds older than X.Y.Z still read KNOWN; on X.Y.Z, its RCs and
+# main a pass is a plain PASS and a failure is a FAIL (the bug came back). Remove the entry once the release target
+# is X.Y.Z or later.
 KNOWN_OPEN = {"test_hash_mismatch_error": "#55360", "test_download_failure_error": "#56891",
-              "test_pinned_script_refresh": "#53009", "test_unsatisfiable_caret_rejected": "#53008",
-              "test_gitops_duplicate_fma_rejected": "#56507", "test_gitops_version_error_names_versions": "#56508",
+              "test_pinned_script_refresh": ("#53009", "5.1.0"), "test_unsatisfiable_caret_rejected": ("#53008", "5.1.0"),
+              "test_gitops_duplicate_fma_rejected": ("#56507", "5.1.0"),
+              "test_gitops_version_error_names_versions": ("#56508", "5.1.0"),
               "test_gitops_labels_reach_cached_versions": "#59131",
               "test_gitops_pinned_version_from_other_fleet": "#61820"}
+
+
+def release_of(version):
+    """(5, 1, 0) for "5.1.0" or an RC of it ("5.1.0-rc.2612151645"); None for a build that isn't one (main)."""
+    m = re.match(r"v?(\d+)\.(\d+)\.(\d+)", version or "")
+    return tuple(map(int, m.groups())) if m else None
+
+
+def known_bug(test, version):
+    """The open bug this test's failure is expected from on this build, or None. Main counts as newer than any
+    release: fixes land there first."""
+    entry = KNOWN_OPEN.get(test)
+    if isinstance(entry, tuple):
+        build = release_of(version)
+        return entry[0] if build is not None and build < release_of(entry[1]) else None
+    return entry
+
+
+def verdict(test, ok, version):
+    known = known_bug(test, version)
+    if ok:
+        return f"PASS (was failing for {known}: retest it)" if known else "PASS"
+    return f"KNOWN {known}" if known else "FAIL"
 
 TESTS = [test_newest_version_active, test_script_only_refresh, test_admin_script_edit_kept,
          test_no_redownload_hashless, test_hash_mismatch_error, test_download_failure_error,
@@ -1185,11 +1212,12 @@ def main():
             ok, det = t(fid)
         except Exception as e:
             ok, det = False, {"error": f"{type(e).__name__}: {e}"}
-        known = KNOWN_OPEN.get(t.__name__)
-        verdict = ("PASS" if not known else f"PASS (was failing for {known}: retest it)") if ok else \
-                  (f"KNOWN {known}" if known else "FAIL")
-        results.append({"test": t.__name__, "passed": ok, "verdict": verdict, "seconds": round(time.time() - t0), **det})
-        print(f"{verdict:12}  {t.__name__:32} {json.dumps(det)[:180]}")
+        v = verdict(t.__name__, ok, ver["version"])
+        entry = KNOWN_OPEN.get(t.__name__)
+        if v == "FAIL" and isinstance(entry, tuple):
+            det = {"came_back": f"{entry[0]}, fixed in {entry[1]}", **det}
+        results.append({"test": t.__name__, "passed": ok, "verdict": v, "seconds": round(time.time() - t0), **det})
+        print(f"{v:12}  {t.__name__:32} {json.dumps(det)[:180]}")
     stamp = datetime.date.today().isoformat()
     out = {"run_at": datetime.datetime.now().isoformat(timespec="seconds"), "build": f"{ver['version']} ({ver['revision'][:10]})", "results": results}
     os.makedirs(os.path.join(HERE, "..", "results"), exist_ok=True)
