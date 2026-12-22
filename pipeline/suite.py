@@ -17,8 +17,8 @@ Escapes covered:
   test_patch_policy_follows_promotion  4.3  promotion rewrites the patch policy query + resets its results
   test_pin_holds_on_new_release  pin    a literal pin holds through a new release; Latest then advances
   test_pin_moves_patch_policy    #49474 pinning an older version rewrites the patch policy for it
-  test_pinned_script_refresh     #53009 a pinned app still gets script fixes (fails today)
-  test_unsatisfiable_caret_rejected  #53008 a caret pin nothing satisfies is rejected (fails today)
+  test_pinned_script_refresh     #53009 a pinned app still gets script fixes
+  test_unsatisfiable_caret_rejected  #53008 a caret pin nothing satisfies is rejected
 GitOps path (fleetctl gitops, each test in its own fleet):
   test_gitops_adds_fma               #42260 an FMA in a fleet file is added at the catalog version
   test_gitops_reapply_no_redownload  #52773 an unchanged re-run downloads and deletes nothing
@@ -1148,7 +1148,6 @@ def test_gitops_remove_while_cached_versions(fid):
 # Tests that fail by design until an open bug is fixed. On an RC run they read "known open bug", so a new failure
 # stands out; when one starts passing, retest that issue (fleet-bug-retest) and remove it from here.
 KNOWN_OPEN = {"test_hash_mismatch_error": "#55360", "test_download_failure_error": "#56891",
-              "test_pinned_script_refresh": "#53009", "test_unsatisfiable_caret_rejected": "#53008",
               "test_gitops_duplicate_fma_rejected": "#56507", "test_gitops_version_error_names_versions": "#56508",
               "test_gitops_labels_reach_cached_versions": "#59131",
               "test_gitops_pinned_version_from_other_fleet": "#61820"}
