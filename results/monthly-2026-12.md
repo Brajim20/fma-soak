@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 14777 cycles: pass 7660, findings 1330, flaky 60, environment 872, harness 9, skipped 4846
+**1. Runs** — 14800 cycles: pass 7675, findings 1331, flaky 60, environment 878, harness 9, skipped 4847
 
-**2. Coverage** — darwin 996/980 (101.6%), quarter 1/1 this week 724/930, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 24/25 on time; windows 711/710 (100.1%), quarter 1/1 this week 360/660, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 996/981 (101.5%), quarter 1/1 this week 724/931, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 24/25 on time; windows 711/710 (100.1%), quarter 1/1 this week 369/660, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -557,7 +557,7 @@
 | zed/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.1.0-rc.2612151645 (84763bd38a) → 5.1.0-rc.2612182147 (40a33ae204)
-213 app runs seen on both builds; 25 changed.
+221 app runs seen on both builds; 26 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -575,6 +575,7 @@
 | docker/windows@862 (update_path) | findings | pass | ✅ fixed |
 | google-chrome/windows@862 (update_path) | findings | pass | ✅ fixed |
 | hp-prime-virtual-calculator/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| ibm-semeru-jre-21/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | isobuster/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | karabiner-elements/darwin@865 (lifecycle) | flaky | pass | ✅ fixed |
 | lm-studio/windows@862 (lifecycle) | skipped | pass | ✅ fixed |

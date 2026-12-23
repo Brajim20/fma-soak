@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 707,
+ "current_runs": 730,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -99,9 +99,11 @@
    "baseline_record": "soak/2026-12-20/google-chrome_darwin-865-203641.json",
    "current_record": "soak/2026-12-23/google-chrome_darwin-865-065408.json",
    "findings": [
-    "leftover: the uninstall left 2 items the install created, still there 33 min later: /Library/LaunchAgents/com.google.keystone.xpcservice.plist, /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+    "leftover: the uninstall left 2 items the install created, still there 33 min later: /Library/LaunchAgents/com.google.keystone.xpcservice.plist, /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist",
+    "leftover: the uninstall left 1 item the install created, still there 239 min later: /Library/LaunchAgents/com.google.keystone.xpcservice.plist"
    ],
    "triaged": [
+    "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29",
     "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29"
    ],
    "why": "passed on the baseline",
@@ -238,6 +240,6 @@
    "triaged": []
   }
  ],
- "compared": 192,
+ "compared": 199,
  "canaries_not_yet_on_current": []
 }
