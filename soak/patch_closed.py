@@ -125,6 +125,16 @@ def last_install(host, tid):
             "installed_versions": [v.get("version") for v in sw.get("installed_versions") or []]}
 
 
+def install_time(host, uuid):
+    """When Fleet logged the install (its installed_software activity), or None if it isn't in the last 200."""
+    if not uuid:
+        return None
+    st, d = R.api("GET", f"/hosts/{host}/activities?per_page=200")
+    a = next((x for x in (d.get("activities") or []) if st == 200 and x.get("type") == "installed_software"
+              and (x.get("details") or {}).get("install_uuid") == uuid), None)
+    return a and a.get("created_at")
+
+
 def candidates(plat, host):
     st, d = R.api("GET", f"/software/fleet_maintained_apps?fleet_id={R.FID}&per_page=2000")
     skip = set(R.CFG["canaries"][plat]) | {R.app_slug(k) for k in R.CFG.get("known_environment", {})} | \
@@ -296,7 +306,12 @@ def observe_closed(st, plat):
            "app_running": None if procs is None else any(RN.current(p) for p in procs)}
     a["observations"].append(obs)
     if any(R.vcmp(x, a["newest"]) >= 0 for x in versions):
-        a["patched_after_close_hours"] = round(hours_since(a["closed_at"]), 2)
+        # The pass that sees the patch can come hours after it landed, so time it from Fleet's install activity.
+        a["patch_installed_at"] = install_time(host, li["uuid"])
+        a["patched_after_close_minutes"] = round((datetime.datetime.fromisoformat(
+            a["patch_installed_at"].replace("Z", "+00:00")) - datetime.datetime.fromisoformat(a["closed_at"]))
+            .total_seconds() / 60, 1) if a["patch_installed_at"] else None
+        a["patch_seen_after_close_hours"] = round(hours_since(a["closed_at"]), 2)
         t2 = RN.target(plat, ctx) or a["target"]
         if plat == "windows":
             RN.find_exe(host, t2)

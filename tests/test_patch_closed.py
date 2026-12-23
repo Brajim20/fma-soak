@@ -42,3 +42,23 @@ class Summary(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InstallTime(unittest.TestCase):
+    def setUp(self):
+        self.saved = P.R.api
+        acts = [{"type": "installed_software", "created_at": "2026-12-23T10:46:15.045819Z", "details": {"install_uuid": "new"}},
+                {"type": "installed_software", "created_at": "2026-12-23T10:45:12Z", "details": {"install_uuid": "skip"}},
+                {"type": "uninstalled_software", "created_at": "2026-12-23T15:03:56Z", "details": {"install_uuid": "new"}}]
+        P.R.api = lambda method, path, body=None, **kw: (200, {"activities": acts})
+
+    def tearDown(self):
+        P.R.api = self.saved
+
+    def test_takes_the_install_activity_for_the_uuid(self):
+        # 865, 2026-12-23: 8x8 Work closed 10:45:43, installed 10:46:15, seen by the next pass at 15:02
+        self.assertEqual(P.install_time(865, "new"), "2026-12-23T10:46:15.045819Z")
+
+    def test_unknown_or_missing_uuid(self):
+        self.assertIsNone(P.install_time(865, "gone"))
+        self.assertIsNone(P.install_time(865, None))
