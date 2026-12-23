@@ -139,7 +139,7 @@
  "59487": {
   "head": "6e9b7df8ad9a47321fb8d9a36586b483f88112cf",
   "verdict": "fail",
-  "checked": "2026-12-23T06:49:32",
+  "checked": "2026-12-23T08:45:00",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1364,8 +1364,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-23T07:42:29"
+  }
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -2829,10 +2828,10 @@
   },
   "refreshed": "2026-12-18T13:45:26"
  },
- "62689": {
-  "head": "1950aa09e4b8fa510cae22de8f6a311e23ff7f16",
-  "verdict": "fail",
-  "checked": "2026-12-23T06:48:07",
+ "62696": {
+  "head": "20359e274b648723cd73763bf82c7734fb2e6d11",
+  "verdict": "pass",
+  "checked": "2026-12-23T08:42:12",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
@@ -2847,19 +2846,22 @@
    "fathom/darwin": "pass",
    "fellow/darwin": "pass",
    "firefox@nightly/darwin": "pass",
-   "houdahspot/darwin": "fail",
+   "houdahspot/darwin": "pass",
+   "milanote/darwin": "pass",
    "paseo-arm64/windows": "pass",
    "paseo/darwin": "pass",
    "paseo/windows": "pass",
+   "postman/darwin": "pass",
    "postman/windows": "pass",
+   "reqable/windows": "pass",
    "wealthfolio/darwin": "pass",
    "wispr-flow/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62689,
-    "head": "1950aa09e4b8fa510cae22de8f6a311e23ff7f16",
+    "number": 62696,
+    "head": "20359e274b648723cd73763bf82c7734fb2e6d11",
     "association": "CONTRIBUTOR"
    },
    "apps": [
@@ -3273,8 +3275,8 @@
       },
       {
        "check": "installer",
-       "ok": false,
-       "detail": "SHA-256 mismatch (0.0 MB): manifest 15cd60612d01\u2026, download 41ab7d021fdb\u2026"
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (12.5 MB)"
       },
       {
        "check": "host cycle",
@@ -3282,8 +3284,47 @@
        "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/houdahspot/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "milanote/darwin",
+     "changes": [
+      "version 3.18.160 \u2192 3.18.161",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.18.160 \u2192 3.18.161"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (189.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/milanote/darwin.json",
      "host_pending": false
     },
     {
@@ -3404,6 +3445,45 @@
      "host_pending": false
     },
     {
+     "slug": "postman/darwin",
+     "changes": [
+      "version 12.42.2 \u2192 12.42.3",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "12.42.2 \u2192 12.42.3"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (202.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/postman/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "postman/windows",
      "changes": [
       "version 12.42.2 \u2192 12.42.3",
@@ -3440,6 +3520,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/postman/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "reqable/windows",
+     "changes": [
+      "version 3.3.19 \u2192 3.3.20",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.3.19 \u2192 3.3.20"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (30.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/reqable/windows.json",
      "host_pending": false
     },
     {
@@ -3518,6 +3637,58 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/wispr-flow/darwin.json",
+     "host_pending": false
+    }
+   ]
+  }
+ },
+ "62694": {
+  "head": "0d5ed50df02159e2fc8ffb7aaa5c4e669260be27",
+  "verdict": "pass",
+  "checked": "2026-12-23T08:42:14",
+  "title": "Add Helium as a macOS Fleet-maintained app",
+  "author": "knappancash",
+  "association": "CONTRIBUTOR",
+  "apps": {
+   "helium-browser/darwin": "pass"
+  },
+  "host_pending": [],
+  "detail": {
+   "pr": {
+    "number": 62694,
+    "head": "0d5ed50df02159e2fc8ffb7aaa5c4e669260be27",
+    "association": "CONTRIBUTOR"
+   },
+   "apps": [
+    {
+     "slug": "helium-browser/darwin",
+     "changes": [
+      "new app"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (106.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/helium-browser/darwin.json",
      "host_pending": false
     }
    ]
