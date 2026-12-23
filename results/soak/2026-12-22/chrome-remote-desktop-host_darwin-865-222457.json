@@ -5,7 +5,12 @@
  "started": "2026-12-22T22:24:57",
  "catalog_version": "159.0.8154",
  "catalog_id": "49cc2fedba73",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 3 items the install created, still there 30 min later: /Library/LaunchAgents/com.google.keystone.agent.plist, /Library/LaunchAgents/com.google.keystone.xpcservice.plist, /Library/LaunchDaemons/com.google.keystone.daemon.plist"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-23T02:24:57Z",
@@ -34,7 +39,17 @@
     "/Library/LaunchDaemons/com.google.keystone.daemon.plist"
    ]
   },
-  "recheck": "3 finding-kind item(s) left; rechecked from 23:01 before reporting"
+  "recheck": {
+   "at": "2026-12-22T23:02:07",
+   "minutes": 30,
+   "result": "still there: 3",
+   "still": [
+    "/Library/LaunchAgents/com.google.keystone.agent.plist",
+    "/Library/LaunchAgents/com.google.keystone.xpcservice.plist",
+    "/Library/LaunchDaemons/com.google.keystone.daemon.plist"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -116,7 +131,7 @@
  "second_uninstall_exit_code": 0,
  "second_present_after_uninstall": false,
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-22T22:31:59",
  "host_at_end": {
   "status": "online",
