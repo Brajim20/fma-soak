@@ -142,6 +142,9 @@ jobs:
     runs-on: macos-15
     environment: fma-soak
     timeout-minutes: 340
+    # GitHub often has no macOS arm64 runner for a slot ("not acquired ... after multiple attempts"), which would mark
+    # the whole run failed. The report job fails the run instead when a pool job actually ran and failed.
+    continue-on-error: true
     permissions: { contents: write }
     strategy:
       fail-fast: false
@@ -286,7 +289,7 @@ jobs:
     if: always() && needs.soak.result != 'skipped'
     runs-on: ubuntu-latest
     environment: fma-soak   # the ledger reads the instance's FMA catalog for coverage totals
-    permissions: { contents: write, issues: write }
+    permissions: { contents: write, issues: write, actions: read }
     env:
       FMA_SOAK_TOKEN: ${{ secrets.FMA_SOAK_TOKEN }}
     steps:
@@ -329,6 +332,17 @@ jobs:
       - if: ${{ !cancelled() }}
         run: ./harness/ci/results.sh save "report ${{ github.run_id }}"
         env: { RESULTS_TOKEN: "${{ github.token }}" }
+      - name: Fail the run if a pool job ran and failed (one that never got a runner doesn't count)
+        if: ${{ !cancelled() && vars.FMA_SOAK_POOL_DARWIN != '' }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          failed=$(gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs" \
+            --jq '.jobs[] | select((.name | startswith("pool (")) and (.conclusion == "failure" or .conclusion == "timed_out")
+                  and (.runner_id // 0) > 0 and (.steps | length) > 0) | .name')
+          skipped=$(gh api --paginate "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs" \
+            --jq '.jobs[] | select((.name | startswith("pool (")) and ((.runner_id // 0) == 0 or (.steps | length) == 0)) | .name')
+          [ -n "$skipped" ] && echo "::notice::pool jobs that never got a runner: $(tr '\n' ' ' <<<"$skipped")"
+          [ -z "$failed" ] || { echo "::error::pool jobs failed: $(tr '\n' ' ' <<<"$failed")"; exit 1; }
 
   next:
     # Start the next soak run. Not after a cancel (that's a person stopping it). A run that ended early (instance down,
