@@ -244,6 +244,48 @@ def frozen_alerts():
     return sorted(out, key=lambda f: (-f["days"], f["slug"]))
 
 
+WINGET_CHECKS = {"successor_package": "successor", "dormant_source": "dormant"}
+
+
+def winget_source_alerts():
+    """Audit checks 1.11 (successor_package) and 1.12 (dormant_source): a Windows FMA whose winget package stopped
+    updating, so the catalog looks current against it while the app falls behind (#58816 PyCharm, #58817 Tableau).
+    The audit has listed these since 2026-11-16, but only as a count in the digest: pycharm-ce and snagit were flagged
+    every day for five weeks with nobody looking. `since` is the first audit of the unbroken run of audits that
+    flag the app for the same check. A triage.json entry for the app with shape "winget_source", added on or after
+    `since`, takes it off (a finding that goes away and comes back alerts again). Reviewed false alarms can instead
+    go in config audit.winget_ignore, which drops them from the audit itself."""
+    files = sorted(glob.glob(os.path.join(AUDIT_DIR, "audit-*.json")))
+    if not files:
+        return []
+    days = [(os.path.basename(f)[6:16], (json.load(open(f)).get("checks") or {})) for f in files]
+    latest_day, latest = days[-1]
+    acked = {}
+    for e in D.TRIAGE:
+        if e.get("shape") == "winget_source":
+            acked[e["app"]] = max(acked.get(e["app"], ""), str(e.get("added", ""))[:10])
+    out = []
+    for check, kind in WINGET_CHECKS.items():
+        for f in latest.get(check) or []:
+            since = latest_day
+            for day, c in reversed(days[:-1]):
+                if not any(x.get("slug") == f["slug"] for x in c.get(check) or []):
+                    break
+                since = day
+            if acked.get(f["slug"], "") >= since:
+                continue
+            out.append(dict(f, check=kind, since=since, audit=os.path.basename(files[-1])))
+    return sorted(out, key=lambda f: (f["since"], f["slug"]))
+
+
+def winget_row(f):
+    if f["check"] == "successor":
+        why = f"{f['successor']} has {f['successor_latest']}" if f.get("successor_latest") else f"newer line {f['successor']}"
+    else:
+        why = f"no new version since {f.get('latest_added')}; macOS is at {f.get('macos_version')}"
+    return (f"| {f['slug']} | {f['check']} | {f.get('package', '—')} | {f.get('ours', '—')} | {why} | {f['since']} |")
+
+
 def inbox(root):
     """<root>/INBOX.md: every bug draft and needs-you item from all runs that triage.json doesn't cover yet (filing or
     rejecting one adds its entry, which takes it off). Newest decision per app wins. Only an entry added on or after
@@ -269,10 +311,12 @@ def inbox(root):
         elif d.get("decision") == "needs-you":
             needs.append((run, d))
     frozen = frozen_alerts()
+    winget = winget_source_alerts()
     L = ["# FMA triage inbox", "",
          f"Updated {datetime.datetime.now():%Y-%m-%d %H:%M}. {len(bugs)} draft{'s' if len(bugs) != 1 else ''} to review, "
          f"{len(needs)} need{'s' if len(needs) == 1 else ''} a check"
          + (f", {len(frozen)} frozen input{'s' if len(frozen) != 1 else ''} to look at" if frozen else "")
+         + (f", {len(winget)} winget source{'s' if len(winget) != 1 else ''} stopped updating" if winget else "")
          + ". An item leaves this list once triage.json has an entry for the app (filed, or rejected with a reason).", ""]
     if bugs:
         L += ["## Bug drafts", ""]
@@ -308,6 +352,16 @@ def inbox(root):
             elif f.get("upstream"):
                 ver += f"; {f.get('upstream_source') or 'upstream'} lookup failed"
             L.append(f"| {f['slug']} | {when} | {ver} | {(f.get('commit') or '—').replace('|', '/')} |")
+        L.append("")
+    if winget:
+        L += ["## Winget sources", "",
+              "The catalog reads these winget packages, which stopped getting new versions: the vendor moved to another "
+              "package (successor) or stopped publishing to this one while the macOS app kept moving (dormant), so the "
+              "app falls behind without any error (#58816, #58817). File it, or if the package is meant to be separate "
+              "(an LTS line, a CLI next to the app), add a triage.json entry with shape `winget_source` and the reason "
+              f"(from {winget[0]['audit']}).", "",
+              "| App | Check | Package | Ours | Why | Flagged since |", "|---|---|---|---|---|---|"]
+        L += [winget_row(f) for f in winget]
         L.append("")
     open(os.path.join(root, "INBOX.md"), "w").write("\n".join(L))
     print(f"inbox: {len(bugs)} drafts, {len(needs)} need a check -> {os.path.join(root, 'INBOX.md')}")
