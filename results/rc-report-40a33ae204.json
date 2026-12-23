@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 627,
+ "current_runs": 707,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -44,27 +44,6 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
-  },
-  {
-   "app": "zoom/darwin@865",
-   "kind": "update_path",
-   "baseline": "findings",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-15/zoom_darwin-865-191748.json",
-   "current_record": "soak/2026-12-22/zoom_darwin-865-161619.json",
-   "findings": [
-    "install: install of 7.2.2.88465 ended as not_run (no new install result; status was installed); upgrade not tested"
-   ],
-   "triaged": [
-    "filed #59238 (open): pinning a version turns Self-service off and setting Latest turns it back on; known, stops matching when #59238 closes as fixed"
-   ],
-   "why": "new failure shape install",
-   "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
   }
  ],
  "catalog": [
@@ -95,9 +74,11 @@
    "baseline_record": "soak/2026-12-15/sql-server-management-studio_windows-862-161105.json",
    "current_record": "soak/2026-12-23/sql-server-management-studio_windows-862-032935.json",
    "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 32 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B8F87A96-2998-43A5-93BC-379FF776784F}"
+    "leftover: the uninstall left 1 item the install created, still there 32 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B8F87A96-2998-43A5-93BC-379FF776784F}",
+    "leftover: the uninstall left 1 item the install created, still there 177 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B8F87A96-2998-43A5-93BC-379FF776784F}"
    ],
    "triaged": [
+    "not a bug (self-clearing): the SSMS 22 Uninstall key left after the exit-0 uninstall clears later on its own. 859's {3BDB4B75-...} (last SSMS uninstall 14:51Z 2026-12-15, no SSMS activity since) was gone by 2026-12-16 04:40Z; 861/862's 12-09 keys gone too. Same GUID on 862 and 859",
     "not a bug (self-clearing): the SSMS 22 Uninstall key left after the exit-0 uninstall clears later on its own. 859's {3BDB4B75-...} (last SSMS uninstall 14:51Z 2026-12-15, no SSMS activity since) was gone by 2026-12-16 04:40Z; 861/862's 12-09 keys gone too. Same GUID on 862 and 859"
    ],
    "why": "passed on the baseline",
@@ -109,11 +90,43 @@
    "passes_elsewhere": []
   }
  ],
- "same_build": [],
+ "same_build": [
+  {
+   "app": "google-chrome/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-20/google-chrome_darwin-865-203641.json",
+   "current_record": "soak/2026-12-23/google-chrome_darwin-865-065408.json",
+   "findings": [
+    "leftover: the uninstall left 2 items the install created, still there 33 min later: /Library/LaunchAgents/com.google.keystone.xpcservice.plist, /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+   ],
+   "triaged": [
+    "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-22T12:20:42",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  }
+ ],
  "new_check": [],
  "elsewhere": [],
  "host_only": [],
  "fixed": [
+  {
+   "app": "3dxware-10/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-16/3dxware-10_windows-859-093553.json",
+   "current_record": "soak/2026-12-23/3dxware-10_windows-859-101709.json",
+   "findings": [],
+   "triaged": []
+  },
   {
    "app": "box-tools/windows@859",
    "kind": "lifecycle",
@@ -205,16 +218,26 @@
    "triaged": []
   },
   {
+   "app": "zoom/darwin@865",
+   "kind": "update_path",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-15/zoom_darwin-865-191748.json",
+   "current_record": "soak/2026-12-23/zoom_darwin-865-084534.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "zoom/windows@863",
    "kind": "update_path",
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-15/zoom_windows-863-184235.json",
-   "current_record": "soak/2026-12-22/zoom_windows-863-151031.json",
+   "current_record": "soak/2026-12-23/zoom_windows-863-071439.json",
    "findings": [],
    "triaged": []
   }
  ],
- "compared": 171,
+ "compared": 192,
  "canaries_not_yet_on_current": []
 }
