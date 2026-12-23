@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 14800 cycles: pass 7675, findings 1331, flaky 60, environment 878, harness 9, skipped 4847
+**1. Runs** — 14890 cycles: pass 7752, findings 1338, flaky 60, environment 884, harness 9, skipped 4847
 
-**2. Coverage** — darwin 996/981 (101.5%), quarter 1/1 this week 724/931, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 24/25 on time; windows 711/710 (100.1%), quarter 1/1 this week 369/660, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 997/981 (101.6%), quarter 1/1 this week 744/931, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 24/25 on time; windows 711/710 (100.1%), quarter 1/1 this week 405/660, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -557,7 +557,7 @@
 | zed/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.1.0-rc.2612151645 (84763bd38a) → 5.1.0-rc.2612182147 (40a33ae204)
-221 app runs seen on both builds; 26 changed.
+261 app runs seen on both builds; 30 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -570,6 +570,7 @@
 | chrome-remote-desktop-host/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | citrix-workspace/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | crystaldiskmark/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| cursor/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | cursor/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | discord/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | docker/windows@862 (update_path) | findings | pass | ✅ fixed |
@@ -582,10 +583,13 @@
 | logi-options+/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | megasync/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | microsoft-365-copilot/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| ocenaudio/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| okta-verify/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | openssl-light/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | openvpn-connect/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | slack/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | sql-server-management-studio/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
+| talkdesk/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
 
 **5. Plan changes**
