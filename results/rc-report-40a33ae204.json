@@ -3,8 +3,29 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 318,
+ "current_runs": 488,
  "regressions": [
+  {
+   "app": "chrome-remote-desktop-host/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-15/chrome-remote-desktop-host_darwin-865-210326.json",
+   "current_record": "soak/2026-12-22/chrome-remote-desktop-host_darwin-865-222457.json",
+   "findings": [
+    "leftover: the uninstall left 3 items the install created, still there 30 min later: /Library/LaunchAgents/com.google.keystone.agent.plist, /Library/LaunchAgents/com.google.keystone.xpcservice.plist, /Library/LaunchDaemons/com.google.keystone.daemon.plist"
+   ],
+   "triaged": [
+    "not a bug: Keystone/GoogleUpdater launchd items self-clear (860: 3 keystone items gone in 38 min 2026-11-30; GoogleUpdater.wake gone within ~2.6 h on 1974); only reported on pool runners, which skip the delayed recheck. CRD's uninstall never owned them"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
   {
    "app": "sublime-text/windows@862",
    "kind": "lifecycle",
@@ -46,7 +67,27 @@
    "passes_elsewhere": []
   }
  ],
- "catalog": [],
+ "catalog": [
+  {
+   "app": "megasync/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-15/megasync_windows-862-184413.json",
+   "current_record": "soak/2026-12-22/megasync_windows-862-233610.json",
+   "findings": [
+    "add: add failed 500: mismatch in maintained app SHA256 hash"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  }
+ ],
  "same_build": [],
  "new_check": [],
  "elsewhere": [],
@@ -133,6 +174,6 @@
    "triaged": []
   }
  ],
- "compared": 124,
+ "compared": 151,
  "canaries_not_yet_on_current": []
 }

@@ -1,14 +1,21 @@
 # RC regression report: 5.1.0-rc.2612182147 (40a33ae204)
 
-Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 318 · compared on both builds: 124
+Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 488 · compared on both builds: 151
 
-**2 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
+**3 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
 | App | Path | Why | Retry | Findings now | Triaged as |
 |---|---|---|---|---|---|
+| chrome-remote-desktop-host/darwin@865 | lifecycle | passed on the baseline | — | leftover: the uninstall left 3 items the install created, still there 30 min later: /Library/LaunchAgents/com.google.keystone.agent.plist, /Library/LaunchAgents/com.google.keystone.xpcservice.plist, /Library/LaunchDaemons/com.google.keystone.daemon.plist | not a bug: Keystone/GoogleUpdater launchd items self-clear (860: 3 keystone items gone in 38 min 2026-11-30; GoogleUpdater.wake gone within ~2.6 h on 1974); only reported on pool runners, which skip t |
 | sublime-text/windows@862 | lifecycle | new failure shape S1 | reproduced | S1: inventory shows [''] after installing 4.2.1.5; the patch query passes, so only the version Fleet displays is behind | **new** |
 | zoom/darwin@865 | update_path | new failure shape install | reproduced | install: install of 7.2.2.88465 ended as not_run (no new install result; status was installed); upgrade not tested | filed #59238 (open): pinning a version turns Self-service off and setting Latest turns it back on; known, stops matching when #59238 closes as fixed |
 
 Next: check each against the baseline's code (is the failing step in Fleet's code or the app's manifest?). Catalog causes aren't release blockers: the catalog ships on its own.
+
+**Catalog changes (1)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
+
+| App | Path | What changed | Findings now | Triaged as |
+|---|---|---|---|---|
+| megasync/windows@862 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | **new** |
 
 Fixed on this build (8): crystaldiskmark/windows@861 (lifecycle), cursor/windows@861 (lifecycle), docker/windows@862 (update_path), google-chrome/windows@862 (update_path), hp-prime-virtual-calculator/windows@859 (lifecycle), isobuster/windows@862 (lifecycle), openvpn-connect/windows@862 (lifecycle), zoom/windows@863 (update_path)

@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 14388 cycles: pass 7337, findings 1286, flaky 59, environment 853, harness 9, skipped 4844
+**1. Runs** — 14558 cycles: pass 7480, findings 1305, flaky 59, environment 859, harness 9, skipped 4846
 
-**2. Coverage** — darwin 995/980 (101.5%), quarter 1/1 this week 547/930, twice_daily 10/10 on time, daily 12/15 on time, twice_weekly 24/25 on time; windows 711/710 (100.1%), quarter 1/1 this week 266/660, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 996/980 (101.6%), quarter 1/1 this week 643/930, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 24/25 on time; windows 711/710 (100.1%), quarter 1/1 this week 302/660, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -319,6 +319,7 @@
 | #61880 | closed | Fleet-maintained apps: Lenovo System Update (Windows) uninstall leaves its processes running, so every later install fails with exit code 5 |
 | #62017 | closed | Fleet-maintained apps: ocenaudio (Windows) can't be added (SHA-256 mismatch; catalog pinned at 3.22.3) |
 | #62290 | merged | Update Fleet-maintained apps |
+| #62347 | open | Microsoft Store apps: install fails with bare 0x803FB01A when the Microsoft Store app is removed |
 | #62383 | closed | Update Fleet-maintained apps |
 | #62397 | closed | Fleet-maintained apps: CrystalDiskMark (Windows) install fails with exit code 5 while the app is open |
 | #62398 | closed | Fleet-maintained apps: Cursor (Windows) installs never land on the app's software title |
@@ -556,11 +557,12 @@
 | zed/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.1.0-rc.2612151645 (84763bd38a) → 5.1.0-rc.2612182147 (40a33ae204)
-138 app runs seen on both builds; 13 changed.
+168 app runs seen on both builds; 17 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
 | advanced-ip-scanner/windows@862 (lifecycle) | skipped | findings | changed |
+| chrome-remote-desktop-host/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | citrix-workspace/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | crystaldiskmark/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | cursor/windows@861 (lifecycle) | findings | pass | ✅ fixed |
@@ -569,7 +571,10 @@
 | google-chrome/windows@862 (update_path) | findings | pass | ✅ fixed |
 | hp-prime-virtual-calculator/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | isobuster/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| lm-studio/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | logi-options+/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| megasync/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
+| microsoft-365-copilot/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | openvpn-connect/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | slack/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
