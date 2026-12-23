@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 488,
+ "current_runs": 627,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -86,6 +86,27 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
+  },
+  {
+   "app": "sql-server-management-studio/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-15/sql-server-management-studio_windows-862-161105.json",
+   "current_record": "soak/2026-12-23/sql-server-management-studio_windows-862-032935.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 32 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{B8F87A96-2998-43A5-93BC-379FF776784F}"
+   ],
+   "triaged": [
+    "not a bug (self-clearing): the SSMS 22 Uninstall key left after the exit-0 uninstall clears later on its own. 859's {3BDB4B75-...} (last SSMS uninstall 14:51Z 2026-12-15, no SSMS activity since) was gone by 2026-12-16 04:40Z; 861/862's 12-09 keys gone too. Same GUID on 862 and 859"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": "catalog: 22.13.0 -> 22.13.2",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
   }
  ],
  "same_build": [],
@@ -93,6 +114,26 @@
  "elsewhere": [],
  "host_only": [],
  "fixed": [
+  {
+   "app": "box-tools/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-17/box-tools_windows-859-090253.json",
+   "current_record": "soak/2026-12-23/box-tools_windows-859-061843.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "brave-browser/windows@863",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-21/brave-browser_windows-863-000745.json",
+   "current_record": "soak/2026-12-23/brave-browser_windows-863-034726.json",
+   "findings": [],
+   "triaged": []
+  },
   {
    "app": "crystaldiskmark/windows@861",
    "kind": "lifecycle",
@@ -174,6 +215,6 @@
    "triaged": []
   }
  ],
- "compared": 151,
+ "compared": 171,
  "canaries_not_yet_on_current": []
 }
