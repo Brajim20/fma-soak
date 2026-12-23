@@ -5,7 +5,12 @@
  "started": "2026-12-23T06:54:08",
  "catalog_version": "159.0.8154.113",
  "catalog_id": "a0ca027cdc5a",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 2 items the install created, still there 33 min later: /Library/LaunchAgents/com.google.keystone.xpcservice.plist, /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-23T10:54:00Z",
@@ -28,7 +33,16 @@
     "/Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
    ]
   },
-  "recheck": "2 finding-kind item(s) left; rechecked from 07:32 before reporting"
+  "recheck": {
+   "at": "2026-12-23T07:35:51",
+   "minutes": 33,
+   "result": "still there: 2",
+   "still": [
+    "/Library/LaunchAgents/com.google.keystone.xpcservice.plist",
+    "/Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -107,7 +121,7 @@
  "second_uninstall_exit_code": 0,
  "second_present_after_uninstall": false,
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-23T07:02:38",
  "host_at_end": {
   "status": "online",
