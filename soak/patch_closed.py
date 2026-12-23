@@ -7,8 +7,11 @@ through the policies API with software_title_id, and so does this scenario (patc
 so nothing ever installs: every run judged through it until 2026-11-23 only re-measured #57141. Each install the policy queues
 uses the manifest's `open` query as its pre-install condition; that query returns a row only when the app is closed,
 so while it's open the install is skipped and the host row reads failed_install + skipped_install. Continuous
-automations re-fire on every failing result, at most once per policy update interval (~1 h), so after the app is
-closed the patch can take up to an hour to land.
+automations re-fire on every failing result. Fleet's cooldown (once per policy update interval, ~1 h) applies only after
+a successful install, and a skipped install doesn't count toward the 10-attempt limit (no download), so nothing
+throttles the skips: each refetch queues one. On a quiet host that's one an hour; on a soak host every other app's
+install or uninstall refetches, so 865 logged a skip every ~2 min (8x8 Work, 2026-12-23). After the app is closed the
+patch lands on the next policy run: within the hour, sooner when something refetches.
 
 So the scenario spans passes, and the app it uses is locked (busy_slugs) so cycles, the update path and cleanup leave
 it alone:
