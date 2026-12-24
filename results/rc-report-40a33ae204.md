@@ -1,12 +1,13 @@
 # RC regression report: 5.1.0-rc.2612182147 (40a33ae204)
 
-Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 1157 · compared on both builds: 309
+Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 1241 · compared on both builds: 337
 
-**2 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
+**3 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
 | App | Path | Why | Retry | Findings now | Triaged as |
 |---|---|---|---|---|---|
 | chrome-remote-desktop-host/darwin@865 | lifecycle | passed on the baseline | — | leftover: the uninstall left 3 items the install created, still there 30 min later: /Library/LaunchAgents/com.google.keystone.agent.plist, /Library/LaunchAgents/com.google.keystone.xpcservice.plist, /Library/LaunchDaemons/com.google.keystone.daemon.plist | not a bug: Keystone/GoogleUpdater launchd items self-clear (860: 3 keystone items gone in 38 min 2026-11-30; GoogleUpdater.wake gone within ~2.6 h on 1974); only reported on pool runners, which skip t |
+| elgato-camera-hub/windows@859 | lifecycle | passed on the baseline | — | leftover: the uninstall left 4 items the install created, still there 32 min later: dir:C:\Program Files (x86)\Bonjour, dir:C:\Program Files\Bonjour, key:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{6E3610B2-430D-4EB0-81E3-2B57E8B9DE8D} and 1 more | **new** |
 | sublime-text/windows@862 | lifecycle | new failure shape S1 | reproduced | S1: inventory shows [''] after installing 4.2.1.5; the patch query passes, so only the version Fleet displays is behind | **new** |
 
 Next: check each against the baseline's code (is the failing step in Fleet's code or the app's manifest?). Catalog causes aren't release blockers: the catalog ships on its own.
@@ -32,4 +33,4 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 |---|---|---|---|---|
 | adobe-creative-cloud/windows@861 | lifecycle | 862 | leftover: the uninstall left 1 item the install created, still there 267 min later: dir:C:\Program Files\Adobe | **new** |
 
-Fixed on this build (18): 3dxware-10/windows@859 (lifecycle), box-tools/windows@859 (lifecycle), brave-browser/windows@863 (lifecycle), creative-force-triad/windows@862 (lifecycle), crystaldiskmark/windows@861 (lifecycle), cube-browser/windows@859 (lifecycle), cursor/windows@859 (lifecycle), cursor/windows@861 (lifecycle), docker/windows@862 (update_path), garmin-basecamp/windows@859 (lifecycle), google-chrome/windows@862 (update_path), hp-prime-virtual-calculator/windows@859 (lifecycle), isobuster/windows@862 (lifecycle), openvpn-connect/windows@862 (lifecycle), plantronics-hub/windows@862 (lifecycle), yubico-yubikey-manager/windows@862 (lifecycle), zoom/darwin@865 (update_path), zoom/windows@863 (update_path)
+Fixed on this build (20): 3dxware-10/windows@859 (lifecycle), box-tools/windows@859 (lifecycle), brave-browser/windows@863 (lifecycle), creative-force-triad/windows@862 (lifecycle), crystaldiskmark/windows@861 (lifecycle), cube-browser/windows@859 (lifecycle), cursor/windows@859 (lifecycle), cursor/windows@861 (lifecycle), cursor/windows@862 (lifecycle), dell-optimizer/windows@862 (lifecycle), docker/windows@862 (update_path), garmin-basecamp/windows@859 (lifecycle), google-chrome/windows@862 (update_path), hp-prime-virtual-calculator/windows@859 (lifecycle), isobuster/windows@862 (lifecycle), openvpn-connect/windows@862 (lifecycle), plantronics-hub/windows@862 (lifecycle), yubico-yubikey-manager/windows@862 (lifecycle), zoom/darwin@865 (update_path), zoom/windows@863 (update_path)
