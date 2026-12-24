@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 1022,
+ "current_runs": 1157,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -47,6 +47,25 @@
   }
  ],
  "catalog": [
+  {
+   "app": "langflow/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-19/langflow_windows-859-232319.json",
+   "current_record": "soak/2026-12-24/langflow_windows-859-024922.json",
+   "findings": [
+    "add: add failed 500: mismatch in maintained app SHA256 hash"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
   {
    "app": "langflow/windows@862",
    "kind": "lifecycle",
@@ -133,7 +152,29 @@
   }
  ],
  "new_check": [],
- "elsewhere": [],
+ "elsewhere": [
+  {
+   "app": "adobe-creative-cloud/windows@861",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-20/adobe-creative-cloud_windows-861-091617.json",
+   "current_record": "soak/2026-12-23/adobe-creative-cloud_windows-861-220405.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 267 min later: dir:C:\\Program Files\\Adobe"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [
+    862
+   ],
+   "passes_elsewhere": []
+  }
+ ],
  "host_only": [],
  "fixed": [
   {
@@ -227,6 +268,16 @@
    "triaged": []
   },
   {
+   "app": "garmin-basecamp/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-16/garmin-basecamp_windows-859-095825.json",
+   "current_record": "soak/2026-12-24/garmin-basecamp_windows-859-040730.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "google-chrome/windows@862",
    "kind": "update_path",
    "baseline": "findings",
@@ -307,6 +358,6 @@
    "triaged": []
   }
  ],
- "compared": 285,
+ "compared": 309,
  "canaries_not_yet_on_current": []
 }
