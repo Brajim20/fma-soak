@@ -5,7 +5,12 @@
  "started": "2026-12-24T10:04:25",
  "catalog_version": "2.3.0.7295",
  "catalog_id": "82a6c2281c28",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 4 items the install created, still there 32 min later: dir:C:\\Program Files (x86)\\Bonjour, dir:C:\\Program Files\\Bonjour, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{6E3610B2-430D-4EB0-81E3-2B57E8B9DE8D} and 1 more"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-24T14:04:23Z",
@@ -34,7 +39,18 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{6E3610B2-430D-4EB0-81E3-2B57E8B9DE8D}"
    ]
   },
-  "recheck": "4 finding-kind item(s) left; rechecked from 10:42 before reporting"
+  "recheck": {
+   "at": "2026-12-24T10:43:57",
+   "minutes": 32,
+   "result": "still there: 4",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Bonjour",
+    "dir:C:\\Program Files\\Bonjour",
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{6E3610B2-430D-4EB0-81E3-2B57E8B9DE8D}",
+    "service:Bonjour Service"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -98,7 +114,7 @@
  "presence_query_errors": [
   "200 timeout waiting for results"
  ],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-24T10:12:17",
  "host_at_end": {
   "status": "online",
