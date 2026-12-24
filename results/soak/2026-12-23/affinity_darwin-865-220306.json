@@ -1,0 +1,141 @@
+{
+ "slug": "affinity/darwin",
+ "host": 865,
+ "kind": "patch_when_closed",
+ "build": "5.1.0-rc.2612182147 (40a33ae204)",
+ "started": "2026-12-23T22:03:06",
+ "findings": [],
+ "outcome": "pass",
+ "scenario": {
+  "slug": "affinity/darwin",
+  "host": 865,
+  "title_id": 20416,
+  "older": "3.3.3",
+  "newest": "3.3.4",
+  "phase": "closed",
+  "started": "2026-12-24T02:03:06+00:00",
+  "started_local": "2026-12-23T22:03:06",
+  "findings": [],
+  "observations": [
+   {
+    "at": "2026-12-24T02:06:22+00:00",
+    "last_install": {
+     "uuid": "af2757e7-4f8d-4fb0-beed-bea8691e4292",
+     "status": "failed_install",
+     "skipped_install": true,
+     "installed_versions": [
+      "3.3.3"
+     ]
+    },
+    "versions": [
+     "3.3.3"
+    ],
+    "app_running": true,
+    "policy": "fail"
+   },
+   {
+    "at": "2026-12-24T06:39:50+00:00",
+    "last_install": {
+     "uuid": "a4489486-168a-4bdf-9653-5ad2ea9a32ca",
+     "status": "pending_install",
+     "skipped_install": false,
+     "installed_versions": [
+      "3.3.3"
+     ]
+    },
+    "versions": [
+     "3.3.3"
+    ],
+    "app_running": true,
+    "policy": "fail"
+   },
+   {
+    "at": "2026-12-24T11:36:16+00:00",
+    "last_install": {
+     "uuid": "10dd5013-9a5f-4640-8e53-37894c803ce6",
+     "status": "installed",
+     "skipped_install": false,
+     "installed_versions": [
+      "3.3.4"
+     ]
+    },
+    "versions": [
+     "3.3.4"
+    ],
+    "policy": "pass",
+    "app_running": false
+   }
+  ],
+  "pin_older": 200,
+  "old_install_request": 202,
+  "old_install_status": "installed",
+  "old_install_seconds": 46,
+  "old_install_output_tail": "Installing software...\nSuccess\n",
+  "old_install_error_markers": [],
+  "old_install_app_lines": [],
+  "pin_latest": 200,
+  "pin_latest_statuses": [
+   200
+  ],
+  "context_old": {
+   "path": "/Applications/Affinity.app",
+   "bundle": "0:80 0755",
+   "executable": "0:80 0755",
+   "exe": "/Applications/Affinity.app/Contents/MacOS/Affinity Affinity Store",
+   "bundle_id": "com.canva.affinity",
+   "versions": [
+    "3.3.3"
+   ]
+  },
+  "open_open": {
+   "exit": 0,
+   "pids": [
+    "46836"
+   ],
+   "note": null
+  },
+  "target": {
+   "plat": "darwin",
+   "app": "/Applications/Affinity.app",
+   "exe": "/Applications/Affinity.app/Contents/MacOS/Affinity Affinity Store",
+   "bundle_id": "com.canva.affinity"
+  },
+  "pids": [
+   "46836"
+  ],
+  "before_uuid": "072dbb80-4555-429f-ac5a-270aaeb6db20",
+  "patch_on": 200,
+  "policy": {
+   "id": 1286,
+   "name": "macOS - Affinity up to date",
+   "patch_when_closed": true,
+   "continuous_automations_enabled": true,
+   "patch_title": 20416,
+   "install_title": 20416
+  },
+  "opened_at": "2026-12-24T02:04:55+00:00",
+  "first_attempt": {
+   "uuid": "af2757e7-4f8d-4fb0-beed-bea8691e4292",
+   "status": "failed_install",
+   "skipped_install": true,
+   "installed_versions": [
+    "3.3.3"
+   ]
+  },
+  "close_close": "",
+  "closed_at": "2026-12-24T06:40:20+00:00",
+  "patch_installed_at": "2026-12-24T06:42:17.608878Z",
+  "patched_after_close_minutes": 2.0,
+  "patch_seen_after_close_hours": 4.93,
+  "patched_query_passes": true,
+  "end_close": "",
+  "patch_off": 200,
+  "policy_after_patch_off": null,
+  "end_uninstall_request": 202,
+  "end_uninstall_status": null,
+  "end_uninstall_seconds": 31,
+  "ended": "2026-12-24T11:37:48+00:00"
+ },
+ "finished": "2026-12-24T07:37:48",
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-23/affinity_darwin-865-220306.json"
+}
