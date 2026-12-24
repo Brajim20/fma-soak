@@ -5,7 +5,12 @@
  "started": "2026-12-24T00:37:09",
  "catalog_version": "159.0.8154.574",
  "catalog_id": "c5f743edf562",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 3 items the install created, still there 34 min later: service:CometUpdaterInternalService159.0.8154.574, service:CometUpdaterService159.0.8154.574, task:\\PerplexitySystem\\CometUpdater\\CometUpdaterTaskSystem159.0.8154.574{69EABD76-B4E9-4B4D-B58F-4485551527C0}"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-24T04:37:09Z",
@@ -31,7 +36,17 @@
     "task:\\PerplexitySystem\\CometUpdater\\CometUpdaterTaskSystem159.0.8154.574{69EABD76-B4E9-4B4D-B58F-4485551527C0}"
    ]
   },
-  "recheck": "3 finding-kind item(s) left; rechecked from 01:15 before reporting"
+  "recheck": {
+   "at": "2026-12-24T01:20:03",
+   "minutes": 34,
+   "result": "still there: 3",
+   "still": [
+    "service:CometUpdaterInternalService159.0.8154.574",
+    "service:CometUpdaterService159.0.8154.574",
+    "task:\\PerplexitySystem\\CometUpdater\\CometUpdaterTaskSystem159.0.8154.574{69EABD76-B4E9-4B4D-B58F-4485551527C0}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -168,7 +183,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-24T00:45:36",
  "host_at_end": {
   "status": "online",
