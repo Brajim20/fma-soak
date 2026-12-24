@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 14890 cycles: pass 7752, findings 1338, flaky 60, environment 884, harness 9, skipped 4847
+**1. Runs** — 14977 cycles: pass 7818, findings 1352, flaky 60, environment 891, harness 9, skipped 4847
 
-**2. Coverage** — darwin 997/981 (101.6%), quarter 1/1 this week 744/931, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 24/25 on time; windows 711/710 (100.1%), quarter 1/1 this week 405/660, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 997/981 (101.6%), quarter 1/1 this week 763/931, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 25/25 on time; windows 711/710 (100.1%), quarter 1/1 this week 437/660, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -188,6 +188,7 @@
 | #58888 | open | Software: reinstalling right after an uninstall can leave the install with no status (macOS) |
 | #58942 | closed | Fleet-maintained apps: Notion Calendar (Windows) install times out after 15 minutes while the app is open |
 | #58946 | closed | Windows FMAs Burp Suite Community/Professional stuck at 2026.3.3 (winget packages replaced by PortSwigger.BurpSuite) |
+| #58979 | open | Remove the PyCharm Community Edition FMA (discontinued by JetBrains) |
 | #59005 | merged | Bump Microsoft Defender FMA to 101.26092.0012 |
 | #59021 | closed | Fleet-maintained apps: DB Browser for SQLite (Windows) is never detected, so its patch policy always passes |
 | #59031 | merged | macOS FMAs: force-quit an app that won't quit instead of failing the install |
@@ -324,6 +325,10 @@
 | #62397 | closed | Fleet-maintained apps: CrystalDiskMark (Windows) install fails with exit code 5 while the app is open |
 | #62398 | closed | Fleet-maintained apps: Cursor (Windows) installs never land on the app's software title |
 | #62399 | closed | Fleet-maintained apps: Logi Options+ (Windows) can't be added again (SHA-256 mismatch at 3.0.1033036, the version #60950 was fixed to) |
+| #62714 | open | Windows FMA Snagit stuck at 26.4.0 (winget package TechSmith.Snagit.2026 replaced by TechSmith.Snagit.2027) |
+| #62728 | open | Windows FMA WeChat stuck at 3.9.12.57 (winget package Tencent.WeChat replaced by Tencent.WeChat.Universal) |
+| #62729 | open | Windows FMAs behind the vendor's release because their winget packages stopped updating (MindManager, Franz, ProtoPie, Notion Calendar, Binance, Scribus) |
+| #62730 | open | Windows FMA KNIME stuck at 5.8.3 (winget package Knime.AnalyticsPlatform.LTS stopped updating; KNIME ships 5.8.5) |
 
 **4. Build changes**
 
@@ -557,7 +562,7 @@
 | zed/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.1.0-rc.2612151645 (84763bd38a) → 5.1.0-rc.2612182147 (40a33ae204)
-261 app runs seen on both builds; 30 changed.
+291 app runs seen on both builds; 32 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -570,6 +575,7 @@
 | chrome-remote-desktop-host/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | citrix-workspace/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | crystaldiskmark/windows@861 (lifecycle) | findings | pass | ✅ fixed |
+| cube-browser/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | cursor/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | cursor/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | discord/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
@@ -581,6 +587,7 @@
 | karabiner-elements/darwin@865 (lifecycle) | flaky | pass | ✅ fixed |
 | lm-studio/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | logi-options+/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| make-me-admin/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | megasync/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | microsoft-365-copilot/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | ocenaudio/windows@859 (lifecycle) | findings | pass | ✅ fixed |

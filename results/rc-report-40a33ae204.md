@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612182147 (40a33ae204)
 
-Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 820 · compared on both builds: 236
+Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 907 · compared on both builds: 262
 
 **2 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -24,4 +24,4 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 |---|---|---|---|---|
 | google-chrome/darwin@865 | lifecycle | 2026-12-22T12:20 | leftover: the uninstall left 2 items the install created, still there 33 min later: /Library/LaunchAgents/com.google.keystone.xpcservice.plist, /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist<br>leftover: the uninstall left 1 item the install created, still there 239 min later: /Li | by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-2 |
 
-Fixed on this build (13): 3dxware-10/windows@859 (lifecycle), box-tools/windows@859 (lifecycle), brave-browser/windows@863 (lifecycle), crystaldiskmark/windows@861 (lifecycle), cursor/windows@859 (lifecycle), cursor/windows@861 (lifecycle), docker/windows@862 (update_path), google-chrome/windows@862 (update_path), hp-prime-virtual-calculator/windows@859 (lifecycle), isobuster/windows@862 (lifecycle), openvpn-connect/windows@862 (lifecycle), zoom/darwin@865 (update_path), zoom/windows@863 (update_path)
+Fixed on this build (14): 3dxware-10/windows@859 (lifecycle), box-tools/windows@859 (lifecycle), brave-browser/windows@863 (lifecycle), crystaldiskmark/windows@861 (lifecycle), cube-browser/windows@859 (lifecycle), cursor/windows@859 (lifecycle), cursor/windows@861 (lifecycle), docker/windows@862 (update_path), google-chrome/windows@862 (update_path), hp-prime-virtual-calculator/windows@859 (lifecycle), isobuster/windows@862 (lifecycle), openvpn-connect/windows@862 (lifecycle), zoom/darwin@865 (update_path), zoom/windows@863 (update_path)
