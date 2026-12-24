@@ -142,8 +142,9 @@ jobs:
     runs-on: macos-15
     environment: fma-soak
     timeout-minutes: 340
-    # GitHub often has no macOS arm64 runner for a slot ("not acquired ... after multiple attempts"), which would mark
-    # the whole run failed. The report job fails the run instead when a pool job actually ran and failed.
+    # Lets a pool job that ran and failed leave the rest of the run green; the report job fails the run for it instead.
+    # It doesn't help when GitHub has no macOS arm64 runner for a slot ("not acquired ... after multiple attempts"):
+    # GitHub cancels that job and marks the run failed anyway. Such a run is healthy if the soak and report jobs passed.
     continue-on-error: true
     permissions: { contents: write }
     strategy:
