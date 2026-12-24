@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 15311 cycles: pass 8078, findings 1403, flaky 61, environment 911, harness 9, skipped 4849
+**1. Runs** — 15426 cycles: pass 8173, findings 1415, flaky 62, environment 917, harness 9, skipped 4850
 
-**2. Coverage** — darwin 997/981 (101.6%), quarter 1/1 this week 848/931, twice_daily 10/10 on time, daily 12/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 534/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 997/981 (101.6%), quarter 1/1 this week 867/931, twice_daily 10/10 on time, daily 12/15 on time, twice_weekly 24/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 564/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -562,7 +562,7 @@
 | zed/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.1.0-rc.2612151645 (84763bd38a) → 5.1.0-rc.2612182147 (40a33ae204)
-373 app runs seen on both builds; 46 changed.
+407 app runs seen on both builds; 50 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -571,6 +571,7 @@
 | advanced-ip-scanner/windows@862 (lifecycle) | skipped | findings | changed |
 | avs-image-converter/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | avs-media-player/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| azul-zulu-25-jdk/windows@862 (lifecycle) | skipped | findings | changed |
 | box-tools/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | brave-browser/windows@863 (lifecycle) | findings | pass | ✅ fixed |
 | chrome-remote-desktop-host/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
@@ -587,6 +588,7 @@
 | elgato-camera-hub/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | garmin-basecamp/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | google-chrome/windows@862 (update_path) | findings | pass | ✅ fixed |
+| gpg4win/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | hp-prime-virtual-calculator/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | ibm-semeru-jre-21/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | isobuster/windows@862 (lifecycle) | findings | pass | ✅ fixed |
@@ -606,8 +608,10 @@
 | plantronics-hub/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | remote-desktop-manager/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | slack/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| spotify/windows@862 (lifecycle) | pass | flaky | 🔴 regressed |
 | sql-server-management-studio/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | talkdesk/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| vc-redist-x64/windows@859 (lifecycle) | pass | skipped | 🔴 regressed |
 | visual-studio-2022-enterprise/windows@859 (lifecycle) | pass | environment | 🔴 regressed |
 | vnc-viewer/windows@862 (lifecycle) | skipped | findings | changed |
 | yubico-yubikey-manager/windows@862 (lifecycle) | findings | pass | ✅ fixed |
