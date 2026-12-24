@@ -5,7 +5,12 @@
  "started": "2026-12-24T07:56:10",
  "catalog_version": "2.20.6",
  "catalog_id": "4ec5e148bead",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 248 min later: /Library/PrivilegedHelperTools/com.adguard.mac.adguard.helper"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-24T11:56:03Z",
@@ -27,7 +32,15 @@
     "/Library/PrivilegedHelperTools/com.adguard.mac.adguard.helper"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 08:33 before reporting"
+  "recheck": {
+   "at": "2026-12-24T12:11:16",
+   "minutes": 248,
+   "result": "still there: 1",
+   "still": [
+    "/Library/PrivilegedHelperTools/com.adguard.mac.adguard.helper"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -115,7 +128,7 @@
  "second_uninstall_exit_code": 0,
  "second_present_after_uninstall": false,
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-24T08:03:11",
  "host_at_end": {
   "status": "online",
