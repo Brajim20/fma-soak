@@ -1,0 +1,746 @@
+{
+ "run_at": "2026-12-25T12:16:08",
+ "build": "main (1986276157)",
+ "results": [
+  {
+   "test": "test_newest_version_active",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "active": "151.0.7922.109",
+   "versions": [
+    "151.0.7922.109",
+    "151.0.7922.76"
+   ]
+  },
+  {
+   "test": "test_script_only_refresh",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "install_script": "#!/bin/sh\necho install B"
+  },
+  {
+   "test": "test_admin_script_edit_kept",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "edit_status": 200,
+   "install_script": "#!/bin/sh\necho admin edit"
+  },
+  {
+   "test": "test_no_redownload_hashless",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "installer_GETs_over_2_passes": 0
+  },
+  {
+   "test": "test_hash_mismatch_error",
+   "passed": false,
+   "verdict": "KNOWN #55360",
+   "seconds": 1,
+   "status": 500,
+   "message": "mismatch in maintained app SHA256 hash mismatch in maintained app SHA256 hash",
+   "problems": [
+    "status 500, expected a 4xx"
+   ]
+  },
+  {
+   "test": "test_download_failure_error",
+   "passed": false,
+   "verdict": "KNOWN #56891",
+   "seconds": 1,
+   "status": 408,
+   "message": "Request Timeout The request timed out.",
+   "problems": [
+    "message doesn't say what failed (expected /download/)"
+   ]
+  },
+  {
+   "test": "test_patch_policy_follows_promotion",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "active": "2.0.0",
+   "query_v1_has_1.0.0": true,
+   "query_now_has_2.0.0": true,
+   "query_still_has_1.0.0": false,
+   "install_automation_title": true,
+   "host_reported": true,
+   "host_before": "fail",
+   "host_after": ""
+  },
+  {
+   "test": "test_pin_holds_on_new_release",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 6,
+   "pin_status": 200,
+   "active_after_pin": "1.0.0",
+   "active_after_release": "1.0.0",
+   "pin_after_release": "1.0.0",
+   "latest_status": 200,
+   "active_after_latest": "3.0.0",
+   "pin_after_latest": null
+  },
+  {
+   "test": "test_pin_moves_patch_policy",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "latest_has_2.0.0": true,
+   "pinned_has_1.0.0": true,
+   "pinned_still_has_2.0.0": false,
+   "back_has_2.0.0": true
+  },
+  {
+   "test": "test_pinned_script_refresh",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "pin_status": 200,
+   "pinned": "1.0.0",
+   "install_script": "#!/bin/sh\necho install B"
+  },
+  {
+   "test": "test_unsatisfiable_caret_rejected",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "caret_1_status": 200,
+   "active_after_caret_1": "1.0.0",
+   "literal_9.9.9_status": 404,
+   "caret_9_status": 404,
+   "active_after_caret_9": "1.0.0",
+   "pin_after_caret_9": "^1"
+  },
+  {
+   "test": "test_pin_uncached_version_rejected",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 4,
+   "cached": [
+    "3.0.0",
+    "1.0.0"
+   ],
+   "active_before": "3.0.0",
+   "pin_status": 404,
+   "message": "Not Found specified version is not available. Available versions are listed in the Fleet UI under Actions > Versions.",
+   "active_after": "3.0.0",
+   "pin_after": null
+  },
+  {
+   "test": "test_gitops_adds_fma",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 2,
+   "rc": 0,
+   "fleet": 4,
+   "title": 11,
+   "version": "1.0.0",
+   "last": "[!] gitops succeeded"
+  },
+  {
+   "test": "test_gitops_reapply_no_redownload",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "rc": [
+    0,
+    0
+   ],
+   "installer_GETs_on_rerun": 0,
+   "deleted_lines": []
+  },
+  {
+   "test": "test_gitops_dry_run_no_download",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 1,
+   "rc": 0,
+   "installer_GETs": 0,
+   "fleet_created": null,
+   "last": "[!] gitops dry run succeeded"
+  },
+  {
+   "test": "test_gitops_duplicate_fma_rejected",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 1,
+   "rc": 1,
+   "last": "\t* duplicate fleet_maintained_apps slugs: [qa-g-dup/darwin]"
+  },
+  {
+   "test": "test_gitops_caret_unsatisfiable_rejected",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 2,
+   "rc": 1,
+   "server_alive": true,
+   "last": "Error: applying software installers for fleet \"qa-g-caret\": specified major version is not available. Available versions are listed in the Fleet UI under Actions > Versions."
+  },
+  {
+   "test": "test_gitops_version_error_names_versions",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 1,
+   "rc": 1,
+   "last": "Error: applying software installers for fleet \"qa-g-caret\": specified major version is not available. Available versions are listed in the Fleet UI under Actions > Versions."
+  },
+  {
+   "test": "test_gitops_patch_and_install_policy_same_slug",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "rc": [
+    0,
+    0
+   ],
+   "policies": [
+    "qa-g-pol installed",
+    "qa-g-pol patch"
+   ],
+   "last": "[!] gitops succeeded"
+  },
+  {
+   "test": "test_gitops_swap_same_bundle_id",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 3,
+   "rc": [
+    0,
+    0
+   ],
+   "leaky_error": false,
+   "last": "[!] gitops succeeded"
+  },
+  {
+   "test": "test_generate_gitops_roundtrip",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 4,
+   "generate_rc": 0,
+   "generate_err": "",
+   "fleet_file": "fleets/qa-g-exp.yml",
+   "slug_in_export": true,
+   "reapply_rc": 0,
+   "reapply_last": "[!] gitops succeeded",
+   "title_same": true,
+   "secrets_lines_dropped_for_47820": 0
+  },
+  {
+   "test": "test_gitops_labels_reach_cached_versions",
+   "passed": false,
+   "verdict": "KNOWN #59131",
+   "seconds": 6,
+   "rc": [
+    0,
+    0
+   ],
+   "fleet": 10,
+   "title": 16,
+   "cached": [
+    "2.0.0",
+    "1.0.0"
+   ],
+   "rc_relabel": 0,
+   "active_labels": [
+    "qa-g-lbl-b"
+   ],
+   "delete_old_label_status": 422,
+   "delete_message": "Validation Failed the operation violates a foreign key constraint on labels: qa-g-lbl-a",
+   "relabel_last": "[!] gitops succeeded"
+  },
+  {
+   "test": "test_gitops_variant_swap_keeps_install_automation",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 7,
+   "same_apply": {
+    "rc": [
+     0,
+     0
+    ],
+    "variant_title": 17,
+    "automation_title": 17,
+    "title_name_after_swap": "QA G Druva",
+    "unresolved_warning": false,
+    "last": "[!] gitops succeeded"
+   },
+   "base_removed_first": {
+    "rc": [
+     0,
+     0
+    ],
+    "variant_title": 17,
+    "automation_title": 17,
+    "title_name_after_swap": "QA G Druva",
+    "unresolved_warning": false,
+    "last": "[!] gitops succeeded"
+   }
+  },
+  {
+   "test": "test_autoupdate_download_fails_keeps_app",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 64,
+   "404": {
+    "fleets": [
+     13,
+     14,
+     15
+    ],
+    "title": 18,
+    "failed_pass": {
+     "problems": [],
+     "installer_rows_1.1.0": 0,
+     "errors_logged": {
+      "14": "downloading app installer: validation failed: fleet_maintained_app.url Couldn't download maintained app installer. URL (\\\"http://127.0.0.1:8197/installers/qa-au",
+      "15": "downloading app installer: validation failed: fleet_maintained_app.url Couldn't download maintained app installer. URL (\\\"http://127.0.0.1:8197/installers/qa-au"
+     }
+    },
+    "after_recovery": []
+   },
+   "500": {
+    "fleets": [
+     16,
+     17,
+     18
+    ],
+    "title": 19,
+    "failed_pass": {
+     "problems": [],
+     "installer_rows_1.1.0": 0,
+     "errors_logged": {
+      "17": "downloading app installer: validation failed: fleet_maintained_app.url Couldn't download maintained app installer. URL (\\\"http://127.0.0.1:8197/installers/qa-au",
+      "18": "downloading app installer: validation failed: fleet_maintained_app.url Couldn't download maintained app installer. URL (\\\"http://127.0.0.1:8197/installers/qa-au"
+     }
+    },
+    "after_recovery": []
+   },
+   "hang": {
+    "fleets": [
+     19,
+     20,
+     21
+    ],
+    "title": 20,
+    "failed_pass": {
+     "problems": [],
+     "installer_rows_1.1.0": 0,
+     "errors_logged": {
+      "20": "downloading app installer: performing request for URL http://127.0.0.1:8197/installers/qa-au-dlhang-2.zip: Get \\\"http://127.0.0.1:8197/installers/qa-au-dlhang-2",
+      "21": "downloading app installer: performing request for URL http://127.0.0.1:8197/installers/qa-au-dlhang-2.zip: Get \\\"http://127.0.0.1:8197/installers/qa-au-dlhang-2"
+     }
+    },
+    "after_recovery": []
+   },
+   "truncated": {
+    "fleets": [
+     22,
+     23,
+     24
+    ],
+    "title": 21,
+    "failed_pass": {
+     "problems": [],
+     "installer_rows_1.1.0": 0,
+     "errors_logged": {
+      "23": "downloading app installer: reading installer \\\"http://127.0.0.1:8197/installers/qa-au-dltruncated-2.zip\\\" contents: unexpected EOF\"",
+      "24": "downloading app installer: reading installer \\\"http://127.0.0.1:8197/installers/qa-au-dltruncated-2.zip\\\" contents: unexpected EOF\""
+     }
+    },
+    "after_recovery": []
+   }
+  },
+  {
+   "test": "test_autoupdate_hash_mismatch_keeps_app",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 6,
+   "fleets": [
+    25,
+    26,
+    27
+   ],
+   "title": 22,
+   "failed_pass": {
+    "problems": [],
+    "installer_rows_1.1.0": 0,
+    "errors_logged": {
+     "26": "mismatch in maintained app SHA256 hash\"",
+     "27": "mismatch in maintained app SHA256 hash\""
+    }
+   },
+   "after_recovery": [],
+   "logged_per_fleet": true
+  },
+  {
+   "test": "test_autoupdate_corrupt_installer_keeps_app",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 4,
+   "fleets": [
+    28,
+    29,
+    30
+   ],
+   "active_unpinned": [
+    "1.1.0",
+    "1.1.0"
+   ],
+   "problems": [],
+   "errors_logged": {
+    "0": "zip: not a valid zip file\""
+   }
+  },
+  {
+   "test": "test_autoupdate_partial_failure_across_fleets",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 5,
+   "fleets": [
+    31,
+    32,
+    33
+   ],
+   "after_first_pass": {
+    "32": "1.0.0",
+    "33": "1.1.0"
+   },
+   "first_problems": [],
+   "installer_GETs_first": 2,
+   "errors_logged": {
+    "32": "downloading app installer: validation failed: fleet_maintained_app.url Couldn't download maintained app installer. URL (\\\"http://127.0.0.1:8197/installers/qa-au",
+    "0": "invalid file type\""
+   },
+   "second_problems": [],
+   "installer_GETs_second": 0
+  },
+  {
+   "test": "test_autoupdate_promote_vs_gitops_race",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 148,
+   "fleets": [
+    34,
+    35,
+    36,
+    37
+   ],
+   "rounds": 20,
+   "broken_rounds": 0,
+   "broken": [],
+   "overlapped_rounds": 20,
+   "rounds_with_cron_work_on_the_app_during_gitops": 20,
+   "timing": [
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": -0.2,
+     "cron_s": 1.0,
+     "overlap_s": 0.8,
+     "app_lines_during_gitops": 7,
+     "round": 1,
+     "order": "cron first",
+     "delay": 0
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": -0.3,
+     "cron_s": 1.0,
+     "overlap_s": 0.7,
+     "app_lines_during_gitops": 3,
+     "round": 2,
+     "order": "gitops first",
+     "delay": 0
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": 0.5,
+     "cron_s": 1.0,
+     "overlap_s": 1.0,
+     "app_lines_during_gitops": 6,
+     "round": 3,
+     "order": "gitops first",
+     "delay": 0.5
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": 0.5,
+     "cron_s": 1.0,
+     "overlap_s": 1.0,
+     "app_lines_during_gitops": 2,
+     "round": 4,
+     "order": "gitops first",
+     "delay": 1.0
+    },
+    {
+     "gitops_s": 4.6,
+     "cron_start_vs_gitops_s": -0.7,
+     "cron_s": 2.0,
+     "overlap_s": 1.3,
+     "app_lines_during_gitops": 7,
+     "round": 5,
+     "order": "cron first",
+     "delay": 0
+    },
+    {
+     "gitops_s": 4.6,
+     "cron_start_vs_gitops_s": -0.8,
+     "cron_s": 2.0,
+     "overlap_s": 1.2,
+     "app_lines_during_gitops": 3,
+     "round": 6,
+     "order": "gitops first",
+     "delay": 0
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": 0.0,
+     "cron_s": 1.0,
+     "overlap_s": 1.0,
+     "app_lines_during_gitops": 6,
+     "round": 7,
+     "order": "gitops first",
+     "delay": 0.5
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": 1.0,
+     "cron_s": 1.0,
+     "overlap_s": 1.0,
+     "app_lines_during_gitops": 2,
+     "round": 8,
+     "order": "gitops first",
+     "delay": 1.0
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": -0.2,
+     "cron_s": 1.0,
+     "overlap_s": 0.8,
+     "app_lines_during_gitops": 7,
+     "round": 9,
+     "order": "cron first",
+     "delay": 0
+    },
+    {
+     "gitops_s": 4.6,
+     "cron_start_vs_gitops_s": -0.3,
+     "cron_s": 1.0,
+     "overlap_s": 0.7,
+     "app_lines_during_gitops": 3,
+     "round": 10,
+     "order": "gitops first",
+     "delay": 0
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": 0.5,
+     "cron_s": 1.0,
+     "overlap_s": 1.0,
+     "app_lines_during_gitops": 6,
+     "round": 11,
+     "order": "gitops first",
+     "delay": 0.5
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": 0.5,
+     "cron_s": 1.0,
+     "overlap_s": 1.0,
+     "app_lines_during_gitops": 2,
+     "round": 12,
+     "order": "gitops first",
+     "delay": 1.0
+    },
+    {
+     "gitops_s": 4.6,
+     "cron_start_vs_gitops_s": -0.7,
+     "cron_s": 2.0,
+     "overlap_s": 1.3,
+     "app_lines_during_gitops": 7,
+     "round": 13,
+     "order": "cron first",
+     "delay": 0
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": -0.8,
+     "cron_s": 2.0,
+     "overlap_s": 1.2,
+     "app_lines_during_gitops": 3,
+     "round": 14,
+     "order": "gitops first",
+     "delay": 0
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": 0.1,
+     "cron_s": 1.0,
+     "overlap_s": 1.0,
+     "app_lines_during_gitops": 6,
+     "round": 15,
+     "order": "gitops first",
+     "delay": 0.5
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": 1.0,
+     "cron_s": 1.0,
+     "overlap_s": 1.0,
+     "app_lines_during_gitops": 2,
+     "round": 16,
+     "order": "gitops first",
+     "delay": 1.0
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": -0.2,
+     "cron_s": 1.0,
+     "overlap_s": 0.8,
+     "app_lines_during_gitops": 7,
+     "round": 17,
+     "order": "cron first",
+     "delay": 0
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": -0.2,
+     "cron_s": 1.0,
+     "overlap_s": 0.8,
+     "app_lines_during_gitops": 3,
+     "round": 18,
+     "order": "gitops first",
+     "delay": 0
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": -0.4,
+     "cron_s": 2.0,
+     "overlap_s": 1.6,
+     "app_lines_during_gitops": 6,
+     "round": 19,
+     "order": "gitops first",
+     "delay": 0.5
+    },
+    {
+     "gitops_s": 4.5,
+     "cron_start_vs_gitops_s": 0.6,
+     "cron_s": 1.0,
+     "overlap_s": 1.0,
+     "app_lines_during_gitops": 2,
+     "round": 20,
+     "order": "gitops first",
+     "delay": 1.0
+    }
+   ],
+   "minutes": 2.4
+  },
+  {
+   "test": "test_autoupdate_then_delete_and_readd",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 6,
+   "fleets": [
+    38,
+    39
+   ],
+   "after_failure": [],
+   "delete_patch_policy": 200,
+   "delete_status": 204,
+   "delete_message": "",
+   "readd_status": 200,
+   "readd_message": "",
+   "patch_policy_again": 200,
+   "after": []
+  },
+  {
+   "test": "test_gitops_pinned_version_from_other_fleet",
+   "passed": false,
+   "verdict": "KNOWN #61820",
+   "seconds": 6,
+   "rc_a": [
+    0,
+    0
+   ],
+   "a_active": "1.0.0",
+   "a_cached": [
+    "1.1.0",
+    "1.0.0"
+   ],
+   "rc_b": 1,
+   "b_active": null,
+   "installer_GETs_1.0.0": 0,
+   "last": "Error: applying software installers for fleet \"qa-g-pinx-b\": Couldn't edit \"QA G PinX\": specified version is not available. Available versions are listed in the Fleet UI under Actions > Versions."
+  },
+  {
+   "test": "test_gitops_multi_fleet_apply",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 5,
+   "rc": 0,
+   "fleets": [
+    42,
+    43,
+    44
+   ],
+   "installer_GETs": 1,
+   "last": "[!] gitops succeeded",
+   "problems": [],
+   "labeled_fleet_labels": [
+    "qa-g-multi-lbl"
+   ],
+   "pinned_fleet_pin": "1.0.0"
+  },
+  {
+   "test": "test_gitops_after_failed_autoupdate",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 8,
+   "fleet": 45,
+   "rc_first": 0,
+   "cron_errors": {
+    "45": "mismatch in maintained app SHA256 hash\""
+   },
+   "after_cron": [],
+   "reapply_while_broken_rc": 1,
+   "reapply_while_broken_last": "Error: applying software installers for fleet \"qa-g-afail\": maintained app com.example.qa-g-afail: mismatch in maintained app SHA256 hash",
+   "while_broken": [],
+   "reapply_after_fix_rc": 0,
+   "reapply_after_fix_last": "[!] gitops succeeded",
+   "recovered": []
+  },
+  {
+   "test": "test_gitops_remove_while_cached_versions",
+   "passed": true,
+   "verdict": "PASS",
+   "seconds": 8,
+   "fleet": 46,
+   "rc_setup": [
+    0,
+    0
+   ],
+   "before": [
+    [
+     "1.0.0",
+     "1"
+    ],
+    [
+     "1.1.0",
+     "0"
+    ]
+   ],
+   "rc_remove": 0,
+   "remove_last": "[!] gitops succeeded",
+   "rows_after_remove": [],
+   "removed": [],
+   "listed_after_remove": false,
+   "rc_readd": 0,
+   "readd_last": "[!] gitops succeeded",
+   "readded": [],
+   "pin_after_readd": null
+  }
+ ]
+}
