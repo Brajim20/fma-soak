@@ -2803,29 +2803,72 @@
   },
   "refreshed": "2026-12-18T13:45:26"
  },
- "62811": {
-  "head": "2f0db8d7bfe84870922e1b0c55bd01b6f87d087e",
+ "62817": {
+  "head": "cc2eaa7775b73c4ad3ad7b762f2e5b47bec403ed",
   "verdict": "pass",
-  "checked": "2026-12-25T08:57:45",
+  "checked": "2026-12-25T13:36:42",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
+   "chatbox/windows": "pass",
    "devin-desktop/darwin": "pass",
    "devin-desktop/windows": "pass",
    "displaylink/windows": "pass",
+   "firefox@nightly/darwin": "pass",
    "mongodb-compass/windows": "pass",
+   "ok-json/darwin": "pass",
    "orbstack/darwin": "pass",
-   "quip/darwin": "pass"
+   "quip/darwin": "pass",
+   "spokenly/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62811,
-    "head": "2f0db8d7bfe84870922e1b0c55bd01b6f87d087e",
+    "number": 62817,
+    "head": "cc2eaa7775b73c4ad3ad7b762f2e5b47bec403ed",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "chatbox/windows",
+     "changes": [
+      "version 1.25.1 \u2192 1.25.2",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.25.1 \u2192 1.25.2"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (242.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/chatbox/windows.json",
+     "host_pending": false
+    },
     {
      "slug": "devin-desktop/darwin",
      "changes": [
@@ -2944,6 +2987,39 @@
      "host_pending": false
     },
     {
+     "slug": "firefox@nightly/darwin",
+     "changes": [
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (179.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/firefox@nightly/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "mongodb-compass/windows",
      "changes": [
       "version 1.55.0.0 \u2192 1.55.0",
@@ -2978,6 +3054,43 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/mongodb-compass/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "ok-json/darwin",
+     "changes": [
+      "version 3.1.4 \u2192 3.2",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.1.4 \u2192 3.2"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads (9.0 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/ok-json/darwin.json",
      "host_pending": false
     },
     {
@@ -3048,6 +3161,97 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/quip/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "spokenly/darwin",
+     "changes": [
+      "version 2.36.14 \u2192 2.36.16",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2.36.14 \u2192 2.36.16"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (25.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/spokenly/darwin.json",
+     "host_pending": false
+    }
+   ]
+  }
+ },
+ "62814": {
+  "head": "8addf7b409e2c4471d80fed023cf0b2b514aed62",
+  "verdict": "pass",
+  "checked": "2026-12-25T13:36:45",
+  "title": "Add Hermes Agent as a macOS Fleet-maintained app",
+  "author": "RayenMabrouk2",
+  "association": "NONE",
+  "apps": {
+   "hermes-desktop/darwin": "pass"
+  },
+  "host_pending": [],
+  "detail": {
+   "pr": {
+    "number": 62814,
+    "head": "8addf7b409e2c4471d80fed023cf0b2b514aed62",
+    "association": "NONE"
+   },
+   "apps": [
+    {
+     "slug": "hermes-desktop/darwin",
+     "changes": [
+      "new app"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (835.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (NONE)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/hermes-desktop/darwin.json",
      "host_pending": false
     }
    ]
