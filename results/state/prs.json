@@ -139,7 +139,7 @@
  "59487": {
   "head": "f7215b1cc5177d5c723795a1ae89c9c44e003bdb",
   "verdict": "fail",
-  "checked": "2026-12-25T07:09:49",
+  "checked": "2026-12-25T09:00:43",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1340,8 +1340,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-25T08:51:51"
+  }
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -2805,14 +2804,15 @@
   },
   "refreshed": "2026-12-18T13:45:26"
  },
- "62809": {
-  "head": "c6542b396e5e7709e1f19e3e407fc0dbed8eeabb",
+ "62811": {
+  "head": "2f0db8d7bfe84870922e1b0c55bd01b6f87d087e",
   "verdict": "pass",
-  "checked": "2026-12-25T07:06:54",
+  "checked": "2026-12-25T08:57:45",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
+   "devin-desktop/darwin": "pass",
    "devin-desktop/windows": "pass",
    "displaylink/windows": "pass",
    "mongodb-compass/windows": "pass",
@@ -2822,11 +2822,50 @@
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62809,
-    "head": "c6542b396e5e7709e1f19e3e407fc0dbed8eeabb",
+    "number": 62811,
+    "head": "2f0db8d7bfe84870922e1b0c55bd01b6f87d087e",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "devin-desktop/darwin",
+     "changes": [
+      "version 3.18.2 \u2192 3.18.13",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.18.2 \u2192 3.18.13"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (392.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/devin-desktop/darwin.json",
+     "host_pending": false
+    },
     {
      "slug": "devin-desktop/windows",
      "changes": [
