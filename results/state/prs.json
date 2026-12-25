@@ -2803,37 +2803,30 @@
   },
   "refreshed": "2026-12-18T13:45:26"
  },
- "62817": {
-  "head": "cc2eaa7775b73c4ad3ad7b762f2e5b47bec403ed",
+ "62829": {
+  "head": "0dc94f9ea811b036109bc27c7ae5e0a37057c7a5",
   "verdict": "pass",
-  "checked": "2026-12-25T13:36:42",
+  "checked": "2026-12-25T15:29:27",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
-   "chatbox/windows": "pass",
-   "devin-desktop/darwin": "pass",
-   "devin-desktop/windows": "pass",
-   "displaylink/windows": "pass",
-   "firefox@nightly/darwin": "pass",
-   "mongodb-compass/windows": "pass",
-   "ok-json/darwin": "pass",
-   "orbstack/darwin": "pass",
-   "quip/darwin": "pass",
-   "spokenly/darwin": "pass"
+   "cherry-studio/darwin": "pass",
+   "extradock/darwin": "pass",
+   "workflowy/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62817,
-    "head": "cc2eaa7775b73c4ad3ad7b762f2e5b47bec403ed",
+    "number": 62829,
+    "head": "0dc94f9ea811b036109bc27c7ae5e0a37057c7a5",
     "association": "CONTRIBUTOR"
    },
    "apps": [
     {
-     "slug": "chatbox/windows",
+     "slug": "cherry-studio/darwin",
      "changes": [
-      "version 1.25.1 \u2192 1.25.2",
+      "version 2.2.11 \u2192 2.2.12",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -2852,12 +2845,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "1.25.1 \u2192 1.25.2"
+       "detail": "2.2.11 \u2192 2.2.12"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (242.0 MB)"
+       "detail": "downloads, SHA-256 matches (227.6 MB)"
       },
       {
        "check": "host cycle",
@@ -2866,13 +2859,13 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/chatbox/windows.json",
+     "path": "ee/maintained-apps/outputs/cherry-studio/darwin.json",
      "host_pending": false
     },
     {
-     "slug": "devin-desktop/darwin",
+     "slug": "extradock/darwin",
      "changes": [
-      "version 3.18.2 \u2192 3.18.13",
+      "version 4.4.26 \u2192 4.4.28",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -2891,12 +2884,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "3.18.2 \u2192 3.18.13"
+       "detail": "4.4.26 \u2192 4.4.28"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (392.7 MB)"
+       "detail": "downloads, SHA-256 matches (22.0 MB)"
       },
       {
        "check": "host cycle",
@@ -2905,13 +2898,13 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/devin-desktop/darwin.json",
+     "path": "ee/maintained-apps/outputs/extradock/darwin.json",
      "host_pending": false
     },
     {
-     "slug": "devin-desktop/windows",
+     "slug": "workflowy/darwin",
      "changes": [
-      "version 3.18.2 \u2192 3.18.13",
+      "version 4.3.2612201844 \u2192 4.3.2612241227",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -2930,12 +2923,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "3.18.2 \u2192 3.18.13"
+       "detail": "4.3.2612201844 \u2192 4.3.2612241227"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (298.9 MB)"
+       "detail": "downloads, SHA-256 matches (263.8 MB)"
       },
       {
        "check": "host cycle",
@@ -2944,14 +2937,36 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/devin-desktop/windows.json",
+     "path": "ee/maintained-apps/outputs/workflowy/darwin.json",
      "host_pending": false
-    },
+    }
+   ]
+  }
+ },
+ "62828": {
+  "head": "111eaed28df231540105f45a633f5e817786c596",
+  "verdict": "pass",
+  "checked": "2026-12-25T15:29:29",
+  "title": "MEGAsync (Windows): unfreeze and update to 7.0.1",
+  "author": "allenhouchins",
+  "association": "MEMBER",
+  "apps": {
+   "megasync/windows": "pass"
+  },
+  "host_pending": [
+   "megasync/windows"
+  ],
+  "detail": {
+   "pr": {
+    "number": 62828,
+    "head": "111eaed28df231540105f45a633f5e817786c596",
+    "association": "MEMBER"
+   },
+   "apps": [
     {
-     "slug": "displaylink/windows",
+     "slug": "megasync/windows",
      "changes": [
-      "version 12.3.5011.0 \u2192 12.4.2469.0",
-      "installer URL",
+      "version 7.0.0 \u2192 7.0.1",
       "SHA-256",
       "patched query"
      ],
@@ -2969,29 +2984,50 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "12.3.5011.0 \u2192 12.4.2469.0"
+       "detail": "7.0.0 \u2192 7.0.1"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (46.0 MB)"
+       "detail": "downloads, SHA-256 matches (70.3 MB)"
       },
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/displaylink/windows.json",
-     "host_pending": false
-    },
+     "path": "ee/maintained-apps/outputs/megasync/windows.json",
+     "host_pending": true
+    }
+   ]
+  }
+ },
+ "62827": {
+  "head": "fdbe77e62b5d66dd71e367a10130c41e6e36afde",
+  "verdict": "pass",
+  "checked": "2026-12-25T15:29:33",
+  "title": "Langflow (Windows): pin the re-uploaded 1.14.0 MSI",
+  "author": "allenhouchins",
+  "association": "MEMBER",
+  "apps": {
+   "langflow/windows": "pass"
+  },
+  "host_pending": [
+   "langflow/windows"
+  ],
+  "detail": {
+   "pr": {
+    "number": 62827,
+    "head": "fdbe77e62b5d66dd71e367a10130c41e6e36afde",
+    "association": "MEMBER"
+   },
+   "apps": [
     {
-     "slug": "firefox@nightly/darwin",
+     "slug": "langflow/windows",
      "changes": [
-      "installer URL",
-      "SHA-256",
-      "patched query"
+      "SHA-256"
      ],
      "rows": [
       {
@@ -3007,96 +3043,45 @@
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (179.3 MB)"
+       "detail": "downloads, SHA-256 matches (366.9 MB)"
       },
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/firefox@nightly/darwin.json",
-     "host_pending": false
-    },
+     "path": "ee/maintained-apps/outputs/langflow/windows.json",
+     "host_pending": true
+    }
+   ]
+  }
+ },
+ "62826": {
+  "head": "122f59f35b644161c034d61c6d81105f63b04dfd",
+  "verdict": "warn",
+  "checked": "2026-12-25T15:29:35",
+  "title": "CustomShortcuts (macOS): roll back to 2.0, the version the vendor serves",
+  "author": "allenhouchins",
+  "association": "MEMBER",
+  "apps": {
+   "customshortcuts/darwin": "warn"
+  },
+  "host_pending": [
+   "customshortcuts/darwin"
+  ],
+  "detail": {
+   "pr": {
+    "number": 62826,
+    "head": "122f59f35b644161c034d61c6d81105f63b04dfd",
+    "association": "MEMBER"
+   },
+   "apps": [
     {
-     "slug": "mongodb-compass/windows",
+     "slug": "customshortcuts/darwin",
      "changes": [
-      "version 1.55.0.0 \u2192 1.55.0",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "1.55.0.0 \u2192 1.55.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (197.9 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/mongodb-compass/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "ok-json/darwin",
-     "changes": [
-      "version 3.1.4 \u2192 3.2",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "3.1.4 \u2192 3.2"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads (9.0 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/ok-json/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "orbstack/darwin",
-     "changes": [
-      "version 2.3.0 \u2192 2.3.1",
+      "version 2.0.1 \u2192 2.0",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -3114,26 +3099,49 @@
       },
       {
        "check": "version",
-       "ok": true,
-       "detail": "2.3.0 \u2192 2.3.1"
+       "ok": "warn",
+       "detail": "2.0.1 \u2192 2.0 goes backwards"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (361.6 MB)"
+       "detail": "downloads, SHA-256 matches (4.1 MB)"
       },
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+       "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/orbstack/darwin.json",
-     "host_pending": false
-    },
+     "verdict": "warn",
+     "path": "ee/maintained-apps/outputs/customshortcuts/darwin.json",
+     "host_pending": true
+    }
+   ]
+  }
+ },
+ "62825": {
+  "head": "eb92276e3f9b9f48666aee050f97632939a0372f",
+  "verdict": "pass",
+  "checked": "2026-12-25T15:29:38",
+  "title": "AdGuard (macOS): remove privileged helper on uninstall",
+  "author": "allenhouchins",
+  "association": "MEMBER",
+  "apps": {
+   "adguard/darwin": "pass"
+  },
+  "host_pending": [
+   "adguard/darwin"
+  ],
+  "detail": {
+   "pr": {
+    "number": 62825,
+    "head": "eb92276e3f9b9f48666aee050f97632939a0372f",
+    "association": "MEMBER"
+   },
+   "apps": [
     {
-     "slug": "quip/darwin",
+     "slug": "adguard/darwin",
      "changes": [
       "uninstall script"
      ],
@@ -3151,82 +3159,43 @@
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (29.1 MB)"
+       "detail": "downloads, SHA-256 matches (102.7 MB)"
       },
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/quip/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "spokenly/darwin",
-     "changes": [
-      "version 2.36.14 \u2192 2.36.16",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.36.14 \u2192 2.36.16"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (25.3 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/spokenly/darwin.json",
-     "host_pending": false
+     "path": "ee/maintained-apps/outputs/adguard/darwin.json",
+     "host_pending": true
     }
    ]
   }
  },
- "62814": {
-  "head": "8addf7b409e2c4471d80fed023cf0b2b514aed62",
+ "62823": {
+  "head": "4e24022a72af140159cc11698241bf89ab57affb",
   "verdict": "pass",
-  "checked": "2026-12-25T13:36:45",
-  "title": "Add Hermes Agent as a macOS Fleet-maintained app",
-  "author": "RayenMabrouk2",
-  "association": "NONE",
+  "checked": "2026-12-25T15:29:40",
+  "title": "AdGuard (macOS): remove privileged helper on uninstall",
+  "author": "perkolatte",
+  "association": "CONTRIBUTOR",
   "apps": {
-   "hermes-desktop/darwin": "pass"
+   "adguard/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62814,
-    "head": "8addf7b409e2c4471d80fed023cf0b2b514aed62",
-    "association": "NONE"
+    "number": 62823,
+    "head": "4e24022a72af140159cc11698241bf89ab57affb",
+    "association": "CONTRIBUTOR"
    },
    "apps": [
     {
-     "slug": "hermes-desktop/darwin",
+     "slug": "adguard/darwin",
      "changes": [
-      "new app"
+      "uninstall script"
      ],
      "rows": [
       {
@@ -3242,16 +3211,16 @@
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (835.9 MB)"
+       "detail": "downloads, SHA-256 matches (102.7 MB)"
       },
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (NONE)"
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/hermes-desktop/darwin.json",
+     "path": "ee/maintained-apps/outputs/adguard/darwin.json",
      "host_pending": false
     }
    ]
