@@ -6232,6 +6232,19 @@
       "msg_contains": "dir:C:\\Program Files\\Adobe",
       "verdict": "not a bug (empty-dir rule): C:\\Program Files\\Adobe is left empty (0 files, 0 subfolders) after the uninstall; no Adobe uninstall entries or services. Live 2026-12-25: empty on 862 (exec 92a48af2), gone on 861 (exec 88c09652). Flagged on 861/862 only since 2026-12-12; 861's 12-20 run left nothing",
       "added": "2026-12-25"
+    },
+    {
+      "app": "logi-options+/windows@859",
+      "shape": "leftover",
+      "before": "2026-12-25T12:00:00",
+      "verdict": "not a bug (shared runtime): the 3 Uninstall keys are the Microsoft Visual C++ 2022 x64 runtime 14.51.36247 ({6FA797CF} Additional, {931A2CF0} Minimum, {0e3bb569} v14 Redistributable bundle), which Logi's installer adds only when the host has no x64 runtime. 859 had only x86; 861/862 already had x64 14.52 (2026-11-18) and left 0. Checked live 2026-12-25. 859 has it now, so it won't recur there",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "adobe-creative-cloud/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless for now: frozen by #61821 (2026-12-14) with label 6.11.0.479 on Homebrew's current installer (ACCCx6_11_1_1_9.dmg, same sha256 b863dd8b as the cask); that installer's app reports bundle_short_version 6.11.0.479 (soak 2026-12-23 host 2592, patched passes), so the freeze keeps the label matching inventory. Recheck when the cask's URL moves past 6.11.1 1.9: the freeze will then hold it back",
+      "added": "2026-12-25"
     }
   ]
 }
