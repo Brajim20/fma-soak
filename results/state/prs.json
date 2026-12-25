@@ -139,7 +139,7 @@
  "59487": {
   "head": "f7215b1cc5177d5c723795a1ae89c9c44e003bdb",
   "verdict": "fail",
-  "checked": "2026-12-24T22:26:15",
+  "checked": "2026-12-25T07:09:49",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1346,8 +1346,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-25T02:36:05"
+  }
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -2810,5 +2809,215 @@
    ]
   },
   "refreshed": "2026-12-18T13:45:26"
+ },
+ "62809": {
+  "head": "c6542b396e5e7709e1f19e3e407fc0dbed8eeabb",
+  "verdict": "pass",
+  "checked": "2026-12-25T07:06:54",
+  "title": "Update Fleet-maintained apps",
+  "author": "fleet-release",
+  "association": "CONTRIBUTOR",
+  "apps": {
+   "devin-desktop/windows": "pass",
+   "displaylink/windows": "pass",
+   "mongodb-compass/windows": "pass",
+   "orbstack/darwin": "pass",
+   "quip/darwin": "pass"
+  },
+  "host_pending": [],
+  "detail": {
+   "pr": {
+    "number": 62809,
+    "head": "c6542b396e5e7709e1f19e3e407fc0dbed8eeabb",
+    "association": "CONTRIBUTOR"
+   },
+   "apps": [
+    {
+     "slug": "devin-desktop/windows",
+     "changes": [
+      "version 3.18.2 \u2192 3.18.13",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.18.2 \u2192 3.18.13"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (298.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/devin-desktop/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "displaylink/windows",
+     "changes": [
+      "version 12.3.5011.0 \u2192 12.4.2469.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "12.3.5011.0 \u2192 12.4.2469.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (46.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/displaylink/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "mongodb-compass/windows",
+     "changes": [
+      "version 1.55.0.0 \u2192 1.55.0",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.55.0.0 \u2192 1.55.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (197.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/mongodb-compass/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "orbstack/darwin",
+     "changes": [
+      "version 2.3.0 \u2192 2.3.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2.3.0 \u2192 2.3.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (361.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/orbstack/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "quip/darwin",
+     "changes": [
+      "uninstall script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (29.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/quip/darwin.json",
+     "host_pending": false
+    }
+   ]
+  }
  }
 }
