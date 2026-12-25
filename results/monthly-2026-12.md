@@ -2,7 +2,7 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 15854 cycles: pass 8480, findings 1479, flaky 65, environment 968, harness 9, skipped 4853
+**1. Runs** — 15880 cycles: pass 8498, findings 1481, flaky 65, environment 974, harness 9, skipped 4853
 
 **2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 932/932, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 643/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
@@ -318,6 +318,7 @@
 | #61689 | closed | Fleet-maintained apps: Tenacity (Windows) install fails with exit code 5 while the app is open, and the app can't be uninstalled afterward |
 | #61690 | closed | Fleet-maintained apps: Lightshot (Windows) uninstall leaves its "update-sys" scheduled task registered |
 | #61766 | closed | Fleet-maintained apps: Zoom VDI Universal Plugin (ARM64) (Windows) uninstall leaves the Zoom VDI Plugin Management companion installed |
+| #61821 | merged | Update Fleet-maintained apps |
 | #61832 | closed | Fleet-maintained apps: CrashPlan (Windows) uninstall leaves its CrashPlanTray startup entry registered |
 | #61833 | closed | Fleet-maintained apps: Global VPN Client (Windows) uninstall leaves its SWVNIC virtual adapter driver service registered |
 | #61880 | closed | Fleet-maintained apps: Lenovo System Update (Windows) uninstall leaves its processes running, so every later install fails with exit code 5 |
@@ -569,7 +570,7 @@
 | zed/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.1.0-rc.2612151645 (84763bd38a) → 5.1.0-rc.2612182147 (40a33ae204)
-501 app runs seen on both builds; 60 changed.
+502 app runs seen on both builds; 61 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -583,6 +584,7 @@
 | azul-zulu-25-jdk/windows@862 (lifecycle) | skipped | findings | changed |
 | box-tools/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | brave-browser/windows@863 (lifecycle) | findings | pass | ✅ fixed |
+| cheetah3d/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | chrome-remote-desktop-host/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | citrix-workspace/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | clockassist/windows@862 (lifecycle) | skipped | pass | ✅ fixed |

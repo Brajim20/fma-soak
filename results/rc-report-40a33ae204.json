@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 1784,
+ "current_runs": 1810,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -157,27 +157,6 @@
    "passes_elsewhere": []
   },
   {
-   "app": "google-chrome/darwin@865",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-20/google-chrome_darwin-865-203641.json",
-   "current_record": "soak/2026-12-25/google-chrome_darwin-865-024121.json",
-   "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 32 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
-   ],
-   "triaged": [
-    "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": false,
-   "cause": null,
-   "check": null,
-   "passed_on_current": "2026-12-24T12:18:37",
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
    "app": "microsoft-defender/darwin@865",
    "kind": "update_path",
    "baseline": "pass",
@@ -226,6 +205,28 @@
   }
  ],
  "host_only": [
+  {
+   "app": "cheetah3d/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-18/cheetah3d_darwin-865-174059.json",
+   "current_record": "soak/2026-12-25/cheetah3d_darwin-865-192517.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    2588
+   ]
+  },
   {
    "app": "elgato-camera-hub/windows@859",
    "kind": "lifecycle",
@@ -482,6 +483,6 @@
    "triaged": []
   }
  ],
- "compared": 451,
+ "compared": 452,
  "canaries_not_yet_on_current": []
 }
