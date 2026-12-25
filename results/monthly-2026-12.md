@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 15842 cycles: pass 8475, findings 1479, flaky 64, environment 962, harness 9, skipped 4853
+**1. Runs** — 15854 cycles: pass 8480, findings 1479, flaky 65, environment 968, harness 9, skipped 4853
 
-**2. Coverage** — darwin 997/982 (101.5%), quarter 1/1 this week 931/932, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 643/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 932/932, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 643/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -332,10 +332,10 @@
 | #62728 | closed | Windows FMA WeChat stuck at 3.9.12.57 (winget package Tencent.WeChat replaced by Tencent.WeChat.Universal) |
 | #62729 | open | Windows FMAs behind the vendor's release because their winget packages stopped updating (MindManager, Franz, ProtoPie, Notion Calendar, Binance, Scribus) |
 | #62730 | closed | Windows FMA KNIME stuck at 5.8.3 (winget package Knime.AnalyticsPlatform.LTS stopped updating; KNIME ships 5.8.5) |
-| #62804 | open | Fleet-maintained apps: Langflow (Windows) can't be added (SHA-256 mismatch; catalog pinned at 1.14.0) |
-| #62805 | open | Fleet-maintained apps: AdGuard (macOS) uninstall leaves its privileged helper behind |
-| #62806 | open | Fleet-maintained apps: MEGAsync (Windows) can't be added (SHA-256 mismatch; catalog frozen at 7.0.0.3) |
-| #62807 | open | Fleet-maintained apps: CustomShortcuts (macOS) can't be added (SHA-256 mismatch; catalog pinned at 2.0.1) |
+| #62804 | closed | Fleet-maintained apps: Langflow (Windows) can't be added (SHA-256 mismatch; catalog pinned at 1.14.0) |
+| #62805 | closed | Fleet-maintained apps: AdGuard (macOS) uninstall leaves its privileged helper behind |
+| #62806 | closed | Fleet-maintained apps: MEGAsync (Windows) can't be added (SHA-256 mismatch; catalog frozen at 7.0.0.3) |
+| #62807 | closed | Fleet-maintained apps: CustomShortcuts (macOS) can't be added (SHA-256 mismatch; catalog pinned at 2.0.1) |
 
 **4. Build changes**
 
