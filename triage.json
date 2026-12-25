@@ -6104,6 +6104,120 @@
       "shape": "winget_source",
       "verdict": "known #62730: Knime.AnalyticsPlatform.LTS stopped at 5.8.3; KNIME ships 5.8.5 LTS (and 5.12.1 standard, which the macOS FMA tracks). LTS-vs-standard is an open product question (not posted yet)",
       "added": "2026-12-23"
+    },
+    {
+      "app": "langflow/windows",
+      "shape": "add",
+      "msg_contains": "mismatch in maintained app SHA256 hash",
+      "verdict": "filed #62804: Langflow re-uploaded Langflow_1.14.0_x64_en-US.msi on 2026-12-22 (GitHub asset updated_at); live 8a8b0ff8... vs pinned 6ac84605... (winget manifest still has the old hash)",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "adguard/darwin",
+      "shape": "leftover",
+      "msg_contains": "com.adguard.mac.adguard.helper",
+      "verdict": "filed #62805: uninstall script unloads the helper's launchd job but never removes /Library/PrivilegedHelperTools/com.adguard.mac.adguard.helper (#61499/#61488 shape)",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "megasync/windows",
+      "shape": "add",
+      "msg_contains": "mismatch in maintained app SHA256 hash",
+      "verdict": "filed #62806: mega.nz/MEGAsyncSetup64.exe now serves 7.0.1 (970ea138...), catalog frozen at 7.0.0.3 (06d223da...) by #61550; winget 7.0.1.0 has the right hash, so unfreeze",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "megasync/windows",
+      "shape": "frozen_input",
+      "verdict": "freeze no longer holds: #61550 froze it until winget passed 7.0.0.3; winget 7.0.1.0 matches the live file (970ea138...). Unfreeze tracked in #62806",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "customshortcuts/darwin",
+      "shape": "add",
+      "msg_contains": "mismatch in maintained app SHA256 hash",
+      "verdict": "filed #62807: vendor rebuilt CustomShortcuts_2.0.1.dmg at the same versioned URL; live 57e3cef4... vs pinned 6877492a... (Homebrew cask has the old hash too)",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "autohotkey/windows",
+      "shape": "frozen_input",
+      "verdict": "freeze can be lifted (no issue): frozen in #61625 because winget's 2.0.34 hash was wrong; winget 2.0.35's hash f2ec36da... matches GitHub's asset digest (checked 2026-12-25). Catalog stays on 2.0.34 (addable) until someone unfreezes",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "icon-composer/darwin",
+      "verdict": "not a bug (upstream): Apple removed Icon-Composer-1.2.dmg from devimages-cdn.apple.com; 403 for every User-Agent incl. browser, while an existing file (SF-Symbols-27.dmg) gets 206. Homebrew cask points at the same dead URL. Expires in 30 days; recheck when the cask moves",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "remote-utilities-viewer/windows",
+      "verdict": "not a bug (upstream): remoteutilities.com and update.remoteutilities.net 403 every User-Agent incl. browser and the home page (checked 2026-12-25), not the #57827 Fleet-UA class. Expires in 30 days",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "3dxware-10/windows@859",
+      "shape": "leftover",
+      "before": "2026-12-25T12:00:00",
+      "verdict": "environment: 859-only; the install created 43 items there vs 40 on clean 861/862 reruns (0 left), so the extra Uninstall-key GUIDs come from 859's install, not a cleanup gap",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "garmin-basecamp/windows@859",
+      "shape": "leftover",
+      "before": "2026-12-25T12:00:00",
+      "verdict": "environment: 859-only; the install registered 5 items there vs 2 on clean 861/862 reruns (0 left)",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "nordvpn/windows",
+      "shape": "leftover",
+      "msg_contains": "service:ovpn-dco",
+      "verdict": "not a bug (#61301, closed not planned): shared third-party VPN driver service left by NordVPN's own uninstaller",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "nordvpn/windows",
+      "shape": "leftover",
+      "msg_contains": "service:WireGuard",
+      "verdict": "not a bug (#61301, closed not planned): shared WireGuard driver service left by NordVPN's own uninstaller",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "nordvpn/windows@861",
+      "shape": "S2",
+      "before": "2026-12-25T12:00:00",
+      "verdict": "environment: nordvpn-service.exe crashes on 861 only, three different signatures (TaskCanceled, ObjectDisposed, nordtls.DLL AV); 859/862 ran the same sequence with no event-log errors",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "onedrive/windows@861",
+      "shape": "install",
+      "before": "2026-12-25T12:00:00",
+      "verdict": "environment: 861-only 'exited 0 but no per-machine registry entry' (240 s poll timeout); the crosshost rerun on 859 passed cleanly",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "adobe-creative-cloud/windows@859",
+      "shape": "install",
+      "before": "2026-12-25T12:00:00",
+      "verdict": "environment: Adobe's stub installer exit 206 on 859 again (4th time, 3 of 4 on 859); 861/862 install the same version",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "adobe-creative-cloud/windows@861",
+      "shape": "install",
+      "msg_contains": "ended as None",
+      "before": "2026-12-25T12:00:00",
+      "verdict": "harness: add/install race in the soak, the install never got a status; not a Fleet result",
+      "added": "2026-12-25"
+    },
+    {
+      "app": "4k-slideshow-maker/darwin",
+      "shape": "S6",
+      "before": "2026-12-25T12:00:00",
+      "verdict": "not a Fleet bug (harness classification): #59193 fixed by #59194; 865's record shows quit and relaunch_application both succeeding (two post-install pids) yet classed S6; 860's quit check disagreed with its own ps pid. Fix the classifier, recurrences after this come back",
+      "added": "2026-12-25"
     }
   ]
 }
