@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 1534,
+ "current_runs": 1649,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -128,7 +128,29 @@
    "passes_elsewhere": []
   }
  ],
- "same_build": [],
+ "same_build": [
+  {
+   "app": "google-chrome/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-20/google-chrome_darwin-865-203641.json",
+   "current_record": "soak/2026-12-25/google-chrome_darwin-865-024121.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 32 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+   ],
+   "triaged": [
+    "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-24T12:18:37",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  }
+ ],
  "new_check": [],
  "elsewhere": [
   {
@@ -206,6 +228,16 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-17/box-tools_windows-859-090253.json",
    "current_record": "soak/2026-12-23/box-tools_windows-859-061843.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "brave-browser/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-21/brave-browser_windows-859-045247.json",
+   "current_record": "soak/2026-12-25/brave-browser_windows-859-032945.json",
    "findings": [],
    "triaged": []
   },
@@ -400,6 +432,6 @@
    "triaged": []
   }
  ],
- "compared": 434,
+ "compared": 446,
  "canaries_not_yet_on_current": []
 }
