@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 15719 cycles: pass 8398, findings 1459, flaky 63, environment 937, harness 9, skipped 4853
+**1. Runs** — 15773 cycles: pass 8431, findings 1473, flaky 64, environment 943, harness 9, skipped 4853
 
-**2. Coverage** — darwin 997/981 (101.6%), quarter 1/1 this week 911/931, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 643/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 997/981 (101.6%), quarter 1/1 this week 930/931, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 643/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -200,6 +200,7 @@
 | #59149 | closed | Fleet-maintained apps: Rider (macOS) install over the open app quits it and doesn't relaunch it |
 | #59164 | merged | Update Fleet-maintained apps |
 | #59193 | closed | Fleet-maintained apps (macOS): relaunch_application should open by path, retry, and log open's error |
+| #59194 | merged | macOS FMAs: relaunch by path, retry, and log open's error, in every script |
 | #59238 | open | Fleet-maintained apps: pinning a version turns Self-service off (and unpinning turns it back on) |
 | #59242 | open | Fleet-maintained app install script doesn't quit a running app on macOS: "application id … is running" returns false when run by fleetd as root |
 | #59255 | merged | Remove the old policy endpoints, policy_ids, and old policy fields |
@@ -307,9 +308,11 @@
 | #61544 | closed | Fleet-maintained apps: EndNote (Windows) uninstall leaves "ResearchSoft Direct Export Helper" installed |
 | #61545 | closed | Fleet-maintained apps: Amazon WorkSpaces (macOS) uninstall leaves an empty WorkSpaces.app in /Applications |
 | #61546 | closed | Fleet-maintained apps: Cryptomator (Windows) install fails with exit code 1603 while the app is open |
+| #61550 | merged | MEGAsync (Windows): pin 7.0.0.3 and freeze until winget catches up |
 | #61578 | closed | Fleet-maintained apps: Citrix Workspace (macOS) uninstall leaves the CitrixEpaAgent LaunchAgent behind |
 | #61579 | closed | Fleet-maintained apps: TreeSize Free (Windows) shows "Update available" forever after installing the current version |
 | #61580 | closed | Fleet-maintained apps: LibreOffice (Windows) uninstall leaves the LibreOfficeMaintenance service registered |
+| #61625 | merged | Update Fleet-maintained apps |
 | #61636 | merged | Another Redis Desktop Manager (Windows) FMA: close the app before installing |
 | #61666 | merged | Update Fleet-maintained apps |
 | #61689 | closed | Fleet-maintained apps: Tenacity (Windows) install fails with exit code 5 while the app is open, and the app can't be uninstalled afterward |
@@ -329,6 +332,10 @@
 | #62728 | closed | Windows FMA WeChat stuck at 3.9.12.57 (winget package Tencent.WeChat replaced by Tencent.WeChat.Universal) |
 | #62729 | open | Windows FMAs behind the vendor's release because their winget packages stopped updating (MindManager, Franz, ProtoPie, Notion Calendar, Binance, Scribus) |
 | #62730 | closed | Windows FMA KNIME stuck at 5.8.3 (winget package Knime.AnalyticsPlatform.LTS stopped updating; KNIME ships 5.8.5) |
+| #62804 | open | Fleet-maintained apps: Langflow (Windows) can't be added (SHA-256 mismatch; catalog pinned at 1.14.0) |
+| #62805 | open | Fleet-maintained apps: AdGuard (macOS) uninstall leaves its privileged helper behind |
+| #62806 | open | Fleet-maintained apps: MEGAsync (Windows) can't be added (SHA-256 mismatch; catalog frozen at 7.0.0.3) |
+| #62807 | open | Fleet-maintained apps: CustomShortcuts (macOS) can't be added (SHA-256 mismatch; catalog pinned at 2.0.1) |
 
 **4. Build changes**
 
@@ -562,7 +569,7 @@
 | zed/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.1.0-rc.2612151645 (84763bd38a) → 5.1.0-rc.2612182147 (40a33ae204)
-494 app runs seen on both builds; 58 changed.
+495 app runs seen on both builds; 59 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -600,6 +607,7 @@
 | langflow/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | langflow/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | lm-studio/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| logi-options+/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | logi-options+/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | make-me-admin/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | megasync/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
@@ -611,7 +619,7 @@
 | openvpn-connect/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | plantronics-hub/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | remote-desktop-manager/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
-| rstudio/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| rstudio/windows@862 (lifecycle) | skipped | findings | changed |
 | slack/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | spotify/windows@862 (lifecycle) | pass | flaky | 🔴 regressed |
 | sql-server-management-studio/windows@862 (lifecycle) | pass | findings | 🔴 regressed |

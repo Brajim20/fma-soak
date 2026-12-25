@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 1649,
+ "current_runs": 1703,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -57,7 +57,9 @@
    "findings": [
     "add: add failed 500: mismatch in maintained app SHA256 hash"
    ],
-   "triaged": [],
+   "triaged": [
+    "filed #62804: Langflow re-uploaded Langflow_1.14.0_x64_en-US.msi on 2026-12-22 (GitHub asset updated_at); live 8a8b0ff8... vs pinned 6ac84605... (winget manifest still has the old hash)"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
@@ -76,7 +78,9 @@
    "findings": [
     "add: add failed 500: mismatch in maintained app SHA256 hash"
    ],
-   "triaged": [],
+   "triaged": [
+    "filed #62804: Langflow re-uploaded Langflow_1.14.0_x64_en-US.msi on 2026-12-22 (GitHub asset updated_at); live 8a8b0ff8... vs pinned 6ac84605... (winget manifest still has the old hash)"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
@@ -95,7 +99,9 @@
    "findings": [
     "add: add failed 500: mismatch in maintained app SHA256 hash"
    ],
-   "triaged": [],
+   "triaged": [
+    "filed #62806: mega.nz/MEGAsyncSetup64.exe now serves 7.0.1 (970ea138...), catalog frozen at 7.0.0.3 (06d223da...) by #61550; winget 7.0.1.0 has the right hash, so unfreeze"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": "catalog: the vendor's installer no longer matches the manifest's hash",
@@ -130,6 +136,27 @@
  ],
  "same_build": [
   {
+   "app": "010-editor/darwin@865",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-20/010-editor_darwin-865-223702.json",
+   "current_record": "soak/2026-12-25/010-editor_darwin-865-071147.json",
+   "findings": [
+    "S4: self-service changed by pinning (#59238): True -> False"
+   ],
+   "triaged": [
+    "filed #59238 (open): pinning a version turns Self-service off and setting Latest turns it back on; known, stops matching when #59238 closes as fixed"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-24T00:07:32",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "google-chrome/darwin@865",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -149,6 +176,27 @@
    "passed_on_current": "2026-12-24T12:18:37",
    "baseline_elsewhere": [],
    "passes_elsewhere": []
+  },
+  {
+   "app": "microsoft-defender/darwin@865",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-20/microsoft-defender_darwin-865-230028.json",
+   "current_record": "soak/2026-12-25/microsoft-defender_darwin-865-073721.json",
+   "findings": [
+    "S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-24T00:26:22",
+   "baseline_elsewhere": [
+    860
+   ],
+   "passes_elsewhere": []
   }
  ],
  "new_check": [],
@@ -163,7 +211,9 @@
    "findings": [
     "leftover: the uninstall left 1 item the install created, still there 267 min later: dir:C:\\Program Files\\Adobe"
    ],
-   "triaged": [],
+   "triaged": [
+    "not a bug (empty-dir rule): C:\\Program Files\\Adobe is left empty (0 files, 0 subfolders) after the uninstall; no Adobe uninstall entries or services. Live 2026-12-25: empty on 862 (exec 92a48af2), gone on 861 (exec 88c09652). Flagged on 861/862 only since 2026-12-12; 861's 12-20 run left nothing"
+   ],
    "why": "passed on the baseline",
    "reproduced": false,
    "cause": null,
