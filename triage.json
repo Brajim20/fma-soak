@@ -6225,6 +6225,13 @@
       "before": "2026-12-18T00:00:00",
       "verdict": "environment: fresh-install exit 8 on 862 at 2026-12-17 19:41/19:49 right after six same-day skips for low disk (4 GB free, below disk.min_gb 5); clean fresh installs of the same 4.103.0 on 861 (12-17 20:28/20:39), 859 (12-18..12-24) and 862 itself (12-23 12:40/12:51). Not #60282",
       "added": "2026-12-25"
+    },
+    {
+      "app": "adobe-creative-cloud/windows",
+      "shape": "leftover",
+      "msg_contains": "dir:C:\\Program Files\\Adobe",
+      "verdict": "not a bug (empty-dir rule): C:\\Program Files\\Adobe is left empty (0 files, 0 subfolders) after the uninstall; no Adobe uninstall entries or services. Live 2026-12-25: empty on 862 (exec 92a48af2), gone on 861 (exec 88c09652). Flagged on 861/862 only since 2026-12-12; 861's 12-20 run left nothing",
+      "added": "2026-12-25"
     }
   ]
 }
