@@ -5,7 +5,12 @@
  "started": "2026-12-24T22:48:42",
  "catalog_version": "4.2.2.13",
  "catalog_id": "58abd2989184",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 214 min later: dir:C:\\Program Files\\Tencent"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-25T02:48:32Z",
@@ -27,7 +32,15 @@
     "dir:C:\\Program Files\\Tencent"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 23:27 before reporting"
+  "recheck": {
+   "at": "2026-12-25T02:31:29",
+   "minutes": 214,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files\\Tencent"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -103,7 +116,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-24T22:57:51",
  "host_at_end": {
   "status": "online",
