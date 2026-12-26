@@ -5,7 +5,12 @@
  "started": "2026-12-26T00:44:56",
  "catalog_version": "159.1.101.68",
  "catalog_id": "bea0af53a7a6",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 2 items the install created, still there 35 min later: task:\\BraveSoftwareUpdateTaskUserS-1-5-21-435439751-3956123487-3143522660-1000Core{7A77548B-3489-4312-9A80-A21048458997}, task:\\BraveSoftwareUpdateTaskUserS-1-5-21-435439751-3956123487-3143522660-1000UA{5C0AFA8A-9B6C-49E8-948B-258AF21372AB}"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-26T04:44:47Z",
@@ -28,7 +33,16 @@
     "task:\\BraveSoftwareUpdateTaskUserS-1-5-21-435439751-3956123487-3143522660-1000UA{5C0AFA8A-9B6C-49E8-948B-258AF21372AB}"
    ]
   },
-  "recheck": "2 finding-kind item(s) left; rechecked from 01:24 before reporting"
+  "recheck": {
+   "at": "2026-12-26T01:28:39",
+   "minutes": 35,
+   "result": "still there: 2",
+   "still": [
+    "task:\\BraveSoftwareUpdateTaskUserS-1-5-21-435439751-3956123487-3143522660-1000Core{7A77548B-3489-4312-9A80-A21048458997}",
+    "task:\\BraveSoftwareUpdateTaskUserS-1-5-21-435439751-3956123487-3143522660-1000UA{5C0AFA8A-9B6C-49E8-948B-258AF21372AB}"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -139,7 +153,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-26T00:54:09",
  "host_at_end": {
   "status": "online",
