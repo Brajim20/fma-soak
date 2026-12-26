@@ -2816,5 +2816,65 @@
    ]
   },
   "refreshed": "2026-12-18T13:45:26"
+ },
+ "62855": {
+  "head": "d5a46d3fa579970bc348222308246f72d06517b9",
+  "verdict": "pass",
+  "checked": "2026-12-26T17:08:16",
+  "title": "Update Fleet-maintained apps",
+  "author": "fleet-release",
+  "association": "CONTRIBUTOR",
+  "apps": {
+   "double-commander/windows": "pass"
+  },
+  "host_pending": [],
+  "detail": {
+   "pr": {
+    "number": 62855,
+    "head": "d5a46d3fa579970bc348222308246f72d06517b9",
+    "association": "CONTRIBUTOR"
+   },
+   "apps": [
+    {
+     "slug": "double-commander/windows",
+     "changes": [
+      "version 1.2.12 \u2192 1.2.13",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.2.12 \u2192 1.2.13"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (16.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/double-commander/windows.json",
+     "host_pending": false
+    }
+   ]
+  }
  }
 }
