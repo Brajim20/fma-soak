@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612182147 (40a33ae204)
 
-Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 1955 · compared on both builds: 469
+Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 1980 · compared on both builds: 474
 
 **2 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -21,11 +21,12 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | megasync/windows@862 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | filed #62806: mega.nz/MEGAsyncSetup64.exe now serves 7.0.1 (970ea138...), catalog frozen at 7.0.0.3 (06d223da...) by #61550; winget 7.0.1.0 has the right hash, so unfreeze |
 | sql-server-management-studio/windows@862 | lifecycle | 22.13.0 -> 22.13.2 | leftover: the uninstall left 1 item the install created, still there 32 min later: key:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{B8F87A96-2998-43A5-93BC-379FF776784F}<br>leftover: the uninstall left 1 item the install created, still there 177 min later: key:HKEY_LOCAL_M | not a bug (self-clearing): the SSMS 22 Uninstall key left after the exit-0 uninstall clears later on its own. 859's {3BDB4B75-...} (last SSMS uninstall 14:51Z 2026-12-15, no SSMS activity since) was g |
 
-**Changed on the same build (2)**: passed on this build first, failing since, so the build isn't what changed (the host, the vendor or timing did). Not release blockers; they still go through triage.
+**Changed on the same build (3)**: passed on this build first, failing since, so the build isn't what changed (the host, the vendor or timing did). Not release blockers; they still go through triage.
 
 | App | Path | Last pass on this build | Findings now | Triaged as |
 |---|---|---|---|---|
 | 010-editor/darwin@865 | update_path | 2026-12-24T00:07 | S4: self-service changed by pinning (#59238): True -> False | filed #59238 (open): pinning a version turns Self-service off and setting Latest turns it back on; known, stops matching when #59238 closes as fixed |
+| google-chrome/darwin@865 | lifecycle | 2026-12-25T16:55 | leftover: the uninstall left 1 item the install created, still there 33 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist | by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-2 |
 | microsoft-defender/darwin@865 | update_path | 2026-12-24T00:26 | S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape) | **new** |
 
 **Already on the baseline on another host (1)**: the baseline showed the same failure for this app on another host with the same CPU; the baseline run on this host stopped earlier or got lucky. Not new in this build; they still go through triage.
