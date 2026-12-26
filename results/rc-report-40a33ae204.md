@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612182147 (40a33ae204)
 
-Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 1920 · compared on both builds: 465
+Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 1934 · compared on both builds: 466
 
 **2 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -11,10 +11,11 @@ Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build:
 
 Next: check each against the baseline's code (is the failing step in Fleet's code or the app's manifest?). Catalog causes aren't release blockers: the catalog ships on its own.
 
-**Catalog changes (4)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
+**Catalog changes (5)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
 
 | App | Path | What changed | Findings now | Triaged as |
 |---|---|---|---|---|
+| brave-browser/windows@861 | lifecycle | 159.1.101.67 -> 159.1.101.68 | leftover: the uninstall left 2 items the install created, still there 35 min later: task:\BraveSoftwareUpdateTaskUserS-1-5-21-931869457-683489797-4032596054-1000Core{CF2D7239-2A09-4308-8DEE-B55A3D7D7B02}, task:\BraveSoftwareUpdateTaskUserS-1-5-21-931869457-683489797-4032596054-1000UA{191805DE-14BA-4 | **new** |
 | brave-browser/windows@862 | lifecycle | 159.1.101.67 -> 159.1.101.68 | leftover: the uninstall left 2 items the install created, still there 38 min later: task:\BraveSoftwareUpdateTaskUserS-1-5-21-317055473-2139834807-2198717243-1000Core{F2A79D7F-EE66-4802-B8F4-83F4514B33E8}, task:\BraveSoftwareUpdateTaskUserS-1-5-21-317055473-2139834807-2198717243-1000UA{78B1F271-4EDF | **new** |
 | langflow/windows@862 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | filed #62804: Langflow re-uploaded Langflow_1.14.0_x64_en-US.msi on 2026-12-22 (GitHub asset updated_at); live 8a8b0ff8... vs pinned 6ac84605... (winget manifest still has the old hash) |
 | megasync/windows@862 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | filed #62806: mega.nz/MEGAsyncSetup64.exe now serves 7.0.1 (970ea138...), catalog frozen at 7.0.0.3 (06d223da...) by #61550; winget 7.0.1.0 has the right hash, so unfreeze |
@@ -40,4 +41,4 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | cheetah3d/darwin@865 | lifecycle | 2588 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
 | elgato-camera-hub/windows@859 | lifecycle | 861, 862 | leftover: the uninstall left 4 items the install created, still there 32 min later: dir:C:\Program Files (x86)\Bonjour, dir:C:\Program Files\Bonjour, key:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{6E3610B2-430D-4EB0-81E3-2B57E8B9DE8D} and 1 more<br>leftover: the uninstal | **new** |
 
-Fixed on this build (22): 3dxware-10/windows@859 (lifecycle), airtame/windows@862 (lifecycle), box-tools/windows@859 (lifecycle), brave-browser/windows@859 (lifecycle), creative-force-triad/windows@862 (lifecycle), crystaldiskmark/windows@861 (lifecycle), cube-browser/windows@859 (lifecycle), cursor/windows@859 (lifecycle), cursor/windows@861 (lifecycle), cursor/windows@862 (lifecycle), dell-optimizer/windows@862 (lifecycle), docker/windows@862 (update_path), garmin-basecamp/windows@859 (lifecycle), google-chrome/windows@862 (update_path), gpg4win/windows@859 (lifecycle), hp-prime-virtual-calculator/windows@859 (lifecycle), isobuster/windows@862 (lifecycle), openvpn-connect/windows@862 (lifecycle), plantronics-hub/windows@862 (lifecycle), yubico-yubikey-manager/windows@862 (lifecycle), zoom/darwin@865 (update_path), zoom/windows@863 (update_path)
+Fixed on this build (21): 3dxware-10/windows@859 (lifecycle), airtame/windows@862 (lifecycle), box-tools/windows@859 (lifecycle), creative-force-triad/windows@862 (lifecycle), crystaldiskmark/windows@861 (lifecycle), cube-browser/windows@859 (lifecycle), cursor/windows@859 (lifecycle), cursor/windows@861 (lifecycle), cursor/windows@862 (lifecycle), dell-optimizer/windows@862 (lifecycle), docker/windows@862 (update_path), garmin-basecamp/windows@859 (lifecycle), google-chrome/windows@862 (update_path), gpg4win/windows@859 (lifecycle), hp-prime-virtual-calculator/windows@859 (lifecycle), isobuster/windows@862 (lifecycle), openvpn-connect/windows@862 (lifecycle), plantronics-hub/windows@862 (lifecycle), yubico-yubikey-manager/windows@862 (lifecycle), zoom/darwin@865 (update_path), zoom/windows@863 (update_path)

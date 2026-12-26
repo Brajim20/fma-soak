@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 1920,
+ "current_runs": 1934,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -48,6 +48,27 @@
  ],
  "catalog": [
   {
+   "app": "brave-browser/windows@861",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-21/brave-browser_windows-861-053545.json",
+   "current_record": "soak/2026-12-26/brave-browser_windows-861-033106.json",
+   "findings": [
+    "leftover: the uninstall left 2 items the install created, still there 35 min later: task:\\BraveSoftwareUpdateTaskUserS-1-5-21-931869457-683489797-4032596054-1000Core{CF2D7239-2A09-4308-8DEE-B55A3D7D7B02}, task:\\BraveSoftwareUpdateTaskUserS-1-5-21-931869457-683489797-4032596054-1000UA{191805DE-14BA-42E8-9383-F8D3C009AFDF}"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": "catalog: 159.1.101.67 -> 159.1.101.68",
+   "check": null,
+   "passed_on_current": "2026-12-24T04:26:02",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    859
+   ]
+  },
+  {
    "app": "brave-browser/windows@862",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -55,7 +76,8 @@
    "baseline_record": "soak/2026-12-21/brave-browser_windows-862-051423.json",
    "current_record": "soak/2026-12-26/brave-browser_windows-862-031120.json",
    "findings": [
-    "leftover: the uninstall left 2 items the install created, still there 38 min later: task:\\BraveSoftwareUpdateTaskUserS-1-5-21-317055473-2139834807-2198717243-1000Core{F2A79D7F-EE66-4802-B8F4-83F4514B33E8}, task:\\BraveSoftwareUpdateTaskUserS-1-5-21-317055473-2139834807-2198717243-1000UA{78B1F271-4EDF-4767-AEEC-7C13CC616713}"
+    "leftover: the uninstall left 2 items the install created, still there 38 min later: task:\\BraveSoftwareUpdateTaskUserS-1-5-21-317055473-2139834807-2198717243-1000Core{F2A79D7F-EE66-4802-B8F4-83F4514B33E8}, task:\\BraveSoftwareUpdateTaskUserS-1-5-21-317055473-2139834807-2198717243-1000UA{78B1F271-4EDF-4767-AEEC-7C13CC616713}",
+    "leftover: the uninstall left 2 items the install created, still there 55 min later: task:\\BraveSoftwareUpdateTaskUserS-1-5-21-317055473-2139834807-2198717243-1000Core{F2A79D7F-EE66-4802-B8F4-83F4514B33E8}, task:\\BraveSoftwareUpdateTaskUserS-1-5-21-317055473-2139834807-2198717243-1000UA{78B1F271-4EDF-4767-AEEC-7C13CC616713}"
    ],
    "triaged": [],
    "why": "passed on the baseline",
@@ -284,16 +306,6 @@
    "triaged": []
   },
   {
-   "app": "brave-browser/windows@859",
-   "kind": "lifecycle",
-   "baseline": "findings",
-   "current": "pass",
-   "baseline_record": "soak/2026-12-21/brave-browser_windows-859-045247.json",
-   "current_record": "soak/2026-12-26/brave-browser_windows-859-031154.json",
-   "findings": [],
-   "triaged": []
-  },
-  {
    "app": "creative-force-triad/windows@862",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -474,6 +486,6 @@
    "triaged": []
   }
  ],
- "compared": 465,
+ "compared": 466,
  "canaries_not_yet_on_current": []
 }
