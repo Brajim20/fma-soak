@@ -139,7 +139,7 @@
  "59487": {
   "head": "e305a4b0f2a64c651ba0a8b824d91212acc67e59",
   "verdict": "fail",
-  "checked": "2026-12-25T19:43:18",
+  "checked": "2026-12-25T21:46:09",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1370,8 +1370,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-25T20:31:24"
+  }
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -2835,286 +2834,67 @@
   },
   "refreshed": "2026-12-18T13:45:26"
  },
- "62837": {
-  "head": "7f7a5ec89a9022068bbc661d5746f129107c398b",
+ "62839": {
+  "head": "704c16b1c5761c6d4fecc69e633fe6e2fe463893",
   "verdict": "pass",
-  "checked": "2026-12-25T19:39:50",
+  "checked": "2026-12-25T21:43:27",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
-   "cherry-studio/darwin": "pass",
-   "extradock/darwin": "pass",
+   "netron/darwin": "pass",
    "only-switch/darwin": "pass",
-   "spokenly/darwin": "pass",
-   "webcatalog/darwin": "pass",
-   "workflowy/darwin": "pass"
-  },
-  "host_pending": [],
-  "detail": {
-   "pr": {
-    "number": 62837,
-    "head": "7f7a5ec89a9022068bbc661d5746f129107c398b",
-    "association": "CONTRIBUTOR"
-   },
-   "apps": [
-    {
-     "slug": "cherry-studio/darwin",
-     "changes": [
-      "version 2.2.11 \u2192 2.2.12",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.2.11 \u2192 2.2.12"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (227.6 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/cherry-studio/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "extradock/darwin",
-     "changes": [
-      "version 4.4.26 \u2192 4.4.28",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "4.4.26 \u2192 4.4.28"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (22.0 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/extradock/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "only-switch/darwin",
-     "changes": [
-      "version 3.9.2 \u2192 3.10.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "3.9.2 \u2192 3.10.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (41.9 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/only-switch/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "spokenly/darwin",
-     "changes": [
-      "version 2.36.16 \u2192 2.36.17",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.36.16 \u2192 2.36.17"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (25.3 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/spokenly/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "webcatalog/darwin",
-     "changes": [
-      "version 85.4.1 \u2192 85.5.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "85.4.1 \u2192 85.5.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (232.0 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/webcatalog/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "workflowy/darwin",
-     "changes": [
-      "version 4.3.2612201844 \u2192 4.3.2612241227",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "4.3.2612201844 \u2192 4.3.2612241227"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (263.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/workflowy/darwin.json",
-     "host_pending": false
-    }
-   ]
-  }
- },
- "62836": {
-  "head": "475c5d27aef551eabc4280931654e5facde956ef",
-  "verdict": "pass",
-  "checked": "2026-12-25T19:39:53",
-  "title": "Update Fleet-maintained apps",
-  "author": "fleet-release",
-  "association": "CONTRIBUTOR",
-  "apps": {
-   "only-switch/darwin": "pass",
+   "orbstack/darwin": "pass",
    "spokenly/darwin": "pass",
    "webcatalog/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62836,
-    "head": "475c5d27aef551eabc4280931654e5facde956ef",
+    "number": 62839,
+    "head": "704c16b1c5761c6d4fecc69e633fe6e2fe463893",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "netron/darwin",
+     "changes": [
+      "version 9.4.1 \u2192 9.4.2",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "9.4.1 \u2192 9.4.2"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (211.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/netron/darwin.json",
+     "host_pending": false
+    },
     {
      "slug": "only-switch/darwin",
      "changes": [
@@ -3152,6 +2932,38 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/only-switch/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "orbstack/darwin",
+     "changes": [
+      "installer URL",
+      "SHA-256"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (361.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/orbstack/darwin.json",
      "host_pending": false
     },
     {
@@ -3230,526 +3042,6 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/webcatalog/darwin.json",
-     "host_pending": false
-    }
-   ]
-  }
- },
- "62835": {
-  "head": "f36277b5a7fb7a4e4341da478c3ca9678ee6f05b",
-  "verdict": "pass",
-  "checked": "2026-12-25T19:40:00",
-  "title": "Update Fleet-maintained apps",
-  "author": "fleet-release",
-  "association": "CONTRIBUTOR",
-  "apps": {
-   "cherry-studio/darwin": "pass",
-   "extradock/darwin": "pass",
-   "only-switch/darwin": "pass",
-   "spokenly/darwin": "pass",
-   "webcatalog/darwin": "pass",
-   "workflowy/darwin": "pass"
-  },
-  "host_pending": [],
-  "detail": {
-   "pr": {
-    "number": 62835,
-    "head": "f36277b5a7fb7a4e4341da478c3ca9678ee6f05b",
-    "association": "CONTRIBUTOR"
-   },
-   "apps": [
-    {
-     "slug": "cherry-studio/darwin",
-     "changes": [
-      "version 2.2.11 \u2192 2.2.12",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.2.11 \u2192 2.2.12"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (227.6 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/cherry-studio/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "extradock/darwin",
-     "changes": [
-      "version 4.4.26 \u2192 4.4.28",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "4.4.26 \u2192 4.4.28"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (22.0 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/extradock/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "only-switch/darwin",
-     "changes": [
-      "version 3.9.2 \u2192 3.10.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "3.9.2 \u2192 3.10.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (41.9 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/only-switch/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "spokenly/darwin",
-     "changes": [
-      "version 2.36.16 \u2192 2.36.17",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.36.16 \u2192 2.36.17"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (25.3 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/spokenly/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "webcatalog/darwin",
-     "changes": [
-      "version 85.4.1 \u2192 85.5.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "85.4.1 \u2192 85.5.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (232.0 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/webcatalog/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "workflowy/darwin",
-     "changes": [
-      "version 4.3.2612201844 \u2192 4.3.2612241227",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "4.3.2612201844 \u2192 4.3.2612241227"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (263.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/workflowy/darwin.json",
-     "host_pending": false
-    }
-   ]
-  }
- },
- "62834": {
-  "head": "c36d51ee549297289dfbdd008ee79d70bdf047c5",
-  "verdict": "pass",
-  "checked": "2026-12-25T19:40:07",
-  "title": "Update Fleet-maintained apps",
-  "author": "fleet-release",
-  "association": "CONTRIBUTOR",
-  "apps": {
-   "cherry-studio/darwin": "pass",
-   "extradock/darwin": "pass",
-   "only-switch/darwin": "pass",
-   "spokenly/darwin": "pass",
-   "webcatalog/darwin": "pass",
-   "workflowy/darwin": "pass"
-  },
-  "host_pending": [],
-  "detail": {
-   "pr": {
-    "number": 62834,
-    "head": "c36d51ee549297289dfbdd008ee79d70bdf047c5",
-    "association": "CONTRIBUTOR"
-   },
-   "apps": [
-    {
-     "slug": "cherry-studio/darwin",
-     "changes": [
-      "version 2.2.11 \u2192 2.2.12",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.2.11 \u2192 2.2.12"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (227.6 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/cherry-studio/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "extradock/darwin",
-     "changes": [
-      "version 4.4.26 \u2192 4.4.28",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "4.4.26 \u2192 4.4.28"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (22.0 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/extradock/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "only-switch/darwin",
-     "changes": [
-      "version 3.9.2 \u2192 3.10.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "3.9.2 \u2192 3.10.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (41.9 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/only-switch/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "spokenly/darwin",
-     "changes": [
-      "version 2.36.16 \u2192 2.36.17",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.36.16 \u2192 2.36.17"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (25.3 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/spokenly/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "webcatalog/darwin",
-     "changes": [
-      "version 85.4.1 \u2192 85.5.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "85.4.1 \u2192 85.5.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (232.0 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/webcatalog/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "workflowy/darwin",
-     "changes": [
-      "version 4.3.2612201844 \u2192 4.3.2612241227",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "4.3.2612201844 \u2192 4.3.2612241227"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (263.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/workflowy/darwin.json",
      "host_pending": false
     }
    ]
