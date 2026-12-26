@@ -2829,28 +2829,62 @@
   },
   "refreshed": "2026-12-18T13:45:26"
  },
- "62839": {
-  "head": "704c16b1c5761c6d4fecc69e633fe6e2fe463893",
+ "62841": {
+  "head": "80c36b0461661d977c3238e90a60ddc49750119a",
   "verdict": "pass",
-  "checked": "2026-12-25T21:43:27",
+  "checked": "2026-12-26T03:09:48",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
+   "firefox@nightly/darwin": "pass",
    "netron/darwin": "pass",
    "only-switch/darwin": "pass",
    "orbstack/darwin": "pass",
    "spokenly/darwin": "pass",
+   "t3-code/darwin": "pass",
    "webcatalog/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62839,
-    "head": "704c16b1c5761c6d4fecc69e633fe6e2fe463893",
+    "number": 62841,
+    "head": "80c36b0461661d977c3238e90a60ddc49750119a",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "firefox@nightly/darwin",
+     "changes": [
+      "installer URL",
+      "SHA-256"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (179.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/firefox@nightly/darwin.json",
+     "host_pending": false
+    },
     {
      "slug": "netron/darwin",
      "changes": [
@@ -2998,6 +3032,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/spokenly/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "t3-code/darwin",
+     "changes": [
+      "version 0.1.17 \u2192 0.1.18",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "0.1.17 \u2192 0.1.18"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (236.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/t3-code/darwin.json",
      "host_pending": false
     },
     {
