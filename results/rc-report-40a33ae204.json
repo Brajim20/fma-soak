@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 1980,
+ "current_runs": 1992,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -164,7 +164,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-20/010-editor_darwin-865-223702.json",
-   "current_record": "soak/2026-12-25/010-editor_darwin-865-071147.json",
+   "current_record": "soak/2026-12-26/010-editor_darwin-865-093952.json",
    "findings": [
     "S4: self-service changed by pinning (#59238): True -> False"
    ],
@@ -187,9 +187,11 @@
    "baseline_record": "soak/2026-12-20/google-chrome_darwin-865-203641.json",
    "current_record": "soak/2026-12-26/google-chrome_darwin-865-070632.json",
    "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 33 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+    "leftover: the uninstall left 1 item the install created, still there 33 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist",
+    "leftover: the uninstall left 1 item the install created, still there 141 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
    ],
    "triaged": [
+    "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29",
     "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29"
    ],
    "why": "passed on the baseline",
@@ -198,27 +200,6 @@
    "check": null,
    "passed_on_current": "2026-12-25T16:55:50",
    "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
-   "app": "microsoft-defender/darwin@865",
-   "kind": "update_path",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-20/microsoft-defender_darwin-865-230028.json",
-   "current_record": "soak/2026-12-25/microsoft-defender_darwin-865-073721.json",
-   "findings": [
-    "S6: upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
-   ],
-   "triaged": [],
-   "why": "passed on the baseline",
-   "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": "2026-12-24T00:26:22",
-   "baseline_elsewhere": [
-    860
-   ],
    "passes_elsewhere": []
   }
  ],
