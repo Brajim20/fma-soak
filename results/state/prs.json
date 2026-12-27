@@ -139,7 +139,7 @@
  "59487": {
   "head": "e305a4b0f2a64c651ba0a8b824d91212acc67e59",
   "verdict": "fail",
-  "checked": "2026-12-26T11:58:24",
+  "checked": "2026-12-26T21:06:53",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1352,8 +1352,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-26T17:11:31"
+  }
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -2817,10 +2816,10 @@
   },
   "refreshed": "2026-12-18T13:45:26"
  },
- "62855": {
-  "head": "d5a46d3fa579970bc348222308246f72d06517b9",
+ "62857": {
+  "head": "7cce09412f1dc2850bf969df9048ae73e71a0b25",
   "verdict": "pass",
-  "checked": "2026-12-26T17:08:16",
+  "checked": "2026-12-26T21:04:07",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
@@ -2830,8 +2829,8 @@
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62855,
-    "head": "d5a46d3fa579970bc348222308246f72d06517b9",
+    "number": 62857,
+    "head": "7cce09412f1dc2850bf969df9048ae73e71a0b25",
     "association": "CONTRIBUTOR"
    },
    "apps": [
@@ -2872,6 +2871,58 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/double-commander/windows.json",
+     "host_pending": false
+    }
+   ]
+  }
+ },
+ "62853": {
+  "head": "49d2e3d9573bd2e107d1a402337631108df63c0d",
+  "verdict": "pass",
+  "checked": "2026-12-26T21:04:10",
+  "title": "Teleport Suite (macOS): remove the tsh and tctl package receipts on uninstall",
+  "author": "perkolatte",
+  "association": "CONTRIBUTOR",
+  "apps": {
+   "teleport-suite/darwin": "pass"
+  },
+  "host_pending": [],
+  "detail": {
+   "pr": {
+    "number": 62853,
+    "head": "49d2e3d9573bd2e107d1a402337631108df63c0d",
+    "association": "CONTRIBUTOR"
+   },
+   "apps": [
+    {
+     "slug": "teleport-suite/darwin",
+     "changes": [
+      "uninstall script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (364.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/teleport-suite/darwin.json",
      "host_pending": false
     }
    ]
