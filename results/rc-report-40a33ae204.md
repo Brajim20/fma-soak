@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612182147 (40a33ae204)
 
-Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 2174 · compared on both builds: 484
+Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 2189 · compared on both builds: 484
 
 **2 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -21,11 +21,12 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | megasync/windows@862 | lifecycle | the vendor's installer no longer matches the manifest's hash | add: add failed 500: mismatch in maintained app SHA256 hash | filed #62806: mega.nz/MEGAsyncSetup64.exe now serves 7.0.1 (970ea138...), catalog frozen at 7.0.0.3 (06d223da...) by #61550; winget 7.0.1.0 has the right hash, so unfreeze |
 | sql-server-management-studio/windows@862 | lifecycle | 22.13.0 -> 22.13.2 | leftover: the uninstall left 1 item the install created, still there 32 min later: key:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{B8F87A96-2998-43A5-93BC-379FF776784F}<br>leftover: the uninstall left 1 item the install created, still there 177 min later: key:HKEY_LOCAL_M | not a bug (self-clearing): the SSMS 22 Uninstall key left after the exit-0 uninstall clears later on its own. 859's {3BDB4B75-...} (last SSMS uninstall 14:51Z 2026-12-15, no SSMS activity since) was g |
 
-**Changed on the same build (1)**: passed on this build first, failing since, so the build isn't what changed (the host, the vendor or timing did). Not release blockers; they still go through triage.
+**Changed on the same build (2)**: passed on this build first, failing since, so the build isn't what changed (the host, the vendor or timing did). Not release blockers; they still go through triage.
 
 | App | Path | Last pass on this build | Findings now | Triaged as |
 |---|---|---|---|---|
 | 010-editor/darwin@865 | update_path | 2026-12-24T00:07 | S4: self-service changed by pinning (#59238): True -> False | filed #59238 (open): pinning a version turns Self-service off and setting Latest turns it back on; known, stops matching when #59238 closes as fixed |
+| adobe-acrobat-reader/windows@862 | lifecycle | 2026-12-26T14:45 | S1: inventory never reported the app after install + refetch | filed #57681: windows_acrobat_dc override renames inventory to 'Adobe Acrobat DC (64-bit)', a separate title from the FMA's 'Adobe Acrobat (64-bit)' (confirmed on 229) |
 
 **Already on the baseline on another host (1)**: the baseline showed the same failure for this app on another host with the same CPU; the baseline run on this host stopped earlier or got lucky. Not new in this build; they still go through triage.
 
@@ -40,4 +41,4 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | cheetah3d/darwin@865 | lifecycle | 2588 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
 | elgato-camera-hub/windows@859 | lifecycle | 861, 862 | leftover: the uninstall left 4 items the install created, still there 32 min later: dir:C:\Program Files (x86)\Bonjour, dir:C:\Program Files\Bonjour, key:HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{6E3610B2-430D-4EB0-81E3-2B57E8B9DE8D} and 1 more<br>leftover: the uninstal | **new** |
 
-Fixed on this build (22): 3dxware-10/windows@859 (lifecycle), activitywatch/windows@861 (lifecycle), airtame/windows@862 (lifecycle), box-tools/windows@859 (lifecycle), creative-force-triad/windows@862 (lifecycle), crystaldiskmark/windows@861 (lifecycle), cube-browser/windows@859 (lifecycle), cursor/windows@859 (lifecycle), cursor/windows@861 (lifecycle), cursor/windows@862 (lifecycle), dell-optimizer/windows@862 (lifecycle), docker/windows@862 (update_path), garmin-basecamp/windows@859 (lifecycle), google-chrome/windows@862 (update_path), gpg4win/windows@859 (lifecycle), hp-prime-virtual-calculator/windows@859 (lifecycle), isobuster/windows@862 (lifecycle), openvpn-connect/windows@862 (lifecycle), plantronics-hub/windows@862 (lifecycle), yubico-yubikey-manager/windows@862 (lifecycle), zoom/darwin@865 (update_path), zoom/windows@863 (update_path)
+Fixed on this build (23): 3dxware-10/windows@859 (lifecycle), activitywatch/windows@861 (lifecycle), airtame/windows@862 (lifecycle), box-tools/windows@859 (lifecycle), brave-browser/windows@859 (lifecycle), creative-force-triad/windows@862 (lifecycle), crystaldiskmark/windows@861 (lifecycle), cube-browser/windows@859 (lifecycle), cursor/windows@859 (lifecycle), cursor/windows@861 (lifecycle), cursor/windows@862 (lifecycle), dell-optimizer/windows@862 (lifecycle), docker/windows@862 (update_path), garmin-basecamp/windows@859 (lifecycle), google-chrome/windows@862 (update_path), gpg4win/windows@859 (lifecycle), hp-prime-virtual-calculator/windows@859 (lifecycle), isobuster/windows@862 (lifecycle), openvpn-connect/windows@862 (lifecycle), plantronics-hub/windows@862 (lifecycle), yubico-yubikey-manager/windows@862 (lifecycle), zoom/darwin@865 (update_path), zoom/windows@863 (update_path)
