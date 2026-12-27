@@ -6245,6 +6245,26 @@
       "shape": "frozen_input",
       "verdict": "harmless for now: frozen by #61821 (2026-12-14) with label 6.11.0.479 on Homebrew's current installer (ACCCx6_11_1_1_9.dmg, same sha256 b863dd8b as the cask); that installer's app reports bundle_short_version 6.11.0.479 (soak 2026-12-23 host 2592, patched passes), so the freeze keeps the label matching inventory. Recheck when the cask's URL moves past 6.11.1 1.9: the freeze will then hold it back",
       "added": "2026-12-25"
+    },
+    {
+      "app": "cheetah3d/darwin",
+      "shape": "install",
+      "after": "2026-12-25T00:00:00",
+      "before": "2026-12-26T00:00:00",
+      "verdict": "environment (likely a bad download on our side): 4 installs on 865/860 between 19:20 and 19:40 on 2026-12-25 failed 'hdiutil: attach failed - image not recognized', from two fresh adds of the same no_check URL. Checked 2026-12-27: the vendor serves a valid UDIF bzip2 DMG (31,922,597 bytes, sha256 138c26a0, Last-Modified 2025-03-10, same for Go-http-client UAs); no other app had the error; the stored package (title 87663) was deleted, so its bytes can't be compared. Shows again if a later run fails",
+      "added": "2026-12-27"
+    },
+    {
+      "app": "updf/darwin",
+      "shape": "frozen_input",
+      "verdict": "harmless, freeze can be lifted: frozen by #62433 (2026-12-19) because download.superace.com served 3.0.1 while the cask said 3.1.0. Checked 2026-12-27: that URL now serves UPDF 3.1.1 (com.superace.updf.mac, Last-Modified 2026-12-25, same ETag as the cask's download.updf.com URL), matching brew 3.1.1. sha256 is no_check, so installs already get 3.1.1 and '< 3.0.1' patched passes; only the label lags",
+      "added": "2026-12-27"
+    },
+    {
+      "app": "nvm-windows/windows",
+      "shape": "frozen_input",
+      "verdict": "freeze holds: frozen at 2.0.1 by #62422 (commit 3276aada) because NVM for Windows 2.1.0 aborts installs started by SYSTEM or scheduled tasks (NVM4116), so the FMA can't install it. Checked 2026-12-27: 2.1.0 (2026-12-18) is still the latest release. 2.0.1 is a versioned URL with its hash, so adds keep working",
+      "added": "2026-12-27"
     }
   ]
 }
