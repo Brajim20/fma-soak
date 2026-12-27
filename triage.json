@@ -6265,6 +6265,19 @@
       "shape": "frozen_input",
       "verdict": "freeze holds: frozen at 2.0.1 by #62422 (commit 3276aada) because NVM for Windows 2.1.0 aborts installs started by SYSTEM or scheduled tasks (NVM4116), so the FMA can't install it. Checked 2026-12-27: 2.1.0 (2026-12-18) is still the latest release. 2.0.1 is a versioned URL with its hash, so adds keep working",
       "added": "2026-12-27"
+    },
+    {
+      "app": "ocenaudio/windows",
+      "shape": "frozen_input",
+      "verdict": "filed #62870: freeze from #62076 no longer holds; ocenaudio serves 3.22.5 (4e3c3b34) at the unversioned URL, the pin is 3.22.4 (dfcd0d46), so adds fail SHA-256 mismatch (reproduced on brayan-qa 2026-12-27); winget 3.22.5 has the matching hash, so unfreezing fixes it",
+      "added": "2026-12-27"
+    },
+    {
+      "app": "logi-options+/windows",
+      "shape": "leftover",
+      "msg_contains": "Logi\\LogiPluginService",
+      "verdict": "filed #62871: the reinstall adds Logi Plugin Service (MSI {D41FFB74-3FA9-493B-BB5C-20B888B69AC8}, C:\\Program Files\\Logi\\LogiPluginService) and no uninstall removes it; msiexec /x as SYSTEM fails 1603 (StopLoupedeck2 'No shell process found')",
+      "added": "2026-12-27"
     }
   ]
 }
