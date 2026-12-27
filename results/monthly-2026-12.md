@@ -2,7 +2,7 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 16411 cycles: pass 8737, findings 1523, flaky 69, environment 1212, harness 9, skipped 4861
+**1. Runs** — 16419 cycles: pass 8739, findings 1523, flaky 69, environment 1218, harness 9, skipped 4861
 
 **2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 932/932, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 643/657, twice_daily 9/10 on time, daily 14/15 on time, twice_weekly 25/25 on time
 
@@ -323,12 +323,15 @@
 | #61833 | closed | Fleet-maintained apps: Global VPN Client (Windows) uninstall leaves its SWVNIC virtual adapter driver service registered |
 | #61880 | closed | Fleet-maintained apps: Lenovo System Update (Windows) uninstall leaves its processes running, so every later install fails with exit code 5 |
 | #62017 | closed | Fleet-maintained apps: ocenaudio (Windows) can't be added (SHA-256 mismatch; catalog pinned at 3.22.3) |
+| #62076 | merged | ocenaudio (Windows): pin 3.22.4 and freeze until winget catches up |
 | #62290 | merged | Update Fleet-maintained apps |
 | #62347 | open | Microsoft Store apps: install fails with bare 0x803FB01A when the Microsoft Store app is removed |
 | #62383 | closed | Update Fleet-maintained apps |
 | #62397 | closed | Fleet-maintained apps: CrystalDiskMark (Windows) install fails with exit code 5 while the app is open |
 | #62398 | closed | Fleet-maintained apps: Cursor (Windows) installs never land on the app's software title |
 | #62399 | closed | Fleet-maintained apps: Logi Options+ (Windows) can't be added again (SHA-256 mismatch at 3.0.1033036, the version #60950 was fixed to) |
+| #62422 | merged | Validating and updating multiple Fleet-maintained apps |
+| #62433 | merged | Update Fleet-maintained apps |
 | #62714 | closed | Windows FMA Snagit stuck at 26.4.0 (winget package TechSmith.Snagit.2026 replaced by TechSmith.Snagit.2027) |
 | #62728 | closed | Windows FMA WeChat stuck at 3.9.12.57 (winget package Tencent.WeChat replaced by Tencent.WeChat.Universal) |
 | #62729 | open | Windows FMAs behind the vendor's release because their winget packages stopped updating (MindManager, Franz, ProtoPie, Notion Calendar, Binance, Scribus) |
@@ -337,6 +340,8 @@
 | #62805 | closed | Fleet-maintained apps: AdGuard (macOS) uninstall leaves its privileged helper behind |
 | #62806 | closed | Fleet-maintained apps: MEGAsync (Windows) can't be added (SHA-256 mismatch; catalog frozen at 7.0.0.3) |
 | #62807 | closed | Fleet-maintained apps: CustomShortcuts (macOS) can't be added (SHA-256 mismatch; catalog pinned at 2.0.1) |
+| #62870 | open | Fleet-maintained apps: ocenaudio (Windows) can't be added again (SHA-256 mismatch; catalog frozen at 3.22.4) |
+| #62871 | open | Fleet-maintained apps: Logi Options+ (Windows) reinstall leaves Logi Plugin Service behind after uninstall |
 
 **4. Build changes**
 

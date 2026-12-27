@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 2341,
+ "current_runs": 2349,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -260,7 +260,10 @@
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
    ],
-   "triaged": [],
+   "triaged": [
+    "environment (likely a bad download on our side): 4 installs on 865/860 between 19:20 and 19:40 on 2026-12-25 failed 'hdiutil: attach failed - image not recognized', from two fresh adds of the same no_check URL. Checked 2026-12-27: the vendor serves a valid UDIF bzip2 DMG (31,922,597 bytes, sha256 138c26a0, Last-Modified 2025-03-10, same for Go-http-client UAs); no other app had the error; the stored package (title 87663) was deleted, so its bytes can't be compared. Shows again if a later run fails",
+    "environment (likely a bad download on our side): 4 installs on 865/860 between 19:20 and 19:40 on 2026-12-25 failed 'hdiutil: attach failed - image not recognized', from two fresh adds of the same no_check URL. Checked 2026-12-27: the vendor serves a valid UDIF bzip2 DMG (31,922,597 bytes, sha256 138c26a0, Last-Modified 2025-03-10, same for Go-http-client UAs); no other app had the error; the stored package (title 87663) was deleted, so its bytes can't be compared. Shows again if a later run fails"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": null,
