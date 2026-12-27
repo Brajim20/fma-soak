@@ -4,12 +4,18 @@ The cycle's uninstall check is the catalog's exists query: Fleet says uninstalle
 Nothing looked at the disk, so Herdr's staged update copy (/Applications/Herdr.app.new.noindex) only surfaced as a
 false watchdog alarm (2026-11-26).
 
-Three snapshots per cycle, each one read-only osquery live query (4-9 s on 636 and 635, 2026-11-28); nothing is
+Four snapshots per cycle, each one read-only osquery live query (4-9 s on 636 and 635, 2026-11-28); nothing is
 queued or run on the host, and nothing is written there. The snapshots stay in this process's memory:
 
   0  before the first install
   1  after the first install
-  2  after the last uninstall  -> leftovers = in 1 but not in 0 (the install created it), and still in 2
+  3  before the last uninstall (after the reinstall and the open-app reinstall)
+  2  after the last uninstall  -> leftovers = in 1 or 3 but not in 0 (an install created it), and still in 2
+
+Snapshot 3 is there because an install can add things only the second time: Logi Options+ (Windows) installs Logi
+Plugin Service on its reinstall, never its first install, and its uninstall never removes it (859, 861, 862,
+2026-12-22..25). With snapshot 1 alone that was never "created", so never a leftover. It's optional: no answer
+skips it and the check goes on with snapshot 1.
 
 Created-by-the-install-and-still-there filters out the host's own churn between snapshots (OS updates, other
 agents), which a plain before/after diff would report. Places looked at:
@@ -186,6 +192,21 @@ def after_install(host, plat, rec, snap=snapshot):
     take(host, plat, rec, 1, snap)
 
 
+def before_last_uninstall(host, plat, rec, snap=snapshot):
+    """Snapshot 3, right before the last uninstall is requested. Unlike take(), no answer leaves the check on."""
+    key = f"{rec['slug']}@{host}"
+    lo = rec.get("leftovers")
+    if not lo or not lo.get("ok") or 1 not in SNAPS.get(key, {}):
+        return
+    t0 = time.time()
+    s = snap(host, plat)
+    lo["seconds"] = lo.get("seconds", 0) + round(time.time() - t0)
+    if s is None:
+        lo["snapshot_3"] = "no answer: only the first install's items were checked"
+        return
+    SNAPS[key][3] = s
+
+
 def finish(host, plat, rec, find, app_gone, snap=snapshot):
     """Snapshot 2 and the diff. Findings only when the uninstall check already says the app is gone (app_gone):
     an app still on the host is its own S3 / uninstall finding."""
@@ -197,7 +218,8 @@ def finish(host, plat, rec, find, app_gone, snap=snapshot):
     if not take(host, plat, rec, 2, snap):
         return
     s = SNAPS.pop(key)
-    created = s[1] - s[0]
+    later = s.get(3, set()) - s[0] - s[1]
+    created = (s[1] - s[0]) | later
     carried = set(CARRY.pop(key, ()))
     left = sorted(it for it in (created | carried) & s[2] if not any(p.search(it) for p in IGNORE))
     by_kind = {}
@@ -205,6 +227,11 @@ def finish(host, plat, rec, find, app_gone, snap=snapshot):
         by_kind.setdefault(kind(plat, it), []).append(it)
     lo.update(created=len(created), left=len(left),
               items={k: R.scrub_all(v[:MAX_ITEMS]) for k, v in sorted(by_kind.items())})
+    if later:
+        lo["created_by_reinstall"] = len(later)
+        late_left = [it for it in left if it in later]
+        if late_left:
+            lo["left_by_reinstall"] = R.scrub_all(late_left[:MAX_ITEMS])
     pend = pending_reboot(created | carried, s[2])
     if pend:
         lo["pending_reboot"] = R.scrub_all(pend[:MAX_ITEMS])

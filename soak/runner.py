@@ -1058,7 +1058,7 @@ def cycle(slug, host):
         return finish(rec)
 
     rec["console_admin"] = console_admin(host, plat)
-    import leftovers  # phase 2: what the uninstall leaves behind (three read-only live-query snapshots)
+    import leftovers  # phase 2: what the uninstall leaves behind (four read-only live-query snapshots)
     leftovers.start(host, plat, rec)
     for rnd in ("first", "second"):
         # recorded before the request, so a crash mid-cycle never leaves an untracked app on the host
@@ -1133,6 +1133,8 @@ def cycle(slug, host):
                 rec["event_log_errors"] = ev
                 if ev:
                     find("S2", f"the Application event log has errors naming the app after Fleet installed and opened it: {ev[0]}")
+        if rnd == "second":
+            leftovers.before_last_uninstall(host, plat, rec)
         uninstall(host, tid, rec, f"{rnd}_uninstall")
         import restarts  # a restart the uninstall left pending: restart now, before the next install (Google Drive)
         restarts.after_uninstall(host, plat, rec, f"{rnd}_uninstall")

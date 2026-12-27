@@ -430,7 +430,7 @@
   "days": 3
  },
  "leftovers": {
-  "_doc": "leftovers.py (phase 2): three read-only live-query snapshots per lifecycle cycle (before install, after install, after the last uninstall); items the install created that are still there after the uninstall. finding_kinds become a 'leftover' finding; other kinds (data = Application Support/Preferences/Caches/ProgramData/AppData, receipt = pkg receipts) are recorded on the cycle only. max_items caps each kind's list on the record.",
+  "_doc": "leftovers.py (phase 2): four read-only live-query snapshots per lifecycle cycle (before install, after install, before the last uninstall, after the last uninstall); items an install created (seen after the first install or before the last uninstall, not before) that are still there after the uninstall. finding_kinds become a 'leftover' finding; other kinds (data = Application Support/Preferences/Caches/ProgramData/AppData, receipt = pkg receipts) are recorded on the cycle only. max_items caps each kind's list on the record.",
   "enabled": true,
   "finding_kinds": ["app", "launchd", "helper", "extension", "program_dir", "uninstall_key", "service", "task", "run_key"],
   "max_items": 80,

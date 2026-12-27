@@ -21,6 +21,17 @@ def run(plat, s0, s1, s2, app_gone=True, slug="app/darwin", host=1):
     return rec, found
 
 
+def run4(plat, s0, s1, s3, s2, app_gone=True, slug="app/windows", host=1):
+    """A cycle with snapshot 3 (before the last uninstall) too."""
+    rec, found = {"slug": slug}, []
+    snap = snaps(s0, s1, s3, s2)
+    L.start(host, plat, rec, snap)
+    L.after_install(host, plat, rec, snap)
+    L.before_last_uninstall(host, plat, rec, snap)
+    L.finish(host, plat, rec, lambda shape, msg: found.append((shape, msg)), app_gone, snap)
+    return rec, found
+
+
 BASE = ["/Applications/Safari.app", "/Library/Preferences/com.apple.x.plist", "receipt:com.apple.pkg.X"]
 
 
@@ -65,6 +76,39 @@ class Diff(unittest.TestCase):
         rec, found = run("darwin", BASE, BASE + [a], BASE + [a], app_gone=False)
         self.assertEqual(found, [])  # the S3 / uninstall finding covers it
         self.assertEqual(rec["leftovers"]["items"], {"app": [a]})
+
+    def test_item_only_the_reinstall_added_is_a_finding(self):
+        # Logi Options+ (Windows): Logi Plugin Service comes with the second install and its uninstall never removes it
+        w = ["dir:C:\\Windows"]
+        app, plug = "dir:C:\\Program Files\\LogiOptionsPlus", "dir:C:\\Program Files\\Logi\\LogiPluginService"
+        rec, found = run4("windows", w, w + [app], w + [app, plug], w + [plug])
+        self.assertEqual(len(found), 1)
+        self.assertIn("LogiPluginService", found[0][1])
+        self.assertEqual(rec["leftovers"]["created"], 2)
+        self.assertEqual(rec["leftovers"]["created_by_reinstall"], 1)
+        self.assertEqual(rec["leftovers"]["left_by_reinstall"], [plug])
+
+    def test_reinstall_item_the_uninstall_removed_is_clean(self):
+        w = ["dir:C:\\Windows"]
+        app, plug = "dir:C:\\Program Files\\Foo", "dir:C:\\Program Files\\FooHelper"
+        rec, found = run4("windows", w, w + [app], w + [app, plug], w)
+        self.assertEqual(found, [])
+        self.assertEqual(rec["leftovers"]["created_by_reinstall"], 1)
+        self.assertNotIn("left_by_reinstall", rec["leftovers"])
+
+    def test_no_answer_before_the_last_uninstall_keeps_the_check(self):
+        d = "/Library/LaunchDaemons/com.foo.helper.plist"
+        rec, found = run4("darwin", BASE, BASE + ["/Applications/Foo.app", d], None, BASE + [d], slug="app/darwin")
+        self.assertTrue(rec["leftovers"]["ok"])
+        self.assertIn("snapshot_3", rec["leftovers"])
+        self.assertEqual(len(found), 1)
+
+    def test_no_snapshot_3_without_the_first_install(self):
+        rec, found = {"slug": "app/darwin"}, []
+        snap = snaps(BASE, BASE)
+        L.start(1, "darwin", rec, snap)
+        L.before_last_uninstall(1, "darwin", rec, snap)  # no after_install: snapshot 3 isn't taken
+        self.assertNotIn(3, L.SNAPS.get("app/darwin@1", {}))
 
     def test_no_answer_turns_the_check_off(self):
         rec, found = run("darwin", BASE, None, BASE)
