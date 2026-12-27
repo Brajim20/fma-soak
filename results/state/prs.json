@@ -2855,10 +2855,10 @@
    ]
   }
  },
- "62867": {
-  "head": "7ca38c37a90d302be829bc4b955788bd20449873",
+ "62869": {
+  "head": "a63ba8f6001f82e3509a1660cfe2ad19c2fc5975",
   "verdict": "pass",
-  "checked": "2026-12-27T12:37:30",
+  "checked": "2026-12-27T16:57:44",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
@@ -2869,13 +2869,15 @@
    "jabref/windows": "pass",
    "only-switch/darwin": "pass",
    "orcaslicer/windows": "pass",
-   "stats/darwin": "pass"
+   "spokenly/darwin": "pass",
+   "stats/darwin": "pass",
+   "xquartz/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62867,
-    "head": "7ca38c37a90d302be829bc4b955788bd20449873",
+    "number": 62869,
+    "head": "a63ba8f6001f82e3509a1660cfe2ad19c2fc5975",
     "association": "CONTRIBUTOR"
    },
    "apps": [
@@ -3098,6 +3100,45 @@
      "host_pending": false
     },
     {
+     "slug": "spokenly/darwin",
+     "changes": [
+      "version 2.36.17 \u2192 2.36.18",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2.36.17 \u2192 2.36.18"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (25.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/spokenly/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "stats/darwin",
      "changes": [
       "version 3.1.5 \u2192 3.1.6",
@@ -3134,6 +3175,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/stats/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "xquartz/darwin",
+     "changes": [
+      "version 2.8.7 \u2192 2.8.8",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2.8.7 \u2192 2.8.8"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (158.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/xquartz/darwin.json",
      "host_pending": false
     }
    ]
