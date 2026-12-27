@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 2256,
+ "current_runs": 2270,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -205,7 +205,31 @@
   }
  ],
  "new_check": [],
- "elsewhere": [],
+ "elsewhere": [
+  {
+   "app": "adobe-creative-cloud/windows@861",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-20/adobe-creative-cloud_windows-861-091617.json",
+   "current_record": "soak/2026-12-27/adobe-creative-cloud_windows-861-093242.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 43 min later: dir:C:\\Program Files\\Adobe"
+   ],
+   "triaged": [
+    "not a bug (empty-dir rule): C:\\Program Files\\Adobe is left empty (0 files, 0 subfolders) after the uninstall; no Adobe uninstall entries or services. Live 2026-12-25: empty on 862 (exec 92a48af2), gone on 861 (exec 88c09652). Flagged on 861/862 only since 2026-12-12; 861's 12-20 run left nothing"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [
+    862
+   ],
+   "passes_elsewhere": []
+  }
+ ],
  "host_only": [
   {
    "app": "cheetah3d/darwin@865",

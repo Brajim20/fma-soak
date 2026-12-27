@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612182147 (40a33ae204)
 
-Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 2256 · compared on both builds: 484
+Baseline: **5.1.0-rc.2612151645 (84763bd38a)** · app runs on the current build: 2270 · compared on both builds: 484
 
 **2 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -27,6 +27,12 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 |---|---|---|---|---|
 | 010-editor/darwin@865 | update_path | 2026-12-24T00:07 | S4: self-service changed by pinning (#59238): True -> False | filed #59238 (open): pinning a version turns Self-service off and setting Latest turns it back on; known, stops matching when #59238 closes as fixed |
 | adobe-acrobat-reader/windows@862 | lifecycle | 2026-12-26T14:45 | S1: inventory never reported the app after install + refetch | filed #57681: windows_acrobat_dc override renames inventory to 'Adobe Acrobat DC (64-bit)', a separate title from the FMA's 'Adobe Acrobat (64-bit)' (confirmed on 229) |
+
+**Already on the baseline on another host (1)**: the baseline showed the same failure for this app on another host with the same CPU; the baseline run on this host stopped earlier or got lucky. Not new in this build; they still go through triage.
+
+| App | Path | Baseline showed it on | Findings now | Triaged as |
+|---|---|---|---|---|
+| adobe-creative-cloud/windows@861 | lifecycle | 862 | leftover: the uninstall left 1 item the install created, still there 43 min later: dir:C:\Program Files\Adobe | not a bug (empty-dir rule): C:\Program Files\Adobe is left empty (0 files, 0 subfolders) after the uninstall; no Adobe uninstall entries or services. Live 2026-12-25: empty on 862 (exec 92a48af2), gon |
 
 **This host only (2)**: the same app, path and catalog passes on other hosts with the same CPU on this build, so the host is the first suspect. A regression that only shows on some hosts lands here too: triage each before calling it the host.
 
