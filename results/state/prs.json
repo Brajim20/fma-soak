@@ -2855,36 +2855,34 @@
    ]
   }
  },
- "62864": {
-  "head": "6e95a85f9ecaee8aa4a8b78cc2726f350fdfaaae",
+ "62867": {
+  "head": "7ca38c37a90d302be829bc4b955788bd20449873",
   "verdict": "pass",
-  "checked": "2026-12-27T08:06:45",
+  "checked": "2026-12-27T12:37:30",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
-   "activitywatch/darwin": "pass",
-   "activitywatch/windows": "pass",
-   "cra/darwin": "pass",
-   "double-commander/windows": "pass",
+   "clipy/darwin": "pass",
+   "dockview/darwin": "pass",
    "firefox@nightly/darwin": "pass",
-   "hiddenbar/darwin": "pass",
-   "iterm2/darwin": "pass",
+   "jabref/windows": "pass",
    "only-switch/darwin": "pass",
-   "orbstack/darwin": "pass"
+   "orcaslicer/windows": "pass",
+   "stats/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62864,
-    "head": "6e95a85f9ecaee8aa4a8b78cc2726f350fdfaaae",
+    "number": 62867,
+    "head": "7ca38c37a90d302be829bc4b955788bd20449873",
     "association": "CONTRIBUTOR"
    },
    "apps": [
     {
-     "slug": "activitywatch/darwin",
+     "slug": "clipy/darwin",
      "changes": [
-      "version 0.14.5 \u2192 0.14.6",
+      "version 1.4.2 \u2192 2.0.0",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -2903,12 +2901,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "0.14.5 \u2192 0.14.6"
+       "detail": "1.4.2 \u2192 2.0.0"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (65.7 MB)"
+       "detail": "downloads, SHA-256 matches (15.3 MB)"
       },
       {
        "check": "host cycle",
@@ -2917,15 +2915,13 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/activitywatch/darwin.json",
+     "path": "ee/maintained-apps/outputs/clipy/darwin.json",
      "host_pending": false
     },
     {
-     "slug": "activitywatch/windows",
+     "slug": "dockview/darwin",
      "changes": [
-      "version 0.14.5 \u2192 0.14.6",
-      "installer URL",
-      "SHA-256",
+      "version 2.7.0 \u2192 2.7.1",
       "patched query"
      ],
      "rows": [
@@ -2942,12 +2938,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "0.14.5 \u2192 0.14.6"
+       "detail": "2.7.0 \u2192 2.7.1"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (80.5 MB)"
+       "detail": "downloads (5.4 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
       },
       {
        "check": "host cycle",
@@ -2956,92 +2952,15 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/activitywatch/windows.json",
-     "host_pending": false
-    },
-    {
-     "slug": "cra/darwin",
-     "changes": [
-      "version 1.0.5 \u2192 1.0.6",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "1.0.5 \u2192 1.0.6"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (195.8 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/cra/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "double-commander/windows",
-     "changes": [
-      "version 1.2.12 \u2192 1.2.13",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "1.2.12 \u2192 1.2.13"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (16.5 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/double-commander/windows.json",
+     "path": "ee/maintained-apps/outputs/dockview/darwin.json",
      "host_pending": false
     },
     {
      "slug": "firefox@nightly/darwin",
      "changes": [
       "installer URL",
-      "SHA-256"
+      "SHA-256",
+      "patched query"
      ],
      "rows": [
       {
@@ -3070,12 +2989,9 @@
      "host_pending": false
     },
     {
-     "slug": "hiddenbar/darwin",
+     "slug": "jabref/windows",
      "changes": [
-      "version 1.14.0 \u2192 1.15.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
+      "SHA-256"
      ],
      "rows": [
       {
@@ -3089,14 +3005,9 @@
        "detail": "exists + patched"
       },
       {
-       "check": "version",
-       "ok": true,
-       "detail": "1.14.0 \u2192 1.15.0"
-      },
-      {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (3.5 MB)"
+       "detail": "downloads, SHA-256 matches (242.4 MB)"
       },
       {
        "check": "host cycle",
@@ -3105,52 +3016,13 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/hiddenbar/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "iterm2/darwin",
-     "changes": [
-      "version 3.7.10 \u2192 3.7.11",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "3.7.10 \u2192 3.7.11"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (81.9 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/iterm2/darwin.json",
+     "path": "ee/maintained-apps/outputs/jabref/windows.json",
      "host_pending": false
     },
     {
      "slug": "only-switch/darwin",
      "changes": [
-      "version 3.10.0 \u2192 3.10.1",
+      "version 3.10.1 \u2192 3.10.2",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -3169,7 +3041,7 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "3.10.0 \u2192 3.10.1"
+       "detail": "3.10.1 \u2192 3.10.2"
       },
       {
        "check": "installer",
@@ -3187,9 +3059,9 @@
      "host_pending": false
     },
     {
-     "slug": "orbstack/darwin",
+     "slug": "orcaslicer/windows",
      "changes": [
-      "version 2.3.1 \u2192 2.3.2",
+      "version 2.5.4 \u2192 2.5.5",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -3208,12 +3080,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "2.3.1 \u2192 2.3.2"
+       "detail": "2.5.4 \u2192 2.5.5"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (361.6 MB)"
+       "detail": "downloads, SHA-256 matches (153.0 MB)"
       },
       {
        "check": "host cycle",
@@ -3222,7 +3094,46 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/orbstack/darwin.json",
+     "path": "ee/maintained-apps/outputs/orcaslicer/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "stats/darwin",
+     "changes": [
+      "version 3.1.5 \u2192 3.1.6",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.1.5 \u2192 3.1.6"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (8.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/stats/darwin.json",
      "host_pending": false
     }
    ]
