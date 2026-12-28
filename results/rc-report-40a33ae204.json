@@ -3,7 +3,7 @@
  "current_rev": "40a33ae204",
  "baseline": "5.1.0-rc.2612151645 (84763bd38a)",
  "baseline_rev": "84763bd38a",
- "current_runs": 2668,
+ "current_runs": 2871,
  "regressions": [
   {
    "app": "chrome-remote-desktop-host/darwin@865",
@@ -72,9 +72,9 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-21/brave-browser_windows-861-053545.json",
-   "current_record": "soak/2026-12-26/brave-browser_windows-861-033106.json",
+   "current_record": "soak/2026-12-28/brave-browser_windows-861-050920.json",
    "findings": [
-    "leftover: the uninstall left 2 items the install created, still there 35 min later: task:\\BraveSoftwareUpdateTaskUserS-1-5-21-931869457-683489797-4032596054-1000Core{CF2D7239-2A09-4308-8DEE-B55A3D7D7B02}, task:\\BraveSoftwareUpdateTaskUserS-1-5-21-931869457-683489797-4032596054-1000UA{191805DE-14BA-42E8-9383-F8D3C009AFDF}"
+    "leftover: the uninstall left 2 items the install created, still there 34 min later: task:\\BraveSoftwareUpdateTaskUserS-1-5-21-931869457-683489797-4032596054-1000Core{8BA1B6DD-3846-4B85-8B3A-B375694D2580}, task:\\BraveSoftwareUpdateTaskUserS-1-5-21-931869457-683489797-4032596054-1000UA{3F32086D-4AFE-408F-B2F1-D50B0DB4BE9D}"
    ],
    "triaged": [],
    "why": "passed on the baseline",
@@ -182,9 +182,9 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-20/google-chrome_darwin-865-203641.json",
-   "current_record": "soak/2026-12-27/google-chrome_darwin-865-114535.json",
+   "current_record": "soak/2026-12-28/google-chrome_darwin-865-051917.json",
    "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 34 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
+    "leftover: the uninstall left 1 item the install created, still there 33 min later: /Library/LaunchDaemons/com.google.GoogleUpdater.wake.system.plist"
    ],
    "triaged": [
     "by design: keystone/GoogleUpdater launchd items are in the cask's zap only (uninstall is just quit), and Fleet doesn't promise zap; 860's keystone.xpcservice plist also cleared on its own by 2026-11-29"
@@ -337,12 +337,12 @@
    "triaged": []
   },
   {
-   "app": "brave-browser/windows@859",
+   "app": "coder-desktop-arm64/windows@863",
    "kind": "lifecycle",
    "baseline": "findings",
    "current": "pass",
-   "baseline_record": "soak/2026-12-21/brave-browser_windows-859-045247.json",
-   "current_record": "soak/2026-12-27/brave-browser_windows-859-023533.json",
+   "baseline_record": "soak/2026-12-21/coder-desktop-arm64_windows-863-010517.json",
+   "current_record": "soak/2026-12-28/coder-desktop-arm64_windows-863-060105.json",
    "findings": [],
    "triaged": []
   },
@@ -507,6 +507,16 @@
    "triaged": []
   },
   {
+   "app": "prisma-browser-arm64/windows@863",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-21/prisma-browser-arm64_windows-863-021901.json",
+   "current_record": "soak/2026-12-28/prisma-browser-arm64_windows-863-060638.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "yubico-yubikey-manager/windows@862",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -547,6 +557,6 @@
    "triaged": []
   }
  ],
- "compared": 590,
+ "compared": 648,
  "canaries_not_yet_on_current": []
 }
