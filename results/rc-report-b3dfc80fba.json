@@ -1,0 +1,60 @@
+{
+ "current": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "current_rev": "b3dfc80fba",
+ "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
+ "baseline_rev": "40a33ae204",
+ "current_runs": 132,
+ "regressions": [
+  {
+   "app": "hp-prime-virtual-calculator/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-22/hp-prime-virtual-calculator_windows-859-155046.json",
+   "current_record": "soak/2026-12-28/hp-prime-virtual-calculator_windows-859-164614.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 30 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{56DDDFB8-7F79-4480-89D5-25E1F52AB28F}"
+   ],
+   "triaged": [
+    "not a bug: {56DDDFB8-...} is NOT HP Prime's key, it's Apple Bonjour 3.1.0.1 (DisplayName Bonjour, Apple Inc., upgrade code {46AE3251-...}), the bundled shared Apple runtime; HP Prime itself is removed. Shared Bonjour left out on purpose, same as elgato-camera-hub (#61301 reasoning). Live 859/861/862 2026-12-14"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  }
+ ],
+ "catalog": [],
+ "same_build": [],
+ "new_check": [],
+ "elsewhere": [],
+ "host_only": [],
+ "fixed": [],
+ "compared": 63,
+ "canaries_not_yet_on_current": [
+  "claude/darwin",
+  "claude/windows",
+  "docker-desktop/darwin",
+  "figma/darwin",
+  "firefox/darwin",
+  "firefox/windows",
+  "firefox@developer-edition/windows",
+  "firefox@nightly/windows",
+  "fleet-desktop/darwin",
+  "google-chrome/darwin",
+  "google-chrome/windows",
+  "microsoft-defender/darwin",
+  "onedrive/darwin",
+  "postman/darwin",
+  "postman/windows",
+  "santa/darwin",
+  "signal/darwin",
+  "signal/windows",
+  "teleport-suite/darwin",
+  "zoom/darwin",
+  "zoom/windows"
+ ]
+}

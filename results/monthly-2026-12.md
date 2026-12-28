@@ -1,10 +1,10 @@
 ## FMA soak — December 2026 update
 
-**Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
+**Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204), 5.1.0-rc.2612232310 (b3dfc80fba)
 
-**1. Runs** — 17118 cycles: pass 9318, findings 1584, flaky 72, environment 1273, harness 9, skipped 4862
+**1. Runs** — 17265 cycles: pass 9444, findings 1597, flaky 72, environment 1281, harness 9, skipped 4862
 
-**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 314/932, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 213/657, twice_daily 8/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 396/932, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 253/657, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -342,6 +342,7 @@
 | #62807 | closed | Fleet-maintained apps: CustomShortcuts (macOS) can't be added (SHA-256 mismatch; catalog pinned at 2.0.1) |
 | #62870 | open | Fleet-maintained apps: ocenaudio (Windows) can't be added again (SHA-256 mismatch; catalog frozen at 3.22.4) |
 | #62871 | open | Fleet-maintained apps: Logi Options+ (Windows) reinstall leaves Logi Plugin Service behind after uninstall |
+| #62899 | open | Fleet-maintained apps: RVTools (Windows) can't be added (installer URL 404s; catalog pinned at 4.7.1) |
 
 **4. Build changes**
 
@@ -575,7 +576,7 @@
 | zed/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.1.0-rc.2612151645 (84763bd38a) → 5.1.0-rc.2612182147 (40a33ae204)
-760 app runs seen on both builds; 74 changed.
+761 app runs seen on both builds; 75 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -605,6 +606,7 @@
 | cursor/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | cursor/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | cursor/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| dataspell/darwin@860 (lifecycle) | flaky | pass | ✅ fixed |
 | dell-optimizer/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | devolutions-launcher/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | discord/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
@@ -653,6 +655,14 @@
 | yubico-yubikey-manager/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
+### 5.1.0-rc.2612182147 (40a33ae204) → 5.1.0-rc.2612232310 (b3dfc80fba)
+67 app runs seen on both builds; 3 changed.
+
+| App | Old build | New build | |
+|---|---|---|---|
+| adobe-acrobat-reader/windows@863 (lifecycle) | findings | environment | changed |
+| hp-prime-virtual-calculator/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
+| sublime-text/windows@861 (update_path) | skipped | findings | changed |
 
 **5. Plan changes**
 
