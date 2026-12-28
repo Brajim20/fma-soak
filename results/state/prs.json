@@ -2855,224 +2855,30 @@
    ]
   }
  },
- "62873": {
-  "head": "b1040d8d3915c4cabc1fab943eebc6c64cf997b8",
+ "62879": {
+  "head": "1d0279b647b44db2bfbdc117a57a790199089e5c",
   "verdict": "pass",
-  "checked": "2026-12-27T21:41:27",
+  "checked": "2026-12-28T04:54:48",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
-   "blip/darwin": "pass",
-   "clipy/darwin": "pass",
-   "crest-browser/darwin": "pass",
-   "dockview/darwin": "pass",
    "firefox@nightly/darwin": "pass",
-   "jabref/windows": "pass",
-   "only-switch/darwin": "pass",
-   "orcaslicer/windows": "pass",
-   "spokenly/darwin": "pass",
-   "stats/darwin": "pass",
-   "xquartz/darwin": "pass"
+   "superset/darwin": "pass",
+   "ticktick/windows": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62873,
-    "head": "b1040d8d3915c4cabc1fab943eebc6c64cf997b8",
+    "number": 62879,
+    "head": "1d0279b647b44db2bfbdc117a57a790199089e5c",
     "association": "CONTRIBUTOR"
    },
    "apps": [
     {
-     "slug": "blip/darwin",
-     "changes": [
-      "version 1.2.9 \u2192 1.2.10",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "1.2.9 \u2192 1.2.10"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (27.6 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/blip/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "clipy/darwin",
-     "changes": [
-      "version 1.4.2 \u2192 2.0.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "1.4.2 \u2192 2.0.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (15.3 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/clipy/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "crest-browser/darwin",
-     "changes": [
-      "version 0.13.8 \u2192 0.14.0",
-      "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "0.13.8 \u2192 0.14.0"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (424.3 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/crest-browser/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "dockview/darwin",
-     "changes": [
-      "version 2.7.0 \u2192 2.7.1",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "version",
-       "ok": true,
-       "detail": "2.7.0 \u2192 2.7.1"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads (5.4 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/dockview/darwin.json",
-     "host_pending": false
-    },
-    {
      "slug": "firefox@nightly/darwin",
      "changes": [
       "installer URL",
-      "SHA-256",
-      "patched query"
-     ],
-     "rows": [
-      {
-       "check": "refs",
-       "ok": true,
-       "detail": "install + uninstall scripts"
-      },
-      {
-       "check": "queries",
-       "ok": true,
-       "detail": "exists + patched"
-      },
-      {
-       "check": "installer",
-       "ok": true,
-       "detail": "downloads, SHA-256 matches (179.2 MB)"
-      },
-      {
-       "check": "host cycle",
-       "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
-      }
-     ],
-     "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/firefox@nightly/darwin.json",
-     "host_pending": false
-    },
-    {
-     "slug": "jabref/windows",
-     "changes": [
       "SHA-256"
      ],
      "rows": [
@@ -3089,7 +2895,7 @@
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (242.4 MB)"
+       "detail": "downloads, SHA-256 matches (179.3 MB)"
       },
       {
        "check": "host cycle",
@@ -3098,13 +2904,13 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/jabref/windows.json",
+     "path": "ee/maintained-apps/outputs/firefox@nightly/darwin.json",
      "host_pending": false
     },
     {
-     "slug": "only-switch/darwin",
+     "slug": "superset/darwin",
      "changes": [
-      "version 3.10.1 \u2192 3.10.2",
+      "version 2.0.25 \u2192 2.1.0",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -3123,12 +2929,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "3.10.1 \u2192 3.10.2"
+       "detail": "2.0.25 \u2192 2.1.0"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (42.4 MB)"
+       "detail": "downloads, SHA-256 matches (250.7 MB)"
       },
       {
        "check": "host cycle",
@@ -3137,13 +2943,13 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/only-switch/darwin.json",
+     "path": "ee/maintained-apps/outputs/superset/darwin.json",
      "host_pending": false
     },
     {
-     "slug": "orcaslicer/windows",
+     "slug": "ticktick/windows",
      "changes": [
-      "version 2.5.4 \u2192 2.5.5",
+      "version 8.2.7.1 \u2192 8.2.8.0",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -3162,12 +2968,12 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "2.5.4 \u2192 2.5.5"
+       "detail": "8.2.7.1 \u2192 8.2.8.0"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (153.0 MB)"
+       "detail": "downloads, SHA-256 matches (23.3 MB)"
       },
       {
        "check": "host cycle",
@@ -3176,16 +2982,52 @@
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/orcaslicer/windows.json",
+     "path": "ee/maintained-apps/outputs/ticktick/windows.json",
      "host_pending": false
-    },
+    }
+   ]
+  }
+ },
+ "62876": {
+  "head": "22b4d9d2e2174eccfc12fb859ee6e88e6b912866",
+  "verdict": "pass",
+  "checked": "2026-12-28T04:56:49",
+  "title": "Fleet-maintained apps (Windows): close and reopen open apps when updating",
+  "author": "allenhouchins",
+  "association": "MEMBER",
+  "apps": {
+   "firefox/windows": "pass",
+   "google-chrome/windows": "pass",
+   "microsoft-teams-arm64/windows": "pass",
+   "microsoft-teams/windows": "pass",
+   "notepad++/windows": "pass",
+   "obsidian/windows": "pass",
+   "slack-arm64/windows": "pass",
+   "slack/windows": "pass",
+   "zoom/windows": "pass"
+  },
+  "host_pending": [
+   "firefox/windows",
+   "google-chrome/windows",
+   "microsoft-teams-arm64/windows",
+   "microsoft-teams/windows",
+   "notepad++/windows",
+   "obsidian/windows",
+   "slack-arm64/windows",
+   "slack/windows",
+   "zoom/windows"
+  ],
+  "detail": {
+   "pr": {
+    "number": 62876,
+    "head": "22b4d9d2e2174eccfc12fb859ee6e88e6b912866",
+    "association": "MEMBER"
+   },
+   "apps": [
     {
-     "slug": "spokenly/darwin",
+     "slug": "firefox/windows",
      "changes": [
-      "version 2.36.17 \u2192 2.36.18",
-      "installer URL",
-      "SHA-256",
-      "patched query"
+      "install script"
      ],
      "rows": [
       {
@@ -3199,32 +3041,24 @@
        "detail": "exists + patched"
       },
       {
-       "check": "version",
-       "ok": true,
-       "detail": "2.36.17 \u2192 2.36.18"
-      },
-      {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (25.3 MB)"
+       "detail": "downloads, SHA-256 matches (92.9 MB)"
       },
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/spokenly/darwin.json",
-     "host_pending": false
+     "path": "ee/maintained-apps/outputs/firefox/windows.json",
+     "host_pending": true
     },
     {
-     "slug": "stats/darwin",
+     "slug": "google-chrome/windows",
      "changes": [
-      "version 3.1.5 \u2192 3.1.6",
-      "installer URL",
-      "SHA-256",
-      "patched query"
+      "install script"
      ],
      "rows": [
       {
@@ -3238,32 +3072,24 @@
        "detail": "exists + patched"
       },
       {
-       "check": "version",
-       "ok": true,
-       "detail": "3.1.5 \u2192 3.1.6"
-      },
-      {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (8.6 MB)"
+       "detail": "downloads (169.2 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
       },
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/stats/darwin.json",
-     "host_pending": false
+     "path": "ee/maintained-apps/outputs/google-chrome/windows.json",
+     "host_pending": true
     },
     {
-     "slug": "xquartz/darwin",
+     "slug": "microsoft-teams-arm64/windows",
      "changes": [
-      "version 2.8.7 \u2192 2.8.8",
-      "installer URL",
-      "SHA-256",
-      "patched query"
+      "install script"
      ],
      "rows": [
       {
@@ -3277,24 +3103,205 @@
        "detail": "exists + patched"
       },
       {
-       "check": "version",
-       "ok": true,
-       "detail": "2.8.7 \u2192 2.8.8"
-      },
-      {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (158.9 MB)"
+       "detail": "downloads, SHA-256 matches (296.4 MB)"
       },
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/xquartz/darwin.json",
-     "host_pending": false
+     "path": "ee/maintained-apps/outputs/microsoft-teams-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "microsoft-teams/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (293.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/microsoft-teams/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "notepad++/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (6.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/notepad++/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "obsidian/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (323.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/obsidian/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "slack-arm64/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (162.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/slack-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "slack/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (163.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/slack/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "zoom/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (212.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/zoom/windows.json",
+     "host_pending": true
     }
    ]
   }
