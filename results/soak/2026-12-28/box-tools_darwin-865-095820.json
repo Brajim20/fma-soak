@@ -5,7 +5,12 @@
  "started": "2026-12-28T09:58:20",
  "catalog_version": "4.33",
  "catalog_id": "52d351d0a951",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 2 items the install created, still there 35 min later: /Users/<user>/Library/LaunchAgents/com.Box.Box-Edit.launch.plist, /Users/<user>/Library/LaunchAgents/com.box.Box-Local-Com-Server.launch.plist"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-28T13:58:18Z",
@@ -51,7 +56,16 @@
    "/Users/<user>/Library/Preferences/com.Box.Box-Edit.plist",
    "/Users/<user>/Library/Preferences/com.box.Box-Local-Com-Server.plist"
   ],
-  "recheck": "4 finding-kind item(s) left; rechecked from 10:34 before reporting"
+  "recheck": {
+   "at": "2026-12-28T10:39:33",
+   "minutes": 35,
+   "result": "still there: 2",
+   "still": [
+    "/Users/<user>/Library/LaunchAgents/com.Box.Box-Edit.launch.plist",
+    "/Users/<user>/Library/LaunchAgents/com.box.Box-Local-Com-Server.launch.plist"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -136,7 +150,7 @@
  "second_uninstall_seconds": 31,
  "second_present_after_uninstall": false,
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-28T10:04:47",
  "host_at_end": {
   "status": "online",
