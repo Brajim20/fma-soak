@@ -2990,14 +2990,14 @@
  },
  "62876": {
   "head": "22b4d9d2e2174eccfc12fb859ee6e88e6b912866",
-  "verdict": "pass",
+  "verdict": "warn",
   "checked": "2026-12-28T04:56:49",
   "title": "Fleet-maintained apps (Windows): close and reopen open apps when updating",
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
    "firefox/windows": "pass",
-   "google-chrome/windows": "pass",
+   "google-chrome/windows": "warn",
    "microsoft-teams-arm64/windows": "pass",
    "microsoft-teams/windows": "pass",
    "notepad++/windows": "pass",
@@ -3007,12 +3007,6 @@
    "zoom/windows": "pass"
   },
   "host_pending": [
-   "firefox/windows",
-   "google-chrome/windows",
-   "microsoft-teams-arm64/windows",
-   "microsoft-teams/windows",
-   "notepad++/windows",
-   "obsidian/windows",
    "slack-arm64/windows",
    "slack/windows",
    "zoom/windows"
@@ -3047,13 +3041,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/firefox/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "google-chrome/windows",
@@ -3078,13 +3072,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": "warn",
+       "detail": "environment (known); [uninstall] first uninstall: app still on host (status failed_uninstall); [uninstall] second uninstall: app still on host (status failed_uninstall) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "warn",
      "path": "ee/maintained-apps/outputs/google-chrome/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "microsoft-teams-arm64/windows",
@@ -3110,12 +3104,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-teams-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "microsoft-teams/windows",
@@ -3141,12 +3135,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-teams/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "notepad++/windows",
@@ -3171,13 +3165,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/notepad++/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "obsidian/windows",
@@ -3202,13 +3196,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/obsidian/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "slack-arm64/windows",
@@ -3304,6 +3298,7 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-28T05:53:52"
  }
 }
