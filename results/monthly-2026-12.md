@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 16485 cycles: pass 8762, findings 1528, flaky 69, environment 1255, harness 9, skipped 4862
+**1. Runs** — 16738 cycles: pass 8989, findings 1546, flaky 72, environment 1260, harness 9, skipped 4862
 
-**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 0/932, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 0/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 131/932, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 100/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -575,7 +575,7 @@
 | zed/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.1.0-rc.2612151645 (84763bd38a) → 5.1.0-rc.2612182147 (40a33ae204)
-544 app runs seen on both builds; 65 changed.
+647 app runs seen on both builds; 71 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -592,6 +592,7 @@
 | brave-browser/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | brave-browser/windows@863 (lifecycle) | findings | pass | ✅ fixed |
 | cheetah3d/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
+| cherry-studio/darwin@860 (lifecycle) | pass | flaky | 🔴 regressed |
 | chrome-remote-desktop-host/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | citrix-workspace/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | clockassist/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
@@ -599,6 +600,7 @@
 | crystaldiskmark/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | crystaldiskmark/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | cube-browser/windows@859 (lifecycle) | findings | pass | ✅ fixed |
+| cursor-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
 | cursor/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | cursor/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | cursor/windows@862 (lifecycle) | findings | pass | ✅ fixed |
@@ -629,7 +631,10 @@
 | okta-verify/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | openssl-light/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | openvpn-connect/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| orcaslicer/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
+| paint-dot-net-arm64/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
 | plantronics-hub/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| power-bi/windows@859 (lifecycle) | pass | flaky | 🔴 regressed |
 | remote-desktop-manager/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | rstudio/windows@862 (lifecycle) | skipped | findings | changed |
 | slack/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
@@ -643,6 +648,7 @@
 | vnc-viewer/windows@862 (lifecycle) | skipped | findings | changed |
 | windows-app/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | yubico-yubikey-manager/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
 
 **5. Plan changes**
