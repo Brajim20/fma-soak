@@ -1,0 +1,214 @@
+{
+ "version": "5.1.0-rc.2612232310",
+ "revision": "b3dfc80fba3bf66fa0d08c11085c9d769e7b68d2",
+ "branch": "rc-minor-fleet-v5.1.0",
+ "seen": "2026-12-28T19:16:14+00:00",
+ "prev": "40a33ae204e66ae45ea4d3dfe5a0254db68fa4c0",
+ "prev_version": "5.1.0-rc.2612182147",
+ "range": {
+  "status": "ahead",
+  "ahead_by": 12,
+  "behind_by": 0,
+  "total_commits": 12,
+  "prs": [
+   60049,
+   62276,
+   62300,
+   62570,
+   62625,
+   62640,
+   62649,
+   62650,
+   62651,
+   62653,
+   62655,
+   62681,
+   62720,
+   62721,
+   62751
+  ],
+  "areas": {
+   "other": 17,
+   "ee other": 2,
+   "ee server": 1,
+   "frontend": 6,
+   "server": 26,
+   "migrations": 8
+  },
+  "files": 60,
+  "truncated": false,
+  "frontend": true
+ },
+ "bundle": {
+  "js": "bundle-ba5ed158ec3418f0f429.js",
+  "css": "bundle-4ccc0e2dc7d66713b4dd.css"
+ },
+ "bundle_verdict": [
+  "new",
+  "bundle-c1cd6114fff7f1d57671.js -> bundle-ba5ed158ec3418f0f429.js"
+ ],
+ "probes": [
+  {
+   "id": "version",
+   "call": "GET /version",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "me",
+   "call": "GET /me",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "host",
+   "call": "GET /hosts/{host}",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "hosts-list",
+   "call": "GET /hosts?fleet_id={fleet}&per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "fleet",
+   "call": "GET /fleets/{fleet}",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "fma-list",
+   "call": "GET /software/fleet_maintained_apps?fleet_id={fleet}&per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "titles-list",
+   "call": "GET /software/titles?fleet_id={fleet}&per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "title",
+   "call": "GET /software/titles/{title}?fleet_id={fleet}",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "policies",
+   "call": "GET /policies?fleet_id={fleet}&per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "upcoming",
+   "call": "GET /hosts/{host}/activities/upcoming",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "past",
+   "call": "GET /hosts/{host}/activities?per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "host-software",
+   "call": "GET /hosts/{host}/software?per_page=5",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "id": "script-result",
+   "call": "GET /scripts/results/intake-probe",
+   "result": "error",
+   "detail": "auth 403: forbidden"
+  },
+  {
+   "id": "install-result",
+   "call": "GET /software/install/{zero_uuid}/results",
+   "result": "error",
+   "detail": "auth 403: forbidden"
+  },
+  {
+   "id": "batch-status",
+   "call": "GET /software/batch/{zero_uuid}?fleet_id={fleet}",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "installer-download",
+   "call": "GET /software/titles/0/package?alt=media&fleet_id={fleet}",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "fma-add",
+   "call": "POST /software/fleet_maintained_apps",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "policy-create",
+   "call": "POST /policies",
+   "result": "pass",
+   "detail": "refused 400"
+  },
+  {
+   "id": "policy-delete",
+   "call": "POST /policies/delete",
+   "result": "pass",
+   "detail": "404"
+  },
+  {
+   "id": "script-run",
+   "call": "POST /scripts/run",
+   "result": "error",
+   "detail": "auth 403: forbidden"
+  },
+  {
+   "id": "command-run",
+   "call": "POST /commands/run",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "install",
+   "call": "POST /hosts/{host}/software/0/install",
+   "result": "pass",
+   "detail": "refused 400"
+  },
+  {
+   "id": "uninstall",
+   "call": "POST /hosts/{host}/software/0/uninstall",
+   "result": "pass",
+   "detail": "refused 400"
+  },
+  {
+   "id": "package-edit",
+   "call": "PATCH /software/titles/0/package",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "title-remove",
+   "call": "DELETE /software/titles/0/available_for_install?fleet_id={fleet}",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "upcoming-cancel",
+   "call": "DELETE /hosts/{host}/activities/upcoming/{zero_uuid}",
+   "result": "pass",
+   "detail": "refused 404"
+  },
+  {
+   "id": "host-delete",
+   "call": "DELETE /hosts/0",
+   "result": "pass",
+   "detail": "refused 404"
+  }
+ ]
+}
