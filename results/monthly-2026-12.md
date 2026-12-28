@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204)
 
-**1. Runs** — 16941 cycles: pass 9163, findings 1569, flaky 72, environment 1266, harness 9, skipped 4862
+**1. Runs** — 17118 cycles: pass 9318, findings 1584, flaky 72, environment 1273, harness 9, skipped 4862
 
-**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 232/932, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 166/657, twice_daily 8/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 314/932, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 213/657, twice_daily 8/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -575,7 +575,7 @@
 | zed/windows@862 (lifecycle) | flaky | pass | ✅ fixed |
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | pass | findings | 🔴 regressed |
 ### 5.1.0-rc.2612151645 (84763bd38a) → 5.1.0-rc.2612182147 (40a33ae204)
-706 app runs seen on both builds; 73 changed.
+760 app runs seen on both builds; 74 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -634,6 +634,7 @@
 | openvpn-connect/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | orcaslicer/windows@862 (lifecycle) | skipped | pass | ✅ fixed |
 | paint-dot-net-arm64/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
+| paint-dot-net/windows@861 (lifecycle) | pass | findings | 🔴 regressed |
 | plantronics-hub/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | power-bi/windows@859 (lifecycle) | pass | flaky | 🔴 regressed |
 | prisma-browser-arm64/windows@863 (lifecycle) | findings | pass | ✅ fixed |
