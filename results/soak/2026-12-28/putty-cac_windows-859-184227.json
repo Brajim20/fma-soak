@@ -1,0 +1,102 @@
+{
+ "slug": "putty-cac/windows",
+ "host": 859,
+ "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "started": "2026-12-28T18:42:27",
+ "catalog_version": "0.85.3.0",
+ "catalog_id": "723cae7b9006",
+ "findings": [
+  {
+   "shape": "S1",
+   "msg": "inventory never reported the app after install + refetch"
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-28T22:42:27Z",
+  "restarted": "2026-12-23T16:04:43.729136Z",
+  "software_updated": "2026-12-28T22:41:51Z"
+ },
+ "title_id": 92772,
+ "title_added_by_harness": false,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 48,
+  "created": 2,
+  "left": 0,
+  "items": {}
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 16,
+ "first_install_output_tail": ":911]: Note: 1: 2265 2:  3: -2147287035 \r\nMSI (s) (90:28) [22:43:03:911]: Note: 1: 1402 2: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (90:28) [22:43:03:911]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (FC:40) [22:43:03:913]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (FC:40) [22:43:03:914]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/28/2026  22:43:03 ===\r\n\r\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [
+  "=== Logging stopped: 12/28/2026  22:43:03 ===",
+  "=== Verbose logging stopped: 12/28/2026  22:43:03 ==="
+ ],
+ "first_present_after_install": true,
+ "inventory_versions": [],
+ "inventory_paths": {},
+ "package_version": "0.85.3.0",
+ "context_after_install": {
+  "install_locations": [
+   ""
+  ],
+  "names": [
+   "PuTTY CAC 0.85.3.0 (64-bit)"
+  ],
+  "versions": [
+   "0.85.3.0"
+  ]
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 31,
+ "first_uninstall_output_tail": "",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 16,
+ "second_install_output_tail": ":558]: Note: 1: 2265 2:  3: -2147287035 \r\nMSI (s) (A8:54) [23:00:15:560]: Note: 1: 1402 2: HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (A8:54) [23:00:15:560]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (24:50) [23:00:15:563]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (24:50) [23:00:15:563]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/28/2026  23:00:15 ===\r\n\r\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [
+  "=== Logging stopped: 12/28/2026  23:00:15 ===",
+  "=== Verbose logging stopped: 12/28/2026  23:00:15 ==="
+ ],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 4,
+  "pids": [],
+  "note": "NO_TARGET"
+ },
+ "open_reinstall": "skipped: couldn't open the app ({'exit': 4, 'pids': [], 'note': 'NO_TARGET'})",
+ "event_log_errors": [],
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 16,
+ "second_uninstall_output_tail": "",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "findings (reproduced on retry)",
+ "finished": "2026-12-28T19:02:30",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-28T23:02:29Z",
+  "restarted": "2026-12-23T16:04:43.729136Z",
+  "software_updated": "2026-12-28T23:02:06Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-28/evidence/putty-cac_windows-859-184227-library.png",
+  "inventory": "results/soak/2026-12-28/evidence/putty-cac_windows-859-184227-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-28/putty-cac_windows-859-184227.json",
+ "retry_of": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-28/putty-cac_windows-859-182231.json"
+}
