@@ -2855,15 +2855,17 @@
    ]
   }
  },
- "62869": {
-  "head": "a63ba8f6001f82e3509a1660cfe2ad19c2fc5975",
+ "62873": {
+  "head": "b1040d8d3915c4cabc1fab943eebc6c64cf997b8",
   "verdict": "pass",
-  "checked": "2026-12-27T16:57:44",
+  "checked": "2026-12-27T21:41:27",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
+   "blip/darwin": "pass",
    "clipy/darwin": "pass",
+   "crest-browser/darwin": "pass",
    "dockview/darwin": "pass",
    "firefox@nightly/darwin": "pass",
    "jabref/windows": "pass",
@@ -2876,11 +2878,50 @@
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62869,
-    "head": "a63ba8f6001f82e3509a1660cfe2ad19c2fc5975",
+    "number": 62873,
+    "head": "b1040d8d3915c4cabc1fab943eebc6c64cf997b8",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "blip/darwin",
+     "changes": [
+      "version 1.2.9 \u2192 1.2.10",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.2.9 \u2192 1.2.10"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (27.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/blip/darwin.json",
+     "host_pending": false
+    },
     {
      "slug": "clipy/darwin",
      "changes": [
@@ -2918,6 +2959,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/clipy/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "crest-browser/darwin",
+     "changes": [
+      "version 0.13.8 \u2192 0.14.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "0.13.8 \u2192 0.14.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (424.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/crest-browser/darwin.json",
      "host_pending": false
     },
     {
