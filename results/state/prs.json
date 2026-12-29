@@ -2804,15 +2804,15 @@
   "refreshed": "2026-12-18T13:45:26"
  },
  "62876": {
-  "head": "416aa7bcc087e9a3e39375a5e9e3e784aeeb33e5",
-  "verdict": "warn",
-  "checked": "2026-12-28T16:21:49",
+  "head": "c9ec9eff3eeb545dc728f3c5f3cbd8a6178801f9",
+  "verdict": "pass",
+  "checked": "2026-12-29T05:02:21",
   "title": "Fleet-maintained apps (Windows): close and reopen open apps when updating",
   "author": "allenhouchins",
   "association": "MEMBER",
   "apps": {
    "firefox/windows": "pass",
-   "google-chrome/windows": "warn",
+   "google-chrome/windows": "pass",
    "microsoft-teams-arm64/windows": "pass",
    "microsoft-teams/windows": "pass",
    "notepad++/windows": "pass",
@@ -2821,11 +2821,21 @@
    "slack/windows": "pass",
    "zoom/windows": "pass"
   },
-  "host_pending": [],
+  "host_pending": [
+   "firefox/windows",
+   "google-chrome/windows",
+   "microsoft-teams-arm64/windows",
+   "microsoft-teams/windows",
+   "notepad++/windows",
+   "obsidian/windows",
+   "slack-arm64/windows",
+   "slack/windows",
+   "zoom/windows"
+  ],
   "detail": {
    "pr": {
     "number": 62876,
-    "head": "416aa7bcc087e9a3e39375a5e9e3e784aeeb33e5",
+    "head": "c9ec9eff3eeb545dc728f3c5f3cbd8a6178801f9",
     "association": "MEMBER"
    },
    "apps": [
@@ -2852,13 +2862,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/firefox/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "google-chrome/windows",
@@ -2883,13 +2893,13 @@
       },
       {
        "check": "host cycle",
-       "ok": "warn",
-       "detail": "environment (known); [uninstall] first uninstall: app still on host (status failed_uninstall); [uninstall] second uninstall: app still on host (status failed_uninstall) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "warn",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/google-chrome/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "microsoft-teams-arm64/windows",
@@ -2915,12 +2925,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-teams-arm64/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "microsoft-teams/windows",
@@ -2946,12 +2956,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-teams/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "notepad++/windows",
@@ -2976,13 +2986,13 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/notepad++/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "obsidian/windows",
@@ -3003,17 +3013,17 @@
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads, SHA-256 matches (323.7 MB)"
+       "detail": "downloads, SHA-256 matches (238.8 MB)"
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/obsidian/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "slack-arm64/windows",
@@ -3039,12 +3049,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/slack-arm64/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "slack/windows",
@@ -3070,12 +3080,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/slack/windows.json",
-     "host_pending": false
+     "host_pending": true
     },
     {
      "slug": "zoom/windows",
@@ -3100,17 +3110,16 @@
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "pending: queued for the next host run"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/zoom/windows.json",
-     "host_pending": false
+     "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-28T16:29:11"
+  }
  },
  "62903": {
   "head": "7884b21ee48c995526db124e926a6e1295771afa",
@@ -3176,7 +3185,7 @@
  "62969": {
   "head": "501421d4e866c9eb83e84845530025dc14193fb4",
   "verdict": "pass",
-  "checked": "2026-12-29T00:01:19",
+  "checked": "2026-12-29T05:02:06",
   "title": "Fleet-maintained apps (Windows): fix Claude updates and report failed MSIX updates",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -3682,31 +3691,36 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-29T00:11:24"
+  }
  },
- "62966": {
-  "head": "e91b008385d3d3fa4531c97026eb778864c84ca8",
+ "62987": {
+  "head": "0bb87590efbd9de4117988eef4925561e17f21f2",
   "verdict": "pass",
-  "checked": "2026-12-29T00:01:20",
-  "title": "ocenaudio (Windows): unfreeze and skip the hash check for its rolling installer URL",
-  "author": "allenhouchins",
-  "association": "MEMBER",
+  "checked": "2026-12-29T05:01:25",
+  "title": "Update Fleet-maintained apps",
+  "author": "fleet-release",
+  "association": "CONTRIBUTOR",
   "apps": {
-   "ocenaudio/windows": "pass"
+   "cursor-arm64/windows": "pass",
+   "cursor/windows": "pass",
+   "firefox@nightly/darwin": "pass",
+   "ironpython/windows": "pass",
+   "menubarx/darwin": "pass",
+   "superset/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62966,
-    "head": "e91b008385d3d3fa4531c97026eb778864c84ca8",
-    "association": "MEMBER"
+    "number": 62987,
+    "head": "0bb87590efbd9de4117988eef4925561e17f21f2",
+    "association": "CONTRIBUTOR"
    },
    "apps": [
     {
-     "slug": "ocenaudio/windows",
+     "slug": "cursor-arm64/windows",
      "changes": [
-      "version 3.22.4 \u2192 3.22.6",
+      "version 3.36.17 \u2192 3.36.19",
+      "installer URL",
       "SHA-256",
       "patched query"
      ],
@@ -3724,25 +3738,212 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "3.22.4 \u2192 3.22.6"
+       "detail": "3.36.17 \u2192 3.36.19"
       },
       {
        "check": "installer",
        "ok": true,
-       "detail": "downloads (58.6 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
+       "detail": "downloads, SHA-256 matches (165.3 MB)"
       },
       {
        "check": "host cycle",
-       "ok": true,
-       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
       }
      ],
      "verdict": "pass",
-     "path": "ee/maintained-apps/outputs/ocenaudio/windows.json",
+     "path": "ee/maintained-apps/outputs/cursor-arm64/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "cursor/windows",
+     "changes": [
+      "version 3.36.17 \u2192 3.36.19",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.36.17 \u2192 3.36.19"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (174.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/cursor/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "firefox@nightly/darwin",
+     "changes": [
+      "installer URL",
+      "SHA-256"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (179.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/firefox@nightly/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "ironpython/windows",
+     "changes": [
+      "version 3.4.2.1000 \u2192 3.4.3.1000",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.4.2.1000 \u2192 3.4.3.1000"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (7.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/ironpython/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "menubarx/darwin",
+     "changes": [
+      "version 1.7.6 \u2192 1.7.7",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.7.6 \u2192 1.7.7"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (10.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/menubarx/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "superset/darwin",
+     "changes": [
+      "version 2.1.0 \u2192 2.2.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2.1.0 \u2192 2.2.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (250.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/superset/darwin.json",
      "host_pending": false
     }
    ]
-  },
-  "refreshed": "2026-12-29T00:11:24"
+  }
  }
 }
