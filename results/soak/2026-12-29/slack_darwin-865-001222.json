@@ -1,0 +1,143 @@
+{
+ "slug": "slack/darwin",
+ "host": 865,
+ "kind": "patch_when_closed",
+ "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "started": "2026-12-29T00:12:22",
+ "findings": [],
+ "outcome": "pass",
+ "scenario": {
+  "slug": "slack/darwin",
+  "host": 865,
+  "title_id": 12956,
+  "older": "4.53.292",
+  "newest": "4.53.304",
+  "phase": "closed",
+  "started": "2026-12-29T04:12:22+00:00",
+  "started_local": "2026-12-29T00:12:22",
+  "findings": [],
+  "observations": [
+   {
+    "at": "2026-12-29T04:15:16+00:00",
+    "last_install": {
+     "uuid": "546550a5-50b3-4c3f-880e-a7609bcdf8af",
+     "status": "failed_install",
+     "skipped_install": true,
+     "installed_versions": [
+      "4.53.292"
+     ]
+    },
+    "versions": [
+     "4.53.292"
+    ],
+    "app_running": true,
+    "policy": "fail"
+   },
+   {
+    "at": "2026-12-29T08:58:28+00:00",
+    "last_install": {
+     "uuid": "5caa86f7-1713-4688-9ce3-3a042c60671e",
+     "status": "failed_install",
+     "skipped_install": true,
+     "installed_versions": [
+      "4.53.292"
+     ]
+    },
+    "versions": [
+     "4.53.292"
+    ],
+    "app_running": true,
+    "policy": "fail"
+   },
+   {
+    "at": "2026-12-29T13:40:51+00:00",
+    "last_install": {
+     "uuid": "6bd4a551-d915-4bcf-9b6f-acd3981a0c02",
+     "status": "installed",
+     "skipped_install": false,
+     "installed_versions": [
+      "4.53.304"
+     ]
+    },
+    "versions": [
+     "4.53.304"
+    ],
+    "policy": "pass",
+    "app_running": false
+   }
+  ],
+  "pin_older": 200,
+  "old_install_request": 202,
+  "old_install_status": "installed",
+  "old_install_seconds": 16,
+  "old_install_output_tail": "Installing software...\nSuccess\ninstaller: Package name is Slack-4.53.292-macOS\ninstaller: Upgrading at base path /\ninstaller: The upgrade was successful.\n",
+  "old_install_error_markers": [],
+  "old_install_app_lines": [],
+  "pin_latest": 200,
+  "pin_latest_statuses": [
+   200
+  ],
+  "context_old": {
+   "path": "/Applications/Slack.app",
+   "bundle": "0:80 0775",
+   "executable": "0:80 0775",
+   "exe": "/Applications/Slack.app/Contents/MacOS/Slack",
+   "bundle_id": "com.tinyspeck.slackmacgap",
+   "versions": [
+    "4.53.292"
+   ]
+  },
+  "open_open": {
+   "exit": 0,
+   "pids": [
+    "70234"
+   ],
+   "note": null
+  },
+  "target": {
+   "plat": "darwin",
+   "app": "/Applications/Slack.app",
+   "exe": "/Applications/Slack.app/Contents/MacOS/Slack",
+   "bundle_id": "com.tinyspeck.slackmacgap"
+  },
+  "pids": [
+   "70234"
+  ],
+  "before_uuid": "3f08c521-4fdd-4bf0-85fb-382fec62743a",
+  "patch_on": 200,
+  "policy": {
+   "id": 1292,
+   "name": "macOS - Slack up to date",
+   "patch_when_closed": true,
+   "continuous_automations_enabled": true,
+   "patch_title": 12956,
+   "install_title": 12956
+  },
+  "opened_at": "2026-12-29T04:13:49+00:00",
+  "first_attempt": {
+   "uuid": "546550a5-50b3-4c3f-880e-a7609bcdf8af",
+   "status": "failed_install",
+   "skipped_install": true,
+   "installed_versions": [
+    "4.53.292"
+   ]
+  },
+  "close_close": "",
+  "closed_at": "2026-12-29T08:58:59+00:00",
+  "patch_installed_at": "2026-12-29T08:59:17.152036Z",
+  "patched_after_close_minutes": 0.3,
+  "patch_seen_after_close_hours": 4.7,
+  "patched_query_passes": true,
+  "end_close": "",
+  "patch_off": 200,
+  "policy_after_patch_off": null,
+  "end_uninstall_request": 202,
+  "end_uninstall_status": null,
+  "end_uninstall_seconds": 31,
+  "end_uninstall_output_tail": "s/*.slack doesn't exist.\nremoving /Users/<user>/Library/HTTPStorages/com.tinyspeck.slackmacgap.binarycookies.\nremoving /Users/<user>/Library/HTTPStorages/com.tinyspeck.slackmacgap.\n/Users/<user>/Library/Logs/Slack doesn't exist.\nremoving /Users/<user>/Library/Preferences/ByHost/com.tinyspeck.slackmacgap.ShipIt.81FCA5C3-07BB-555A-92D1-9718D55778A7.plist.\n/Users/<user>/Library/Preferences/com.tinyspeck.slackmacgap* doesn't exist.\n/Users/<user>/Library/Saved Application State/com.tinyspeck.slackmacgap.savedState doesn't exist.\n/Users/<user>/Library/WebKit/com.tinyspeck.slackmacgap doesn't exist.\n",
+  "end_uninstall_exit_code": 0,
+  "ended": "2026-12-29T13:42:37+00:00"
+ },
+ "finished": "2026-12-29T09:42:37",
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-29/slack_darwin-865-001222.json"
+}
