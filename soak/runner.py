@@ -475,13 +475,28 @@ def start_watch(host):
     return host_snapshot(host)
 
 
+def own_restart(rec, when):
+    """True when `when` (Fleet's last_restarted_at) falls in a restart this cycle made itself (restarts.after_uninstall):
+    Google Drive's cycle restarts the host after its uninstall, and counting that as the host dropping out turned its
+    only good cycle on 863 (2026-12-14) into "host unreliable", so it went 37 days without a counted cycle."""
+    for r in rec.get("restarts_in_cycle") or []:
+        if r.get("result") != "restarted" or not r.get("at"):
+            continue
+        end = utc(r["at"])
+        start = utc(r["requested"]) if r.get("requested") else end - datetime.timedelta(minutes=45)
+        if start - datetime.timedelta(minutes=1) <= when <= end + datetime.timedelta(minutes=1):
+            return True
+    return False
+
+
 def disruption(rec):
     """Why the host can't be trusted for this cycle: it restarted (Fleet's last_restarted_at moved; it's computed from
     uptime, so allow some jitter) or was seen offline. The VMs' Mac is managed with FileVault, so a restart leaves
     them down until someone logs in."""
     a, b = rec.get("host_at_start") or {}, rec.get("host_at_end") or {}
     why = []
-    if a.get("restarted") and b.get("restarted") and abs((utc(b["restarted"]) - utc(a["restarted"])).total_seconds()) > 300:
+    if a.get("restarted") and b.get("restarted") and abs((utc(b["restarted"]) - utc(a["restarted"])).total_seconds()) > 300 \
+            and not own_restart(rec, utc(b["restarted"])):
         why.append(f"restarted at {b['restarted']}")
     if HOST_OFFLINE_SEEN:
         why.append(f"offline at {HOST_OFFLINE_SEEN[0]}")

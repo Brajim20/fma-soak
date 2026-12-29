@@ -66,16 +66,19 @@ def uptime(host):
 
 def blocked(host, now=None):
     """Slugs blocked on this host by a restart it hasn't had yet. A block ends once Fleet's last_restarted_at is
-    after it (that field lags up to ~1 h behind a real restart, which only delays the unblock)."""
+    after it (that field lags up to ~1 h behind a real restart, which only delays the unblock), or after
+    restart.block_hours: a host nobody restarts (864 and 862 since 2026-12-05) otherwise kept Google Drive blocked for
+    weeks, while the next try would just restart it (max_per_day is per day)."""
     s = load(host)
     if not s.get("blocked"):
         return set()
+    cutoff = (now or now_utc()) - datetime.timedelta(hours=cfg().get("block_hours", 24))
     st, d = R.api("GET", f"/hosts/{host}")
     last = R.utc(((d.get("host") or {}).get("last_restarted_at")) if st == 200 else None)
     # restart.unblock {slug: ISO UTC}: blocks set before that time end (the harness learned to handle the app)
     unblock = {k: R.utc(v) for k, v in cfg().get("unblock", {}).items()}
     keep = {k: v for k, v in s["blocked"].items()
-            if not (last and last > R.utc(v)) and not (k in unblock and R.utc(v) < unblock[k])}
+            if not (last and last > R.utc(v)) and not (k in unblock and R.utc(v) < unblock[k]) and R.utc(v) > cutoff}
     if keep != s["blocked"]:
         s["blocked"] = keep
         save(host, s)
@@ -136,8 +139,9 @@ def after_uninstall(host, plat, rec, label, restart=restart):
     tail = str(rec.get(f"{label}_output_tail") or "")
     if plat != "windows" or not PENDING.search(tail):
         return False
+    asked = now_utc().isoformat(timespec="seconds")
     r = restart(host, f"{label} left a restart pending")
-    rec.setdefault("restarts_in_cycle", []).append({"after": label, "result": r,
+    rec.setdefault("restarts_in_cycle", []).append({"after": label, "result": r, "requested": asked,
                                                     "at": now_utc().isoformat(timespec="seconds")})
     if r == "restarted":
         rec.setdefault("restarted_after", []).append(label)

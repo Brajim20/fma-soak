@@ -552,6 +552,8 @@
    859
   ],
   "max_per_day": 4,
+  "_block_hours_doc": "a block also ends this many hours after it was set, restart or not: 864 and 862 had no restart from 2026-12-05 and kept Google Drive blocked for weeks; the next try restarts the host again (max_per_day). The cycle's own restarts after an uninstall (restarts_in_cycle) don't count as the host dropping out (runner.own_restart).",
+  "block_hours": 24,
   "wait_minutes": 25,
   "_unblock_doc": "blocks set before these times end: Google Drive was blocked on every Windows host 2026-11-21..28 because its uninstall always leaves a restart pending; since 2026-11-29 the cycle restarts the host after that uninstall (restarts.after_uninstall), which takes 2 restarts per cycle, so max_per_day went 2 -> 4",
   "unblock": {
