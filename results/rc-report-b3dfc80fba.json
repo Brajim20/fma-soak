@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 321,
+ "current_runs": 496,
  "regressions": [
   {
    "app": "1password/windows@862",
@@ -142,6 +142,29 @@
    "passes_elsewhere": []
   },
   {
+   "app": "grammarly-desktop/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-26/grammarly-desktop_windows-863-005410.json",
+   "current_record": "soak/2026-12-29/grammarly-desktop_windows-863-002136.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "hp-prime-virtual-calculator/windows@859",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -170,7 +193,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/postman_windows-863-103835.json",
-   "current_record": "soak/2026-12-28/postman_windows-863-213200.json",
+   "current_record": "soak/2026-12-29/postman_windows-863-003246.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -181,25 +204,6 @@
    ],
    "why": "passed on the baseline",
    "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
-   "app": "signal/darwin@865",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-28/signal_darwin-865-061325.json",
-   "current_record": "soak/2026-12-28/signal_darwin-865-202439.json",
-   "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 39 min later: /Library/LaunchAgents/com.google.keystone.agent.plist"
-   ],
-   "triaged": [],
-   "why": "passed on the baseline",
-   "reproduced": false,
    "cause": null,
    "check": null,
    "passed_on_current": null,
@@ -298,7 +302,9 @@
    "check": null,
    "passed_on_current": null,
    "baseline_elsewhere": [],
-   "passes_elsewhere": []
+   "passes_elsewhere": [
+    864
+   ]
   },
   {
    "app": "claude/windows@863",
@@ -319,14 +325,48 @@
    "check": null,
    "passed_on_current": null,
    "baseline_elsewhere": [],
-   "passes_elsewhere": []
+   "passes_elsewhere": [
+    864
+   ]
   }
  ],
  "same_build": [],
  "new_check": [],
  "elsewhere": [],
- "host_only": [],
+ "host_only": [
+  {
+   "app": "signal/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/signal_darwin-865-061325.json",
+   "current_record": "soak/2026-12-28/signal_darwin-865-202439.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 39 min later: /Library/LaunchAgents/com.google.keystone.agent.plist"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    860
+   ]
+  }
+ ],
  "fixed": [
+  {
+   "app": "gnupg/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-23/gnupg_windows-859-080323.json",
+   "current_record": "soak/2026-12-29/gnupg_windows-859-023708.json",
+   "findings": [],
+   "triaged": []
+  },
   {
    "app": "microsoft-defender/darwin@865",
    "kind": "update_path",
@@ -338,6 +378,6 @@
    "triaged": []
   }
  ],
- "compared": 172,
+ "compared": 227,
  "canaries_not_yet_on_current": []
 }
