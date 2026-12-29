@@ -1,0 +1,31 @@
+{
+ "scenario": "second explorer.exe (#51127)",
+ "date": "2026-12-29",
+ "host": 863,
+ "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "apps": [
+  {
+   "slug": "grammarly-desktop/windows",
+   "outcome": "findings (reproduced on retry)",
+   "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-29/grammarly-desktop_windows-863-002136.json",
+   "cleanup": "removed"
+  },
+  {
+   "slug": "postman/windows",
+   "outcome": "findings (reproduced on retry)",
+   "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-29/postman_windows-863-003246.json",
+   "cleanup": "kept: canary"
+  }
+ ],
+ "probe": {
+  "execution_id": "72a2ab4e-ac23-4ba3-b322-e54e18f24ad2",
+  "exit_code": 3,
+  "output": "BEFORE explorer_count=0 user=\r\nRUN one-explorer exit=1 secs=1 :: Error: Cannot validate argument on parameter 'User'. The argument is null or empty. Provide an argument that is not null or empty, and then try the command again.\r\r\nNO_USER\r\n\nscript execution error: exit status 3",
+  "verdict": "probe inconclusive",
+  "one": "RUN one-explorer exit=1 secs=1 :: Error: Cannot validate argument on parameter 'User'. The argument is null or empty. Provide an argument that is not null or empty, and then try the command again.",
+  "two": "",
+  "counts": []
+ },
+ "extra_explorer": "NO_USER\r\n\nscript execution error: exit status 3",
+ "closed_extra": "STOPPED=0 EXPLORER_COUNT=0"
+}
