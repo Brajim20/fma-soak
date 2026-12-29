@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204), 5.1.0-rc.2612232310 (b3dfc80fba)
 
-**1. Runs** — 17629 cycles: pass 9745, findings 1644, flaky 74, environment 1290, harness 9, skipped 4867
+**1. Runs** — 17706 cycles: pass 9808, findings 1651, flaky 74, environment 1297, harness 9, skipped 4867
 
-**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 559/932, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 24/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 334/657, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 572/932, twice_daily 9/10 on time, daily 14/15 on time, twice_weekly 24/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 367/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -344,6 +344,7 @@
 | #62871 | closed | Fleet-maintained apps: Logi Options+ (Windows) reinstall leaves Logi Plugin Service behind after uninstall |
 | #62899 | closed | Fleet-maintained apps: RVTools (Windows) can't be added (installer URL 404s; catalog pinned at 4.7.1) |
 | #62961 | closed | Fleet-maintained apps: Box Tools (macOS) uninstall leaves its own LaunchAgents behind |
+| #62977 | open | Fleet-maintained apps: Google Drive (Windows) reinstall over the same version fails with exit 1638 |
 
 **4. Build changes**
 
@@ -657,13 +658,14 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
 ### 5.1.0-rc.2612182147 (40a33ae204) → 5.1.0-rc.2612232310 (b3dfc80fba)
-240 app runs seen on both builds; 20 changed.
+286 app runs seen on both builds; 22 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
 | 1password/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | adobe-acrobat-reader/windows@863 (lifecycle) | findings | environment | changed |
 | asana/windows@863 (update_path) | pass | findings | 🔴 regressed |
+| box-tools/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | claude/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
 | claude/windows@863 (update_path) | pass | findings | 🔴 regressed |
 | figma/windows@863 (update_path) | pass | findings | 🔴 regressed |
@@ -676,6 +678,7 @@
 | megasync/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | microsoft-defender/darwin@865 (update_path) | findings | pass | ✅ fixed |
 | postman/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
+| rvtools/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | signal/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | signal/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
 | signal/windows@863 (update_path) | pass | findings | 🔴 regressed |
