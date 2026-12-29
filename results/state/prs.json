@@ -3197,9 +3197,7 @@
    "windows-app-arm64/windows": "pass",
    "windows-app/windows": "pass"
   },
-  "host_pending": [
-   "windows-app/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62969,
@@ -3665,15 +3663,16 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/windows-app/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-29T15:02:33"
  },
  "63020": {
   "head": "2b8dbd97b9ee1fc4f170337e8e04b9a32cdecdfb",
@@ -5738,7 +5737,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-29T15:02:34"
  },
  "63009": {
   "head": "02d2a8bbba11dcdf5794d14878ed23b3d2b07baf",
@@ -5798,11 +5798,6 @@
    "gpg4win/windows": "pass"
   },
   "host_pending": [
-   "4k-video-downloader-plus/windows",
-   "adobe-creative-cloud/windows",
-   "advanced-installer/windows",
-   "agent-ransack/windows",
-   "air-explorer/windows",
    "airparrot/windows",
    "allway-sync/windows",
    "amazon-dcv-client/windows",
@@ -5877,13 +5872,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/4k-video-downloader-plus/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "adobe-creative-cloud/windows",
@@ -5909,12 +5904,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: this installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/adobe-creative-cloud/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "advanced-installer/windows",
@@ -5939,13 +5934,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/advanced-installer/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "agent-ransack/windows",
@@ -5971,12 +5966,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: zip installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/agent-ransack/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "air-explorer/windows",
@@ -6001,13 +5996,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/air-explorer/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "airparrot/windows",
@@ -7343,6 +7338,7 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-29T15:02:34"
  }
 }
