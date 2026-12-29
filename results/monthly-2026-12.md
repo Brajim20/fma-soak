@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204), 5.1.0-rc.2612232310 (b3dfc80fba)
 
-**1. Runs** — 17265 cycles: pass 9444, findings 1597, flaky 72, environment 1281, harness 9, skipped 4862
+**1. Runs** — 17454 cycles: pass 9599, findings 1627, flaky 73, environment 1284, harness 9, skipped 4862
 
-**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 396/932, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 253/657, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 998/982 (101.6%), quarter 1/1 this week 467/932, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 24/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 296/657, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -341,8 +341,8 @@
 | #62806 | closed | Fleet-maintained apps: MEGAsync (Windows) can't be added (SHA-256 mismatch; catalog frozen at 7.0.0.3) |
 | #62807 | closed | Fleet-maintained apps: CustomShortcuts (macOS) can't be added (SHA-256 mismatch; catalog pinned at 2.0.1) |
 | #62870 | open | Fleet-maintained apps: ocenaudio (Windows) can't be added again (SHA-256 mismatch; catalog frozen at 3.22.4) |
-| #62871 | open | Fleet-maintained apps: Logi Options+ (Windows) reinstall leaves Logi Plugin Service behind after uninstall |
-| #62899 | open | Fleet-maintained apps: RVTools (Windows) can't be added (installer URL 404s; catalog pinned at 4.7.1) |
+| #62871 | closed | Fleet-maintained apps: Logi Options+ (Windows) reinstall leaves Logi Plugin Service behind after uninstall |
+| #62899 | closed | Fleet-maintained apps: RVTools (Windows) can't be added (installer URL 404s; catalog pinned at 4.7.1) |
 
 **4. Build changes**
 
@@ -656,12 +656,26 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
 ### 5.1.0-rc.2612182147 (40a33ae204) → 5.1.0-rc.2612232310 (b3dfc80fba)
-67 app runs seen on both builds; 3 changed.
+182 app runs seen on both builds; 17 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
+| 1password/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | adobe-acrobat-reader/windows@863 (lifecycle) | findings | environment | changed |
+| asana/windows@863 (update_path) | pass | findings | 🔴 regressed |
+| claude/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
+| claude/windows@863 (update_path) | pass | findings | 🔴 regressed |
+| figma/windows@863 (update_path) | pass | findings | 🔴 regressed |
+| firefox@nightly/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
+| firefox@nightly/windows@863 (update_path) | pass | findings | 🔴 regressed |
+| google-chrome/darwin@865 (update_path) | pass | flaky | 🔴 regressed |
 | hp-prime-virtual-calculator/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
+| microsoft-defender/darwin@865 (update_path) | findings | pass | ✅ fixed |
+| postman/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
+| signal/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
+| signal/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
+| signal/windows@863 (update_path) | pass | findings | 🔴 regressed |
+| slack/windows@863 (update_path) | pass | findings | 🔴 regressed |
 | sublime-text/windows@861 (update_path) | skipped | findings | changed |
 
 **5. Plan changes**

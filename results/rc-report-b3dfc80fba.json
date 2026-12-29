@@ -3,8 +3,144 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 132,
+ "current_runs": 321,
  "regressions": [
+  {
+   "app": "1password/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-26/1password_windows-862-004020.json",
+   "current_record": "soak/2026-12-28/1password_windows-862-230818.json",
+   "findings": [
+    "S2: the Application event log has errors naming the app after Fleet installed and opened it: 1000 Application Error: Faulting application name: 1Password.exe, version: 8.12.50.20, time stamp: 0x6aff2dc4 Faulting module name: index.node, version: 0.0.0.0, time stamp: 0x6b207626 Exception code: 0xc0000409 Fault offset: 0x0000000006eafdbd"
+   ],
+   "triaged": [
+    "not a bug: 1Password's own index.node faults (c0000409, same offset) on all x64 hosts incl. 859 (2026-11-20) and on 8.12.44 too; every Fleet step passes (installed, inventory 8.12.46, patched passes). Same class as power-automate/zen-browser"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "asana/windows@863",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/asana_windows-863-113138.json",
+   "current_record": "soak/2026-12-28/asana_windows-863-221755.json",
+   "findings": [
+    "S1: patched query passes with 2.12.0 installed: the patch policy can't see this host is outdated",
+    "install: install of 2.12.0 ended as failed_install; upgrade not tested"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "figma/windows@863",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/figma_windows-863-105834.json",
+   "current_record": "soak/2026-12-28/figma_windows-863-214228.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "new failure shape install",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "figma/windows@863",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-22/figma_windows-863-141630.json",
+   "current_record": "soak/2026-12-28/figma_windows-863-224302.json",
+   "findings": [
+    "S1: patched query passes with 126.13.5 installed: the patch policy can't see this host is outdated",
+    "install: install of 126.13.5 ended as failed_install; upgrade not tested"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "firefox@nightly/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/firefox@nightly_windows-863-102335.json",
+   "current_record": "soak/2026-12-28/firefox@nightly_windows-863-200817.json",
+   "findings": [
+    "S3: first install: Fleet says installed but the app isn't on the host",
+    "S1: inventory never reported the app after install + refetch",
+    "S3: second install: Fleet says installed but the app isn't on the host"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "firefox@nightly/windows@863",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/firefox@nightly_windows-863-114423.json",
+   "current_record": "soak/2026-12-28/firefox@nightly_windows-863-230537.json",
+   "findings": [
+    "S1: patched query passes with 164.2612.1721.0 installed: the patch policy can't see this host is outdated"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
   {
    "app": "hp-prime-virtual-calculator/windows@859",
    "kind": "lifecycle",
@@ -13,9 +149,11 @@
    "baseline_record": "soak/2026-12-22/hp-prime-virtual-calculator_windows-859-155046.json",
    "current_record": "soak/2026-12-28/hp-prime-virtual-calculator_windows-859-164614.json",
    "findings": [
-    "leftover: the uninstall left 1 item the install created, still there 30 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{56DDDFB8-7F79-4480-89D5-25E1F52AB28F}"
+    "leftover: the uninstall left 1 item the install created, still there 30 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{56DDDFB8-7F79-4480-89D5-25E1F52AB28F}",
+    "leftover: the uninstall left 1 item the install created, still there 147 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{56DDDFB8-7F79-4480-89D5-25E1F52AB28F}"
    ],
    "triaged": [
+    "not a bug: {56DDDFB8-...} is NOT HP Prime's key, it's Apple Bonjour 3.1.0.1 (DisplayName Bonjour, Apple Inc., upgrade code {46AE3251-...}), the bundled shared Apple runtime; HP Prime itself is removed. Shared Bonjour left out on purpose, same as elgato-camera-hub (#61301 reasoning). Live 859/861/862 2026-12-14",
     "not a bug: {56DDDFB8-...} is NOT HP Prime's key, it's Apple Bonjour 3.1.0.1 (DisplayName Bonjour, Apple Inc., upgrade code {46AE3251-...}), the bundled shared Apple runtime; HP Prime itself is removed. Shared Bonjour left out on purpose, same as elgato-camera-hub (#61301 reasoning). Live 859/861/862 2026-12-14"
    ],
    "why": "passed on the baseline",
@@ -25,36 +163,181 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
+  },
+  {
+   "app": "postman/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/postman_windows-863-103835.json",
+   "current_record": "soak/2026-12-28/postman_windows-863-213200.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "signal/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/signal_darwin-865-061325.json",
+   "current_record": "soak/2026-12-28/signal_darwin-865-202439.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 39 min later: /Library/LaunchAgents/com.google.keystone.agent.plist"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "signal/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/signal_windows-863-111045.json",
+   "current_record": "soak/2026-12-28/signal_windows-863-215312.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "signal/windows@863",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/signal_windows-863-115009.json",
+   "current_record": "soak/2026-12-28/signal_windows-863-231819.json",
+   "findings": [
+    "S1: patched query passes with 8.39.1 installed: the patch policy can't see this host is outdated",
+    "install: install of 8.39.1 ended as failed_install; upgrade not tested"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "slack/windows@863",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-22/slack_windows-863-145451.json",
+   "current_record": "soak/2026-12-28/slack_windows-863-232838.json",
+   "findings": [
+    "S1: patched query passes with 4.53.292 installed: the patch policy can't see this host is outdated"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
   }
  ],
- "catalog": [],
+ "catalog": [
+  {
+   "app": "claude/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/claude_windows-863-103102.json",
+   "current_record": "soak/2026-12-28/claude_windows-863-210018.json",
+   "findings": [
+    "S3: first install: Fleet says installed but the app isn't on the host",
+    "S1: inventory never reported the app after install + refetch",
+    "S3: second install: Fleet says installed but the app isn't on the host"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: 19.39161.7 -> 20.3155.2",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "claude/windows@863",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-23/claude_windows-863-064550.json",
+   "current_record": "soak/2026-12-28/claude_windows-863-223050.json",
+   "findings": [
+    "S1: patched query passes with 19.39161.7 installed: the patch policy can't see this host is outdated"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: same version, manifest changed (scripts, hash or queries)",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  }
+ ],
  "same_build": [],
  "new_check": [],
  "elsewhere": [],
  "host_only": [],
- "fixed": [],
- "compared": 63,
- "canaries_not_yet_on_current": [
-  "claude/darwin",
-  "claude/windows",
-  "docker-desktop/darwin",
-  "figma/darwin",
-  "firefox/darwin",
-  "firefox/windows",
-  "firefox@developer-edition/windows",
-  "firefox@nightly/windows",
-  "fleet-desktop/darwin",
-  "google-chrome/darwin",
-  "google-chrome/windows",
-  "microsoft-defender/darwin",
-  "onedrive/darwin",
-  "postman/darwin",
-  "postman/windows",
-  "santa/darwin",
-  "signal/darwin",
-  "signal/windows",
-  "teleport-suite/darwin",
-  "zoom/darwin",
-  "zoom/windows"
- ]
+ "fixed": [
+  {
+   "app": "microsoft-defender/darwin@865",
+   "kind": "update_path",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-27/microsoft-defender_darwin-865-134420.json",
+   "current_record": "soak/2026-12-28/microsoft-defender_darwin-865-221559.json",
+   "findings": [],
+   "triaged": []
+  }
+ ],
+ "compared": 172,
+ "canaries_not_yet_on_current": []
 }
