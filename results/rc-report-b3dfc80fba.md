@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612232310 (b3dfc80fba)
 
-Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 573 · compared on both builds: 272
+Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 667 · compared on both builds: 307
 
 **12 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -28,10 +28,4 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | claude/windows@863 | lifecycle | 19.39161.7 -> 20.3155.2 | S3: first install: Fleet says installed but the app isn't on the host<br>S1: inventory never reported the app after install + refetch<br>S3: second install: Fleet says installed but the app isn't on the host | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 | claude/windows@863 | update_path | same version, manifest changed (scripts, hash or queries) | S1: patched query passes with 19.39161.7 installed: the patch policy can't see this host is outdated | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host |
 
-**This host only (1)**: the same app, path and catalog passes on other hosts with the same CPU on this build, so the host is the first suspect. A regression that only shows on some hosts lands here too: triage each before calling it the host.
-
-| App | Path | Passes on | Findings now | Triaged as |
-|---|---|---|---|---|
-| signal/darwin@865 | lifecycle | 860 | leftover: the uninstall left 1 item the install created, still there 39 min later: /Library/LaunchAgents/com.google.keystone.agent.plist | **new** |
-
-Fixed on this build (3): box-tools/darwin@865 (lifecycle), gnupg/windows@859 (lifecycle), microsoft-defender/darwin@865 (update_path)
+Fixed on this build (5): box-tools/darwin@865 (lifecycle), brave-browser/windows@861 (lifecycle), gnupg/windows@859 (lifecycle), microsoft-defender/darwin@865 (update_path), notion-calendar/windows@862 (lifecycle)
