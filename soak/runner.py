@@ -810,8 +810,48 @@ def install(host, tid, rec, label, via="admin"):
     return s
 
 
+RESULT_WAIT = 90  # seconds to wait for an ended uninstall's result id
+
+
+def uninstall_activity(host, name, after, before):
+    """The script_execution_id of the host's uninstalled_software activity for `name` created at or after `after`
+    (UTC) that isn't `before`, newest first; None if there isn't one in the last 100 activities."""
+    st, d = api("GET", f"/hosts/{host}/activities?per_page=100")
+    for a in (d.get("activities") or []) if st == 200 else []:
+        det = a.get("details") or {}
+        if a.get("type") != "uninstalled_software" or det.get("software_title") != name:
+            continue
+        eid, at = det.get("script_execution_id"), utc(a.get("created_at"))
+        if eid and eid != before and at and at >= after:
+            return eid
+    return None
+
+
+def uninstall_result_id(host, tid, s, before, asked, rec, label, wait=RESULT_WAIT, poll=5):
+    """The new uninstall's script_execution_id. Fleet can show the uninstall as ended (status null) a moment before
+    its result is linked to the title, and reading the id then got nothing: 5% of Windows and 10% of macOS uninstalls
+    had no result (2026-12), among them Google Drive's 3010 on 863 (2026-12-14), so no restart and the next install
+    hit 1610. Polls until a new id shows, then falls back to the host's activities; None (noted in the record) if
+    neither has it."""
+    eid = last_result_id(s, "uninstall")
+    end = time.time() + wait
+    while (not eid or eid == before) and time.time() < end:
+        time.sleep(poll)
+        s = host_sw(host, tid) or s
+        eid = last_result_id(s, "uninstall")
+    if eid and eid != before:
+        return eid
+    eid = uninstall_activity(host, (s or {}).get("name") or "", asked, before)
+    if eid:
+        rec[f"{label}_result_from"] = "activities"
+        return eid
+    rec[f"{label}_result_missing"] = True
+    return None
+
+
 def uninstall(host, tid, rec, label):
     before = last_result_id(host_sw(host, tid), "uninstall")
+    asked = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(seconds=5)
     st, d = api("POST", f"/hosts/{host}/software/{tid}/uninstall")
     rec[f"{label}_request"] = st
     if st >= 300:
@@ -823,7 +863,7 @@ def uninstall(host, tid, rec, label):
         rec[f"{label}_cancelled_after_timeout"] = cancel_pending(host, tid)
     if not_run(host, tid, rec, label, "uninstall", before):
         return s
-    eid = (((s or {}).get("software_package") or {}).get("last_uninstall") or {}).get("script_execution_id")
+    eid = uninstall_result_id(host, tid, s, before, asked, rec, label) if secs is not None else last_result_id(s, "uninstall")
     if eid:
         st, r = api("GET", f"/scripts/results/{eid}")
         rec[f"{label}_output_tail"] = scrub(r.get("output") or "")[-600:]
