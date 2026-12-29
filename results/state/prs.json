@@ -3198,11 +3198,6 @@
    "windows-app/windows": "pass"
   },
   "host_pending": [
-   "affinity-arm64/windows",
-   "affinity/windows",
-   "arc-arm64/windows",
-   "arc/windows",
-   "chatgpt-arm64/windows",
    "chatgpt/windows",
    "claude-arm64/windows",
    "claude/windows",
@@ -3245,12 +3240,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/affinity-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "affinity/windows",
@@ -3276,12 +3271,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/affinity/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "arc-arm64/windows",
@@ -3307,12 +3302,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/arc-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "arc/windows",
@@ -3338,12 +3333,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/arc/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "chatgpt-arm64/windows",
@@ -3369,12 +3364,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/chatgpt-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "chatgpt/windows",
@@ -3687,7 +3682,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-29T00:11:24"
  },
  "62966": {
   "head": "e91b008385d3d3fa4531c97026eb778864c84ca8",
@@ -3699,9 +3695,7 @@
   "apps": {
    "ocenaudio/windows": "pass"
   },
-  "host_pending": [
-   "ocenaudio/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62966,
@@ -3739,15 +3733,16 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/ocenaudio/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-29T00:11:24"
  }
 }
