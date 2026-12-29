@@ -6284,6 +6284,13 @@
       "shape": "add",
       "verdict": "filed #62899: the catalog's pinned installer URL (downloads.dell.com/rvtools/rvtools4.7.1.msi) answers 404, so every add fails with a 422; winget has no working URL either (4.8.2 rejected for a 404)",
       "added": "2026-12-28"
+    },
+    {
+      "app": "box-tools/darwin",
+      "shape": "leftover",
+      "msg_contains": "LaunchAgents/com.",
+      "verdict": "filed #62961: the uninstall script removes only ~/Library/Application Support/Box/Box Edit, never the per-user LaunchAgents com.Box.Box-Edit.launch and com.box.Box-Local-Com-Server.launch that Box registers",
+      "added": "2026-12-28"
     }
   ]
 }
