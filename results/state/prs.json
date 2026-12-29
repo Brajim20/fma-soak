@@ -2821,11 +2821,7 @@
    "slack/windows": "pass",
    "zoom/windows": "pass"
   },
-  "host_pending": [
-   "slack-arm64/windows",
-   "slack/windows",
-   "zoom/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 62876,
@@ -3043,12 +3039,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/slack-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "slack/windows",
@@ -3074,12 +3070,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/slack/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "zoom/windows",
@@ -3104,16 +3100,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/zoom/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-29T09:51:13"
  },
  "62903": {
   "head": "7884b21ee48c995526db124e926a6e1295771afa",
@@ -3201,9 +3198,6 @@
    "windows-app/windows": "pass"
   },
   "host_pending": [
-   "chatgpt/windows",
-   "claude-arm64/windows",
-   "claude/windows",
    "firefox@nightly-arm64/windows",
    "firefox@nightly/windows",
    "imageglass-arm64/windows",
@@ -3398,12 +3392,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/chatgpt/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "claude-arm64/windows",
@@ -3429,12 +3423,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/claude-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "claude/windows",
@@ -3460,12 +3454,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: msix installer can't be a custom package (qa.fleetdm.com takes .exe/.msi) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/claude/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "firefox@nightly-arm64/windows",
@@ -3685,7 +3679,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-29T09:51:13"
  },
  "62992": {
   "head": "eff16a7b4b467116b88509a55a8d0bb9c07b8dfe",
