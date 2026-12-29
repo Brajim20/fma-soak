@@ -2806,7 +2806,7 @@
  "62876": {
   "head": "c9ec9eff3eeb545dc728f3c5f3cbd8a6178801f9",
   "verdict": "warn",
-  "checked": "2026-12-29T05:02:21",
+  "checked": "2026-12-29T09:43:57",
   "title": "Fleet-maintained apps (Windows): close and reopen open apps when updating",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -3113,8 +3113,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-29T05:51:03"
+  }
  },
  "62903": {
   "head": "7884b21ee48c995526db124e926a6e1295771afa",
@@ -3180,7 +3179,7 @@
  "62969": {
   "head": "501421d4e866c9eb83e84845530025dc14193fb4",
   "verdict": "pass",
-  "checked": "2026-12-29T05:02:06",
+  "checked": "2026-12-29T09:43:36",
   "title": "Fleet-maintained apps (Windows): fix Claude updates and report failed MSIX updates",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -3686,32 +3685,151 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-29T05:51:03"
+  }
  },
- "62987": {
-  "head": "0bb87590efbd9de4117988eef4925561e17f21f2",
+ "62992": {
+  "head": "eff16a7b4b467116b88509a55a8d0bb9c07b8dfe",
   "verdict": "pass",
-  "checked": "2026-12-29T05:01:25",
+  "checked": "2026-12-29T09:43:06",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
+   "chrome-remote-desktop-host/darwin": "pass",
+   "creative-force-kelvin/windows": "pass",
+   "creative-force-triad/windows": "pass",
    "cursor-arm64/windows": "pass",
+   "cursor/darwin": "pass",
    "cursor/windows": "pass",
    "firefox@nightly/darwin": "pass",
    "ironpython/windows": "pass",
    "menubarx/darwin": "pass",
+   "stellarium/windows": "pass",
    "superset/darwin": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 62987,
-    "head": "0bb87590efbd9de4117988eef4925561e17f21f2",
+    "number": 62992,
+    "head": "eff16a7b4b467116b88509a55a8d0bb9c07b8dfe",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "chrome-remote-desktop-host/darwin",
+     "changes": [
+      "version 159.0.8154 \u2192 160.0.8195",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "159.0.8154 \u2192 160.0.8195"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads (43.7 MB); sha256 is no_check, so the hash isn't pinned (unchanged by this PR)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/chrome-remote-desktop-host/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "creative-force-kelvin/windows",
+     "changes": [
+      "version 6.17.0 \u2192 6.18.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "6.17.0 \u2192 6.18.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (260.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/creative-force-kelvin/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "creative-force-triad/windows",
+     "changes": [
+      "version 4.8.0 \u2192 4.9.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "4.8.0 \u2192 4.9.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (98.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/creative-force-triad/windows.json",
+     "host_pending": false
+    },
     {
      "slug": "cursor-arm64/windows",
      "changes": [
@@ -3749,6 +3867,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/cursor-arm64/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "cursor/darwin",
+     "changes": [
+      "version 3.36.17 \u2192 3.36.19",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.36.17 \u2192 3.36.19"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (242.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/cursor/darwin.json",
      "host_pending": false
     },
     {
@@ -3898,6 +4055,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/menubarx/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "stellarium/windows",
+     "changes": [
+      "version 26.3 \u2192 26.4",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "26.3 \u2192 26.4"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (483.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/stellarium/windows.json",
      "host_pending": false
     },
     {
