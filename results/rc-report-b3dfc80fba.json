@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 667,
+ "current_runs": 810,
  "regressions": [
   {
    "app": "1password/windows@862",
@@ -50,12 +50,31 @@
    "passes_elsewhere": []
   },
   {
+   "app": "darktable/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-23/darktable_windows-859-180838.json",
+   "current_record": "soak/2026-12-29/darktable_windows-859-160156.json",
+   "findings": [
+    "leftover: the uninstall left 1 item the install created, still there 31 min later: dir:C:\\Program Files\\darktable"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "figma/windows@863",
    "kind": "lifecycle",
    "baseline": "findings",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/figma_windows-863-105834.json",
-   "current_record": "soak/2026-12-28/figma_windows-863-214228.json",
+   "current_record": "soak/2026-12-29/figma_windows-863-164720.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -101,7 +120,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/firefox@nightly_windows-863-102335.json",
-   "current_record": "soak/2026-12-28/firefox@nightly_windows-863-200817.json",
+   "current_record": "soak/2026-12-29/firefox@nightly_windows-863-151139.json",
    "findings": [
     "S3: first install: Fleet says installed but the app isn't on the host",
     "S1: inventory never reported the app after install + refetch",
@@ -193,7 +212,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/postman_windows-863-103835.json",
-   "current_record": "soak/2026-12-29/postman_windows-863-003246.json",
+   "current_record": "soak/2026-12-29/postman_windows-863-163642.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -211,12 +230,31 @@
    "passes_elsewhere": []
   },
   {
+   "app": "rider/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-23/rider_windows-859-133905.json",
+   "current_record": "soak/2026-12-29/rider_windows-859-132933.json",
+   "findings": [
+    "leftover: the uninstall left 3 items the install created, still there 62 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{041831A1-BDB3-436A-A0B5-5E36C311FDF6}, service:JetBrainsEtwHost.16, task:\\ETW Host Service Updater v16"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "signal/windows@863",
    "kind": "lifecycle",
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/signal_windows-863-111045.json",
-   "current_record": "soak/2026-12-28/signal_windows-863-215312.json",
+   "current_record": "soak/2026-12-29/signal_windows-863-165803.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -276,6 +314,29 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
+  },
+  {
+   "app": "visual-studio-code/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-26/visual-studio-code_windows-863-120907.json",
+   "current_record": "soak/2026-12-29/visual-studio-code_windows-863-182304.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
   }
  ],
  "catalog": [
@@ -285,7 +346,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/claude_windows-863-103102.json",
-   "current_record": "soak/2026-12-28/claude_windows-863-210018.json",
+   "current_record": "soak/2026-12-29/claude_windows-863-160443.json",
    "findings": [
     "S3: first install: Fleet says installed but the app isn't on the host",
     "S1: inventory never reported the app after install + refetch",
@@ -330,7 +391,31 @@
    ]
   }
  ],
- "same_build": [],
+ "same_build": [
+  {
+   "app": "figma/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-27/figma_windows-862-212220.json",
+   "current_record": "soak/2026-12-29/figma_windows-862-155505.json",
+   "findings": [
+    "S3: before it was installed, Fleet lists it as installed ['126.13.7']: another app's inventory matches this title (#51299 shape)"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-28T19:59:58",
+   "baseline_elsewhere": [
+    861
+   ],
+   "passes_elsewhere": [
+    859
+   ]
+  }
+ ],
  "new_check": [],
  "elsewhere": [],
  "host_only": [],
@@ -386,6 +471,6 @@
    "triaged": []
   }
  ],
- "compared": 307,
+ "compared": 352,
  "canaries_not_yet_on_current": []
 }
