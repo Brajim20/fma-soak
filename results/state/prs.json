@@ -139,7 +139,7 @@
  "59487": {
   "head": "7119c6a5f001f2f57a3596e441dee0066e38eb8f",
   "verdict": "fail",
-  "checked": "2026-12-30T09:42:25",
+  "checked": "2026-12-30T13:28:45",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1364,8 +1364,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-30T10:42:51"
+  }
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -3703,7 +3702,7 @@
  "63084": {
   "head": "ade5e601572cd964cec4e1448940b3827b7e4b99",
   "verdict": "pass",
-  "checked": "2026-12-30T09:37:29",
+  "checked": "2026-12-30T13:24:23",
   "title": "1Password (Windows): don't leave a copy running as SYSTEM after installs",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -3752,13 +3751,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-30T10:42:52"
+  }
  },
  "63083": {
   "head": "c44b659648550781bd0a433b568753a6d059ec1d",
   "verdict": "pass",
-  "checked": "2026-12-30T09:37:31",
+  "checked": "2026-12-30T13:24:25",
   "title": "Fix darktable updates not applying on Windows",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -3807,13 +3805,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-30T10:42:52"
+  }
  },
  "63080": {
   "head": "b48ac4cb674b3bac58e46e340fa70792c56ccdce",
   "verdict": "pass",
-  "checked": "2026-12-30T09:39:01",
+  "checked": "2026-12-30T13:25:46",
   "title": "Fleet-maintained apps (Windows): close and reopen 40 more apps when updating",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -5143,19 +5140,21 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-30T10:42:52"
+  }
  },
- "63094": {
-  "head": "7226016c8927fa86a65a6d771c5863ecb1576a11",
+ "63115": {
+  "head": "ac50032079c2e3303751665b1efb30f18124db54",
   "verdict": "fail",
-  "checked": "2026-12-30T09:37:27",
+  "checked": "2026-12-30T13:22:01",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
   "apps": {
+   "7-zip/windows": "pass",
    "asana/windows": "pass",
+   "bettertouchtool/darwin": "pass",
    "busycontacts/darwin": "warn",
+   "cato-enterprise-browser/windows": "pass",
    "cra/darwin": "pass",
    "crest-browser/darwin": "pass",
    "cursor-arm64/windows": "pass",
@@ -5170,6 +5169,8 @@
    "hwmonitor/windows": "pass",
    "kiro/darwin": "pass",
    "kiro/windows": "pass",
+   "krisp/darwin": "pass",
+   "macpacker/darwin": "pass",
    "marked-app/darwin": "pass",
    "milanote/darwin": "pass",
    "obs/darwin": "pass",
@@ -5181,19 +5182,61 @@
    "pritunl/darwin": "pass",
    "pritunl/windows": "pass",
    "rider/windows": "pass",
+   "sabnzbd/darwin": "pass",
+   "sourcetree/windows": "pass",
    "stellarium/windows": "pass",
    "telegram/windows": "pass",
    "tera-term/windows": "pass",
+   "vivaldi/darwin": "warn",
    "vivaldi/windows": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 63094,
-    "head": "7226016c8927fa86a65a6d771c5863ecb1576a11",
+    "number": 63115,
+    "head": "ac50032079c2e3303751665b1efb30f18124db54",
     "association": "CONTRIBUTOR"
    },
    "apps": [
+    {
+     "slug": "7-zip/windows",
+     "changes": [
+      "version 26.06 \u2192 26.07",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "26.06 \u2192 26.07"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (1.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/7-zip/windows.json",
+     "host_pending": false
+    },
     {
      "slug": "asana/windows",
      "changes": [
@@ -5234,6 +5277,45 @@
      "host_pending": false
     },
     {
+     "slug": "bettertouchtool/darwin",
+     "changes": [
+      "version 6.1265 \u2192 6.1267",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "6.1265 \u2192 6.1267"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (114.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/bettertouchtool/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "busycontacts/darwin",
      "changes": [
       "version 2026.4.6 \u2192 2027.1.1",
@@ -5270,6 +5352,45 @@
      ],
      "verdict": "warn",
      "path": "ee/maintained-apps/outputs/busycontacts/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "cato-enterprise-browser/windows",
+     "changes": [
+      "version 1.4.2648.211 \u2192 1.5.2650.245",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.4.2648.211 \u2192 1.5.2650.245"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (165.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/cato-enterprise-browser/windows.json",
      "host_pending": false
     },
     {
@@ -5810,6 +5931,85 @@
      "host_pending": false
     },
     {
+     "slug": "krisp/darwin",
+     "changes": [
+      "version 3.21.4 \u2192 3.22.6",
+      "installer URL",
+      "SHA-256",
+      "patched query",
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.21.4 \u2192 3.22.6"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (259.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/krisp/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "macpacker/darwin",
+     "changes": [
+      "version 1.4.0 \u2192 1.5.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.4.0 \u2192 1.5.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (15.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/macpacker/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "marked-app/darwin",
      "changes": [
       "version 3.2.48 \u2192 3.2.49",
@@ -6239,6 +6439,84 @@
      "host_pending": false
     },
     {
+     "slug": "sabnzbd/darwin",
+     "changes": [
+      "version 5.2.0 \u2192 5.2.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "5.2.0 \u2192 5.2.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (40.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/sabnzbd/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "sourcetree/windows",
+     "changes": [
+      "version 3.4.33 \u2192 3.4.34",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "3.4.33 \u2192 3.4.34"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (22.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/sourcetree/windows.json",
+     "host_pending": false
+    },
+    {
      "slug": "stellarium/windows",
      "changes": [
       "installer URL",
@@ -6349,6 +6627,44 @@
      "host_pending": false
     },
     {
+     "slug": "vivaldi/darwin",
+     "changes": [
+      "version 8.3.4191.64 \u2192 8.3.4191.69",
+      "installer URL",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "8.3.4191.64 \u2192 8.3.4191.69"
+      },
+      {
+       "check": "installer",
+       "ok": "warn",
+       "detail": "downloads (236.3 MB); sha256 is no_check, so the hash isn't pinned"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "warn",
+     "path": "ee/maintained-apps/outputs/vivaldi/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "vivaldi/windows",
      "changes": [
       "version 8.3.4191.64 \u2192 8.3.4191.69",
@@ -6386,6 +6702,1644 @@
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/vivaldi/windows.json",
      "host_pending": false
+    }
+   ]
+  }
+ },
+ "63101": {
+  "head": "e12a1126d96d52d3226efb4ed48492a2e3b0d046",
+  "verdict": "pass",
+  "checked": "2026-12-30T13:24:21",
+  "title": "Fleet-maintained apps (Windows): close and reopen 49 more apps when updating",
+  "author": "allenhouchins",
+  "association": "MEMBER",
+  "apps": {
+   "010-editor/windows": "pass",
+   "another-redis-desktop-manager/windows": "pass",
+   "aptakube/windows": "pass",
+   "arduino-ide/windows": "pass",
+   "bambu-studio/windows": "pass",
+   "burp-suite-community/windows": "pass",
+   "chatbox/windows": "pass",
+   "cmake-app-arm64/windows": "pass",
+   "dax-studio/windows": "pass",
+   "dbeaver-enterprise/windows": "pass",
+   "dbeaverlite/windows": "pass",
+   "dbeaverultimate/windows": "pass",
+   "dngrep-arm64/windows": "pass",
+   "double-commander/windows": "pass",
+   "draftable-desktop/windows": "pass",
+   "enpass/windows": "pass",
+   "evernote/windows": "pass",
+   "fiddler-everywhere/windows": "pass",
+   "firefox-arm64/windows": "pass",
+   "firefox@developer-edition-arm64/windows": "pass",
+   "firefox@esr-arm64/windows": "pass",
+   "foobar2000/windows": "pass",
+   "freelens/windows": "pass",
+   "github-copilot-app-arm64/windows": "pass",
+   "goldendict-ng/windows": "pass",
+   "heidisql/windows": "pass",
+   "hoppscotch/windows": "pass",
+   "imazing/windows": "pass",
+   "jabref/windows": "pass",
+   "kdenlive/windows": "pass",
+   "libreoffice-arm64/windows": "pass",
+   "librewolf/windows": "pass",
+   "localsend/windows": "pass",
+   "mediainfo/windows": "pass",
+   "microsoft-azure-storage-explorer/windows": "pass",
+   "mixxx/windows": "pass",
+   "mpc-hc/windows": "pass",
+   "naps2/windows": "pass",
+   "nomacs/windows": "pass",
+   "nosql-workbench/windows": "pass",
+   "orcaslicer/windows": "pass",
+   "p4v/windows": "pass",
+   "paint-dot-net-arm64/windows": "pass",
+   "reaper/windows": "pass",
+   "sigil/windows": "pass",
+   "stretchly/windows": "pass",
+   "subtitle-edit/windows": "pass",
+   "visual-studio-code@insiders-arm64/windows": "pass",
+   "wiztree/windows": "pass"
+  },
+  "host_pending": [
+   "010-editor/windows",
+   "another-redis-desktop-manager/windows",
+   "aptakube/windows",
+   "arduino-ide/windows",
+   "bambu-studio/windows",
+   "burp-suite-community/windows",
+   "chatbox/windows",
+   "cmake-app-arm64/windows",
+   "dax-studio/windows",
+   "dbeaver-enterprise/windows",
+   "dbeaverlite/windows",
+   "dbeaverultimate/windows",
+   "dngrep-arm64/windows",
+   "double-commander/windows",
+   "draftable-desktop/windows",
+   "enpass/windows",
+   "evernote/windows",
+   "fiddler-everywhere/windows",
+   "firefox-arm64/windows",
+   "firefox@developer-edition-arm64/windows",
+   "firefox@esr-arm64/windows",
+   "foobar2000/windows",
+   "freelens/windows",
+   "github-copilot-app-arm64/windows",
+   "goldendict-ng/windows",
+   "heidisql/windows",
+   "hoppscotch/windows",
+   "imazing/windows",
+   "jabref/windows",
+   "kdenlive/windows",
+   "libreoffice-arm64/windows",
+   "librewolf/windows",
+   "localsend/windows",
+   "mediainfo/windows",
+   "microsoft-azure-storage-explorer/windows",
+   "mixxx/windows",
+   "mpc-hc/windows",
+   "naps2/windows",
+   "nomacs/windows",
+   "nosql-workbench/windows",
+   "orcaslicer/windows",
+   "p4v/windows",
+   "paint-dot-net-arm64/windows",
+   "reaper/windows",
+   "sigil/windows",
+   "stretchly/windows",
+   "subtitle-edit/windows",
+   "visual-studio-code@insiders-arm64/windows",
+   "wiztree/windows"
+  ],
+  "detail": {
+   "pr": {
+    "number": 63101,
+    "head": "e12a1126d96d52d3226efb4ed48492a2e3b0d046",
+    "association": "MEMBER"
+   },
+   "apps": [
+    {
+     "slug": "010-editor/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (27.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/010-editor/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "another-redis-desktop-manager/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (59.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/another-redis-desktop-manager/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "aptakube/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (11.8 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/aptakube/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "arduino-ide/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (161.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/arduino-ide/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "bambu-studio/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (383.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/bambu-studio/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "burp-suite-community/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (487.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/burp-suite-community/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "chatbox/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (242.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/chatbox/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "cmake-app-arm64/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (36.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/cmake-app-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "dax-studio/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (20.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/dax-studio/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "dbeaver-enterprise/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (350.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/dbeaver-enterprise/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "dbeaverlite/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (305.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/dbeaverlite/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "dbeaverultimate/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (397.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/dbeaverultimate/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "dngrep-arm64/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (63.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/dngrep-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "double-commander/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (16.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/double-commander/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "draftable-desktop/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (609.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/draftable-desktop/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "enpass/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (85.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/enpass/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "evernote/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (436.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/evernote/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "fiddler-everywhere/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (207.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/fiddler-everywhere/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "firefox-arm64/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (89.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/firefox-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "firefox@developer-edition-arm64/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (89.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/firefox@developer-edition-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "firefox@esr-arm64/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (80.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/firefox@esr-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "foobar2000/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (8.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/foobar2000/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "freelens/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (168.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/freelens/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "github-copilot-app-arm64/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (450.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/github-copilot-app-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "goldendict-ng/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (149.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/goldendict-ng/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "heidisql/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (17.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/heidisql/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "hoppscotch/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (45.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/hoppscotch/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "imazing/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (223.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/imazing/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "jabref/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (242.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/jabref/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "kdenlive/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (130.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/kdenlive/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "libreoffice-arm64/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (345.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/libreoffice-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "librewolf/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (167.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/librewolf/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "localsend/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (19.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/localsend/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "mediainfo/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (19.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/mediainfo/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "microsoft-azure-storage-explorer/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (187.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/microsoft-azure-storage-explorer/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "mixxx/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (132.7 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/mixxx/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "mpc-hc/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (22.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/mpc-hc/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "naps2/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (51.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/naps2/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "nomacs/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (45.9 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/nomacs/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "nosql-workbench/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (177.8 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/nosql-workbench/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "orcaslicer/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (153.0 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/orcaslicer/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "p4v/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (216.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/p4v/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "paint-dot-net-arm64/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (124.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/paint-dot-net-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "reaper/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (16.5 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/reaper/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "sigil/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (143.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/sigil/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "stretchly/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (169.2 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/stretchly/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "subtitle-edit/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (59.8 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/subtitle-edit/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "visual-studio-code@insiders-arm64/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (239.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/visual-studio-code@insiders-arm64/windows.json",
+     "host_pending": true
+    },
+    {
+     "slug": "wiztree/windows",
+     "changes": [
+      "install script"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (5.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "pending: queued for the next host run"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/wiztree/windows.json",
+     "host_pending": true
     }
    ]
   }
