@@ -96,7 +96,7 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/codemeter-runtime-kit/windows.json), [codemeter-runtime-kit.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/codemeter-runtime-kit.json), [codemeter-runtime-kit_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/codemeter-runtime-kit_install.ps1), [codemeter-runtime-kit_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/codemeter-runtime-kit_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-07-08 Add Windows FMAs (letter C): 13 apps (#48969) \u00b7 issues mentioning it: #60074 (open)"
  },
  {
-  "app": "dell-command-update/windows@862",
+  "app": "dell-command-update/windows@861",
   "shape": "S1",
   "msgs": [
    "inventory never reported the app after install + refetch"
@@ -104,6 +104,18 @@
   "retried": "reproduced on retry",
   "runs": 1,
   "other_host": null,
+  "record": "results/soak/2026-12-29/dell-command-update_windows-861-201549.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/dell-command-update/windows.json), [dell-command-update.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/dell-command-update.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2026-06-04 Add multiple Windows FMAs (#46794) \u00b7 issues mentioning it: #47550 (open), #51145 (open), #50077 (open), #59972 (closed), #37326 (closed)"
+ },
+ {
+  "app": "dell-command-update/windows@862",
+  "shape": "S1",
+  "msgs": [
+   "inventory never reported the app after install + refetch"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": "reproduced on 861 [record](soak/2026-12-29/dell-command-update_windows-861-201549.json)",
   "record": "results/soak/2026-12-29/dell-command-update_windows-862-172023.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/dell-command-update/windows.json), [dell-command-update.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/dell-command-update.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2026-06-04 Add multiple Windows FMAs (#46794) \u00b7 issues mentioning it: #47550 (open), #51145 (open), #50077 (open), #59972 (closed), #37326 (closed)"
  },
@@ -312,6 +324,19 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-dotnet-sdk-10/windows.json), [microsoft-dotnet-sdk-10.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/microsoft-dotnet-sdk-10.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-10-27 Add Microsoft .NET SDK 8, 9, and 10 as Windows FMAs (#56633) \u00b7 issues mentioning it: #56210 (closed)"
  },
  {
+  "app": "sublime-text/windows@862",
+  "shape": "S1",
+  "msgs": [
+   "patched query passes with 4.0.0.421500 installed: the patch policy can't see this host is outdated",
+   "inventory shows [''] after installing 4.2.1.5; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 2,
+  "other_host": null,
+  "record": "results/soak/2026-12-29/sublime-text_windows-862-211246.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/sublime-text/windows.json), [sublime-text.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/sublime-text.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2026-11-02 Check Sublime Text (Windows) version from sublime_text.exe (#57186); 2025-12-01 Add Sublime Text as a Windows FMA (#36448) \u00b7 issues mentioning it: #57187 (open), #57118 (closed), #57810 (closed), #57225 (closed), #44038 (closed)"
+ },
+ {
   "app": "figma/windows@862",
   "shape": "S3",
   "msgs": [
@@ -379,8 +404,32 @@
   ],
   "retried": "reproduced on retry",
   "runs": 2,
-  "other_host": null,
+  "other_host": "reproduced on 860 [record](soak/2026-12-29/menubarx_darwin-860-194644.json)",
   "record": "results/soak/2026-12-29/menubarx_darwin-2779-151425.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/menubarx/darwin.json), [menubarx.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/menubarx.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-06-11 Add macOS Fleet-maintained apps (M) (#47453) \u00b7 issues mentioning it: none"
+ },
+ {
+  "app": "menubarx/darwin@860",
+  "shape": "add",
+  "msgs": [
+   "add failed 500: mismatch in maintained app SHA256 hash"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-29/menubarx_darwin-860-194644.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/menubarx/darwin.json), [menubarx.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/menubarx.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-06-11 Add macOS Fleet-maintained apps (M) (#47453) \u00b7 issues mentioning it: none"
+ },
+ {
+  "app": "menubarx/darwin@865",
+  "shape": "add",
+  "msgs": [
+   "add failed 500: mismatch in maintained app SHA256 hash"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-29/menubarx_darwin-865-194619.json",
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/menubarx/darwin.json), [menubarx.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/menubarx.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-06-11 Add macOS Fleet-maintained apps (M) (#47453) \u00b7 issues mentioning it: none"
  },
  {
@@ -471,6 +520,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/darktable/windows.json), [darktable.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/darktable.json), [darktable_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/darktable_install.ps1), [darktable_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/darktable_uninstall.ps1) \u00b7 last changes: 2026-06-22 Fleet-maintained app updates (#47979); 2026-06-15 Add more Windows FMAs (#47560) \u00b7 issues mentioning it: none"
  },
  {
+  "app": "google-credential-provider-for-windows/windows@862",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 3 items the install created, still there 30 min later: service:GoogleUpdaterInternalService151.0.7910.0, service:GoogleUpdaterService151.0.7910.0, task:\\GoogleSystem\\GoogleUpdater\\GoogleUpdaterTaskSystem151.0.7910.0{4D326344-26F5-43F8-9786-E72D8A8090F6}"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-29/google-credential-provider-for-windows_windows-862-200323.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/google-credential-provider-for-windows/windows.json), [google-credential-provider-for-windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/google-credential-provider-for-windows.json) \u00b7 last changes: 2026-11-19 Unfreeze 16 Fleet-maintained apps that pass validation (#59297); 2026-08-05 Update install script and Fleet-maintained apps (#50499); 2026-03-28 Add GCPW as a Windows FMA (#42619) \u00b7 issues mentioning it: #61920 (open), #28512 (open)"
+ },
+ {
   "app": "google-earth-pro/darwin@2779",
   "shape": "leftover",
   "msgs": [
@@ -478,7 +539,7 @@
   ],
   "retried": "reproduced on retry",
   "runs": 2,
-  "other_host": null,
+  "other_host": "not on 865 (flaky) [record](soak/2026-12-29/google-earth-pro_darwin-865-192458.json)",
   "record": "results/soak/2026-12-29/google-earth-pro_darwin-2779-182911.json",
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/google-earth-pro/darwin.json), [google-earth-pro.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/google-earth-pro.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 last changes: 2026-11-06 Full pass of macOS Fleet-maintained apps (#57894); 2026-06-09 Add macOS Fleet-maintained apps (G) (#47232) \u00b7 issues mentioning it: #51577 (closed), #50020 (closed)"
  },

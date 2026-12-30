@@ -3,29 +3,8 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 810,
+ "current_runs": 896,
  "regressions": [
-  {
-   "app": "1password/windows@862",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-26/1password_windows-862-004020.json",
-   "current_record": "soak/2026-12-28/1password_windows-862-230818.json",
-   "findings": [
-    "S2: the Application event log has errors naming the app after Fleet installed and opened it: 1000 Application Error: Faulting application name: 1Password.exe, version: 8.12.50.20, time stamp: 0x6aff2dc4 Faulting module name: index.node, version: 0.0.0.0, time stamp: 0x6b207626 Exception code: 0xc0000409 Fault offset: 0x0000000006eafdbd"
-   ],
-   "triaged": [
-    "not a bug: 1Password's own index.node faults (c0000409, same offset) on all x64 hosts incl. 859 (2026-11-20) and on 8.12.44 too; every Fleet step passes (installed, inventory 8.12.46, patched passes). Same class as power-automate/zen-browser"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
   {
    "app": "asana/windows@863",
    "kind": "update_path",
@@ -154,6 +133,25 @@
    ],
    "why": "passed on the baseline",
    "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "google-credential-provider-for-windows/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-23/google-credential-provider-for-windows_windows-862-155326.json",
+   "current_record": "soak/2026-12-29/google-credential-provider-for-windows_windows-862-200323.json",
+   "findings": [
+    "leftover: the uninstall left 3 items the install created, still there 30 min later: service:GoogleUpdaterInternalService151.0.7910.0, service:GoogleUpdaterService151.0.7910.0, task:\\GoogleSystem\\GoogleUpdater\\GoogleUpdaterTaskSystem151.0.7910.0{4D326344-26F5-43F8-9786-E72D8A8090F6}"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
    "cause": null,
    "check": null,
    "passed_on_current": null,
@@ -337,6 +335,31 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
+  },
+  {
+   "app": "visual-studio-code/windows@864",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/visual-studio-code_windows-864-144542.json",
+   "current_record": "soak/2026-12-29/visual-studio-code_windows-864-210708.json",
+   "findings": [
+    "S3: first install: Fleet says failed but the app is on the host",
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
   }
  ],
  "catalog": [
@@ -418,7 +441,31 @@
  ],
  "new_check": [],
  "elsewhere": [],
- "host_only": [],
+ "host_only": [
+  {
+   "app": "1password/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-26/1password_windows-862-004020.json",
+   "current_record": "soak/2026-12-28/1password_windows-862-230818.json",
+   "findings": [
+    "S2: the Application event log has errors naming the app after Fleet installed and opened it: 1000 Application Error: Faulting application name: 1Password.exe, version: 8.12.50.20, time stamp: 0x6aff2dc4 Faulting module name: index.node, version: 0.0.0.0, time stamp: 0x6b207626 Exception code: 0xc0000409 Fault offset: 0x0000000006eafdbd"
+   ],
+   "triaged": [
+    "not a bug: 1Password's own index.node faults (c0000409, same offset) on all x64 hosts incl. 859 (2026-11-20) and on 8.12.44 too; every Fleet step passes (installed, inventory 8.12.46, patched passes). Same class as power-automate/zen-browser"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    861
+   ]
+  }
+ ],
  "fixed": [
   {
    "app": "box-tools/darwin@865",
@@ -471,6 +518,6 @@
    "triaged": []
   }
  ],
- "compared": 352,
+ "compared": 369,
  "canaries_not_yet_on_current": []
 }
