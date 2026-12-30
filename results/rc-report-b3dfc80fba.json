@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 1192,
+ "current_runs": 1263,
  "regressions": [
   {
    "app": "airtable/windows@863",
@@ -337,54 +337,6 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
-  },
-  {
-   "app": "visual-studio-code/windows@863",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-26/visual-studio-code_windows-863-120907.json",
-   "current_record": "soak/2026-12-29/visual-studio-code_windows-863-182304.json",
-   "findings": [
-    "install: first install ended as failed_install",
-    "install: second install ended as failed_install"
-   ],
-   "triaged": [
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
-   "app": "visual-studio-code/windows@864",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-28/visual-studio-code_windows-864-144542.json",
-   "current_record": "soak/2026-12-29/visual-studio-code_windows-864-210708.json",
-   "findings": [
-    "S3: first install: Fleet says failed but the app is on the host",
-    "install: first install ended as failed_install",
-    "install: second install ended as failed_install"
-   ],
-   "triaged": [
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": false,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
   }
  ],
  "catalog": [
@@ -510,6 +462,33 @@
    "passes_elsewhere": [
     861
    ]
+  },
+  {
+   "app": "visual-studio-code/windows@864",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/visual-studio-code_windows-864-144542.json",
+   "current_record": "soak/2026-12-29/visual-studio-code_windows-864-210708.json",
+   "findings": [
+    "S3: first install: Fleet says failed but the app is on the host",
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    863
+   ]
   }
  ],
  "fixed": [
@@ -564,6 +543,6 @@
    "triaged": []
   }
  ],
- "compared": 421,
+ "compared": 437,
  "canaries_not_yet_on_current": []
 }

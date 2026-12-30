@@ -1,8 +1,8 @@
 # RC regression report: 5.1.0-rc.2612232310 (b3dfc80fba)
 
-Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 1192 · compared on both builds: 421
+Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 1263 · compared on both builds: 437
 
-**17 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
+**15 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
 | App | Path | Why | Retry | Findings now | Triaged as |
 |---|---|---|---|---|---|
@@ -21,8 +21,6 @@ Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build:
 | signal/windows@863 | lifecycle | passed on the baseline | reproduced | install: first install ended as failed_install<br>install: second install ended as failed_install | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 | signal/windows@863 | update_path | passed on the baseline | reproduced | S1: patched query passes with 8.39.1 installed: the patch policy can't see this host is outdated<br>install: install of 8.39.1 ended as failed_install; upgrade not tested | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 | slack/windows@863 | update_path | passed on the baseline | reproduced | S1: patched query passes with 4.53.292 installed: the patch policy can't see this host is outdated | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host |
-| visual-studio-code/windows@863 | lifecycle | passed on the baseline | reproduced | install: first install ended as failed_install<br>install: second install ended as failed_install | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
-| visual-studio-code/windows@864 | lifecycle | passed on the baseline | — | S3: first install: Fleet says failed but the app is on the host<br>install: first install ended as failed_install<br>install: second install ended as failed_install | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 
 Next: check each against the baseline's code (is the failing step in Fleet's code or the app's manifest?). Catalog causes aren't release blockers: the catalog ships on its own.
 
@@ -39,11 +37,12 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 |---|---|---|---|---|
 | figma/windows@862 | lifecycle | 2026-12-28T19:59 | S3: before it was installed, Fleet lists it as installed ['126.13.7']: another app's inventory matches this title (#51299 shape) | **new** |
 
-**This host only (2)**: the same app, path and catalog passes on other hosts with the same CPU on this build, so the host is the first suspect. A regression that only shows on some hosts lands here too: triage each before calling it the host.
+**This host only (3)**: the same app, path and catalog passes on other hosts with the same CPU on this build, so the host is the first suspect. A regression that only shows on some hosts lands here too: triage each before calling it the host.
 
 | App | Path | Passes on | Findings now | Triaged as |
 |---|---|---|---|---|
 | 1password/windows@862 | lifecycle | 861 | S2: the Application event log has errors naming the app after Fleet installed and opened it: 1000 Application Error: Faulting application name: 1Password.exe, version: 8.12.50.20, time stamp: 0x6aff2dc4 Faulting module name: index.node, version: 0.0.0.0, time stamp: 0x6b207626 Exception code: 0xc000 | not a bug: 1Password's own index.node faults (c0000409, same offset) on all x64 hosts incl. 859 (2026-11-20) and on 8.12.44 too; every Fleet step passes (installed, inventory 8.12.46, patched passes). |
 | google-credential-provider-for-windows/windows@862 | lifecycle | 861 | leftover: the uninstall left 3 items the install created, still there 30 min later: service:GoogleUpdaterInternalService151.0.7910.0, service:GoogleUpdaterService151.0.7910.0, task:\GoogleSystem\GoogleUpdater\GoogleUpdaterTaskSystem151.0.7910.0{4D326344-26F5-43F8-9786-E72D8A8090F6} | **new** |
+| visual-studio-code/windows@864 | lifecycle | 863 | S3: first install: Fleet says failed but the app is on the host<br>install: first install ended as failed_install<br>install: second install ended as failed_install | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 
 Fixed on this build (5): box-tools/darwin@865 (lifecycle), gnupg/windows@859 (lifecycle), microsoft-defender/darwin@865 (update_path), notion-calendar/windows@861 (lifecycle), notion-calendar/windows@862 (lifecycle)
