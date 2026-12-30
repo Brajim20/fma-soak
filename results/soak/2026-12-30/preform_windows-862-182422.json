@@ -1,0 +1,106 @@
+{
+ "slug": "preform/windows",
+ "host": 862,
+ "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "started": "2026-12-30T18:24:22",
+ "catalog_version": "3.66.1.681",
+ "catalog_id": "6336c0e3b8b7",
+ "findings": [],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-30T22:24:21Z",
+  "restarted": "2026-12-04T07:01:08.59754Z",
+  "software_updated": "2026-12-30T22:23:43Z"
+ },
+ "host_variety": "second explorer.exe always running for the signed-in user (SeparateProcess=1 + logon task fleet-qa-second-explorer, since 2026-11-21; #51127 class)",
+ "title_id": 94779,
+ "title_added_by_harness": true,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 51,
+  "created": 10,
+  "left": 0,
+  "items": {},
+  "created_by_reinstall": 2
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 77,
+ "first_install_output_tail": "Installing software...\nSuccess\nStarting PreForm install with: /quiet /norestart\nInstall exit code: 0\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "3.66.1.681",
+  "3.66.1.681"
+ ],
+ "inventory_paths": {
+  "3.66.1.681": [
+   "C:\\Program Files\\Formlabs\\PreForm\\"
+  ]
+ },
+ "package_version": "3.66.1.681",
+ "context_after_install": {
+  "install_locations": [
+   "",
+   "C:\\Program Files\\Formlabs\\PreForm\\"
+  ],
+  "names": [
+   "PreForm"
+  ],
+  "versions": [
+   "3.66.1.681"
+  ]
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 46,
+ "first_uninstall_output_tail": "Uninstall command: C:\\ProgramData\\Package Cache\\{cd53c626-f9f0-4a3c-9d8d-6f4e214c35c7}\\PreForm_setup_wip.exe\nUninstall args: /uninstall /quiet /norestart\nUninstall exit code: 0\nRemoving the Formlabs updater: C:\\Program Files (x86)\\Formlabs\\Update\\FormlabsUpdate.exe /uninstall\n",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 46,
+ "second_install_output_tail": "Installing software...\nSuccess\nStarting PreForm install with: /quiet /norestart\nInstall exit code: 0\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 0,
+  "pids": [],
+  "note": null
+ },
+ "open_reinstall": "skipped: couldn't open the app ({'exit': 0, 'pids': [], 'note': None})",
+ "open_reinstall_before_close": "0",
+ "event_log_errors": [],
+ "second_uninstall_request": 202,
+ "second_uninstall_status": "failed_uninstall",
+ "second_uninstall_seconds": 62,
+ "second_uninstall_output_tail": "Uninstall command: C:\\ProgramData\\Package Cache\\{cd53c626-f9f0-4a3c-9d8d-6f4e214c35c7}\\PreForm_setup_wip.exe\nUninstall args: /uninstall /quiet /norestart\nUninstall exit code: 3010\nRemoving the Formlabs updater: C:\\Program Files (x86)\\Formlabs\\Update\\FormlabsUpdate.exe /uninstall\n\nscript execution error: exit status 3010",
+ "second_uninstall_exit_code": 3010,
+ "restarts_in_cycle": [
+  {
+   "after": "second_uninstall",
+   "result": "host not in restart.hosts",
+   "requested": "2026-12-30T22:32:37+00:00",
+   "at": "2026-12-30T22:32:37+00:00"
+  }
+ ],
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "pass",
+ "needs_restart": "second_uninstall: exit code: 3010",
+ "finished": "2026-12-30T18:33:11",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-30T22:33:03Z",
+  "restarted": "2026-12-04T07:01:08.59754Z",
+  "software_updated": "2026-12-30T22:29:37Z"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-30/preform_windows-862-182422.json"
+}
