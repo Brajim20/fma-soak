@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204), 5.1.0-rc.2612232310 (b3dfc80fba)
 
-**1. Runs** — 18129 cycles: pass 10122, findings 1728, flaky 77, environment 1319, harness 9, skipped 4874
+**1. Runs** — 18236 cycles: pass 10212, findings 1737, flaky 77, environment 1326, harness 9, skipped 4875
 
-**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 674/933, twice_daily 10/10 on time, daily 13/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 484/657, twice_daily 9/10 on time, daily 14/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 707/933, twice_daily 10/10 on time, daily 13/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 509/657, twice_daily 8/10 on time, daily 14/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -658,7 +658,7 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
 ### 5.1.0-rc.2612182147 (40a33ae204) → 5.1.0-rc.2612232310 (b3dfc80fba)
-402 app runs seen on both builds; 36 changed.
+419 app runs seen on both builds; 37 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -668,7 +668,6 @@
 | asana/windows@863 (update_path) | pass | findings | 🔴 regressed |
 | box-tools/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | brave-browser/windows@861 (lifecycle) | findings | pass | ✅ fixed |
-| chrome-remote-desktop-host/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
 | claude/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
 | claude/windows@863 (update_path) | pass | findings | 🔴 regressed |
 | darktable/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
@@ -684,7 +683,9 @@
 | hp-prime-virtual-calculator/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | megasync/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | microsoft-defender/darwin@865 (update_path) | findings | pass | ✅ fixed |
+| notion-calendar/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | notion-calendar/windows@862 (lifecycle) | findings | pass | ✅ fixed |
+| openssl-light/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | postman/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
 | rider/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | rvtools/windows@862 (lifecycle) | findings | pass | ✅ fixed |

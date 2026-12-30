@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 996,
+ "current_runs": 1103,
  "regressions": [
   {
    "app": "airtable/windows@863",
@@ -202,6 +202,27 @@
    ],
    "why": "passed on the baseline",
    "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "openssl-light/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-23/openssl-light_windows-862-090943.json",
+   "current_record": "soak/2026-12-30/openssl-light_windows-862-055012.json",
+   "findings": [
+    "S1: inventory never reported the app after install + refetch"
+   ],
+   "triaged": [
+    "harness timing, not a bug: inventory reported 4.1.1 in 4 of 6 runs; both misses (861 2026-12-10, 862 2026-12-19) passed on a same-host rerun within 20 min. Inventory was read too soon after the refetch"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
    "cause": null,
    "check": null,
    "passed_on_current": null,
@@ -513,16 +534,6 @@
    "triaged": []
   },
   {
-   "app": "chrome-remote-desktop-host/darwin@865",
-   "kind": "lifecycle",
-   "baseline": "findings",
-   "current": "pass",
-   "baseline_record": "soak/2026-12-22/chrome-remote-desktop-host_darwin-865-222457.json",
-   "current_record": "soak/2026-12-30/chrome-remote-desktop-host_darwin-865-032738.json",
-   "findings": [],
-   "triaged": []
-  },
-  {
    "app": "gnupg/windows@859",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -538,7 +549,17 @@
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-27/microsoft-defender_darwin-865-134420.json",
-   "current_record": "soak/2026-12-28/microsoft-defender_darwin-865-221559.json",
+   "current_record": "soak/2026-12-30/microsoft-defender_darwin-865-051156.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "notion-calendar/windows@861",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-23/notion-calendar_windows-861-071145.json",
+   "current_record": "soak/2026-12-30/notion-calendar_windows-861-072242.json",
    "findings": [],
    "triaged": []
   },
@@ -553,6 +574,6 @@
    "triaged": []
   }
  ],
- "compared": 383,
+ "compared": 399,
  "canaries_not_yet_on_current": []
 }
