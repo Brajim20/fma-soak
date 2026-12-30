@@ -3,8 +3,31 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 896,
+ "current_runs": 996,
  "regressions": [
+  {
+   "app": "airtable/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/airtable_windows-863-001603.json",
+   "current_record": "soak/2026-12-30/airtable_windows-863-003257.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
   {
    "app": "asana/windows@863",
    "kind": "update_path",
@@ -53,7 +76,7 @@
    "baseline": "findings",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/figma_windows-863-105834.json",
-   "current_record": "soak/2026-12-29/figma_windows-863-164720.json",
+   "current_record": "soak/2026-12-30/figma_windows-863-002221.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -133,25 +156,6 @@
    ],
    "why": "passed on the baseline",
    "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
-   "app": "google-credential-provider-for-windows/windows@862",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-23/google-credential-provider-for-windows_windows-862-155326.json",
-   "current_record": "soak/2026-12-29/google-credential-provider-for-windows_windows-862-200323.json",
-   "findings": [
-    "leftover: the uninstall left 3 items the install created, still there 30 min later: service:GoogleUpdaterInternalService151.0.7910.0, service:GoogleUpdaterService151.0.7910.0, task:\\GoogleSystem\\GoogleUpdater\\GoogleUpdaterTaskSystem151.0.7910.0{4D326344-26F5-43F8-9786-E72D8A8090F6}"
-   ],
-   "triaged": [],
-   "why": "passed on the baseline",
-   "reproduced": false,
    "cause": null,
    "check": null,
    "passed_on_current": null,
@@ -421,7 +425,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-27/figma_windows-862-212220.json",
-   "current_record": "soak/2026-12-29/figma_windows-862-155505.json",
+   "current_record": "soak/2026-12-30/figma_windows-862-003342.json",
    "findings": [
     "S3: before it was installed, Fleet lists it as installed ['126.13.7']: another app's inventory matches this title (#51299 shape)"
    ],
@@ -464,6 +468,27 @@
    "passes_elsewhere": [
     861
    ]
+  },
+  {
+   "app": "google-credential-provider-for-windows/windows@862",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-23/google-credential-provider-for-windows_windows-862-155326.json",
+   "current_record": "soak/2026-12-29/google-credential-provider-for-windows_windows-862-200323.json",
+   "findings": [
+    "leftover: the uninstall left 3 items the install created, still there 30 min later: service:GoogleUpdaterInternalService151.0.7910.0, service:GoogleUpdaterService151.0.7910.0, task:\\GoogleSystem\\GoogleUpdater\\GoogleUpdaterTaskSystem151.0.7910.0{4D326344-26F5-43F8-9786-E72D8A8090F6}"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    861
+   ]
   }
  ],
  "fixed": [
@@ -484,6 +509,16 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-28/brave-browser_windows-861-050920.json",
    "current_record": "soak/2026-12-29/brave-browser_windows-861-105608.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "chrome-remote-desktop-host/darwin@865",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-22/chrome-remote-desktop-host_darwin-865-222457.json",
+   "current_record": "soak/2026-12-30/chrome-remote-desktop-host_darwin-865-032738.json",
    "findings": [],
    "triaged": []
   },
@@ -518,6 +553,6 @@
    "triaged": []
   }
  ],
- "compared": 369,
+ "compared": 383,
  "canaries_not_yet_on_current": []
 }
