@@ -139,7 +139,7 @@
  "59487": {
   "head": "7119c6a5f001f2f57a3596e441dee0066e38eb8f",
   "verdict": "fail",
-  "checked": "2026-12-30T04:40:53",
+  "checked": "2026-12-30T09:42:25",
   "title": "Fleet-maintained apps: install missing runtime dependencies (Windows)",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -1370,8 +1370,7 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-30T05:31:21"
+  }
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -3709,7 +3708,7 @@
  "63084": {
   "head": "ade5e601572cd964cec4e1448940b3827b7e4b99",
   "verdict": "pass",
-  "checked": "2026-12-30T04:35:35",
+  "checked": "2026-12-30T09:37:29",
   "title": "1Password (Windows): don't leave a copy running as SYSTEM after installs",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -3758,13 +3757,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-30T05:31:21"
+  }
  },
  "63083": {
   "head": "c44b659648550781bd0a433b568753a6d059ec1d",
   "verdict": "pass",
-  "checked": "2026-12-30T04:35:36",
+  "checked": "2026-12-30T09:37:31",
   "title": "Fix darktable updates not applying on Windows",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -3813,13 +3811,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-30T05:31:22"
+  }
  },
  "63080": {
   "head": "b48ac4cb674b3bac58e46e340fa70792c56ccdce",
-  "verdict": "fail",
-  "checked": "2026-12-30T04:38:22",
+  "verdict": "pass",
+  "checked": "2026-12-30T09:39:01",
   "title": "Fleet-maintained apps (Windows): close and reopen 40 more apps when updating",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -3841,7 +3838,7 @@
    "joplin/windows": "pass",
    "keepass/windows": "pass",
    "keepassxc/windows": "pass",
-   "krita/windows": "fail",
+   "krita/windows": "pass",
    "lens/windows": "pass",
    "linear/windows": "pass",
    "mattermost/windows": "pass",
@@ -4453,8 +4450,8 @@
       },
       {
        "check": "installer",
-       "ok": false,
-       "detail": "download failed: URLError: <urlopen error timed out>"
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (158.0 MB)"
       },
       {
        "check": "host cycle",
@@ -4462,7 +4459,7 @@
        "detail": "pending: queued for the next host run"
       }
      ],
-     "verdict": "fail",
+     "verdict": "pass",
      "path": "ee/maintained-apps/outputs/krita/windows.json",
      "host_pending": true
     },
@@ -5149,13 +5146,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2026-12-30T05:31:22"
+  }
  },
- "63088": {
-  "head": "185dcb67cc0aeca0670e2b9553a85b89b45b624c",
+ "63094": {
+  "head": "7226016c8927fa86a65a6d771c5863ecb1576a11",
   "verdict": "fail",
-  "checked": "2026-12-30T04:35:34",
+  "checked": "2026-12-30T09:37:27",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
@@ -5167,9 +5163,12 @@
    "cursor-arm64/windows": "pass",
    "cursor/darwin": "pass",
    "cursor/windows": "pass",
+   "devknife/darwin": "pass",
    "doxygen/windows": "pass",
    "firefox@nightly/darwin": "pass",
    "goodsync/darwin": "fail",
+   "grok-bot/darwin": "pass",
+   "grok-bot/windows": "pass",
    "hwmonitor/windows": "pass",
    "kiro/darwin": "pass",
    "kiro/windows": "pass",
@@ -5177,6 +5176,7 @@
    "milanote/darwin": "pass",
    "obs/darwin": "pass",
    "obs/windows": "pass",
+   "one-switch/darwin": "pass",
    "paseo-arm64/windows": "pass",
    "paseo/darwin": "pass",
    "paseo/windows": "pass",
@@ -5185,13 +5185,14 @@
    "rider/windows": "pass",
    "stellarium/windows": "pass",
    "telegram/windows": "pass",
-   "tera-term/windows": "pass"
+   "tera-term/windows": "pass",
+   "vivaldi/windows": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 63088,
-    "head": "185dcb67cc0aeca0670e2b9553a85b89b45b624c",
+    "number": 63094,
+    "head": "7226016c8927fa86a65a6d771c5863ecb1576a11",
     "association": "CONTRIBUTOR"
    },
    "apps": [
@@ -5469,6 +5470,45 @@
      "host_pending": false
     },
     {
+     "slug": "devknife/darwin",
+     "changes": [
+      "version 1.20.0 \u2192 1.21.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.20.0 \u2192 1.21.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (34.1 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/devknife/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "doxygen/windows",
      "changes": [
       "version 1.18.0 \u2192 1.19.0",
@@ -5574,6 +5614,84 @@
      ],
      "verdict": "fail",
      "path": "ee/maintained-apps/outputs/goodsync/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "grok-bot/darwin",
+     "changes": [
+      "version 1.16.1 \u2192 1.17.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.16.1 \u2192 1.17.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (181.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/grok-bot/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "grok-bot/windows",
+     "changes": [
+      "version 1.16.1 \u2192 1.17.0",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.16.1 \u2192 1.17.0"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (129.6 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/grok-bot/windows.json",
      "host_pending": false
     },
     {
@@ -5850,6 +5968,45 @@
      "host_pending": false
     },
     {
+     "slug": "one-switch/darwin",
+     "changes": [
+      "version 2.1 \u2192 2.2.1",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2.1 \u2192 2.2.1"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (7.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/one-switch/darwin.json",
+     "host_pending": false
+    },
+    {
      "slug": "paseo-arm64/windows",
      "changes": [
       "version 0.23.0 \u2192 0.23.2",
@@ -5891,7 +6048,7 @@
     {
      "slug": "paseo/darwin",
      "changes": [
-      "version 0.23.0 \u2192 0.23.1",
+      "version 0.23.0 \u2192 0.23.2",
       "installer URL",
       "SHA-256",
       "patched query"
@@ -5910,7 +6067,7 @@
       {
        "check": "version",
        "ok": true,
-       "detail": "0.23.0 \u2192 0.23.1"
+       "detail": "0.23.0 \u2192 0.23.2"
       },
       {
        "check": "installer",
@@ -6191,6 +6348,45 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/tera-term/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "vivaldi/windows",
+     "changes": [
+      "version 8.3.4191.64 \u2192 8.3.4191.69",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "8.3.4191.64 \u2192 8.3.4191.69"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (152.8 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/vivaldi/windows.json",
      "host_pending": false
     }
    ]
