@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612232310 (b3dfc80fba)
 
-Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 1103 · compared on both builds: 399
+Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 1192 · compared on both builds: 421
 
 **17 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -46,4 +46,4 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | 1password/windows@862 | lifecycle | 861 | S2: the Application event log has errors naming the app after Fleet installed and opened it: 1000 Application Error: Faulting application name: 1Password.exe, version: 8.12.50.20, time stamp: 0x6aff2dc4 Faulting module name: index.node, version: 0.0.0.0, time stamp: 0x6b207626 Exception code: 0xc000 | not a bug: 1Password's own index.node faults (c0000409, same offset) on all x64 hosts incl. 859 (2026-11-20) and on 8.12.44 too; every Fleet step passes (installed, inventory 8.12.46, patched passes). |
 | google-credential-provider-for-windows/windows@862 | lifecycle | 861 | leftover: the uninstall left 3 items the install created, still there 30 min later: service:GoogleUpdaterInternalService151.0.7910.0, service:GoogleUpdaterService151.0.7910.0, task:\GoogleSystem\GoogleUpdater\GoogleUpdaterTaskSystem151.0.7910.0{4D326344-26F5-43F8-9786-E72D8A8090F6} | **new** |
 
-Fixed on this build (6): box-tools/darwin@865 (lifecycle), brave-browser/windows@861 (lifecycle), gnupg/windows@859 (lifecycle), microsoft-defender/darwin@865 (update_path), notion-calendar/windows@861 (lifecycle), notion-calendar/windows@862 (lifecycle)
+Fixed on this build (5): box-tools/darwin@865 (lifecycle), gnupg/windows@859 (lifecycle), microsoft-defender/darwin@865 (update_path), notion-calendar/windows@861 (lifecycle), notion-calendar/windows@862 (lifecycle)

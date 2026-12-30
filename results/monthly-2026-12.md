@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204), 5.1.0-rc.2612232310 (b3dfc80fba)
 
-**1. Runs** — 18236 cycles: pass 10212, findings 1737, flaky 77, environment 1326, harness 9, skipped 4875
+**1. Runs** — 18325 cycles: pass 10280, findings 1755, flaky 77, environment 1329, harness 9, skipped 4875
 
-**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 707/933, twice_daily 10/10 on time, daily 13/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 509/657, twice_daily 8/10 on time, daily 14/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 723/933, twice_daily 10/10 on time, daily 13/15 on time, twice_weekly 24/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 535/657, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -658,7 +658,7 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
 ### 5.1.0-rc.2612182147 (40a33ae204) → 5.1.0-rc.2612232310 (b3dfc80fba)
-419 app runs seen on both builds; 37 changed.
+441 app runs seen on both builds; 37 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
