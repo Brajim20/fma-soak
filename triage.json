@@ -6314,6 +6314,13 @@
       "before": "2026-12-31T00:00",
       "verdict": "environment, one-off: Fleet listed Copilot 159.0.4402.78 on 861 before the install while the host's own exists query found nothing; the retry 15 min later was clean, no Copilot activity on the host, and nothing Copilot-related (by name or upgrade code {6A563EDD-...}) on 861 live 2026-12-31. Stale inventory row, cause not captured; a recurrence after this date still shows",
       "added": "2026-12-31"
+    },
+    {
+      "app": "google-chrome/darwin@865",
+      "shape": "S6",
+      "before": "2026-12-29T00:00",
+      "verdict": "one-off: after the upgrade with Chrome open, restart_chrome ran ('Restarting Chrome for user') but Chrome didn't stay up and the harness's reopen (pid 13751) exited within 10 s; no Chrome crash report on 865 (crashes table, DiagnosticReports, checked 2026-12-31), the update_path retry 6 min later relaunched and stayed open, and all 10 recent cycles' reopen passes. The 'didn't try to' wording was the classifier missing restart_chrome's line (fixed)",
+      "added": "2026-12-31"
     }
   ]
 }
