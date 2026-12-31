@@ -5,7 +5,12 @@
  "started": "2026-12-31T00:42:49",
  "catalog_version": "2026.3.2.1",
  "catalog_id": "e7b11b1d1612",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 3 items the install created, still there 31 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{725AE74E-F7E1-4BAD-936F-E2B5EBF7D3AE}, service:JetBrainsEtwHost.16, task:\\ETW Host Service Updater v16"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-31T04:42:37Z",
@@ -34,7 +39,17 @@
     "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{725AE74E-F7E1-4BAD-936F-E2B5EBF7D3AE}"
    ]
   },
-  "recheck": "3 finding-kind item(s) left; rechecked from 01:48 before reporting"
+  "recheck": {
+   "at": "2026-12-31T01:49:32",
+   "minutes": 31,
+   "result": "still there: 3",
+   "still": [
+    "key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{725AE74E-F7E1-4BAD-936F-E2B5EBF7D3AE}",
+    "service:JetBrainsEtwHost.16",
+    "task:\\ETW Host Service Updater v16"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -114,7 +129,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-31T01:18:23",
  "host_at_end": {
   "status": "online",
