@@ -1,0 +1,31 @@
+{
+ "scenario": "second explorer.exe (#51127)",
+ "date": "2026-12-31",
+ "host": 863,
+ "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "apps": [
+  {
+   "slug": "brave-browser/windows",
+   "outcome": "findings (reproduced on retry)",
+   "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-31/brave-browser_windows-863-075857.json",
+   "cleanup": "removed"
+  },
+  {
+   "slug": "grammarly-desktop/windows",
+   "outcome": "findings (reproduced on retry)",
+   "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-31/grammarly-desktop_windows-863-081005.json",
+   "cleanup": "removed"
+  }
+ ],
+ "probe": {
+  "execution_id": "1c8db09d-09ed-468d-88cc-662392803008",
+  "exit_code": 3,
+  "output": "BEFORE explorer_count=0 user=\r\nRUN one-explorer exit=1 secs=0 :: Error: Cannot validate argument on parameter 'User'. The argument is null or empty. Provide an argument that is not null or empty, and then try the command again.\r\r\nNO_USER\r\n\nscript execution error: exit status 3",
+  "verdict": "probe inconclusive",
+  "one": "RUN one-explorer exit=1 secs=0 :: Error: Cannot validate argument on parameter 'User'. The argument is null or empty. Provide an argument that is not null or empty, and then try the command again.",
+  "two": "",
+  "counts": []
+ },
+ "extra_explorer": "NO_USER\r\n\nscript execution error: exit status 3",
+ "closed_extra": "STOPPED=0 EXPLORER_COUNT=0"
+}
