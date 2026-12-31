@@ -150,12 +150,12 @@
    "chatbox/windows": "pass",
    "cherry-keys/windows": "pass",
    "connect-fonts/windows": "pass",
-   "copyq/windows": "pass",
+   "copyq/windows": "fail",
    "dell-command-update/windows": "pass",
    "deskflow/windows": "pass",
    "devolutions-launcher/windows": "pass",
    "dymo-id/windows": "pass",
-   "edrawings/windows": "pass",
+   "edrawings/windows": "fail",
    "elgato-camera-hub/windows": "pass",
    "elgato-stream-deck/windows": "pass",
    "genesys-cloud/windows": "pass",
@@ -208,12 +208,6 @@
    "zoom-vdi-universal-plugin/windows": "pass"
   },
   "host_pending": [
-   "copyq/windows",
-   "dell-command-update/windows",
-   "deskflow/windows",
-   "devolutions-launcher/windows",
-   "dymo-id/windows",
-   "edrawings/windows",
    "elgato-camera-hub/windows",
    "elgato-stream-deck/windows",
    "genesys-cloud/windows",
@@ -481,13 +475,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/copyq/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "dell-command-update/windows",
@@ -513,12 +507,12 @@
       {
        "check": "host cycle",
        "ok": null,
-       "detail": "pending: queued for the next host run"
+       "detail": "not run: Fleet lost track of the add (request not found) (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/dell-command-update/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "deskflow/windows",
@@ -543,13 +537,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/deskflow/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "devolutions-launcher/windows",
@@ -574,13 +568,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/devolutions-launcher/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "dymo-id/windows",
@@ -605,13 +599,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/dymo-id/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "edrawings/windows",
@@ -636,13 +630,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [S2] the Application event log has errors naming the app after Fleet installed and opened it: 999 eDrawings: eDrawings (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/edrawings/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "elgato-camera-hub/windows",
@@ -2195,7 +2189,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-31T01:27:46"
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -3437,7 +3432,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-31T01:27:46"
  },
  "62108": {
   "head": "ca70189ad2cdcbc7acacecb19e1e9a9589ce9383",
@@ -4523,7 +4519,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-31T01:27:46"
  },
  "63080": {
   "head": "b48ac4cb674b3bac58e46e340fa70792c56ccdce",
@@ -5858,7 +5855,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-31T01:27:47"
  },
  "63101": {
   "head": "e12a1126d96d52d3226efb4ed48492a2e3b0d046",
@@ -7496,7 +7494,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-31T01:27:47"
  },
  "63160": {
   "head": "aaa55b5765f1a273dc3f847e50c73ea0c7f7a8a1",
@@ -9035,7 +9034,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-31T01:27:47"
  },
  "63136": {
   "head": "11eb57a0a64823f904c3053f6dcbe3e559154be2",
@@ -9848,7 +9848,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2026-12-31T01:27:47"
  },
  "63171": {
   "head": "9ef1cc74eb7fbff034eba92c9d7379c6b2988cfc",
