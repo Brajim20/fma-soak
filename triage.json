@@ -6306,6 +6306,14 @@
       "before": "2026-12-30T12:00",
       "verdict": "not a bug, self-healed: the vendor re-uploaded MenubarX-1.7.7.dmg with the 1.7.8 build on 2026-12-29 16:56Z (both URLs now serve ff1b4f74..., app 1.7.8), so the 1.7.7 pin b6b9ef81 (#62992) mismatched until #63071 moved the catalog to 1.7.8 (matches; qa on 1.7.8 2026-12-30)",
       "added": "2026-12-31"
+    },
+    {
+      "app": "microsoft-copilot/windows@861",
+      "shape": "S3",
+      "msg_contains": "another app's inventory matches",
+      "before": "2026-12-31T00:00",
+      "verdict": "environment, one-off: Fleet listed Copilot 159.0.4402.78 on 861 before the install while the host's own exists query found nothing; the retry 15 min later was clean, no Copilot activity on the host, and nothing Copilot-related (by name or upgrade code {6A563EDD-...}) on 861 live 2026-12-31. Stale inventory row, cause not captured; a recurrence after this date still shows",
+      "added": "2026-12-31"
     }
   ]
 }
