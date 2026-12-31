@@ -1,0 +1,114 @@
+{
+ "slug": "veracrypt/windows",
+ "host": 862,
+ "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "started": "2026-12-31T12:36:34",
+ "catalog_version": "1.26.31",
+ "catalog_id": "c7763723fc9c",
+ "findings": [
+  {
+   "shape": "S2",
+   "msg": "the Application event log has errors naming the app after Fleet installed and opened it: 1 VeraCryptSystemFavorites:"
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-31T16:36:32Z",
+  "restarted": "2026-12-04T07:01:08.59754Z",
+  "software_updated": "2026-12-31T16:35:56Z"
+ },
+ "host_variety": "second explorer.exe always running for the signed-in user (SeparateProcess=1 + logon task fleet-qa-second-explorer, since 2026-11-21; #51127 class)",
+ "title_id": 95595,
+ "title_added_by_harness": true,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 48,
+  "created": 3,
+  "left": 0,
+  "items": {}
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 61,
+ "first_install_output_tail": "dows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (14:64) [16:37:52:364]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (14:64) [16:37:52:366]: Destroying RemoteAPI object.\r\nMSI (s) (14:A8) [16:37:52:366]: Custom Action Manager thread ending.\r\nMSI (c) (F0:B0) [16:37:52:370]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (F0:B0) [16:37:52:370]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/31/2026  16:37:52 ===\r\n\r\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [
+  "=== Logging stopped: 12/31/2026  16:37:52 ===",
+  "=== Verbose logging stopped: 12/31/2026  16:37:52 ==="
+ ],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "1.26.31"
+ ],
+ "inventory_paths": {
+  "1.26.31": [
+   "C:\\Program Files\\VeraCrypt\\"
+  ]
+ },
+ "package_version": "1.26.31",
+ "context_after_install": {
+  "install_locations": [
+   "C:\\Program Files\\VeraCrypt\\"
+  ],
+  "names": [
+   "VeraCrypt 1.26.31"
+  ],
+  "versions": [
+   "1.26.31"
+  ]
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 91,
+ "first_uninstall_output_tail": "",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 46,
+ "second_install_output_tail": "dows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (14:64) [16:41:35:716]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (14:64) [16:41:35:716]: Destroying RemoteAPI object.\r\nMSI (s) (14:48) [16:41:35:716]: Custom Action Manager thread ending.\r\nMSI (c) (94:B0) [16:41:35:719]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (94:B0) [16:41:35:721]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/31/2026  16:41:35 ===\r\n\r\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [
+  "=== Logging stopped: 12/31/2026  16:41:35 ===",
+  "=== Verbose logging stopped: 12/31/2026  16:41:35 ==="
+ ],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 4,
+  "pids": [],
+  "note": "NO_TARGET"
+ },
+ "open_reinstall": "skipped: couldn't open the app ({'exit': 4, 'pids': [], 'note': 'NO_TARGET'})",
+ "event_log_errors": [
+  "1 VeraCryptSystemFavorites:",
+  "1 VeraCryptSystemFavorites:",
+  "1 VeraCryptSystemFavorites:",
+  "1 VeraCryptSystemFavorites:",
+  "1 VeraCryptSystemFavorites:"
+ ],
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 106,
+ "second_uninstall_output_tail": "",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "findings",
+ "finished": "2026-12-31T12:45:29",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-31T16:45:27Z",
+  "restarted": "2026-12-04T07:01:08.59754Z",
+  "software_updated": "2026-12-31T16:45:05Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-31/evidence/veracrypt_windows-862-123634-library.png",
+  "inventory": "results/soak/2026-12-31/evidence/veracrypt_windows-862-123634-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-31/veracrypt_windows-862-123634.json"
+}
