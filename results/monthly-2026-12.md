@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204), 5.1.0-rc.2612232310 (b3dfc80fba)
 
-**1. Runs** — 18758 cycles: pass 10627, findings 1813, flaky 78, environment 1353, harness 9, skipped 4878
+**1. Runs** — 18860 cycles: pass 10709, findings 1824, flaky 78, environment 1360, harness 9, skipped 4880
 
-**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 896/933, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 616/657, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 918/933, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 639/657, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -660,7 +660,7 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
 ### 5.1.0-rc.2612182147 (40a33ae204) → 5.1.0-rc.2612232310 (b3dfc80fba)
-523 app runs seen on both builds; 40 changed.
+553 app runs seen on both builds; 42 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -691,6 +691,7 @@
 | openssl-light/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | postman/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
 | postman/windows@863 (update_path) | pass | findings | 🔴 regressed |
+| requestly/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | rider/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | rvtools/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | signal/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
@@ -699,6 +700,7 @@
 | slack/windows@863 (lifecycle) | pass | environment | 🔴 regressed |
 | slack/windows@863 (update_path) | pass | findings | 🔴 regressed |
 | sublime-text/windows@861 (update_path) | skipped | findings | changed |
+| visual-studio-2022-enterprise/windows@859 (lifecycle) | environment | pass | ✅ fixed |
 | visual-studio-code/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
 | visual-studio-code/windows@863 (patch_when_closed) | pass | skipped | 🔴 regressed |
 | visual-studio-code/windows@863 (update_path) | pass | skipped | 🔴 regressed |
