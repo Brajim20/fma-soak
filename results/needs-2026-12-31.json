@@ -24,7 +24,7 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/advanced-ip-scanner/windows.json), [advanced-ip-scanner.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/advanced-ip-scanner.json), [advanced-ip-scanner_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/advanced-ip-scanner_install.ps1), [advanced-ip-scanner_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/advanced-ip-scanner_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-12-11 Fail stopped Windows installs that didn't register a new version (batch 7 apps) (#61556); 2026-12-10 Add 12 Windows Fleet-maintained apps (batch 7) (#61266) \u00b7 issues mentioning it: none"
  },
  {
-  "app": "azul-zulu-25-jre/windows@862",
+  "app": "azul-zulu-25-jre/windows@861",
   "shape": "S1",
   "msgs": [
    "inventory never reported the app after install + refetch"
@@ -32,6 +32,18 @@
   "retried": "reproduced on retry",
   "runs": 1,
   "other_host": null,
+  "record": "results/soak/2026-12-31/azul-zulu-25-jre_windows-861-051051.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/azul-zulu-25-jre/windows.json), [azul-zulu-25-jre.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/azul-zulu-25-jre.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-05-29 Adding multiple FMAs (#46381) \u00b7 issues mentioning it: #57139 (open)"
+ },
+ {
+  "app": "azul-zulu-25-jre/windows@862",
+  "shape": "S1",
+  "msgs": [
+   "inventory never reported the app after install + refetch"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": "reproduced on 861 [record](soak/2026-12-31/azul-zulu-25-jre_windows-861-051051.json)",
   "record": "results/soak/2026-12-31/azul-zulu-25-jre_windows-862-031501.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/azul-zulu-25-jre/windows.json), [azul-zulu-25-jre.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/azul-zulu-25-jre.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-05-29 Adding multiple FMAs (#46381) \u00b7 issues mentioning it: #57139 (open)"
  },
@@ -43,9 +55,57 @@
   ],
   "retried": "reproduced on retry",
   "runs": 2,
-  "other_host": null,
+  "other_host": "reproduced on 865 [record](soak/2026-12-31/sonos_darwin-865-052843.json)",
   "record": "results/soak/2026-12-31/sonos_darwin-2795-024143.json",
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/sonos/darwin.json), [sonos.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/sonos.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-16 Add Sonos as a macOS & Windows FMA (#47671) \u00b7 issues mentioning it: #43592 (open), #57701 (closed), #57008 (closed), #57230 (closed), #55320 (closed)"
+ },
+ {
+  "app": "sonos/darwin@860",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows ['17.2.5'] after installing 90.0.82050; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/sonos_darwin-860-045740.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/sonos/darwin.json), [sonos.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/sonos.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-16 Add Sonos as a macOS & Windows FMA (#47671) \u00b7 issues mentioning it: #43592 (open), #57701 (closed), #57008 (closed), #57230 (closed), #55320 (closed)"
+ },
+ {
+  "app": "sonos/darwin@865",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows ['17.2.5'] after installing 90.0.82050; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/sonos_darwin-865-052843.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/sonos/darwin.json), [sonos.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/sonos.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-16 Add Sonos as a macOS & Windows FMA (#47671) \u00b7 issues mentioning it: #43592 (open), #57701 (closed), #57008 (closed), #57230 (closed), #55320 (closed)"
+ },
+ {
+  "app": "vnc-server/windows@862",
+  "shape": "S1",
+  "msgs": [
+   "inventory never reported the app after install + refetch"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/vnc-server_windows-862-071920.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/vnc-server/windows.json), [vnc-server.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/vnc-server.json), [vnc-server_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/vnc-server_install.ps1), [vnc-server_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/vnc-server_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-12-15 Fleet-maintained apps: fix VNC Server (Windows) ingest after winget switched to the EXE in; 2026-12-14 Update Fleet-maintained apps (#61739); 2026-06-07 Add several Windows FMAs (#47037) \u00b7 issues mentioning it: #37326 (closed)"
+ },
+ {
+  "app": "druva-insync/windows@862",
+  "shape": "S2",
+  "msgs": [
+   "the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Druva inSync Client Service' could not be restarted."
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/druva-insync_windows-862-052817.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/druva-insync/windows.json), [druva-insync.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/druva-insync.json) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-12-29 Fix process names for 48 Windows Fleet-maintained apps (1 of 2) (#63009); 2026-11-19 Unfreeze 16 Fleet-maintained apps that pass validation (#59297); 2026-10-31 Updating all macOS Fleet-maintained app scripts (#57031) \u00b7 issues mentioning it: #57052 (open), #52732 (open), #57051 (closed), #59093 (closed), #52612 (closed)"
  },
  {
   "app": "omnissa-horizon-client/windows@859",
@@ -79,15 +139,88 @@
   ],
   "retried": "reproduced on retry",
   "runs": 2,
-  "other_host": null,
+  "other_host": "reproduced on 865 [record](soak/2026-12-31/libreoffice_darwin-865-054832.json)",
   "record": "results/soak/2026-12-31/libreoffice_darwin-2795-003403.json",
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/libreoffice/darwin.json), [libreoffice.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/libreoffice.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-10-16 Lift stale freezes: AnyDesk and LibreOffice (macOS) (#55762); 2026-09-06 Update Fleet-maintained apps (#52641); 2026-05-22 Update LibreOffice token and mac version to 25.8.7 (#46069) \u00b7 issues mentioning it: #45782 (open), #61580 (closed), #61833 (closed), #48756 (open), #45781 (closed)"
+ },
+ {
+  "app": "libreoffice/darwin@860",
+  "shape": "add",
+  "msgs": [
+   "add failed 500: mismatch in maintained app SHA256 hash"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/libreoffice_darwin-860-053028.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/libreoffice/darwin.json), [libreoffice.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/libreoffice.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-10-16 Lift stale freezes: AnyDesk and LibreOffice (macOS) (#55762); 2026-09-06 Update Fleet-maintained apps (#52641); 2026-05-22 Update LibreOffice token and mac version to 25.8.7 (#46069) \u00b7 issues mentioning it: #45782 (open), #61580 (closed), #61833 (closed), #48756 (open), #45781 (closed)"
+ },
+ {
+  "app": "libreoffice/darwin@865",
+  "shape": "add",
+  "msgs": [
+   "add failed 500: mismatch in maintained app SHA256 hash"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/libreoffice_darwin-865-054832.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/libreoffice/darwin.json), [libreoffice.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/libreoffice.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [maintained_apps.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/ee/server/service/maintained_apps.go) \u00b7 last changes: 2026-10-16 Lift stale freezes: AnyDesk and LibreOffice (macOS) (#55762); 2026-09-06 Update Fleet-maintained apps (#52641); 2026-05-22 Update LibreOffice token and mac version to 25.8.7 (#46069) \u00b7 issues mentioning it: #45782 (open), #61580 (closed), #61833 (closed), #48756 (open), #45781 (closed)"
+ },
+ {
+  "app": "fing/darwin@860",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 1 item the install created, still there 276 min later: /Users/<user>/Library/LaunchAgents/Fing.plist"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/fing_darwin-860-000601.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/fing/darwin.json), [fing.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/fing.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 last changes: 2026-07-16 Update Fleet-maintained apps (#49404); 2026-06-11 Add macOS Fleet-maintained apps (F) (#47403) \u00b7 issues mentioning it: none"
+ },
+ {
+  "app": "fing/darwin@865",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 1 item the install created, still there 269 min later: /Users/<user>/Library/LaunchAgents/Fing.plist"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/fing_darwin-865-000547.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/fing/darwin.json), [fing.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/fing.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 last changes: 2026-07-16 Update Fleet-maintained apps (#49404); 2026-06-11 Add macOS Fleet-maintained apps (F) (#47403) \u00b7 issues mentioning it: none"
+ },
+ {
+  "app": "gpg4win/windows@861",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 1 item the install created, still there 35 min later: dir:C:\\Program Files\\GnuPG"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/gpg4win_windows-861-064822.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/gpg4win/windows.json), [gpg4win.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/gpg4win.json), [gpg4win_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/gpg4win_install.ps1), [gpg4win_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/gpg4win_uninstall.ps1) \u00b7 last changes: 2026-12-29 Fix process names for 48 Windows Fleet-maintained apps (1 of 2) (#63009); 2026-08-04 Fix Gpg4win FMA ingest panic after winget relabeled 5.1.0 as x64 (#50494); 2026-07-31 Add Gpg4win as a Windows FMA (#50026) \u00b7 issues mentioning it: #50020 (closed)"
+ },
+ {
+  "app": "microsoft-azure-storage-explorer/windows@861",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 3 items the install created, still there 35 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{A95EE163-A31A-4741-BF3A-086D19342F02}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ABA80CEF-3E0A-4822-870B-7D9544A4587D}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{F4A1CD7C-3760-47CE-B2FD-E0AA2DC6522A}"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/microsoft-azure-storage-explorer_windows-861-061856.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-azure-storage-explorer/windows.json), [microsoft-azure-storage-explorer.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/microsoft-azure-storage-explorer.json), [microsoft-azure-storage-explorer_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-azure-storage-explorer_install.ps1), [microsoft-azure-storage-explorer_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-azure-storage-explorer_uninstall.ps1) \u00b7 last changes: 2026-12-10 Add Windows versions of 11 Fleet-maintained apps (batch 8) (#61267) \u00b7 issues mentioning it: none"
  },
  {
   "app": "rider/windows@862",
   "shape": "leftover",
   "msgs": [
-   "the uninstall left 3 items the install created, still there 31 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{725AE74E-F7E1-4BAD-936F-E2B5EBF7D3AE}, service:JetBrainsEtwHost.16, task:\\ETW Host Service Updater v16"
+   "the uninstall left 3 items the install created, still there 31 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{725AE74E-F7E1-4BAD-936F-E2B5EBF7D3AE}, service:JetBrainsEtwHost.16, task:\\ETW Host Service Updater v16",
+   "the uninstall left 3 items the install created, still there 211 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{725AE74E-F7E1-4BAD-936F-E2B5EBF7D3AE}, service:JetBrainsEtwHost.16, task:\\ETW Host Service Updater v16"
   ],
   "retried": "not retried",
   "runs": 1,

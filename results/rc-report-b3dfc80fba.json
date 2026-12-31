@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 1524,
+ "current_runs": 1625,
  "regressions": [
   {
    "app": "airtable/windows@863",
@@ -52,6 +52,29 @@
    "passes_elsewhere": []
   },
   {
+   "app": "brave-browser/windows@863",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/brave-browser_windows-863-002351.json",
+   "current_record": "soak/2026-12-31/brave-browser_windows-863-075857.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "new failure shape install",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "darktable/windows@859",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -76,7 +99,7 @@
    "baseline": "findings",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/figma_windows-863-105834.json",
-   "current_record": "soak/2026-12-30/figma_windows-863-120138.json",
+   "current_record": "soak/2026-12-31/figma_windows-863-071556.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -122,7 +145,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/firefox@nightly_windows-863-102335.json",
-   "current_record": "soak/2026-12-30/firefox@nightly_windows-863-102427.json",
+   "current_record": "soak/2026-12-31/firefox@nightly_windows-863-054002.json",
    "findings": [
     "S3: first install: Fleet says installed but the app isn't on the host",
     "S1: inventory never reported the app after install + refetch",
@@ -152,29 +175,6 @@
     "S1: patched query passes with 164.2612.1721.0 installed: the patch policy can't see this host is outdated"
    ],
    "triaged": [
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
-   "app": "grammarly-desktop/windows@863",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-26/grammarly-desktop_windows-863-005410.json",
-   "current_record": "soak/2026-12-29/grammarly-desktop_windows-863-002136.json",
-   "findings": [
-    "install: first install ended as failed_install",
-    "install: second install ended as failed_install"
-   ],
-   "triaged": [
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
     "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
    ],
    "why": "passed on the baseline",
@@ -235,10 +235,33 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/postman_windows-863-103835.json",
-   "current_record": "soak/2026-12-30/postman_windows-863-115059.json",
+   "current_record": "soak/2026-12-31/postman_windows-863-070518.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
+   "app": "postman/windows@863",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-23/postman_windows-863-222935.json",
+   "current_record": "soak/2026-12-31/postman_windows-863-074207.json",
+   "findings": [
+    "S1: patched query passes with 12.42.2 installed: the patch policy can't see this host is outdated",
+    "install: install of 12.42.2 ended as failed_install; upgrade not tested"
    ],
    "triaged": [
     "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
@@ -258,7 +281,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/signal_windows-863-111045.json",
-   "current_record": "soak/2026-12-30/signal_windows-863-121222.json",
+   "current_record": "soak/2026-12-31/signal_windows-863-072628.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -327,7 +350,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/claude_windows-863-103102.json",
-   "current_record": "soak/2026-12-30/claude_windows-863-111850.json",
+   "current_record": "soak/2026-12-31/claude_windows-863-063333.json",
    "findings": [
     "S3: first install: Fleet says installed but the app isn't on the host",
     "S1: inventory never reported the app after install + refetch",
@@ -370,6 +393,29 @@
    "passes_elsewhere": [
     864
    ]
+  },
+  {
+   "app": "grammarly-desktop/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-26/grammarly-desktop_windows-863-005410.json",
+   "current_record": "soak/2026-12-31/grammarly-desktop_windows-863-081005.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: same version, manifest changed (scripts, hash or queries)",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
   }
  ],
  "same_build": [
@@ -383,7 +429,9 @@
    "findings": [
     "S3: before it was installed, Fleet lists it as installed ['126.13.7']: another app's inventory matches this title (#51299 shape)"
    ],
-   "triaged": [],
+   "triaged": [
+    "known #58659: Figma Agent (per-user, Figma, Inc., no install path) is counted as Figma before Figma is installed; any Agent version (126.11.9 on 861 2026-12-21, 126.13.7 on 862 live 2026-12-30)"
+   ],
    "why": "passed on the baseline",
    "reproduced": true,
    "cause": null,
@@ -475,22 +523,22 @@
  ],
  "fixed": [
   {
-   "app": "adobe-creative-cloud/windows@861",
-   "kind": "lifecycle",
-   "baseline": "findings",
-   "current": "pass",
-   "baseline_record": "soak/2026-12-27/adobe-creative-cloud_windows-861-093242.json",
-   "current_record": "soak/2026-12-31/adobe-creative-cloud_windows-861-003401.json",
-   "findings": [],
-   "triaged": []
-  },
-  {
    "app": "box-tools/darwin@865",
    "kind": "lifecycle",
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-28/box-tools_darwin-865-095820.json",
    "current_record": "soak/2026-12-29/box-tools_darwin-865-045903.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "brave-browser/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-28/brave-browser_windows-862-013631.json",
+   "current_record": "soak/2026-12-31/brave-browser_windows-862-045900.json",
    "findings": [],
    "triaged": []
   },
@@ -545,6 +593,6 @@
    "triaged": []
   }
  ],
- "compared": 486,
+ "compared": 501,
  "canaries_not_yet_on_current": []
 }

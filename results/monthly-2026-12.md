@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204), 5.1.0-rc.2612232310 (b3dfc80fba)
 
-**1. Runs** — 18657 cycles: pass 10550, findings 1792, flaky 79, environment 1349, harness 9, skipped 4878
+**1. Runs** — 18758 cycles: pass 10627, findings 1813, flaky 78, environment 1353, harness 9, skipped 4878
 
-**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 864/933, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 593/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 896/933, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 616/657, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -345,6 +345,8 @@
 | #62899 | closed | Fleet-maintained apps: RVTools (Windows) can't be added (installer URL 404s; catalog pinned at 4.7.1) |
 | #62961 | closed | Fleet-maintained apps: Box Tools (macOS) uninstall leaves its own LaunchAgents behind |
 | #62977 | open | Fleet-maintained apps: Google Drive (Windows) reinstall over the same version fails with exit 1638 |
+| #62992 | merged | Update Fleet-maintained apps |
+| #63071 | merged | Update Fleet-maintained apps |
 
 **4. Build changes**
 
@@ -658,13 +660,12 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
 ### 5.1.0-rc.2612182147 (40a33ae204) → 5.1.0-rc.2612232310 (b3dfc80fba)
-508 app runs seen on both builds; 40 changed.
+523 app runs seen on both builds; 40 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
 | 1password/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | adobe-acrobat-reader/windows@863 (lifecycle) | findings | environment | changed |
-| adobe-creative-cloud/windows@861 (lifecycle) | findings | pass | ✅ fixed |
 | airtable/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
 | asana/windows@863 (update_path) | pass | findings | 🔴 regressed |
 | box-tools/darwin@865 (lifecycle) | findings | pass | ✅ fixed |
@@ -689,6 +690,7 @@
 | notion-calendar/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | openssl-light/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
 | postman/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
+| postman/windows@863 (update_path) | pass | findings | 🔴 regressed |
 | rider/windows@859 (lifecycle) | pass | findings | 🔴 regressed |
 | rvtools/windows@862 (lifecycle) | findings | pass | ✅ fixed |
 | signal/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
