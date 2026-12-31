@@ -1,0 +1,99 @@
+{
+ "slug": "rust-msvc/windows",
+ "host": 859,
+ "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "started": "2026-12-31T01:47:34",
+ "catalog_version": "1.101.0",
+ "catalog_id": "2b5be93bf0b5",
+ "findings": [
+  {
+   "shape": "install",
+   "msg": "second install ended as failed_install"
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-31T05:47:26Z",
+  "restarted": "2026-12-23T16:04:43.729136Z",
+  "software_updated": "2026-12-31T05:46:49Z"
+ },
+ "title_id": 95079,
+ "title_added_by_harness": false,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 56,
+  "created": 2,
+  "left": 0,
+  "items": {}
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 576,
+ "first_install_output_tail": "ndows\\CurrentVersion\\Installer\\Rollback\\Scripts 3: 2 \r\nMSI (s) (DC:BC) [05:57:34:613]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (s) (DC:BC) [05:57:34:619]: Destroying RemoteAPI object.\r\nMSI (s) (DC:24) [05:57:34:619]: Custom Action Manager thread ending.\r\nMSI (c) (B4:2C) [05:57:34:621]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (B4:2C) [05:57:34:623]: MainEngineThread is returning 0\r\n=== Verbose logging stopped: 12/31/2026  5:57:34 ===\r\n\r\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [
+  "=== Logging stopped: 12/31/2026  5:57:34 ===",
+  "=== Verbose logging stopped: 12/31/2026  5:57:34 ==="
+ ],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "1.101.0.0"
+ ],
+ "inventory_paths": {
+  "1.101.0.0": []
+ },
+ "package_version": "1.101.0",
+ "context_after_install": {
+  "install_locations": [
+   ""
+  ],
+  "names": [
+   "Rust 1.101 (MSVC 64-bit)"
+  ],
+  "versions": [
+   "1.101.0.0"
+  ]
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": "failed_uninstall",
+ "first_uninstall_seconds": 334,
+ "first_uninstall_output_tail": "\nscript execution error: exit status 1",
+ "first_uninstall_exit_code": -1,
+ "first_present_after_uninstall": false,
+ "second_install_via": "self_service",
+ "second_install_request": 202,
+ "second_install_status": "failed_install",
+ "second_install_seconds": 122,
+ "second_install_output_tail": "06:07:02:657]: Failed to grab execution mutex. System error 258.\r\nMSI (c) (B4:B4) [06:07:02:667]: Cloaking enabled.\r\nMSI (c) (B4:B4) [06:07:02:667]: Attempting to enable all disabled privileges before calling Install on Server\r\nMSI (c) (B4:B4) [06:07:02:677]: Incrementing counter to disable shutdown. Counter after increment: 0\r\nMSI (c) (B4:B4) [06:07:02:679]: Decrementing counter to disable shutdown. If counter >= 0, shutdown will be denied.  Counter after decrement: -1\r\nMSI (c) (B4:B4) [06:07:02:681]: MainEngineThread is returning 1618\r\n=== Verbose logging stopped: 12/31/2026  6:07:02 ===\r\n\r\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [
+  "=== Verbose logging stopped: 12/31/2026  6:07:02 ==="
+ ],
+ "second_present_after_install": false,
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 31,
+ "second_uninstall_output_tail": "",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "programs_named_after_uninstall": [],
+ "presence_query_errors": [],
+ "outcome": "findings (reproduced on retry)",
+ "finished": "2026-12-31T02:08:52",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-31T06:08:50Z",
+  "restarted": "2026-12-23T16:04:43.729136Z",
+  "software_updated": "2026-12-31T06:08:17Z"
+ },
+ "evidence": {
+  "library": "results/soak/2026-12-31/evidence/rust-msvc_windows-859-014734-library.png",
+  "inventory": "results/soak/2026-12-31/evidence/rust-msvc_windows-859-014734-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-31/rust-msvc_windows-859-014734.json",
+ "retry_of": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-31/rust-msvc_windows-859-012712.json"
+}
