@@ -5,7 +5,12 @@
  "started": "2026-12-31T00:05:47",
  "catalog_version": "4.0.3",
  "catalog_id": "2eaf1caca837",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 269 min later: /Users/<user>/Library/LaunchAgents/Fing.plist"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2026-12-31T04:05:36Z",
@@ -39,7 +44,15 @@
    "/Users/<user>/Library/Caches/com.fing.app",
    "/Users/<user>/Library/LaunchAgents/Fing.plist"
   ],
-  "recheck": "2 finding-kind item(s) left; rechecked from 00:49 before reporting"
+  "recheck": {
+   "at": "2026-12-31T04:48:57",
+   "minutes": 269,
+   "result": "still there: 1",
+   "still": [
+    "/Users/<user>/Library/LaunchAgents/Fing.plist"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -127,7 +140,7 @@
  "second_uninstall_exit_code": 0,
  "second_present_after_uninstall": false,
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2026-12-31T00:19:33",
  "host_at_end": {
   "status": "online",
