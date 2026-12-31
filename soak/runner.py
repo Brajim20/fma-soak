@@ -268,6 +268,16 @@ def scope_query(exists_q, hive):
             f"AND data {m.group(1).upper()} '{m.group(2)}';")
 
 
+# Quit/relaunch lines from the install script come early, before the tail (S6, running.py), including
+# force_quit_application's (#59031: "Stopping application", "stopped", "didn't stop; forcing it to quit") and Chrome's
+# own restart_chrome ("Restarting Chrome for user: ..."), which doesn't use relaunch_application.
+APP_LINE = re.compile(r"was running|quit|relaunch|stop|whether application|^restarting .+ for user", re.I)
+
+
+def app_lines(out):
+    return [scrub(l.strip())[:160] for l in out.splitlines() if APP_LINE.search(l.strip())][:10]
+
+
 def run_script(host, body, timeout=900, raw=False):
     """Run a one-off script on the host (as root / SYSTEM) and wait for its result.
     raw=True adds "raw_output", unscrubbed, for paths the harness acts on (a scrubbed C:\\Users\\<user>\\... path
@@ -803,10 +813,7 @@ def install(host, tid, rec, label, via="admin"):
         out = res.get("output") or ""
         rec[f"{label}_output_tail"] = scrub(out)[-600:]
         rec[f"{label}_error_markers"] = sorted({m.group(0)[:80] for m in ERROR_MARKERS.finditer(out)})
-        # quit/relaunch lines from the install script come early, before the tail (S6, running.py), including
-        # force_quit_application's (#59031: "Stopping application", "stopped", "didn't stop; forcing it to quit")
-        rec[f"{label}_app_lines"] = [scrub(l.strip())[:160] for l in out.splitlines()
-                                     if re.search(r"was running|quit|relaunch|stop|whether application", l, re.I)][:10]
+        rec[f"{label}_app_lines"] = app_lines(out)
     return s
 
 

@@ -5,6 +5,7 @@ import os, sys, unittest
 os.environ.setdefault("FMA_SOAK_TOKEN", "test")
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "soak"))
 import running  # noqa: E402
+import runner as R  # noqa: E402
 
 B = "com.tinyspeck.slackmacgap"
 RUNNING = f"Application '{B}' was running; will relaunch after installation."
@@ -20,6 +21,9 @@ KILLED = [RUNNING, QUITTING, NOQUIT, f"Stopping application '{B}'...",
           f"Application '{B}' didn't stop; forcing it to quit.", f"Application '{B}' stopped."]
 FORCE_FAILED = [RUNNING, QUITTING, NOQUIT, LASTERR, f"Stopping application '{B}'...",
                 f"Application '{B}' didn't stop; forcing it to quit.", f"Application '{B}' did not stop."]
+# google-chrome/darwin 865-220409 (2026-12-28): restart_chrome, not relaunch_application
+CHROME_UPGRADE = ["Quitting application 'com.google.Chrome'...", "Application 'com.google.Chrome' quit successfully.",
+                  "Restarting Chrome for user: <user>"]
 NO_PROCESS = [RUNNING, QUITTING, NOQUIT, f"Found no process to stop for application '{B}'."]
 
 
@@ -75,6 +79,25 @@ class JudgeOpen(unittest.TestCase):
         rec, found = judge(FORCED, "installed", after=[])
         self.assertEqual(len(found), 1)
         self.assertIn("#56809", found[0])
+
+    def test_chrome_restart_counts_as_a_relaunch_attempt(self):
+        rec, found = judge(CHROME_UPGRADE, "installed", before=("13630",), after=[])
+        self.assertEqual(len(found), 1)
+        self.assertIn("the script said it would relaunch it", found[0])
+
+    def test_no_relaunch_line_still_says_it_didnt_try(self):
+        rec, found = judge(CHROME_UPGRADE[:2], "installed", before=("13630",), after=[])
+        self.assertIn("the script didn't try to", found[0])
+
+
+class AppLines(unittest.TestCase):
+    def test_keeps_chrome_restart_line(self):
+        out = "\n".join(["Installing software...", "Success"] + CHROME_UPGRADE[:2] +
+                        ["installer: The upgrade was successful."] + CHROME_UPGRADE[2:])
+        self.assertEqual(R.app_lines(out), CHROME_UPGRADE)
+
+    def test_drops_unrelated_restart_text(self):
+        self.assertEqual(R.app_lines("A restart is required to finish\nRestarting service foo"), [])
 
 
 if __name__ == "__main__":

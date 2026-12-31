@@ -246,6 +246,7 @@ def current(p):
     return bool(p["path"]) and p["on_disk"] != "0" and ".bkp/" not in p["path"] and not p.get("moved")
 
 
+RELAUNCH_SAID = re.compile(r"relaunch|^Restarting .+ for user", re.I)  # restart_chrome says "Restarting Chrome for user"
 FORCE_TRIED = re.compile(r"^Stopping application '|^Found no process to stop for application|"
                          r"^Couldn't check whether application")
 
@@ -277,7 +278,6 @@ def judge_open(rec, find, t, key, label, before, after, status, lines):
     if after is None:
         rec[f"{key}_running_note"] = "host didn't answer the process query after the install"
         return
-    said = " ".join(lines)
     how = quit_outcome(lines)
     if how:
         rec[f"{key}_quit"] = how
@@ -305,7 +305,8 @@ def judge_open(rec, find, t, key, label, before, after, status, lines):
             find("S6", f"{label}: the app was replaced while running and never quit (pid {kept[0]['pid']} survived) "
                        f"(#55338 shape)")
         elif not fresh and not stale:
-            tried = "the script said it would relaunch it" if "relaunch" in said else "the script didn't try to"
+            tried = ("the script said it would relaunch it" if any(RELAUNCH_SAID.search(l) for l in lines)
+                     else "the script didn't try to")
             if on_pool(rec):
                 rec[f"{key}_running_note"] = f"pool runner: the install closed the open app and didn't reopen it; {tried}"
             else:
