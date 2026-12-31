@@ -48,6 +48,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/azul-zulu-25-jre/windows.json), [azul-zulu-25-jre.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/azul-zulu-25-jre.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-05-29 Adding multiple FMAs (#46381) \u00b7 issues mentioning it: #57139 (open)"
  },
  {
+  "app": "postman/windows@859",
+  "shape": "S1",
+  "msgs": [
+   "patched query passes with 12.42.2 installed: the patch policy can't see this host is outdated"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/postman_windows-859-145407.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/postman/windows.json), [postman.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/postman.json), [postman_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/postman_install.ps1), [postman_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/postman_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-10-26 Fix Postman Windows FMA install and uninstall for per-user installs (#56606); 2026-10-08 Windows FMAs (I\u2013Z): don't report task HRESULTs or a missing installer as success (#55078); 2026-06-19 Improve Postman Windows install/uninstall scripts (#47933) \u00b7 issues mentioning it: #54971 (open), #62148 (open), #57161 (open), #18744 (open), #55902 (open)"
+ },
+ {
   "app": "sonos/darwin@2795",
   "shape": "S1",
   "msgs": [
@@ -144,7 +156,7 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/omnissa-horizon-client/windows.json), [omnissa-horizon-client.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/omnissa-horizon-client.json) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-12-29 Fix process names for 47 Windows Fleet-maintained apps (2 of 2) (#63010); 2026-05-26 Add Omnissa Horizon Client as a Windows FMA (#46209) \u00b7 issues mentioning it: #60688 (closed), #37326 (closed), #32558 (closed), #30799 (closed)"
  },
  {
-  "app": "microsoft-defender/darwin@865",
+  "app": "microsoft-defender/darwin@860",
   "shape": "S6",
   "msgs": [
    "upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
@@ -152,6 +164,18 @@
   "retried": "reproduced on retry",
   "runs": 1,
   "other_host": null,
+  "record": "results/soak/2026-12-31/microsoft-defender_darwin-860-142127.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-defender/darwin.json), [microsoft-defender.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/microsoft-defender.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 last changes: 2026-10-31 Updating all macOS Fleet-maintained app scripts (#57031); 2026-08-31 Add Microsoft Defender (macOS) as a Fleet-maintained app via custom tap (#52195) \u00b7 issues mentioning it: #45633 (open), #58895 (open), #58629 (open), #56035 (open), #63065 (open)"
+ },
+ {
+  "app": "microsoft-defender/darwin@865",
+  "shape": "S6",
+  "msgs": [
+   "upgrade to 101.26102.0009: the app wasn't open, but it's running after the update (#48638 shape)"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": "reproduced on 860 [record](soak/2026-12-31/microsoft-defender_darwin-860-142127.json)",
   "record": "results/soak/2026-12-31/microsoft-defender_darwin-865-113719.json",
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-defender/darwin.json), [microsoft-defender.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/microsoft-defender.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 last changes: 2026-10-31 Updating all macOS Fleet-maintained app scripts (#57031); 2026-08-31 Add Microsoft Defender (macOS) as a Fleet-maintained app via custom tap (#52195) \u00b7 issues mentioning it: #45633 (open), #58895 (open), #58629 (open), #56035 (open), #63065 (open)"
  },
@@ -230,6 +254,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/grammarly-desktop/windows.json), [grammarly-desktop.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/grammarly-desktop.json), [grammarly-desktop_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/grammarly-desktop_install.ps1), [grammarly-desktop_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/grammarly-desktop_uninstall.ps1) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-12-29 Fix process names for 47 Windows Fleet-maintained apps (2 of 2) (#63010); 2026-10-27 Windows FMAs: resolve the signed-in user reliably for Figma, Airtable, Brave, Grammarly (#; 2026-10-08 Windows FMAs (A\u2013G): don't report task HRESULTs or a missing installer as success (#55074) \u00b7 issues mentioning it: #51796 (closed), #51820 (closed), #47286 (closed)"
  },
  {
+  "app": "postman/windows@859",
+  "shape": "install",
+  "msgs": [
+   "install of 12.42.2 ended as failed_install; upgrade not tested"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/postman_windows-859-145407.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/postman/windows.json), [postman.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/postman.json), [postman_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/postman_install.ps1), [postman_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/postman_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-10-26 Fix Postman Windows FMA install and uninstall for per-user installs (#56606); 2026-10-08 Windows FMAs (I\u2013Z): don't report task HRESULTs or a missing installer as success (#55078); 2026-06-19 Improve Postman Windows install/uninstall scripts (#47933) \u00b7 issues mentioning it: #54971 (open), #62148 (open), #57161 (open), #18744 (open), #55902 (open)"
+ },
+ {
   "app": "requestly/windows@859",
   "shape": "install",
   "msgs": [
@@ -238,9 +274,22 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 862 (pass) [record](soak/2026-12-31/requestly_windows-862-141643.json)",
   "record": "results/soak/2026-12-31/requestly_windows-859-112513.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/requestly/windows.json), [requestly.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/requestly.json), [requestly_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/requestly_install.ps1), [requestly_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/requestly_uninstall.ps1) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-11-09 Install Requestly (Windows) as the signed-in user and fix its uninstall (#57970); 2026-06-16 Add even more Windows FMAs (#47584) \u00b7 issues mentioning it: #57917 (closed), #48248 (open), #59835 (closed), #58197 (closed)"
+ },
+ {
+  "app": "signal/windows@859",
+  "shape": "install",
+  "msgs": [
+   "first install ended as failed_install",
+   "second install ended as failed_install"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/signal_windows-859-150406.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/signal/windows.json), [signal.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/signal.json), [signal_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/signal_install.ps1), [signal_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/signal_uninstall.ps1) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-11-09 Remove stranded SysWOW64 copies in per-user Windows FMA uninstall scripts (#58086); 2026-11-07 Align per-user Windows FMA uninstall scripts with Zed's template (#58010); 2026-11-04 Harden per-user Windows FMA install and uninstall scripts (L\u2013Y) (#57372) \u00b7 issues mentioning it: #46625 (open), #62334 (open), #61078 (open), #49339 (open), #48864 (open)"
  },
  {
   "app": "brave-browser/windows@862",
