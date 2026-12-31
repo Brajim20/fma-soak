@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 1397,
+ "current_runs": 1524,
  "regressions": [
   {
    "app": "airtable/windows@863",
@@ -253,25 +253,6 @@
    "passes_elsewhere": []
   },
   {
-   "app": "rider/windows@859",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-23/rider_windows-859-133905.json",
-   "current_record": "soak/2026-12-29/rider_windows-859-132933.json",
-   "findings": [
-    "leftover: the uninstall left 3 items the install created, still there 62 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{041831A1-BDB3-436A-A0B5-5E36C311FDF6}, service:JetBrainsEtwHost.16, task:\\ETW Host Service Updater v16"
-   ],
-   "triaged": [],
-   "why": "passed on the baseline",
-   "reproduced": false,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
    "app": "signal/windows@863",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -494,6 +475,16 @@
  ],
  "fixed": [
   {
+   "app": "adobe-creative-cloud/windows@861",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-27/adobe-creative-cloud_windows-861-093242.json",
+   "current_record": "soak/2026-12-31/adobe-creative-cloud_windows-861-003401.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "box-tools/darwin@865",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -524,6 +515,16 @@
    "triaged": []
   },
   {
+   "app": "notion-calendar/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-23/notion-calendar_windows-859-071001.json",
+   "current_record": "soak/2026-12-31/notion-calendar_windows-859-010806.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
    "app": "notion-calendar/windows@861",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -544,6 +545,6 @@
    "triaged": []
   }
  ],
- "compared": 453,
+ "compared": 486,
  "canaries_not_yet_on_current": []
 }
