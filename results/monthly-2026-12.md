@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204), 5.1.0-rc.2612232310 (b3dfc80fba)
 
-**1. Runs** — 18396 cycles: pass 10340, findings 1759, flaky 78, environment 1335, harness 9, skipped 4875
+**1. Runs** — 18530 cycles: pass 10448, findings 1776, flaky 78, environment 1343, harness 9, skipped 4876
 
-**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 743/933, twice_daily 7/10 on time, daily 13/15 on time, twice_weekly 24/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 559/657, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 806/933, twice_daily 9/10 on time, daily 14/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 570/657, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -658,7 +658,7 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
 ### 5.1.0-rc.2612182147 (40a33ae204) → 5.1.0-rc.2612232310 (b3dfc80fba)
-457 app runs seen on both builds; 37 changed.
+473 app runs seen on both builds; 38 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -692,6 +692,7 @@
 | signal/darwin@865 (lifecycle) | pass | findings | 🔴 regressed |
 | signal/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
 | signal/windows@863 (update_path) | pass | findings | 🔴 regressed |
+| slack/windows@863 (lifecycle) | pass | environment | 🔴 regressed |
 | slack/windows@863 (update_path) | pass | findings | 🔴 regressed |
 | sublime-text/windows@861 (update_path) | skipped | findings | changed |
 | visual-studio-code/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
