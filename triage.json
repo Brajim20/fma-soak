@@ -6005,9 +6005,9 @@
     {
       "app": "figma/windows",
       "shape": "S3",
-      "msg_contains": "['126.11.9']: another app's inventory matches",
-      "verdict": "known #58659: Figma Agent 126.11.9 on 861 is counted as Figma before Figma is installed (live 2026-12-21)",
-      "added": "2026-12-21"
+      "msg_contains": "another app's inventory matches",
+      "verdict": "known #58659: Figma Agent (per-user, Figma, Inc., no install path) is counted as Figma before Figma is installed; any Agent version (126.11.9 on 861 2026-12-21, 126.13.7 on 862 live 2026-12-30)",
+      "added": "2026-12-31"
     },
     {
       "app": "pycharm-ce/windows",
@@ -6298,6 +6298,14 @@
       "msg_contains": "reinstall over the open app: the install over the open app ended as failed_install",
       "verdict": "filed #62977: installing Google Drive over the same installed version exits 1638 (app open or closed); the install script passes 1638 through",
       "added": "2026-12-29"
+    },
+    {
+      "app": "menubarx/darwin",
+      "shape": "add",
+      "msg_contains": "SHA256 hash",
+      "before": "2026-12-30T12:00",
+      "verdict": "not a bug, self-healed: the vendor re-uploaded MenubarX-1.7.7.dmg with the 1.7.8 build on 2026-12-29 16:56Z (both URLs now serve ff1b4f74..., app 1.7.8), so the 1.7.7 pin b6b9ef81 (#62992) mismatched until #63071 moved the catalog to 1.7.8 (matches; qa on 1.7.8 2026-12-30)",
+      "added": "2026-12-31"
     }
   ]
 }
