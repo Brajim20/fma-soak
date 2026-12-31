@@ -1,0 +1,140 @@
+{
+ "slug": "fing/darwin",
+ "host": 860,
+ "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "started": "2026-12-31T00:06:01",
+ "catalog_version": "4.0.3",
+ "catalog_id": "2eaf1caca837",
+ "findings": [],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-31T04:05:56Z",
+  "restarted": "2026-11-14T23:19:01.802987Z",
+  "software_updated": "2026-12-31T03:59:47Z"
+ },
+ "title_id": 95028,
+ "title_added_by_harness": false,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 35,
+  "created": 7,
+  "left": 6,
+  "items": {
+   "data": [
+    "/Users/<user>/Library/Application Support/com.fing.app",
+    "/Users/<user>/Library/Caches/com.fing.app",
+    "/Users/<user>/Library/Application Support/com.fing.app",
+    "/Users/<user>/Library/Caches/com.fing.app"
+   ],
+   "launchd": [
+    "/Users/<user>/Library/LaunchAgents/Fing.plist",
+    "/Users/<user>/Library/LaunchAgents/Fing.plist"
+   ]
+  },
+  "created_by_reinstall": 6,
+  "left_by_reinstall": [
+   "/Users/<user>/Library/Application Support/com.fing.app",
+   "/Users/<user>/Library/Caches/com.fing.app",
+   "/Users/<user>/Library/LaunchAgents/Fing.plist",
+   "/Users/<user>/Library/Application Support/com.fing.app",
+   "/Users/<user>/Library/Caches/com.fing.app",
+   "/Users/<user>/Library/LaunchAgents/Fing.plist"
+  ],
+  "recheck": "2 finding-kind item(s) left; rechecked from 00:43 before reporting"
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 16,
+ "first_install_output_tail": "Installing software...\nSuccess\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "4.0.3"
+ ],
+ "inventory_paths": {
+  "4.0.3": [
+   "/Applications/Fing.app"
+  ]
+ },
+ "package_version": "4.0.3",
+ "context_after_install": {
+  "path": "/Applications/Fing.app",
+  "bundle": "0:80 0755",
+  "executable": "0:80 0755",
+  "exe": "/Applications/Fing.app/Contents/MacOS/Fing",
+  "bundle_id": "com.fing.app",
+  "versions": [
+   "4.0.3"
+  ]
+ },
+ "arch": {
+  "host": "arm64",
+  "exe": "arm64"
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 31,
+ "first_uninstall_result_from": "activities",
+ "first_uninstall_output_tail": "Removing launchctl service com.fing.service\n/Users/<user>/Library/Application Support/Fing doesn't exist.\n/Users/<user>/Library/Logs/Fing doesn't exist.\n/Users/<user>/Library/Preferences/com.fing.app.plist doesn't exist.\n/Users/<user>/Library/Saved Application State/com.fing.app.savedState doesn't exist.\n",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 16,
+ "second_install_output_tail": "Installing software...\nSuccess\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 0,
+  "pids": [
+   "47581"
+  ],
+  "note": null
+ },
+ "open_reinstall_request": 202,
+ "open_reinstall_status": "installed",
+ "open_reinstall_seconds": 31,
+ "open_reinstall_output_tail": "Installing software...\nSuccess\nApplication 'com.fing.app' was running; will relaunch after installation.\nQuitting application 'com.fing.app'...\nApplication 'com.fing.app' quit successfully.\nRelaunching application 'com.fing.app'...\nApplication 'com.fing.app' relaunched successfully.\n",
+ "open_reinstall_error_markers": [],
+ "open_reinstall_app_lines": [
+  "Application 'com.fing.app' was running; will relaunch after installation.",
+  "Quitting application 'com.fing.app'...",
+  "Application 'com.fing.app' quit successfully.",
+  "Relaunching application 'com.fing.app'...",
+  "Application 'com.fing.app' relaunched successfully."
+ ],
+ "open_reinstall_processes_after": [
+  {
+   "pid": "47632",
+   "path": "/Applications/Fing.app/Contents/MacOS/Fing",
+   "on_disk": "1"
+  }
+ ],
+ "open_reinstall_after_starts": true,
+ "open_reinstall_after_close": "",
+ "open_reinstall": "done",
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 16,
+ "second_uninstall_output_tail": "Removing launchctl service com.fing.service\n/Users/<user>/Library/Application Support/Fing doesn't exist.\n/Users/<user>/Library/Logs/Fing doesn't exist.\n/Users/<user>/Library/Preferences/com.fing.app.plist doesn't exist.\n/Users/<user>/Library/Saved Application State/com.fing.app.savedState doesn't exist.\n",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "presence_query_errors": [],
+ "outcome": "flaky: findings on the first run, clean on the retry",
+ "finished": "2026-12-31T00:13:33",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-31T04:13:24Z",
+  "restarted": "2026-11-14T23:19:01.802987Z",
+  "software_updated": "2026-12-31T04:13:23Z"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-31/fing_darwin-860-000601.json",
+ "retry_of": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-31/fing_darwin-860-000546.json",
+ "crosshost_of": "soak/2026-12-30/fing_darwin-2792-201206.json"
+}
