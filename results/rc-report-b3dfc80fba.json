@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 1782,
+ "current_runs": 1808,
  "regressions": [
   {
    "app": "airtable/windows@863",
@@ -420,12 +420,34 @@
  ],
  "same_build": [
   {
+   "app": "figma/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-27/figma_windows-859-212207.json",
+   "current_record": "soak/2026-12-31/figma_windows-859-190415.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-28T19:23:21",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    862
+   ]
+  },
+  {
    "app": "figma/windows@862",
    "kind": "lifecycle",
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-27/figma_windows-862-212220.json",
-   "current_record": "soak/2026-12-30/figma_windows-862-192607.json",
+   "current_record": "soak/2026-12-31/figma_windows-862-182915.json",
    "findings": [
     "S3: before it was installed, Fleet lists it as installed ['126.13.7']: another app's inventory matches this title (#51299 shape)"
    ],
@@ -639,6 +661,6 @@
    "triaged": []
   }
  ],
- "compared": 540,
+ "compared": 544,
  "canaries_not_yet_on_current": []
 }

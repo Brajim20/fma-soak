@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612232310 (b3dfc80fba)
 
-Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 1782 · compared on both builds: 540
+Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 1808 · compared on both builds: 544
 
 **15 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -32,10 +32,11 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | claude/windows@863 | update_path | same version, manifest changed (scripts, hash or queries) | S1: patched query passes with 19.39161.7 installed: the patch policy can't see this host is outdated | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host |
 | grammarly-desktop/windows@863 | lifecycle | same version, manifest changed (scripts, hash or queries) | install: first install ended as failed_install<br>install: second install ended as failed_install | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 
-**Changed on the same build (1)**: passed on this build first, failing since, so the build isn't what changed (the host, the vendor or timing did). Not release blockers; they still go through triage.
+**Changed on the same build (2)**: passed on this build first, failing since, so the build isn't what changed (the host, the vendor or timing did). Not release blockers; they still go through triage.
 
 | App | Path | Last pass on this build | Findings now | Triaged as |
 |---|---|---|---|---|
+| figma/windows@859 | lifecycle | 2026-12-28T19:23 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
 | figma/windows@862 | lifecycle | 2026-12-28T19:59 | S3: before it was installed, Fleet lists it as installed ['126.13.7']: another app's inventory matches this title (#51299 shape) | known #58659: Figma Agent (per-user, Figma, Inc., no install path) is counted as Figma before Figma is installed; any Agent version (126.11.9 on 861 2026-12-21, 126.13.7 on 862 live 2026-12-30) |
 
 **This host only (5)**: the same app, path and catalog passes on other hosts with the same CPU on this build, so the host is the first suspect. A regression that only shows on some hosts lands here too: triage each before calling it the host.
