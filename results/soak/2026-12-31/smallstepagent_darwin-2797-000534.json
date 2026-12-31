@@ -1,0 +1,123 @@
+{
+ "slug": "smallstepagent/darwin",
+ "host": 2797,
+ "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "started": "2026-12-31T00:05:34",
+ "catalog_version": "v0.70.0",
+ "catalog_id": "d51b0edfbdf9",
+ "findings": [],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2026-12-31T04:05:24Z",
+  "restarted": "2026-12-31T03:58:59.97443Z",
+  "software_updated": "2026-12-31T04:04:53Z"
+ },
+ "pool_slot": 90003,
+ "title_id": 95027,
+ "title_added_by_harness": true,
+ "present_before": false,
+ "listed_before_install": [],
+ "console_admin": true,
+ "leftovers": {
+  "ok": true,
+  "seconds": 36,
+  "created": 6,
+  "left": 3,
+  "items": {
+   "data": [
+    "/Library/Preferences/com.apple.noticeboard.plist",
+    "/Users/<user>/Library/Application Support/Smallstep",
+    "/Users/<user>/Library/Caches/com.apple.nbagent"
+   ]
+  }
+ },
+ "first_install_request": 202,
+ "first_install_status": "installed",
+ "first_install_seconds": 31,
+ "first_install_output_tail": "Installing software...\nSuccess\ninstaller: Package name is step-agent_0.70.0\ninstaller: Installing at base path /\ninstaller: The install was successful.\n",
+ "first_install_error_markers": [],
+ "first_install_app_lines": [],
+ "first_present_after_install": true,
+ "inventory_versions": [
+  "v0.70.0"
+ ],
+ "inventory_paths": {
+  "v0.70.0": [
+   "/Applications/SmallstepAgent.app"
+  ]
+ },
+ "package_version": "v0.70.0",
+ "context_after_install": {
+  "path": "/Applications/SmallstepAgent.app",
+  "bundle": "0:0 0755",
+  "executable": "0:0 0755",
+  "exe": "/Applications/SmallstepAgent.app/Contents/MacOS/SmallstepAgent",
+  "bundle_id": "com.smallstep.Agent",
+  "versions": [
+   "v0.70.0"
+  ]
+ },
+ "arch": {
+  "host": "arm64",
+  "exe": "x86_64 arm64"
+ },
+ "patched_query_passes": true,
+ "first_uninstall_request": 202,
+ "first_uninstall_status": null,
+ "first_uninstall_seconds": 16,
+ "first_uninstall_output_tail": "UserAgent\nRemoving launchctl service com.smallstep.launchd.Agent\npkgutil --pkg-info-plist \"com.smallstep.Agent\"\npkgutil --only-files --files \"com.smallstep.Agent\" | sed \"s|^|//|\" | tr '\\\\n' '\\\\0' | /usr/bin/xargs -0 -- /bin/rm -rf\npkgutil --only-dirs --files \"com.smallstep.Agent\" | sed \"s|^|//|\" | grep '\\.app$' | tr '\\\\n' '\\\\0' | /usr/bin/xargs -0 -- /bin/rm -rf\nrmdir -p \"//Applications\" 2>/dev/null || :\nForgot package 'com.smallstep.Agent' on '/'.\nremoving /Users/<user>/Library/Application Scripts/com.smallstep.Agent.Token.\nremoving /Users/<user>/Library/Containers/com.smallstep.Agent.Token.\n",
+ "first_uninstall_exit_code": 0,
+ "first_present_after_uninstall": false,
+ "second_install_request": 202,
+ "second_install_status": "installed",
+ "second_install_seconds": 16,
+ "second_install_output_tail": "Installing software...\nSuccess\ninstaller: Package name is step-agent_0.70.0\ninstaller: Installing at base path /\ninstaller: The install was successful.\n",
+ "second_install_error_markers": [],
+ "second_install_app_lines": [],
+ "second_present_after_install": true,
+ "open_reinstall_before_open": {
+  "exit": 0,
+  "pids": [
+   "18726"
+  ],
+  "note": null
+ },
+ "open_reinstall_request": 202,
+ "open_reinstall_status": "installed",
+ "open_reinstall_seconds": 16,
+ "open_reinstall_output_tail": "Installing software...\nSuccess\ninstaller: Package name is step-agent_0.70.0\ninstaller: Upgrading at base path /\ninstaller: The upgrade was successful.\n",
+ "open_reinstall_error_markers": [],
+ "open_reinstall_app_lines": [],
+ "open_reinstall_processes_after": [],
+ "open_reinstall_running_note": "pool runner: the install closed the open app and didn't reopen it; the script didn't try to",
+ "open_reinstall_after_open": {
+  "exit": 0,
+  "pids": [],
+  "note": null
+ },
+ "open_reinstall_after_starts": false,
+ "open_reinstall_after_running_note": "pool runner: the app didn't stay open after the install; not judged",
+ "open_reinstall_after_close": "",
+ "open_reinstall": "done",
+ "second_uninstall_request": 202,
+ "second_uninstall_status": null,
+ "second_uninstall_seconds": 16,
+ "second_uninstall_output_tail": "UserAgent\nRemoving launchctl service com.smallstep.launchd.Agent\npkgutil --pkg-info-plist \"com.smallstep.Agent\"\npkgutil --only-files --files \"com.smallstep.Agent\" | sed \"s|^|//|\" | tr '\\\\n' '\\\\0' | /usr/bin/xargs -0 -- /bin/rm -rf\npkgutil --only-dirs --files \"com.smallstep.Agent\" | sed \"s|^|//|\" | grep '\\.app$' | tr '\\\\n' '\\\\0' | /usr/bin/xargs -0 -- /bin/rm -rf\nrmdir -p \"//Applications\" 2>/dev/null || :\nForgot package 'com.smallstep.Agent' on '/'.\nremoving /Users/<user>/Library/Application Scripts/com.smallstep.Agent.Token.\nremoving /Users/<user>/Library/Containers/com.smallstep.Agent.Token.\n",
+ "second_uninstall_exit_code": 0,
+ "second_present_after_uninstall": false,
+ "presence_query_errors": [
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results",
+  "200 timeout waiting for results"
+ ],
+ "outcome": "pass",
+ "finished": "2026-12-31T00:16:50",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2026-12-31T04:16:43Z",
+  "restarted": "2026-12-31T03:58:59.97443Z",
+  "software_updated": "2026-12-31T04:16:19Z"
+ },
+ "record": "/Users/runner/work/fma-soak/fma-soak/harness/results/soak/2026-12-31/smallstepagent_darwin-2797-000534.json"
+}
