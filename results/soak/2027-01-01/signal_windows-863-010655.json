@@ -1,0 +1,67 @@
+{
+ "slug": "signal/windows",
+ "host": 863,
+ "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
+ "kind": "update_path",
+ "catalog_id": "e655b7bc4dab",
+ "started": "2027-01-01T01:06:55",
+ "findings": [
+  {
+   "shape": "S1",
+   "msg": "patched query passes with 8.39.1 installed: the patch policy can't see this host is outdated"
+  },
+  {
+   "shape": "install",
+   "msg": "install of 8.39.1 ended as failed_install; upgrade not tested"
+  }
+ ],
+ "host_at_start": {
+  "status": "online",
+  "seen": "2027-01-01T05:06:52Z",
+  "restarted": "2026-12-31T12:54:35.837189Z",
+  "software_updated": "2027-01-01T04:46:59Z"
+ },
+ "title_id": 23412,
+ "cached_versions": [
+  "8.39.1",
+  "8.39.3"
+ ],
+ "active_before": "8.39.3",
+ "self_service_before_pin": true,
+ "pin_older_status": 200,
+ "active_after_pin": "8.39.1",
+ "self_service_after_pin": true,
+ "old_install_request": 202,
+ "old_install_status": "failed_install",
+ "old_install_seconds": 107,
+ "old_install_output_tail": "Installing software...\nFailed\nError: Signal installs per user and no user is signed in to this host. Sign in and try again.\n",
+ "old_install_error_markers": [],
+ "old_install_app_lines": [],
+ "old_patched_query_passes": true,
+ "context_old": null,
+ "pin_latest_status": 200,
+ "pin_latest_statuses": [
+  200
+ ],
+ "active_after_unpin": "8.39.3",
+ "self_service_after_unpin": true,
+ "cleanup_uninstall_request": 202,
+ "cleanup_uninstall_status": null,
+ "cleanup_uninstall_seconds": 31,
+ "cleanup_uninstall_output_tail": "Signal is not installed.\n",
+ "cleanup_uninstall_exit_code": 0,
+ "outcome": "findings (reproduced on retry)",
+ "finished": "2027-01-01T01:11:03",
+ "host_at_end": {
+  "status": "online",
+  "seen": "2027-01-01T05:11:00Z",
+  "restarted": "2026-12-31T12:54:35.837189Z",
+  "software_updated": "2027-01-01T04:46:59Z"
+ },
+ "evidence": {
+  "library": "results/soak/2027-01-01/evidence/signal_windows-863-010655-library.png",
+  "inventory": "results/soak/2027-01-01/evidence/signal_windows-863-010655-inventory.png"
+ },
+ "record": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2027-01-01/signal_windows-863-010655.json",
+ "retry_of": "/home/runner/work/fma-soak/fma-soak/harness/results/soak/2027-01-01/signal_windows-863-010237.json"
+}
