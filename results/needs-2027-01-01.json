@@ -55,7 +55,7 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 862 (pass) [record](soak/2027-01-01/microsoft-teams_windows-862-121525.json)",
   "record": "results/soak/2027-01-01/microsoft-teams_windows-859-113452.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-teams/windows.json), [microsoft-teams.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/microsoft-teams.json), [microsoft-teams_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-teams_install.ps1), [microsoft-teams_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-teams_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-12-07 FMA: drop $PACKAGE_ID from Teams and Slack MSIX uninstall scripts (#61038); 2026-11-30 Fleet-maintained apps: stage MSIX per-user install scripts outside C:\\Users\\Public (Window; 2026-11-13 Fleet-maintained apps: register a newer MSIX already on the host for the signed-in user (W \u00b7 issues mentioning it: #62373 (open), #58659 (open), #33031 (open), #60724 (open), #42082 (open)"
  },
@@ -70,6 +70,30 @@
   "other_host": null,
   "record": "results/soak/2027-01-01/signal_windows-859-021803.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/signal/windows.json), [signal.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/signal.json), [signal_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/signal_install.ps1), [signal_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/signal_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-09 Remove stranded SysWOW64 copies in per-user Windows FMA uninstall scripts (#58086); 2026-11-07 Align per-user Windows FMA uninstall scripts with Zed's template (#58010); 2026-11-04 Harden per-user Windows FMA install and uninstall scripts (L\u2013Y) (#57372) \u00b7 issues mentioning it: #46625 (open), #62334 (open), #61078 (open), #49339 (open), #48864 (open)"
+ },
+ {
+  "app": "slack/windows@859",
+  "shape": "S1",
+  "msgs": [
+   "inventory never reported the app after install + refetch"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2027-01-01/slack_windows-859-124109.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/slack/windows.json), [slack.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/slack.json), [slack_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/slack_install.ps1), [slack_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/slack_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-12-07 FMA: drop $PACKAGE_ID from Teams and Slack MSIX uninstall scripts (#61038); 2026-11-30 Fleet-maintained apps: stage MSIX per-user install scripts outside C:\\Users\\Public (Window; 2026-11-13 Fleet-maintained apps: register a newer MSIX already on the host for the signed-in user (W \u00b7 issues mentioning it: #61435 (open), #50509 (open), #44436 (open), #62795 (open), #61096 (open)"
+ },
+ {
+  "app": "sublime-text/windows@859",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows [''] after installing 4.2.1.5; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2027-01-01/sublime-text_windows-859-132351.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/sublime-text/windows.json), [sublime-text.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/sublime-text.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2026-11-02 Check Sublime Text (Windows) version from sublime_text.exe (#57186); 2025-12-01 Add Sublime Text as a Windows FMA (#36448) \u00b7 issues mentioning it: #57187 (open), #57118 (closed), #57810 (closed), #57225 (closed), #44038 (closed)"
  },
  {
   "app": "tableau-desktop/windows@859",
@@ -117,9 +141,35 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 862 (pass) [record](soak/2027-01-01/microsoft-teams_windows-862-121525.json)",
   "record": "results/soak/2027-01-01/microsoft-teams_windows-859-113452.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-teams/windows.json), [microsoft-teams.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/microsoft-teams.json), [microsoft-teams_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-teams_install.ps1), [microsoft-teams_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-teams_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-12-07 FMA: drop $PACKAGE_ID from Teams and Slack MSIX uninstall scripts (#61038); 2026-11-30 Fleet-maintained apps: stage MSIX per-user install scripts outside C:\\Users\\Public (Window; 2026-11-13 Fleet-maintained apps: register a newer MSIX already on the host for the signed-in user (W \u00b7 issues mentioning it: #62373 (open), #58659 (open), #33031 (open), #60724 (open), #42082 (open)"
+ },
+ {
+  "app": "slack/windows@859",
+  "shape": "S3",
+  "msgs": [
+   "first install: Fleet says installed but the app isn't on the host",
+   "second install: Fleet says installed but the app isn't on the host"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2027-01-01/slack_windows-859-124109.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/slack/windows.json), [slack.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/slack.json), [slack_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/slack_install.ps1), [slack_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/slack_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-12-07 FMA: drop $PACKAGE_ID from Teams and Slack MSIX uninstall scripts (#61038); 2026-11-30 Fleet-maintained apps: stage MSIX per-user install scripts outside C:\\Users\\Public (Window; 2026-11-13 Fleet-maintained apps: register a newer MSIX already on the host for the signed-in user (W \u00b7 issues mentioning it: #61435 (open), #50509 (open), #44436 (open), #62795 (open), #61096 (open)"
+ },
+ {
+  "app": "airtable/windows@859",
+  "shape": "install",
+  "msgs": [
+   "first install ended as failed_install",
+   "second install ended as failed_install"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2027-01-01/airtable_windows-859-131147.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/airtable/windows.json), [airtable.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/airtable.json), [airtable_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/airtable_install.ps1), [airtable_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/airtable_uninstall.ps1) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-10-27 Windows FMAs: resolve the signed-in user reliably for Figma, Airtable, Brave, Grammarly (#; 2026-10-08 Windows FMAs (A\u2013G): don't report task HRESULTs or a missing installer as success (#55074); 2026-10-06 Fix Airtable Windows FMA ingestion (installer arch now x64) (#54864) \u00b7 issues mentioning it: #53381 (closed), #53383 (closed), #53339 (closed), #53382 (closed), #49736 (closed)"
  },
  {
   "app": "figma/windows@859",
@@ -170,7 +220,7 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": null,
+  "other_host": "not on 862 (flaky) [record](soak/2027-01-01/spotify_windows-862-122800.json)",
   "record": "results/soak/2027-01-01/spotify_windows-859-105014.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/spotify/windows.json), [spotify.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/spotify.json), [spotify_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/spotify_install.ps1), [spotify_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/spotify_uninstall.ps1) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-11-11 Install Spotify (Windows) for the signed-in user instead of into the SYSTEM profile (#5836; 2026-11-10 Move Windows FMA open-query overrides into the winget input manifests (#57936); 2025-12-23 Add Spotify as a Windows FMA (#37630) \u00b7 issues mentioning it: #60048 (open), #59820 (open), #58134 (closed), #59571 (closed), #48248 (open)"
  },

@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 2026,
+ "current_runs": 2045,
  "regressions": [
   {
    "app": "airtable/windows@863",
@@ -547,6 +547,31 @@
    "passed_on_current": "2026-12-29T12:39:17",
    "baseline_elsewhere": [],
    "passes_elsewhere": [
+    861,
+    862
+   ]
+  },
+  {
+   "app": "slack/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-27/slack_windows-859-232607.json",
+   "current_record": "soak/2027-01-01/slack_windows-859-124109.json",
+   "findings": [
+    "S3: first install: Fleet says installed but the app isn't on the host",
+    "S1: inventory never reported the app after install + refetch",
+    "S3: second install: Fleet says installed but the app isn't on the host"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-28T21:59:33",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    861,
     862
    ]
   },
@@ -807,6 +832,6 @@
    "triaged": []
   }
  ],
- "compared": 564,
+ "compared": 569,
  "canaries_not_yet_on_current": []
 }
