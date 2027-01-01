@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 1837,
+ "current_runs": 1876,
  "regressions": [
   {
    "app": "airtable/windows@863",
@@ -15,29 +15,6 @@
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
-   ],
-   "triaged": [
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
-    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": []
-  },
-  {
-   "app": "asana/windows@863",
-   "kind": "update_path",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-28/asana_windows-863-113138.json",
-   "current_record": "soak/2026-12-30/asana_windows-863-123113.json",
-   "findings": [
-    "S1: patched query passes with 2.12.0 installed: the patch policy can't see this host is outdated",
-    "install: install of 2.12.0 ended as failed_install; upgrade not tested"
    ],
    "triaged": [
     "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
@@ -99,7 +76,7 @@
    "baseline": "findings",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/figma_windows-863-105834.json",
-   "current_record": "soak/2026-12-31/figma_windows-863-071556.json",
+   "current_record": "soak/2027-01-01/figma_windows-863-012754.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -145,7 +122,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/firefox@nightly_windows-863-102335.json",
-   "current_record": "soak/2026-12-31/firefox@nightly_windows-863-054002.json",
+   "current_record": "soak/2026-12-31/firefox@nightly_windows-863-223200.json",
    "findings": [
     "S3: first install: Fleet says installed but the app isn't on the host",
     "S1: inventory never reported the app after install + refetch",
@@ -170,7 +147,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/firefox@nightly_windows-863-114423.json",
-   "current_record": "soak/2026-12-30/firefox@nightly_windows-863-124916.json",
+   "current_record": "soak/2027-01-01/firefox@nightly_windows-863-005455.json",
    "findings": [
     "S1: patched query passes with 164.2612.1721.0 installed: the patch policy can't see this host is outdated"
    ],
@@ -209,6 +186,25 @@
    "passes_elsewhere": []
   },
   {
+   "app": "microsoft-azure-storage-explorer/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-24/microsoft-azure-storage-explorer_windows-859-052255.json",
+   "current_record": "soak/2026-12-31/microsoft-azure-storage-explorer_windows-859-204243.json",
+   "findings": [
+    "leftover: the uninstall left 3 items the install created, still there 50 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{A95EE163-A31A-4741-BF3A-086D19342F02}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ABA80CEF-3E0A-4822-870B-7D9544A4587D}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{F4A1CD7C-3760-47CE-B2FD-E0AA2DC6522A}"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": false,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "openssl-light/windows@862",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -235,7 +231,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/postman_windows-863-103835.json",
-   "current_record": "soak/2026-12-31/postman_windows-863-070518.json",
+   "current_record": "soak/2027-01-01/postman_windows-863-011721.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -281,7 +277,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/signal_windows-863-111045.json",
-   "current_record": "soak/2026-12-31/signal_windows-863-072628.json",
+   "current_record": "soak/2027-01-01/signal_windows-863-001743.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -304,7 +300,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/signal_windows-863-115009.json",
-   "current_record": "soak/2026-12-30/signal_windows-863-130207.json",
+   "current_record": "soak/2027-01-01/signal_windows-863-010655.json",
    "findings": [
     "S1: patched query passes with 8.39.1 installed: the patch policy can't see this host is outdated",
     "install: install of 8.39.1 ended as failed_install; upgrade not tested"
@@ -345,12 +341,35 @@
  ],
  "catalog": [
   {
+   "app": "asana/windows@863",
+   "kind": "update_path",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/asana_windows-863-113138.json",
+   "current_record": "soak/2027-01-01/asana_windows-863-003723.json",
+   "findings": [
+    "S1: patched query passes with 2.12.1 installed: the patch policy can't see this host is outdated",
+    "install: install of 2.12.1 ended as failed_install; upgrade not tested"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": "catalog: same version, manifest changed (scripts, hash or queries)",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "claude/windows@863",
    "kind": "lifecycle",
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/claude_windows-863-103102.json",
-   "current_record": "soak/2026-12-31/claude_windows-863-063333.json",
+   "current_record": "soak/2026-12-31/claude_windows-863-232443.json",
    "findings": [
     "S3: first install: Fleet says installed but the app isn't on the host",
     "S1: inventory never reported the app after install + refetch",
@@ -416,6 +435,25 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": []
+  },
+  {
+   "app": "omnissa-horizon-client/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-23/omnissa-horizon-client_windows-862-031709.json",
+   "current_record": "soak/2026-12-31/omnissa-horizon-client_windows-862-220116.json",
+   "findings": [
+    "install: second install ended as None"
+   ],
+   "triaged": [],
+   "why": "new failure shape install",
+   "reproduced": false,
+   "cause": "catalog: same version, manifest changed (scripts, hash or queries)",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
   }
  ],
  "same_build": [
@@ -470,30 +508,6 @@
  "new_check": [],
  "elsewhere": [],
  "host_only": [
-  {
-   "app": "1password/windows@862",
-   "kind": "lifecycle",
-   "baseline": "pass",
-   "current": "findings",
-   "baseline_record": "soak/2026-12-26/1password_windows-862-004020.json",
-   "current_record": "soak/2026-12-28/1password_windows-862-230818.json",
-   "findings": [
-    "S2: the Application event log has errors naming the app after Fleet installed and opened it: 1000 Application Error: Faulting application name: 1Password.exe, version: 8.12.50.20, time stamp: 0x6aff2dc4 Faulting module name: index.node, version: 0.0.0.0, time stamp: 0x6b207626 Exception code: 0xc0000409 Fault offset: 0x0000000006eafdbd"
-   ],
-   "triaged": [
-    "not a bug: 1Password's own index.node faults (c0000409, same offset) on all x64 hosts incl. 859 (2026-11-20) and on 8.12.44 too; every Fleet step passes (installed, inventory 8.12.46, patched passes). Same class as power-automate/zen-browser"
-   ],
-   "why": "passed on the baseline",
-   "reproduced": true,
-   "cause": null,
-   "check": null,
-   "passed_on_current": null,
-   "baseline_elsewhere": [],
-   "passes_elsewhere": [
-    859,
-    861
-   ]
-  },
   {
    "app": "brave-browser/windows@859",
    "kind": "lifecycle",
@@ -661,6 +675,6 @@
    "triaged": []
   }
  ],
- "compared": 547,
+ "compared": 554,
  "canaries_not_yet_on_current": []
 }

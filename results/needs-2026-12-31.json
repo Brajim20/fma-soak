@@ -24,6 +24,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/advanced-ip-scanner/windows.json), [advanced-ip-scanner.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/advanced-ip-scanner.json), [advanced-ip-scanner_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/advanced-ip-scanner_install.ps1), [advanced-ip-scanner_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/advanced-ip-scanner_uninstall.ps1) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-12-11 Fail stopped Windows installs that didn't register a new version (batch 7 apps) (#61556); 2026-12-10 Add 12 Windows Fleet-maintained apps (batch 7) (#61266) \u00b7 issues mentioning it: none"
  },
  {
+  "app": "azul-zulu-25-jre/windows@859",
+  "shape": "S1",
+  "msgs": [
+   "inventory never reported the app after install + refetch"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/azul-zulu-25-jre_windows-859-224412.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/azul-zulu-25-jre/windows.json), [azul-zulu-25-jre.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/azul-zulu-25-jre.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-05-29 Adding multiple FMAs (#46381) \u00b7 issues mentioning it: #57139 (open)"
+ },
+ {
   "app": "azul-zulu-25-jre/windows@861",
   "shape": "S1",
   "msgs": [
@@ -43,7 +55,7 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": "reproduced on 861 [record](soak/2026-12-31/azul-zulu-25-jre_windows-861-051051.json)",
+  "other_host": "reproduced on 859 [record](soak/2026-12-31/azul-zulu-25-jre_windows-859-224412.json)",
   "record": "results/soak/2026-12-31/azul-zulu-25-jre_windows-862-031501.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/azul-zulu-25-jre/windows.json), [azul-zulu-25-jre.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/azul-zulu-25-jre.json) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-05-29 Adding multiple FMAs (#46381) \u00b7 issues mentioning it: #57139 (open)"
  },
@@ -175,9 +187,45 @@
   ],
   "retried": "reproduced on retry",
   "runs": 2,
-  "other_host": null,
+  "other_host": "reproduced on 865 [record](soak/2026-12-31/wechat_darwin-865-215411.json)",
   "record": "results/soak/2026-12-31/wechat_darwin-2815-202932.json",
   "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/wechat/darwin.json), [wechat.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/wechat.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-09 Add macOS Fleet-maintained apps (W) (#47182) \u00b7 issues mentioning it: #62728 (closed), #57338 (closed), #56270 (closed), #57919 (closed), #26515 (closed)"
+ },
+ {
+  "app": "wechat/darwin@860",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows ['4.2.2'] after installing 4.2.2.13; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/wechat_darwin-860-215028.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/wechat/darwin.json), [wechat.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/wechat.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-09 Add macOS Fleet-maintained apps (W) (#47182) \u00b7 issues mentioning it: #62728 (closed), #57338 (closed), #56270 (closed), #57919 (closed), #26515 (closed)"
+ },
+ {
+  "app": "wechat/darwin@865",
+  "shape": "S1",
+  "msgs": [
+   "inventory shows ['4.2.2'] after installing 4.2.2.13; the patch query passes, so only the version Fleet displays is behind"
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/wechat_darwin-865-215411.json",
+  "context": "files: [darwin.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/wechat/darwin.json), [wechat.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/homebrew/wechat.json), [scripts.go](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/ingesters/homebrew/scripts.go) \u00b7 code at this build: [software_installers.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software_installers.go), [software.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/server/datastore/mysql/software.go) \u00b7 last changes: 2026-06-09 Add macOS Fleet-maintained apps (W) (#47182) \u00b7 issues mentioning it: #62728 (closed), #57338 (closed), #56270 (closed), #57919 (closed), #26515 (closed)"
+ },
+ {
+  "app": "druva-insync/windows@859",
+  "shape": "S2",
+  "msgs": [
+   "the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Druva inSync Client Service' could not be restarted."
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/druva-insync_windows-859-221632.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/druva-insync/windows.json), [druva-insync.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/druva-insync.json) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-12-29 Fix process names for 48 Windows Fleet-maintained apps (1 of 2) (#63009); 2026-11-19 Unfreeze 16 Fleet-maintained apps that pass validation (#59297); 2026-10-31 Updating all macOS Fleet-maintained app scripts (#57031) \u00b7 issues mentioning it: #57052 (open), #52732 (open), #57051 (closed), #59093 (closed), #52612 (closed)"
  },
  {
   "app": "druva-insync/windows@861",
@@ -199,7 +247,7 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": "reproduced on 861 [record](soak/2026-12-31/druva-insync_windows-861-200200.json)",
+  "other_host": "reproduced on 859 [record](soak/2026-12-31/druva-insync_windows-859-221632.json)",
   "record": "results/soak/2026-12-31/druva-insync_windows-862-052817.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/druva-insync/windows.json), [druva-insync.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/druva-insync.json) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-12-29 Fix process names for 48 Windows Fleet-maintained apps (1 of 2) (#63009); 2026-11-19 Unfreeze 16 Fleet-maintained apps that pass validation (#59297); 2026-10-31 Updating all macOS Fleet-maintained app scripts (#57031) \u00b7 issues mentioning it: #57052 (open), #52732 (open), #57051 (closed), #59093 (closed), #52612 (closed)"
  },
@@ -211,8 +259,20 @@
   ],
   "retried": "reproduced on retry",
   "runs": 1,
-  "other_host": null,
+  "other_host": "reproduced on 862 [record](soak/2026-12-31/omnissa-horizon-client_windows-862-220116.json)",
   "record": "results/soak/2026-12-31/omnissa-horizon-client_windows-859-035027.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/omnissa-horizon-client/windows.json), [omnissa-horizon-client.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/omnissa-horizon-client.json) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-12-29 Fix process names for 47 Windows Fleet-maintained apps (2 of 2) (#63010); 2026-05-26 Add Omnissa Horizon Client as a Windows FMA (#46209) \u00b7 issues mentioning it: #60688 (closed), #37326 (closed), #32558 (closed), #30799 (closed)"
+ },
+ {
+  "app": "omnissa-horizon-client/windows@861",
+  "shape": "S2",
+  "msgs": [
+   "the Application event log has errors naming the app after Fleet installed and opened it: 10007 Microsoft-Windows-RestartManager: Application or service 'Omnissa KSM Session Notifier' could not be restarted."
+  ],
+  "retried": "reproduced on retry",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/omnissa-horizon-client_windows-861-215154.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/omnissa-horizon-client/windows.json), [omnissa-horizon-client.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/omnissa-horizon-client.json) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-12-29 Fix process names for 47 Windows Fleet-maintained apps (2 of 2) (#63010); 2026-05-26 Add Omnissa Horizon Client as a Windows FMA (#46209) \u00b7 issues mentioning it: #60688 (closed), #37326 (closed), #32558 (closed), #30799 (closed)"
  },
  {
@@ -340,6 +400,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/grammarly-desktop/windows.json), [grammarly-desktop.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/grammarly-desktop.json), [grammarly-desktop_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/grammarly-desktop_install.ps1), [grammarly-desktop_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/grammarly-desktop_uninstall.ps1) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-12-29 Fix process names for 47 Windows Fleet-maintained apps (2 of 2) (#63010); 2026-10-27 Windows FMAs: resolve the signed-in user reliably for Figma, Airtable, Brave, Grammarly (#; 2026-10-08 Windows FMAs (A\u2013G): don't report task HRESULTs or a missing installer as success (#55074) \u00b7 issues mentioning it: #51796 (closed), #51820 (closed), #47286 (closed)"
  },
  {
+  "app": "omnissa-horizon-client/windows@862",
+  "shape": "install",
+  "msgs": [
+   "second install ended as None"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/omnissa-horizon-client_windows-862-220116.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/omnissa-horizon-client/windows.json), [omnissa-horizon-client.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/omnissa-horizon-client.json) \u00b7 code at this build: [installer.go](https://github.com/fleetdm/fleet/blob/b3dfc80fba/orbit/pkg/installer/installer.go) \u00b7 last changes: 2026-12-29 Fix process names for 47 Windows Fleet-maintained apps (2 of 2) (#63010); 2026-05-26 Add Omnissa Horizon Client as a Windows FMA (#46209) \u00b7 issues mentioning it: #60688 (closed), #37326 (closed), #32558 (closed), #30799 (closed)"
+ },
+ {
   "app": "postman/windows@859",
   "shape": "install",
   "msgs": [
@@ -440,6 +512,18 @@
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/gpg4win/windows.json), [gpg4win.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/gpg4win.json), [gpg4win_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/gpg4win_install.ps1), [gpg4win_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/gpg4win_uninstall.ps1) \u00b7 last changes: 2026-12-29 Fix process names for 48 Windows Fleet-maintained apps (1 of 2) (#63009); 2026-08-04 Fix Gpg4win FMA ingest panic after winget relabeled 5.1.0 as x64 (#50494); 2026-07-31 Add Gpg4win as a Windows FMA (#50026) \u00b7 issues mentioning it: #50020 (closed)"
  },
  {
+  "app": "microsoft-azure-storage-explorer/windows@859",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 3 items the install created, still there 50 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{A95EE163-A31A-4741-BF3A-086D19342F02}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ABA80CEF-3E0A-4822-870B-7D9544A4587D}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{F4A1CD7C-3760-47CE-B2FD-E0AA2DC6522A}"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/microsoft-azure-storage-explorer_windows-859-204243.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-azure-storage-explorer/windows.json), [microsoft-azure-storage-explorer.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/microsoft-azure-storage-explorer.json), [microsoft-azure-storage-explorer_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-azure-storage-explorer_install.ps1), [microsoft-azure-storage-explorer_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-azure-storage-explorer_uninstall.ps1) \u00b7 last changes: 2026-12-10 Add Windows versions of 11 Fleet-maintained apps (batch 8) (#61267) \u00b7 issues mentioning it: none"
+ },
+ {
   "app": "microsoft-azure-storage-explorer/windows@861",
   "shape": "leftover",
   "msgs": [
@@ -447,8 +531,20 @@
   ],
   "retried": "not retried",
   "runs": 1,
-  "other_host": "not on 859 (pass) [record](soak/2026-12-31/microsoft-azure-storage-explorer_windows-859-204243.json)",
+  "other_host": "reproduced on 859 [record](soak/2026-12-31/microsoft-azure-storage-explorer_windows-859-204243.json)",
   "record": "results/soak/2026-12-31/microsoft-azure-storage-explorer_windows-861-061856.json",
+  "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-azure-storage-explorer/windows.json), [microsoft-azure-storage-explorer.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/microsoft-azure-storage-explorer.json), [microsoft-azure-storage-explorer_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-azure-storage-explorer_install.ps1), [microsoft-azure-storage-explorer_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-azure-storage-explorer_uninstall.ps1) \u00b7 last changes: 2026-12-10 Add Windows versions of 11 Fleet-maintained apps (batch 8) (#61267) \u00b7 issues mentioning it: none"
+ },
+ {
+  "app": "microsoft-azure-storage-explorer/windows@862",
+  "shape": "leftover",
+  "msgs": [
+   "the uninstall left 3 items the install created, still there 93 min later: key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{A95EE163-A31A-4741-BF3A-086D19342F02}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{ABA80CEF-3E0A-4822-870B-7D9544A4587D}, key:HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{F4A1CD7C-3760-47CE-B2FD-E0AA2DC6522A}"
+  ],
+  "retried": "not retried",
+  "runs": 1,
+  "other_host": null,
+  "record": "results/soak/2026-12-31/microsoft-azure-storage-explorer_windows-862-195619.json",
   "context": "files: [windows.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/outputs/microsoft-azure-storage-explorer/windows.json), [microsoft-azure-storage-explorer.json](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/microsoft-azure-storage-explorer.json), [microsoft-azure-storage-explorer_install.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-azure-storage-explorer_install.ps1), [microsoft-azure-storage-explorer_uninstall.ps1](https://github.com/fleetdm/fleet/blob/main/ee/maintained-apps/inputs/winget/scripts/microsoft-azure-storage-explorer_uninstall.ps1) \u00b7 last changes: 2026-12-10 Add Windows versions of 11 Fleet-maintained apps (batch 8) (#61267) \u00b7 issues mentioning it: none"
  },
  {
