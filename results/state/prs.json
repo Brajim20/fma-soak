@@ -202,17 +202,12 @@
    "virtualbox/windows": "pass",
    "viscosity/windows": "fail",
    "wacom-tablet/windows": "pass",
-   "wireshark/windows": "pass",
+   "wireshark/windows": "fail",
    "zeal/windows": "pass",
    "zoom-vdi-universal-plugin-arm64/windows": "pass",
    "zoom-vdi-universal-plugin/windows": "pass"
   },
-  "host_pending": [
-   "wireshark/windows",
-   "zeal/windows",
-   "zoom-vdi-universal-plugin-arm64/windows",
-   "zoom-vdi-universal-plugin/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 59487,
@@ -2041,13 +2036,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": false,
+       "detail": "findings (reproduced on retry): [install] first install ended as failed_install; [install] second install ended as failed_install (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
-     "verdict": "pass",
+     "verdict": "fail",
      "path": "ee/maintained-apps/outputs/wireshark/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "zeal/windows",
@@ -2072,13 +2067,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/zeal/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "zoom-vdi-universal-plugin-arm64/windows",
@@ -2103,13 +2098,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/zoom-vdi-universal-plugin-arm64/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "zoom-vdi-universal-plugin/windows",
@@ -2134,16 +2129,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/zoom-vdi-universal-plugin/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2027-01-01T15:56:31"
  },
  "59457": {
   "head": "36d77aa344a2349fe2bdf10b7208bfea2e5ad40c",
@@ -3340,9 +3336,7 @@
   "apps": {
    "microsoft-365-copilot/windows": "pass"
   },
-  "host_pending": [
-   "microsoft-365-copilot/windows"
-  ],
+  "host_pending": [],
   "detail": {
    "pr": {
     "number": 61982,
@@ -3376,16 +3370,17 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/microsoft-365-copilot/windows.json",
-     "host_pending": true
+     "host_pending": false
     }
    ]
-  }
+  },
+  "refreshed": "2027-01-01T15:56:31"
  },
  "62108": {
   "head": "ca70189ad2cdcbc7acacecb19e1e9a9589ce9383",
@@ -4471,7 +4466,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2027-01-01T15:56:31"
  },
  "63080": {
   "head": "b48ac4cb674b3bac58e46e340fa70792c56ccdce",
@@ -4523,7 +4519,6 @@
    "zotero/windows": "pass"
   },
   "host_pending": [
-   "cyberduck/windows",
    "dbeaver-community/windows",
    "drawio/windows",
    "everything/windows",
@@ -4774,13 +4769,13 @@
       },
       {
        "check": "host cycle",
-       "ok": null,
-       "detail": "pending: queued for the next host run"
+       "ok": true,
+       "detail": "install \u00d72, detect, inventory, uninstall: pass (host 629 (Windows 11 ARM) in the PR-checks fleet on qa.fleetdm.com, custom package)"
       }
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/cyberduck/windows.json",
-     "host_pending": true
+     "host_pending": false
     },
     {
      "slug": "dbeaver-community/windows",
@@ -5806,7 +5801,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2027-01-01T15:56:31"
  },
  "63101": {
   "head": "e12a1126d96d52d3226efb4ed48492a2e3b0d046",
@@ -7444,7 +7440,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2027-01-01T15:56:32"
  },
  "63160": {
   "head": "aaa55b5765f1a273dc3f847e50c73ea0c7f7a8a1",
@@ -8983,7 +8980,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2027-01-01T15:56:32"
  },
  "63136": {
   "head": "11eb57a0a64823f904c3053f6dcbe3e559154be2",
@@ -9796,7 +9794,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2027-01-01T15:56:32"
  },
  "63184": {
   "head": "03b33e686d1634e15b5ba55757c2cc1e3585229e",
@@ -11368,7 +11367,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2027-01-01T15:56:32"
  },
  "63229": {
   "head": "ae00345f007d24b58485e42f6c49eebfeed04887",
@@ -11489,7 +11489,8 @@
      "host_pending": true
     }
    ]
-  }
+  },
+  "refreshed": "2027-01-01T15:56:32"
  },
  "63242": {
   "head": "1e222933de69b9a7f3dd01c7125abe7e27506801",
