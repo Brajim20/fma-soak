@@ -5,7 +5,12 @@
  "started": "2027-01-01T05:49:55",
  "catalog_version": "20.2606.24.0",
  "catalog_id": "057b5e557ecf",
- "findings": [],
+ "findings": [
+  {
+   "shape": "leftover",
+   "msg": "the uninstall left 1 item the install created, still there 168 min later: dir:C:\\Program Files (x86)\\Lenovo"
+  }
+ ],
  "host_at_start": {
   "status": "online",
   "seen": "2027-01-01T09:49:48Z",
@@ -28,7 +33,15 @@
     "dir:C:\\Program Files (x86)\\Lenovo"
    ]
   },
-  "recheck": "1 finding-kind item(s) left; rechecked from 06:30 before reporting"
+  "recheck": {
+   "at": "2027-01-01T08:48:29",
+   "minutes": 168,
+   "result": "still there: 1",
+   "still": [
+    "dir:C:\\Program Files (x86)\\Lenovo"
+   ],
+   "cleared": []
+  }
  },
  "first_install_request": 202,
  "first_install_status": "installed",
@@ -87,7 +100,7 @@
  "second_present_after_uninstall": false,
  "programs_named_after_uninstall": [],
  "presence_query_errors": [],
- "outcome": "pass",
+ "outcome": "findings",
  "finished": "2027-01-01T06:00:58",
  "host_at_end": {
   "status": "online",
