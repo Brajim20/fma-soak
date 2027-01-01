@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 1986,
+ "current_runs": 2026,
  "regressions": [
   {
    "app": "airtable/windows@863",
@@ -526,6 +526,52 @@
    "passes_elsewhere": [
     859
    ]
+  },
+  {
+   "app": "microsoft-teams/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-23/microsoft-teams_windows-859-123409.json",
+   "current_record": "soak/2027-01-01/microsoft-teams_windows-859-113452.json",
+   "findings": [
+    "S3: first install: Fleet says installed but the app isn't on the host",
+    "S1: inventory never reported the app after install + refetch",
+    "S3: second install: Fleet says installed but the app isn't on the host"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-29T12:39:17",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    862
+   ]
+  },
+  {
+   "app": "spotify/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-27/spotify_windows-859-113828.json",
+   "current_record": "soak/2027-01-01/spotify_windows-859-105014.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": "2026-12-29T10:36:42",
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    861,
+    862
+   ]
   }
  ],
  "new_check": [],
@@ -576,6 +622,32 @@
    ]
   },
   {
+   "app": "notion/windows@859",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-28/notion_windows-859-110522.json",
+   "current_record": "soak/2027-01-01/notion_windows-859-110057.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "filed #58084: with no Notion Calendar title, 'Notion Calendar 1.133.0' prefix-matches the Notion FMA (windowsFMAPrefixes skips FMAs without a TitleID); live on 635",
+    "filed #58084: with no Notion Calendar title, 'Notion Calendar 1.133.0' prefix-matches the Notion FMA (windowsFMAPrefixes skips FMAs without a TitleID); live on 635"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    861,
+    862
+   ]
+  },
+  {
    "app": "requestly/windows@859",
    "kind": "lifecycle",
    "baseline": "pass",
@@ -596,6 +668,33 @@
    "passes_elsewhere": [
     861,
     862
+   ]
+  },
+  {
+   "app": "slack/windows@863",
+   "kind": "lifecycle",
+   "baseline": "pass",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-27/slack_windows-863-113914.json",
+   "current_record": "soak/2027-01-01/slack_windows-863-091336.json",
+   "findings": [
+    "S3: first install: Fleet says installed but the app isn't on the host",
+    "S1: inventory never reported the app after install + refetch",
+    "S3: second install: Fleet says installed but the app isn't on the host"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "passed on the baseline",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": [
+    864
    ]
   },
   {
@@ -644,6 +743,16 @@
    "current": "pass",
    "baseline_record": "soak/2026-12-28/brave-browser_windows-861-050920.json",
    "current_record": "soak/2026-12-31/brave-browser_windows-861-093609.json",
+   "findings": [],
+   "triaged": []
+  },
+  {
+   "app": "brave-browser/windows@862",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "pass",
+   "baseline_record": "soak/2026-12-28/brave-browser_windows-862-013631.json",
+   "current_record": "soak/2027-01-01/brave-browser_windows-862-095312.json",
    "findings": [],
    "triaged": []
   },
@@ -698,6 +807,6 @@
    "triaged": []
   }
  ],
- "compared": 560,
+ "compared": 564,
  "canaries_not_yet_on_current": []
 }
