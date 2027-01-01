@@ -2,9 +2,9 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.0.0-rc.2611301918 (25457173c7), 5.0.0-rc.2612022138 (219e695427), 5.0.0-rc.2612032103 (5219266507), 5.0.0-rc.2612041516 (3f555e702a), 5.0.0-rc.2612071407 (150066a959), 5.0.0-rc.2612080136 (640c9bed79), 5.1.0-rc.2612151645 (84763bd38a), 5.1.0-rc.2612182147 (40a33ae204), 5.1.0-rc.2612232310 (b3dfc80fba)
 
-**1. Runs** — 18941 cycles: pass 10762, findings 1836, flaky 78, environment 1374, harness 9, skipped 4882
+**1. Runs** — 18970 cycles: pass 10776, findings 1843, flaky 78, environment 1381, harness 9, skipped 4883
 
-**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 932/933, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 24/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 646/657, twice_daily 9/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
+**2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 932/933, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 711/707 (100.6%), quarter 1/1 this week 646/657, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time
 
 **3. Escapes caught or confirmed**
 
@@ -660,7 +660,7 @@
 | zoom-vdi-universal-plugin-arm64/windows@864 (lifecycle) | findings | pass | ✅ fixed |
 | zoom/windows@863 (update_path) | findings | pass | ✅ fixed |
 ### 5.1.0-rc.2612182147 (40a33ae204) → 5.1.0-rc.2612232310 (b3dfc80fba)
-569 app runs seen on both builds; 42 changed.
+573 app runs seen on both builds; 43 changed.
 
 | App | Old build | New build | |
 |---|---|---|---|
@@ -679,6 +679,7 @@
 | gnupg/windows@859 (lifecycle) | findings | pass | ✅ fixed |
 | google-chrome/darwin@865 (update_path) | pass | flaky | 🔴 regressed |
 | google-credential-provider-for-windows/windows@862 (lifecycle) | pass | findings | 🔴 regressed |
+| google-drive/windows@859 (lifecycle) | environment | pass | ✅ fixed |
 | google-drive/windows@863 (lifecycle) | pass | environment | 🔴 regressed |
 | google-earth-pro/darwin@865 (lifecycle) | findings | flaky | changed |
 | grammarly-desktop/windows@863 (lifecycle) | pass | findings | 🔴 regressed |
