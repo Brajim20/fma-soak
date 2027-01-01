@@ -1,11 +1,12 @@
 # RC regression report: 5.1.0-rc.2612232310 (b3dfc80fba)
 
-Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 2045 · compared on both builds: 569
+Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 2071 · compared on both builds: 571
 
-**15 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
+**16 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
 | App | Path | Why | Retry | Findings now | Triaged as |
 |---|---|---|---|---|---|
+| adobe-acrobat-reader/windows@864 | lifecycle | new failure shape install | reproduced | install: first install ended as failed_install<br>install: second install ended as failed_install | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 | airtable/windows@863 | lifecycle | passed on the baseline | reproduced | install: first install ended as failed_install<br>install: second install ended as failed_install | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 | brave-browser/windows@863 | lifecycle | new failure shape install | reproduced | install: first install ended as failed_install<br>install: second install ended as failed_install | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 | darktable/windows@859 | lifecycle | passed on the baseline | — | leftover: the uninstall left 1 item the install created, still there 31 min later: dir:C:\Program Files\darktable | **new** |
@@ -50,7 +51,7 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | App | Path | Passes on | Findings now | Triaged as |
 |---|---|---|---|---|
 | brave-browser/windows@859 | lifecycle | 861, 862 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
-| google-credential-provider-for-windows/windows@862 | lifecycle | 861 | leftover: the uninstall left 3 items the install created, still there 30 min later: service:GoogleUpdaterInternalService151.0.7910.0, service:GoogleUpdaterService151.0.7910.0, task:\GoogleSystem\GoogleUpdater\GoogleUpdaterTaskSystem151.0.7910.0{4D326344-26F5-43F8-9786-E72D8A8090F6} | **new** |
+| google-credential-provider-for-windows/windows@862 | lifecycle | 859, 861 | leftover: the uninstall left 3 items the install created, still there 30 min later: service:GoogleUpdaterInternalService151.0.7910.0, service:GoogleUpdaterService151.0.7910.0, task:\GoogleSystem\GoogleUpdater\GoogleUpdaterTaskSystem151.0.7910.0{4D326344-26F5-43F8-9786-E72D8A8090F6} | **new** |
 | notion/windows@859 | lifecycle | 861, 862 | install: first install ended as failed_install<br>install: second install ended as failed_install | filed #58084: with no Notion Calendar title, 'Notion Calendar 1.133.0' prefix-matches the Notion FMA (windowsFMAPrefixes skips FMAs without a TitleID); live on 635; filed #58084: with no Notion Calend |
 | requestly/windows@859 | lifecycle | 861, 862 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
 | slack/windows@863 | lifecycle | 864 | S3: first install: Fleet says installed but the app isn't on the host<br>S1: inventory never reported the app after install + refetch<br>S3: second install: Fleet says installed but the app isn't on the host | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |

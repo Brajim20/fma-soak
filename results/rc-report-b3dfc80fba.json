@@ -3,8 +3,31 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 2045,
+ "current_runs": 2071,
  "regressions": [
+  {
+   "app": "adobe-acrobat-reader/windows@864",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-27/adobe-acrobat-reader_windows-864-152609.json",
+   "current_record": "soak/2027-01-01/adobe-acrobat-reader_windows-864-134203.json",
+   "findings": [
+    "install: first install ended as failed_install",
+    "install: second install ended as failed_install"
+   ],
+   "triaged": [
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host",
+    "arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host"
+   ],
+   "why": "new failure shape install",
+   "reproduced": true,
+   "cause": null,
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
   {
    "app": "airtable/windows@863",
    "kind": "lifecycle",
@@ -76,7 +99,7 @@
    "baseline": "findings",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/figma_windows-863-105834.json",
-   "current_record": "soak/2027-01-01/figma_windows-863-012754.json",
+   "current_record": "soak/2027-01-01/figma_windows-863-155423.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -122,7 +145,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/firefox@nightly_windows-863-102335.json",
-   "current_record": "soak/2026-12-31/firefox@nightly_windows-863-223200.json",
+   "current_record": "soak/2027-01-01/firefox@nightly_windows-863-142108.json",
    "findings": [
     "S3: first install: Fleet says installed but the app isn't on the host",
     "S1: inventory never reported the app after install + refetch",
@@ -231,7 +254,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/postman_windows-863-103835.json",
-   "current_record": "soak/2027-01-01/postman_windows-863-011721.json",
+   "current_record": "soak/2027-01-01/postman_windows-863-154344.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -277,7 +300,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/signal_windows-863-111045.json",
-   "current_record": "soak/2027-01-01/signal_windows-863-001743.json",
+   "current_record": "soak/2027-01-01/signal_windows-863-160353.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -369,7 +392,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-28/claude_windows-863-103102.json",
-   "current_record": "soak/2026-12-31/claude_windows-863-232443.json",
+   "current_record": "soak/2027-01-01/claude_windows-863-151258.json",
    "findings": [
     "S3: first install: Fleet says installed but the app isn't on the host",
     "S1: inventory never reported the app after install + refetch",
@@ -643,6 +666,7 @@
    "passed_on_current": null,
    "baseline_elsewhere": [],
    "passes_elsewhere": [
+    859,
     861
    ]
   },
@@ -832,6 +856,6 @@
    "triaged": []
   }
  ],
- "compared": 569,
+ "compared": 571,
  "canaries_not_yet_on_current": []
 }
