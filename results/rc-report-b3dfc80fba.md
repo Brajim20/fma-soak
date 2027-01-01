@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612232310 (b3dfc80fba)
 
-Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 1876 · compared on both builds: 554
+Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 1936 · compared on both builds: 557
 
 **15 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -24,7 +24,7 @@ Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build:
 
 Next: check each against the baseline's code (is the failing step in Fleet's code or the app's manifest?). Catalog causes aren't release blockers: the catalog ships on its own.
 
-**Catalog changes (5)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
+**Catalog changes (6)**: failing now, but the app's manifest or the vendor's installer changed between the two runs, so the build isn't the suspect. Not release blockers (the catalog ships on its own); they still go through triage.
 
 | App | Path | What changed | Findings now | Triaged as |
 |---|---|---|---|---|
@@ -32,6 +32,7 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | claude/windows@863 | lifecycle | 19.39161.7 -> 20.3155.2 | S3: first install: Fleet says installed but the app isn't on the host<br>S1: inventory never reported the app after install + refetch<br>S3: second install: Fleet says installed but the app isn't on the host | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 | claude/windows@863 | update_path | same version, manifest changed (scripts, hash or queries) | S1: patched query passes with 19.39161.7 installed: the patch policy can't see this host is outdated | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host |
 | grammarly-desktop/windows@863 | lifecycle | same version, manifest changed (scripts, hash or queries) | install: first install ended as failed_install<br>install: second install ended as failed_install | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
+| logi-options+/windows@859 | lifecycle | same version, manifest changed (scripts, hash or queries) | uninstall: first uninstall: app still on host (status failed_uninstall)<br>uninstall: second uninstall: app still on host (status failed_uninstall) | **new** |
 | omnissa-horizon-client/windows@862 | lifecycle | same version, manifest changed (scripts, hash or queries) | install: second install ended as None | **new** |
 
 **Changed on the same build (2)**: passed on this build first, failing since, so the build isn't what changed (the host, the vendor or timing did). Not release blockers; they still go through triage.

@@ -3,7 +3,7 @@
  "current_rev": "b3dfc80fba",
  "baseline": "5.1.0-rc.2612182147 (40a33ae204)",
  "baseline_rev": "40a33ae204",
- "current_runs": 1876,
+ "current_runs": 1936,
  "regressions": [
   {
    "app": "airtable/windows@863",
@@ -437,6 +437,26 @@
    "passes_elsewhere": []
   },
   {
+   "app": "logi-options+/windows@859",
+   "kind": "lifecycle",
+   "baseline": "findings",
+   "current": "findings",
+   "baseline_record": "soak/2026-12-25/logi-options+_windows-859-011907.json",
+   "current_record": "soak/2027-01-01/logi-options+_windows-859-033103.json",
+   "findings": [
+    "uninstall: first uninstall: app still on host (status failed_uninstall)",
+    "uninstall: second uninstall: app still on host (status failed_uninstall)"
+   ],
+   "triaged": [],
+   "why": "new failure shape uninstall",
+   "reproduced": true,
+   "cause": "catalog: same version, manifest changed (scripts, hash or queries)",
+   "check": null,
+   "passed_on_current": null,
+   "baseline_elsewhere": [],
+   "passes_elsewhere": []
+  },
+  {
    "app": "omnissa-horizon-client/windows@862",
    "kind": "lifecycle",
    "baseline": "findings",
@@ -463,7 +483,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-27/figma_windows-859-212207.json",
-   "current_record": "soak/2026-12-31/figma_windows-859-190415.json",
+   "current_record": "soak/2027-01-01/figma_windows-859-015631.json",
    "findings": [
     "install: first install ended as failed_install",
     "install: second install ended as failed_install"
@@ -485,7 +505,7 @@
    "baseline": "pass",
    "current": "findings",
    "baseline_record": "soak/2026-12-27/figma_windows-862-212220.json",
-   "current_record": "soak/2026-12-31/figma_windows-862-182915.json",
+   "current_record": "soak/2027-01-01/figma_windows-862-020436.json",
    "findings": [
     "S3: before it was installed, Fleet lists it as installed ['126.13.7']: another app's inventory matches this title (#51299 shape)"
    ],
@@ -640,7 +660,7 @@
    "baseline": "findings",
    "current": "pass",
    "baseline_record": "soak/2026-12-28/google-chrome_darwin-865-051917.json",
-   "current_record": "soak/2026-12-31/google-chrome_darwin-865-093730.json",
+   "current_record": "soak/2027-01-01/google-chrome_darwin-865-015900.json",
    "findings": [],
    "triaged": []
   },
@@ -675,6 +695,6 @@
    "triaged": []
   }
  ],
- "compared": 554,
+ "compared": 557,
  "canaries_not_yet_on_current": []
 }
