@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612232310 (b3dfc80fba)
 
-Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 2324 · compared on both builds: 587
+Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 2346 · compared on both builds: 590
 
 **16 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -36,7 +36,7 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | logi-options+/windows@859 | lifecycle | same version, manifest changed (scripts, hash or queries) | uninstall: first uninstall: app still on host (status failed_uninstall)<br>uninstall: second uninstall: app still on host (status failed_uninstall) | **new** |
 | omnissa-horizon-client/windows@862 | lifecycle | same version, manifest changed (scripts, hash or queries) | install: second install ended as None | **new** |
 
-**Changed on the same build (6)**: passed on this build first, failing since, so the build isn't what changed (the host, the vendor or timing did). Not release blockers; they still go through triage.
+**Changed on the same build (5)**: passed on this build first, failing since, so the build isn't what changed (the host, the vendor or timing did). Not release blockers; they still go through triage.
 
 | App | Path | Last pass on this build | Findings now | Triaged as |
 |---|---|---|---|---|
@@ -44,7 +44,6 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | figma/windows@859 | lifecycle | 2026-12-28T19:23 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
 | figma/windows@862 | lifecycle | 2026-12-28T19:59 | S3: before it was installed, Fleet lists it as installed ['126.13.7']: another app's inventory matches this title (#51299 shape) | known #58659: Figma Agent (per-user, Figma, Inc., no install path) is counted as Figma before Figma is installed; any Agent version (126.11.9 on 861 2026-12-21, 126.13.7 on 862 live 2026-12-30) |
 | microsoft-teams/windows@859 | lifecycle | 2026-12-29T12:39 | S3: first install: Fleet says installed but the app isn't on the host<br>S1: inventory never reported the app after install + refetch<br>S3: second install: Fleet says installed but the app isn't on the host | **new** |
-| slack/windows@859 | lifecycle | 2026-12-28T21:59 | S3: first install: Fleet says installed but the app isn't on the host<br>S1: inventory never reported the app after install + refetch<br>S3: second install: Fleet says installed but the app isn't on the host | **new** |
 | spotify/windows@859 | lifecycle | 2026-12-29T10:36 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
 
 **This host only (7)**: the same app, path and catalog passes on other hosts with the same CPU on this build, so the host is the first suspect. A regression that only shows on some hosts lands here too: triage each before calling it the host.
@@ -52,7 +51,7 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | App | Path | Passes on | Findings now | Triaged as |
 |---|---|---|---|---|
 | brave-browser/windows@859 | lifecycle | 861, 862 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
-| github-desktop/windows@859 | lifecycle | 862 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
+| github-desktop/windows@859 | lifecycle | 861, 862 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
 | google-credential-provider-for-windows/windows@862 | lifecycle | 859, 861 | leftover: the uninstall left 3 items the install created, still there 30 min later: service:GoogleUpdaterInternalService151.0.7910.0, service:GoogleUpdaterService151.0.7910.0, task:\GoogleSystem\GoogleUpdater\GoogleUpdaterTaskSystem151.0.7910.0{4D326344-26F5-43F8-9786-E72D8A8090F6} | **new** |
 | notion/windows@859 | lifecycle | 861, 862 | install: first install ended as failed_install<br>install: second install ended as failed_install | filed #58084: with no Notion Calendar title, 'Notion Calendar 1.133.0' prefix-matches the Notion FMA (windowsFMAPrefixes skips FMAs without a TitleID); live on 635; filed #58084: with no Notion Calend |
 | requestly/windows@859 | lifecycle | 861, 862 | install: first install ended as failed_install<br>install: second install ended as failed_install | **new** |
