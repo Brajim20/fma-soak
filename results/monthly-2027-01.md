@@ -2,7 +2,7 @@
 
 **Environment:** qa.fleetdm.com, fleet 65 · builds: 5.1.0-rc.2612232310 (b3dfc80fba)
 
-**1. Runs** — 255 cycles: pass 151, findings 54, flaky 2, environment 45, skipped 3
+**1. Runs** — 276 cycles: pass 162, findings 55, flaky 2, environment 53, skipped 4
 
 **2. Coverage** — darwin 999/983 (101.6%), quarter 1/1 this week 932/933, twice_daily 10/10 on time, daily 15/15 on time, twice_weekly 25/25 on time; windows 712/708 (100.6%), quarter 1/1 this week 647/658, twice_daily 10/10 on time, daily 14/15 on time, twice_weekly 25/25 on time
 
