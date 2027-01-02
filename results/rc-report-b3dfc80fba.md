@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612232310 (b3dfc80fba)
 
-Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 2204 · compared on both builds: 575
+Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 2213 · compared on both builds: 577
 
 **16 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
@@ -58,4 +58,4 @@ Next: check each against the baseline's code (is the failing step in Fleet's cod
 | slack/windows@863 | lifecycle | 864 | S3: first install: Fleet says installed but the app isn't on the host<br>S1: inventory never reported the app after install + refetch<br>S3: second install: Fleet says installed but the app isn't on the host | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 | visual-studio-code/windows@864 | lifecycle | 863 | S3: first install: Fleet says failed but the app is on the host<br>install: first install ended as failed_install<br>install: second install ended as failed_install | arch policy: x64 FMA on a Windows on ARM host (emulation or the installer's own arch check); not filed unless it also fails on an x64 host; arch policy: x64 FMA on a Windows on ARM host (emulation or  |
 
-Fixed on this build (9): box-tools/darwin@865 (lifecycle), brave-browser/windows@861 (lifecycle), cheetah3d/darwin@865 (lifecycle), gnupg/windows@859 (lifecycle), google-chrome/darwin@865 (lifecycle), microsoft-defender/darwin@865 (update_path), notion-calendar/windows@859 (lifecycle), notion-calendar/windows@861 (lifecycle), notion-calendar/windows@862 (lifecycle)
+Fixed on this build (8): box-tools/darwin@865 (lifecycle), cheetah3d/darwin@865 (lifecycle), gnupg/windows@859 (lifecycle), google-chrome/darwin@865 (lifecycle), microsoft-defender/darwin@865 (update_path), notion-calendar/windows@859 (lifecycle), notion-calendar/windows@861 (lifecycle), notion-calendar/windows@862 (lifecycle)
