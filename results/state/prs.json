@@ -4417,7 +4417,7 @@
  "63084": {
   "head": "ade5e601572cd964cec4e1448940b3827b7e4b99",
   "verdict": "pass",
-  "checked": "2027-01-02T02:41:09",
+  "checked": "2027-01-02T07:20:56",
   "title": "1Password (Windows): don't leave a copy running as SYSTEM after installs",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -4466,13 +4466,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2027-01-02T04:03:31"
+  }
  },
  "63080": {
   "head": "b48ac4cb674b3bac58e46e340fa70792c56ccdce",
   "verdict": "pass",
-  "checked": "2027-01-02T02:42:21",
+  "checked": "2027-01-02T07:21:56",
   "title": "Fleet-maintained apps (Windows): close and reopen 40 more apps when updating",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -5783,13 +5782,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2027-01-02T04:03:31"
+  }
  },
  "63101": {
   "head": "e12a1126d96d52d3226efb4ed48492a2e3b0d046",
   "verdict": "pass",
-  "checked": "2027-01-02T02:41:07",
+  "checked": "2027-01-02T07:20:55",
   "title": "Fleet-maintained apps (Windows): close and reopen 49 more apps when updating",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -7422,13 +7420,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2027-01-02T04:03:31"
+  }
  },
  "63160": {
   "head": "aaa55b5765f1a273dc3f847e50c73ea0c7f7a8a1",
   "verdict": "pass",
-  "checked": "2027-01-02T02:34:55",
+  "checked": "2027-01-02T07:18:07",
   "title": "Fleet-maintained apps (Windows): close and reopen 46 more apps when updating",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -8962,13 +8959,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2027-01-02T04:03:31"
+  }
  },
  "63136": {
   "head": "11eb57a0a64823f904c3053f6dcbe3e559154be2",
   "verdict": "pass",
-  "checked": "2027-01-02T02:35:48",
+  "checked": "2027-01-02T07:18:41",
   "title": "Fleet-maintained apps (Windows): close and reopen eight MSIX apps when updating",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -9776,13 +9772,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2027-01-02T04:03:32"
+  }
  },
  "63184": {
   "head": "03b33e686d1634e15b5ba55757c2cc1e3585229e",
   "verdict": "pass",
-  "checked": "2027-01-02T02:30:45",
+  "checked": "2027-01-02T07:15:04",
   "title": "Fleet-maintained apps (Windows): close and reopen 47 more apps when updating",
   "author": "allenhouchins",
   "association": "MEMBER",
@@ -11349,13 +11344,12 @@
      "host_pending": true
     }
    ]
-  },
-  "refreshed": "2027-01-02T04:03:32"
+  }
  },
- "63257": {
-  "head": "8aad1806c8ffa1857afd7962139efaeee86527b3",
-  "verdict": "pass",
-  "checked": "2027-01-02T02:29:09",
+ "63258": {
+  "head": "01c1dd3becbb17491c4ea41143fd756f0d6579dc",
+  "verdict": "fail",
+  "checked": "2027-01-02T07:14:08",
   "title": "Update Fleet-maintained apps",
   "author": "fleet-release",
   "association": "CONTRIBUTOR",
@@ -11363,13 +11357,16 @@
    "chatgpt/darwin": "pass",
    "firefox@nightly/darwin": "pass",
    "grok-bot/darwin": "pass",
-   "grok-bot/windows": "pass"
+   "grok-bot/windows": "pass",
+   "menubarx/darwin": "fail",
+   "windirstat-arm64/windows": "pass",
+   "windirstat/windows": "pass"
   },
   "host_pending": [],
   "detail": {
    "pr": {
-    "number": 63257,
-    "head": "8aad1806c8ffa1857afd7962139efaeee86527b3",
+    "number": 63258,
+    "head": "01c1dd3becbb17491c4ea41143fd756f0d6579dc",
     "association": "CONTRIBUTOR"
    },
    "apps": [
@@ -11520,6 +11517,123 @@
      ],
      "verdict": "pass",
      "path": "ee/maintained-apps/outputs/grok-bot/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "menubarx/darwin",
+     "changes": [
+      "version 1.7.8 \u2192 1.7.9",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "1.7.8 \u2192 1.7.9"
+      },
+      {
+       "check": "installer",
+       "ok": false,
+       "detail": "download failed: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "fail",
+     "path": "ee/maintained-apps/outputs/menubarx/darwin.json",
+     "host_pending": false
+    },
+    {
+     "slug": "windirstat-arm64/windows",
+     "changes": [
+      "version 2.9.3 \u2192 2.10.9",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2.9.3 \u2192 2.10.9"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (2.3 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/windirstat-arm64/windows.json",
+     "host_pending": false
+    },
+    {
+     "slug": "windirstat/windows",
+     "changes": [
+      "version 2.9.3 \u2192 2.10.9",
+      "installer URL",
+      "SHA-256",
+      "patched query"
+     ],
+     "rows": [
+      {
+       "check": "refs",
+       "ok": true,
+       "detail": "install + uninstall scripts"
+      },
+      {
+       "check": "queries",
+       "ok": true,
+       "detail": "exists + patched"
+      },
+      {
+       "check": "version",
+       "ok": true,
+       "detail": "2.9.3 \u2192 2.10.9"
+      },
+      {
+       "check": "installer",
+       "ok": true,
+       "detail": "downloads, SHA-256 matches (2.4 MB)"
+      },
+      {
+       "check": "host cycle",
+       "ok": null,
+       "detail": "not run: the PR's author isn't a fleetdm member or collaborator (CONTRIBUTOR)"
+      }
+     ],
+     "verdict": "pass",
+     "path": "ee/maintained-apps/outputs/windirstat/windows.json",
      "host_pending": false
     }
    ]
