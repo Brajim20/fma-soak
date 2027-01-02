@@ -1,5 +1,5 @@
 {
- "run_at": "2027-01-02T10:22:44",
+ "run_at": "2027-01-02T11:58:34",
  "build": "5.1.0-rc.2612232310 (b3dfc80fba)",
  "results": [
   {
@@ -175,7 +175,7 @@
    "test": "test_gitops_caret_unsatisfiable_rejected",
    "passed": true,
    "verdict": "PASS",
-   "seconds": 1,
+   "seconds": 2,
    "rc": 1,
    "server_alive": true,
    "last": "Error: applying software installers for fleet \"qa-g-caret\": specified major version is not available. Available versions are listed in the Fleet UI under Actions > Versions."
@@ -184,7 +184,7 @@
    "test": "test_gitops_version_error_names_versions",
    "passed": true,
    "verdict": "PASS",
-   "seconds": 1,
+   "seconds": 0,
    "rc": 1,
    "last": "Error: applying software installers for fleet \"qa-g-caret\": specified major version is not available. Available versions are listed in the Fleet UI under Actions > Versions."
   },
@@ -422,7 +422,7 @@
    "test": "test_autoupdate_promote_vs_gitops_race",
    "passed": true,
    "verdict": "PASS",
-   "seconds": 151,
+   "seconds": 152,
    "fleets": [
     34,
     35,
@@ -437,9 +437,9 @@
    "timing": [
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": -0.2,
-     "cron_s": 1.0,
-     "overlap_s": 0.8,
+     "cron_start_vs_gitops_s": -0.8,
+     "cron_s": 2.0,
+     "overlap_s": 1.2,
      "app_lines_during_gitops": 7,
      "round": 1,
      "order": "cron first",
@@ -447,9 +447,9 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": -0.5,
+     "cron_start_vs_gitops_s": -0.1,
      "cron_s": 1.0,
-     "overlap_s": 0.5,
+     "overlap_s": 0.9,
      "app_lines_during_gitops": 3,
      "round": 2,
      "order": "gitops first",
@@ -457,9 +457,9 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": 0.2,
-     "cron_s": 1.0,
-     "overlap_s": 1.0,
+     "cron_start_vs_gitops_s": -0.4,
+     "cron_s": 2.0,
+     "overlap_s": 1.6,
      "app_lines_during_gitops": 6,
      "round": 3,
      "order": "gitops first",
@@ -467,7 +467,7 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": 1.0,
+     "cron_start_vs_gitops_s": 0.4,
      "cron_s": 1.0,
      "overlap_s": 1.0,
      "app_lines_during_gitops": 2,
@@ -477,19 +477,19 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": -0.3,
-     "cron_s": 1.0,
-     "overlap_s": 0.7,
-     "app_lines_during_gitops": 8,
+     "cron_start_vs_gitops_s": -1.0,
+     "cron_s": 2.0,
+     "overlap_s": 1.0,
+     "app_lines_during_gitops": 7,
      "round": 5,
      "order": "cron first",
      "delay": 0
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": -0.6,
+     "cron_start_vs_gitops_s": -0.3,
      "cron_s": 1.0,
-     "overlap_s": 0.4,
+     "overlap_s": 0.7,
      "app_lines_during_gitops": 3,
      "round": 6,
      "order": "gitops first",
@@ -497,7 +497,7 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": 0.2,
+     "cron_start_vs_gitops_s": 0.4,
      "cron_s": 1.0,
      "overlap_s": 1.0,
      "app_lines_during_gitops": 6,
@@ -507,9 +507,9 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": 1.0,
-     "cron_s": 1.0,
-     "overlap_s": 1.0,
+     "cron_start_vs_gitops_s": 0.2,
+     "cron_s": 2.0,
+     "overlap_s": 2.0,
      "app_lines_during_gitops": 2,
      "round": 8,
      "order": "gitops first",
@@ -517,9 +517,9 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": -0.4,
+     "cron_start_vs_gitops_s": -0.1,
      "cron_s": 1.0,
-     "overlap_s": 0.6,
+     "overlap_s": 0.9,
      "app_lines_during_gitops": 7,
      "round": 9,
      "order": "cron first",
@@ -527,9 +527,9 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": -0.6,
+     "cron_start_vs_gitops_s": -0.4,
      "cron_s": 1.0,
-     "overlap_s": 0.4,
+     "overlap_s": 0.6,
      "app_lines_during_gitops": 3,
      "round": 10,
      "order": "gitops first",
@@ -537,7 +537,7 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": 0.1,
+     "cron_start_vs_gitops_s": 0.3,
      "cron_s": 1.0,
      "overlap_s": 1.0,
      "app_lines_during_gitops": 6,
@@ -547,7 +547,7 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": 0.9,
+     "cron_start_vs_gitops_s": 1.0,
      "cron_s": 1.0,
      "overlap_s": 1.0,
      "app_lines_during_gitops": 2,
@@ -557,9 +557,9 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": -0.5,
+     "cron_start_vs_gitops_s": -0.3,
      "cron_s": 1.0,
-     "overlap_s": 0.5,
+     "overlap_s": 0.7,
      "app_lines_during_gitops": 7,
      "round": 13,
      "order": "cron first",
@@ -567,9 +567,9 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": -0.7,
-     "cron_s": 2.0,
-     "overlap_s": 1.3,
+     "cron_start_vs_gitops_s": -0.6,
+     "cron_s": 1.0,
+     "overlap_s": 0.4,
      "app_lines_during_gitops": 3,
      "round": 14,
      "order": "gitops first",
@@ -577,7 +577,7 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": 0.0,
+     "cron_start_vs_gitops_s": 0.1,
      "cron_s": 1.0,
      "overlap_s": 1.0,
      "app_lines_during_gitops": 6,
@@ -597,10 +597,10 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": -0.5,
+     "cron_start_vs_gitops_s": -0.6,
      "cron_s": 1.0,
-     "overlap_s": 0.5,
-     "app_lines_during_gitops": 8,
+     "overlap_s": 0.4,
+     "app_lines_during_gitops": 7,
      "round": 17,
      "order": "cron first",
      "delay": 0
@@ -617,9 +617,9 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": -0.1,
-     "cron_s": 1.0,
-     "overlap_s": 0.9,
+     "cron_start_vs_gitops_s": -0.2,
+     "cron_s": 2.0,
+     "overlap_s": 1.8,
      "app_lines_during_gitops": 6,
      "round": 19,
      "order": "gitops first",
@@ -627,7 +627,7 @@
     },
     {
      "gitops_s": 4.6,
-     "cron_start_vs_gitops_s": 0.7,
+     "cron_start_vs_gitops_s": 0.6,
      "cron_s": 1.0,
      "overlap_s": 1.0,
      "app_lines_during_gitops": 2,
