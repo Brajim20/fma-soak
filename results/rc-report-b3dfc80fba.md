@@ -1,6 +1,6 @@
 # RC regression report: 5.1.0-rc.2612232310 (b3dfc80fba)
 
-Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 2223 · compared on both builds: 578
+Baseline: **5.1.0-rc.2612182147 (40a33ae204)** · app runs on the current build: 2246 · compared on both builds: 579
 
 **16 regression suspects** in the Fleet build (passed on the baseline, or a new failure shape, failing now, same catalog). Bugs the baseline already had aren't listed: customers have those already.
 
